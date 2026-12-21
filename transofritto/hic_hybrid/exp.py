@@ -807,7 +807,7 @@ def run_training(overrides: Dict[str, Any],
                 "ms_per_step": ep["ms_per_step"],
                 "final_lr": ep["final_lr"],
                 "last_grad_norm": ep["last_grad_norm"],
-                **{f"mem_{k}": v for k, v in ep.items() if k.startswith("mem_")},
+                **{k: v for k, v in ep.items() if k.startswith("mem_")},
                 "val_sec": val["sec"],
             }
             if not math.isfinite(val["kl"]):
