@@ -230,6 +230,16 @@ add fork overhead / MPS contention.
 * **H1 placeholder HiC=0** has zero variance → its encoder scaler has `scale=1.0, mean=0`
   and the column stays 0. Real Hi-C values will be standardized by the same train-only
   scaler automatically.
+* **Optuna bookkeeping (commit c6b6478):** `trials.csv` and `best_config.json` now include the
+  just-finished trial immediately (it is still RUNNING in sqlite while the objective runs).
+  A process started before that commit shows the last finished trial as RUNNING and lags
+  `best_config.json` by one trial until the next trial ends (the final rewrite after
+  `optimize()` returns is always correct). `--storage` **must be quoted** — the sqlite URL
+  contains `Default Project` (a space); unquoted argparse splits it and the script exits with
+  `unrecognized arguments`. Resume with the identical command (`load_if_exists=True`); note
+  that `RandomSampler(seed=...)` re-draws the same startup sequence in a fresh process, so a
+  resume within the first `n_startup_trials=8` trials repeats earlier startup configs — use a
+  different `--seed` for that rare case.
 * `dataset_split`: rows are split by chromosome (train 1-22 except 6, 9; val 6; test 9)
   before windows are cut; windows never span a chromosome boundary (run-length encoded).
 * Checkpoints saved: `best_model.pth` (lowest val KL) and `last_model.pth`, including the
