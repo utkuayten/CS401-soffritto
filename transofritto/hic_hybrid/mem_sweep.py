@@ -119,6 +119,7 @@ def run_worker(a) -> int:
         peak_alloc = 0.0
         peak_rss = 0.0
         peak_sys_used = 0.0
+        last_loss = float("nan")
         for step in range(total):
             try:
                 batch = next(it)
@@ -142,13 +143,14 @@ def run_worker(a) -> int:
             peak_rss = max(peak_rss, _rss_mb())
             su = _sysmem().get("used_gb", 0.0)
             peak_sys_used = max(peak_sys_used, su)
+            last_loss = float(loss.detach().item())
             if step >= a.warmup:
                 times.append(dt)
             del bx, by, bxm, bym, bxt, logp, y, loss
         out.update({
             "ok": True,
-            "loss_last": float(loss.detach().item()),
-            "finite_loss": bool(np.isfinite(float(loss.detach().item()))),
+            "loss_last": last_loss,
+            "finite_loss": bool(np.isfinite(last_loss)),
             "ms_per_step_mean": round(1000.0 * statistics.mean(times), 2),
             "ms_per_step_median": round(1000.0 * statistics.median(times), 2),
             "ms_per_step_min": round(1000.0 * min(times), 2),
