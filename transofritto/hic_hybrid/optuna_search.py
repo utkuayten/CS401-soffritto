@@ -84,16 +84,21 @@ def make_pruner(args):
 # ---------------------------------------------------------------------------
 # Study bookkeeping
 # ---------------------------------------------------------------------------
-def update_trials_csv(study: "optuna.Study", out_dir: str) -> str:
-    """Rewrite trials.csv from the study; bookkeeping must never fail a trial."""
+def update_trials_csv(study: "optuna.Study", out_dir: str, inflight: dict = None) -> str:
+    """Rewrite trials.csv from the study; bookkeeping must never fail a trial.
+
+    ``inflight`` overrides the state/value of the trial whose ``objective`` is still
+    executing (Optuna only marks it COMPLETE/PRUNED/FAILED *after* the objective returns,
+    so without the override the just-finished trial would be shown as RUNNING).
+    """
     try:
-        return _update_trials_csv(study, out_dir)
+        return _update_trials_csv(study, out_dir, inflight=inflight)
     except Exception:  # pragma: no cover
         traceback.print_exc()
         return ""
 
 
-def _update_trials_csv(study: "optuna.Study", out_dir: str) -> str:
+def _update_trials_csv(study: "optuna.Study", out_dir: str, inflight: dict = None) -> str:
     path = os.path.join(out_dir, "trials.csv")
     cols = ["number", "state", "value_best_val_kl", "best_epoch", "epochs_run", "duration_sec",
             "ms_per_step_mean", "peak_rss_mb", "n_params", "error", "run_dir", "datetime_start",
@@ -105,10 +110,16 @@ def _update_trials_csv(study: "optuna.Study", out_dir: str) -> str:
             ua = t.user_attrs
             hist = ua.get("history") or []
             ms = [h.get("ms_per_step") for h in hist if h.get("ms_per_step") is not None]
+            state = str(t.state.name if hasattr(t.state, "name") else t.state)
+            value = t.value
+            if inflight and t.number == int(inflight.get("number", -1)):
+                state = str(inflight.get("state", state))
+                if value is None:
+                    value = inflight.get("value")
             w.writerow({
                 "number": t.number,
-                "state": str(t.state.name if hasattr(t.state, "name") else t.state),
-                "value_best_val_kl": (t.value if t.value is not None else ""),
+                "state": state,
+                "value_best_val_kl": (value if value is not None else ""),
                 "best_epoch": ua.get("best_epoch", ""),
                 "epochs_run": ua.get("epochs_run", ""),
                 "duration_sec": round(float(ua.get("duration_sec", 0.0)), 2) if ua.get("duration_sec") else "",
@@ -124,29 +135,38 @@ def _update_trials_csv(study: "optuna.Study", out_dir: str) -> str:
     return path
 
 
-def maybe_save_best(study: "optuna.Study", out_dir: str, log: Logger) -> None:
+def maybe_save_best(study: "optuna.Study", out_dir: str, log: Logger, extra: dict = None) -> None:
     try:
-        _maybe_save_best(study, out_dir, log)
+        _maybe_save_best(study, out_dir, log, extra=extra)
     except Exception:  # bookkeeping must never fail a completed trial
         log("[warn] best_config.json update failed:\n" + traceback.format_exc())
 
 
-def _maybe_save_best(study: "optuna.Study", out_dir: str, log: Logger) -> None:
+def _maybe_save_best(study: "optuna.Study", out_dir: str, log: Logger,
+                     extra: dict = None) -> None:
+    """``extra`` = the just-finished trial (still RUNNING in storage while the objective
+    runs): {"number", "value", "params", "user_attrs", "history"}."""
     path = os.path.join(out_dir, "best_config.json")
-    completed = [t for t in study.get_trials(deepcopy=False)
+    completed = [(float(t.value), int(t.number), dict(t.params),
+                  {k: v for k, v in t.user_attrs.items() if k != "history"},
+                  t.user_attrs.get("history"))
+                 for t in study.get_trials(deepcopy=False)
                  if t.state == optuna.trial.TrialState.COMPLETE and t.value is not None]
+    if extra is not None and extra.get("value") is not None:
+        completed.append((float(extra["value"]), int(extra["number"]), dict(extra.get("params") or {}),
+                          dict(extra.get("user_attrs") or {}), extra.get("history")))
     if not completed:
         return
-    best = min(completed, key=lambda t: t.value)
-    fmt = dict(best.params)
+    best_value, best_number, best_params, best_ua, best_hist = min(completed, key=lambda c: c[0])
+    fmt = dict(best_params)
     fmt.setdefault("label_len", int(fmt.get("seq_len", 32)) // 2)
     payload = {
         "study_name": study.study_name,
-        "trial_number": best.number,
-        "best_val_kl": float(best.value),
-        "params": best.params,
-        "user_attrs": {k: v for k, v in best.user_attrs.items() if k != "history"},
-        "history": best.user_attrs.get("history"),
+        "trial_number": best_number,
+        "best_val_kl": float(best_value),
+        "params": best_params,
+        "user_attrs": best_ua,
+        "history": best_hist,
         "saved_at": now_ts(),
         "how_to_use": ("python transofritto/hic_hybrid/train_hic_hybrid.py --cell <cell> "
                        "--data_csv <csv> --seq_len {seq_len} --label_len {label_len} --pred_len 1 "
@@ -166,7 +186,7 @@ def _maybe_save_best(study: "optuna.Study", out_dir: str, log: Logger) -> None:
             or prev.get("trial_number") != payload["trial_number"]:
         with open(path, "w") as f:
             json.dump(payload, f, indent=2, default=str)
-        log(f"[best] trial {best.number} val_kl={best.value:.5f} saved -> {path}")
+        log(f"[best] trial {best_number} val_kl={best_value:.5f} saved -> {path}")
 
 
 # ---------------------------------------------------------------------------
@@ -300,7 +320,8 @@ def main(argv=None) -> int:
             trial.set_user_attr("run_dir", run_dir)
             trial.set_user_attr("peak_rss_mb", hist[-1].get("mem_peak_rss_mb") if hist else None)
             trial.set_user_attr("error", f"pruned at epoch {state.get('pruned_at')}")
-            update_trials_csv(study, args.out_dir)
+            update_trials_csv(study, args.out_dir,
+                              inflight={"number": trial.number, "state": "PRUNED", "value": None})
             log(f"--- trial {trial.number} PRUNED after {len(hist)} epochs ({time.time()-t0:.0f}s)")
             raise
 
@@ -318,14 +339,23 @@ def main(argv=None) -> int:
             err = str(res.get("error", status))
             trial.set_user_attr("error", err[:500])
             log(f"--- trial {trial.number} FAILED ({status}) after {time.time()-t0:.0f}s: {err[:300]}")
-            update_trials_csv(study, args.out_dir)
+            update_trials_csv(study, args.out_dir,
+                              inflight={"number": trial.number, "state": "FAILED", "value": None})
             # let Optuna mark the trial FAILED and continue the search
             raise RuntimeError(err)
 
         trial.set_user_attr("best_epoch", res.get("best_epoch"))
         trial.set_user_attr("error", "")
-        update_trials_csv(study, args.out_dir)
-        maybe_save_best(study, args.out_dir, log)
+        best_val = float(res["best_val_kl"])
+        # The trial is still RUNNING in optuna storage until this objective returns, so the
+        # just-finished trial is passed explicitly to the csv / best-config writers.
+        update_trials_csv(study, args.out_dir,
+                          inflight={"number": trial.number, "state": "COMPLETE", "value": best_val})
+        maybe_save_best(study, args.out_dir, log, extra={
+            "number": trial.number, "value": best_val, "params": trial.params,
+            "user_attrs": {k: v for k, v in trial.user_attrs.items() if k != "history"},
+            "history": trial.user_attrs.get("history"),
+        })
         log(f"--- trial {trial.number} DONE val_kl={res['best_val_kl']:.5f} @epoch {res['best_epoch']} "
             f"({len(hist)} epochs, {time.time()-t0:.0f}s, {hist[-1].get('ms_per_step', float('nan')):.1f} ms/step)")
         return float(res["best_val_kl"])
