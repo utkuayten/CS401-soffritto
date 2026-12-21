@@ -173,6 +173,45 @@ Use the same flags as the smoke test without `--max_steps_per_epoch`, e.g.
 `--epochs 15 --patience 3 --batch_size <recommended> --data_csv "<project>/data/H1_genomic_hic.csv"`.
 Add `--lr_schedule warmup_cosine` (optional) or keep `constant`.
 
+## Measured performance & recommended settings (Apple M3, 16 GB, MPS, torch 2.6.0)
+
+Smoke runs (H1 placeholder `HiC=0`, `seq_len=32 label_len=16 pred_len=1`, `d_model=128
+n_heads=4 e_layers=2 d_layers=2 d_ff=1024 attn=prob lr=2.5e-4 batch=256`):
+1 full epoch = 181 steps = 42-44 s (**233-241 ms/step** incl. first-step MPS warm-up ~0.7 s)
+→ **~50 s per epoch** including val (chrom 6, 3,310 windows) + test (chrom 9, 2,172
+windows) evaluations. Train KL 0.768 → 0.185, val KL 0.092, test KL 0.090 (Spearman 0.87).
+Peak RSS ≈ 740 MB, `torch.mps.driver_allocated_memory()` ≈ 2.3 GB.
+
+Batch sweep (`runs/mem_sweep/mem_sweep.csv`; `driver` = `torch.mps.driver_allocated_memory()`
+at end of the step loop, the real MPS footprint; system baseline before the sweep: ~10.5-10.8
+GB available of 16 GB):
+
+| config | batch | ms/step | samples/s | MPS driver GB | headroom GB (vs 10.6 avail) |
+|---|---|---|---|---|---|
+| dm128 e2 d2 | 64 | 102 | 629 | 1.2 | 9.4 |
+| dm128 e2 d2 | 128 | 127 | 1006 | 1.2 | 9.4 |
+| dm128 e2 d2 | 256 | 237 | 1080 | 2.3 | 8.3 |
+| dm128 e2 d2 | 512 | 380 | 1346 | 3.3 | 7.3 |
+| dm128 e2 d2 | 1024 | 729 | 1405 | 5.6 | 5.0 |
+| dm256 e2 d3 | 64 | 142 | 450 | 1.2 | 9.4 |
+| dm256 e2 d3 | 128 | 263 | 486 | 2.2 | 8.4 |
+| dm256 e2 d3 | 256 | 485 | 528 | 2.6 | 8.0 |
+| dm256 e2 d3 | 512 | 776 | 659 | 5.0 | 5.6 |
+| dm256 e2 d3 | 1024 | 1564 | 655 | 9.5 | 1.2 (too tight) |
+| worst case dm256 e3 d3 d_ff2048 seq64 | 256 | 1466 | - | 7.7 | 2.5 (too tight) |
+| worst case dm256 e3 d3 d_ff2048 seq64 | 128 | 644 | - | 3.9 | 6.3 |
+
+**Recommendation:** `--batch_size 128` as the default for the Optuna search and for any
+large config (d_model 256 with e_layers 3 / d_layers 3 / d_ff 2048 / seq_len 64) — ~4 GB
+driver memory worst case, ≤8% slower per sample than 256. `--batch_size 256` is fine for
+the final run of a mid-size config (d_model 128/256, e_layers ≤2, d_ff 1024, seq 32; 2.3-2.6
+GB driver) when ≥8 GB is available (other agents idle); drop to 128 when the machine is
+busy (observed available memory fluctuated 6.3-11 GB during this round). Avoid 1024
+everywhere (≥5.6 GB driver; 9.5 GB for d_model 256) and 512 for d_model 256 while other
+work is running. `--num_workers 0` is recommended: the whole dataset is in RAM (a batch
+costs <1 ms to assemble) and step time is dominated by the model, so extra workers only
+add fork overhead / MPS contention.
+
 ## Notes / caveats
 
 * **ProbAttention is stochastic even in `eval()`** (Informer samples `factor*ln(L)` keys
