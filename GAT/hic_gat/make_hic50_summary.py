@@ -167,6 +167,7 @@ def main():
     r_2s = float(np.corrcoef(g["HiC_eig50"], g["2-stage"])[0, 1])
     r_e250 = float(np.corrcoef(g["HiC_eig50"], g["HiC_eig250"])[0, 1])
     n_valid = int(h50["hic_eig50_valid"].sum())
+    n_rows = int(len(h50))
     # 100 kb eig100 duplication check: fraction of adjacent same-chrom rows where value repeats
     dup100, dup50 = [], []
     for _, grp in g.groupby("chrom", sort=False):
@@ -181,16 +182,14 @@ def main():
     A("")
     A(f"- **What changed:** the 10th Hi-C node/encoder feature is now the **native 50 kb** compartment eigenvector "
       f"`HiC_eig50` (= `hic_eig50`, A/B eigenvector computed at 50 kb bins, z-scored genome-wide, masked bins 0.0; "
-      f"51,685 valid / {len(h50) - n_valid} masked bins of 52,770) instead of `HiC` = `hic_eig100`, which was computed at 100 kb "
+      f"{n_valid:,} valid / {n_rows - n_valid:,} masked bins of {n_rows:,}) instead of `HiC` = `hic_eig100`, which was computed at 100 kb "
       f"and repeated over each pair of 50 kb rows (adjacent-row identical fraction: eig100 {dup100:.2f} vs eig50 {dup50:.2f}). "
       f"Feature stats (H1, all 52,770 rows): mean {al50['add_col_mean']:.4f}, sd {al50['add_col_std']:.4f}, "
       f"min {al50['add_col_min']:.3f}, max {al50['add_col_max']:.3f}; r(eig50, eig100) = {r_e100:.3f}, r(eig50, 2-stage) = {r_2s:.3f}, "
       f"r(eig50, eig250) = {r_e250:.3f}. Existing columns/files untouched.")
     A("- **Only H1 was rerun** (both models, 3 seeds 42/43/44, identical configs to the earlier paired runs); no other cells were run.")
+    tldr_end = len(L)
     A("")
-
-    # headline verdict (computed after both tables are assembled below; placeholder filled later)
-    verdict_start = len(L)
 
     # ---------- GAT section ----------
     A("## 1. GATxSoffritto (GATv2 + BiLSTM) — H1, honest protocol")
@@ -347,14 +346,15 @@ def main():
                 if (gat_val_c and hyb_val_c_h and gat_test_c and hyb_test_c_h) else
                 "Native 50 kb Hi-C (`HiC_eig50`) shows **no consistent improvement on both splits for both models**: "
                 "the gain over the 9-feature baseline (or over the 100 kb eig100 channel) is, where present, limited to one model/split "
-                "and/or not consistent across seeds — see the per-comparison lines above.")
+                "and/or not consistent across seeds — see the per-comparison lines in this section.")
+    L.insert(tldr_end, f"- **Verdict (details in §3):** {headline}")
     verdict_block.append(f"**Bottom line:** {headline}")
     verdict_block.append("")
     verdict_block.append("Reading the numbers: with n=3 seeds, a mean Δ whose magnitude is below the paired Δ sd is within seed noise; a sign-consistent "
                          "3/3 result with |mean Δ| > sd is the only pattern worth calling an effect. The 100-epoch cap on GAT and the small 15-epoch/patience-3 "
                          "budget of the hybrid (HPO-selected on val chr6) both apply equally to every condition compared here.")
     verdict_block.append("")
-    L[verdict_start:verdict_start] = verdict_block
+    L.extend(verdict_block)
 
     # ---------- what changed / alignment ----------
     A("## 4. What changed and alignment checks")
@@ -363,7 +363,7 @@ def main():
     A(f"- `data/hic/features/H1_hic50kb.csv`: appended `hic_eig50_raw, hic_eig50, hic_eig50_valid` (existing columns intact).")
     A(f"- `data/H1_genomic_hic.csv`: appended `HiC_eig50` (= `hic_eig50`, masked bins 0.0, 0 NaN/Inf; existing `HiC` = eig100 untouched). "
       f"HiC_eig50: mean {al50['add_col_mean']:.4f}, sd {al50['add_col_std']:.4f}, min {al50['add_col_min']:.3f}, max {al50['add_col_max']:.3f}; "
-      f"valid {n_valid}/{len(h50)} ({100 * n_valid / len(h50):.2f}%). Recomputed here: r(eig50, eig100)={r_e100:.3f}, r(eig50, 2-stage)={r_2s:.3f}.")
+      f"valid {n_valid}/{n_rows} ({100 * n_valid / n_rows:.2f}%). Recomputed here: r(eig50, eig100)={r_e100:.3f}, r(eig50, 2-stage)={r_2s:.3f}.")
     A(f"- Why native matters: `hic_eig100` is constant across each pair of adjacent 50 kb bins (adjacent-row identical fraction {dup100:.2f}), "
       f"whereas `HiC_eig50` varies bin-to-bin (fraction {dup50:.2f}) — the GAT/LSTM sees a genuinely 50 kb-resolution signal per node.")
     A("")
@@ -446,7 +446,8 @@ def main():
               f"record `../.ivmex/experiments/{r['run_id']}/`")
     A("- Feature file: `data/gat_hic/H1_features_hic_eig50.npz` + `data/gat_hic/alignment_H1_eig50.json`")
     A("- Hybrid input CSV: `data/tmp/H1_genomic_hic_alt_eig50.csv` + `data/tmp/H1_genomic_hic_alt_eig50_provenance.json`")
-    A("- Machine-readable GAT stats (incl. `10f_eig50`): `runs/gat_hic/gat_hic_stats.json`; code: `repo/GAT/hic_gat/{{build_hic_features.py, train_gat_hic.py, run_paired_h1.sh, make_summary.py, make_hic50_summary.py, README.md}}`, `scripts/make_alt_hic_csv_eig50.py`")
+    A("- Machine-readable stats: `runs/gat_hic/gat_hic_stats.json` (GAT, incl. 10f_eig50), `runs/gat_hic/hic50_stats.json` (GAT + hybrid for this summary); "
+      "code: `repo/GAT/hic_gat/{build_hic_features.py, train_gat_hic.py, run_paired_h1.sh, make_summary.py, make_hic50_summary.py, README.md}`, `scripts/make_alt_hic_csv_eig50.py`")
     A("")
     OUT_MD.write_text("\n".join(L))
     print("wrote", OUT_MD, f"({len(L)} lines)")
