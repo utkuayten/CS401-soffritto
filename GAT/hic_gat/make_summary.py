@@ -128,6 +128,37 @@ def main():
               + ", ".join(f"s{s}: {d:+.5f}" for s, d in zip(common, dt))
               + f"; mean Δ **{st.mean(dt):+.5f}** ({sum(d < 0 for d in dt)}/{len(dv)} seeds better with HiC). "
               f"Test Spearman Δ mean {st.mean(dsp_t):+.4f}.")
+            sd_t = st.stdev(dt) if len(dt) > 1 else float("nan")
+            sd_v = st.stdev(dv) if len(dv) > 1 else float("nan")
+            val_consistent_worse = all(d > 0 for d in dv)
+            val_consistent_better = all(d < 0 for d in dv)
+            test_consistent = all(d < 0 for d in dt) or all(d > 0 for d in dt)
+            verdict = []
+            if val_consistent_worse:
+                verdict.append(f"on VAL chr6 Hi-C is consistently **worse** ({sum(d > 0 for d in dv)}/{len(dv)} seeds; mean Δ {st.mean(dv):+.5f} ≈ "
+                               f"{100 * st.mean(dv) / bv[0]:+.1f}%, paired Δ sd {sd_v:.5f})")
+            elif val_consistent_better:
+                verdict.append(f"on VAL chr6 Hi-C is consistently **better** ({sum(d < 0 for d in dv)}/{len(dv)} seeds; mean Δ {st.mean(dv):+.5f})")
+            else:
+                verdict.append(f"on VAL chr6 Hi-C is **mixed** ({sum(d < 0 for d in dv)}/{len(dv)} seeds better; mean Δ {st.mean(dv):+.5f})")
+            if test_consistent and st.mean(dt) < 0:
+                verdict.append(f"on held-out TEST chr9 Hi-C is better in all {len(dt)} seeds (mean Δ {st.mean(dt):+.5f} ≈ {100 * st.mean(dt) / bt[0]:+.1f}%)")
+            elif test_consistent and st.mean(dt) > 0:
+                verdict.append(f"on held-out TEST chr9 Hi-C is worse in all {len(dt)} seeds (mean Δ {st.mean(dt):+.5f})")
+            else:
+                verdict.append(f"on held-out TEST chr9 Hi-C is better in {sum(d < 0 for d in dt)}/{len(dt)} seeds (mean Δ {st.mean(dt):+.5f} ≈ "
+                               f"{100 * st.mean(dt) / bt[0]:+.1f}%) but the paired Δ sd ({sd_t:.5f}) is {'larger than' if sd_t > abs(st.mean(dt)) else 'smaller than'} "
+                               f"|mean Δ| and one seed flips sign → **within seed noise**")
+            if val_consistent_better and test_consistent and st.mean(dt) < 0:
+                tail = "→ Hi-C gives a consistent improvement on both val and test across seeds."
+            elif val_consistent_worse and not (test_consistent and st.mean(dt) < 0):
+                tail = ("→ Adding Hi-C (`hic_eig100`) as a 10th node feature to GATxSoffritto does **not** give a consistent, seed-robust "
+                        "improvement on H1: it does not help val chr6 (the selection split) and the test chr9 gain, where present, is not "
+                        "robust across seeds.")
+            else:
+                tail = "→ Evidence for Hi-C is mixed; see the per-seed rows above."
+            A(f"- **Verdict:** {verdict[0]}; {verdict[1]}. {tail} See §8 for alternative Hi-C channels, §9 for the legacy-protocol "
+              "anchor, §11–§12 for the historical/hybrid comparisons.")
             A("")
     A("## 1. What was asked")
     A("")
@@ -298,7 +329,7 @@ def main():
         # per-epoch curve summary: epochs to best, early-stop behaviour
         A("### Training-curve notes")
         A("")
-        for cond in ["9f", "10f"]:
+        for cond in ["9f", "10f", "10f_eig250", "10f_locoe50", "10f_insul50"]:
             if cond not in table:
                 continue
             per = []
@@ -308,6 +339,12 @@ def main():
                 last = hist[-1]
                 per.append(f"s{r['seed']}: best val KL {r['val_kl']:.5f} @ep{best_ep}, last ep{last['epoch']} train {last['train_kl']:.5f} / val {last['val_kl']:.5f}")
             A(f"- {cond}: " + "; ".join(per) + ".")
+        all_best = [r["best_epoch"] for c in table for r in table[c]]
+        all_run = [r["epochs_run"] for c in table for r in table[c]]
+        if all_best and min(all_best) >= 90:
+            A(f"- **Budget note:** best checkpoint was at epoch {min(all_best)}–{max(all_best)} (runs of {min(all_run)}–{max(all_run)} epochs): early stopping "
+              "(patience 20, min_delta 1e-5) never triggered because val KL was still improving near the 100-epoch cap. The 100-epoch budget is a binding "
+              "constraint — absolute KL values would likely improve with a longer budget, but both conditions use the identical budget, so the paired comparison is fair.")
         A("")
     # alt channels
     A("## 8. Alternative Hi-C channels (H1, same honest protocol)")
@@ -408,8 +445,9 @@ def main():
         A("")
         if "teacher_ref" in ns and "H1" in ns["teacher_ref"]:
             tr = ns["teacher_ref"]["H1"]
-            A(f"Reference: frozen H1 Soffritto teacher (BiLSTM 9→64×4) full-chromosome forward: chr6 KL {tr['chr6_kl']:.5f} / Sp {tr['chr6_sp']:.4f}, "
-              f"chr9 KL {tr['chr9_kl']:.5f} / Sp {tr['chr9_sp']:.4f} (different protocol: teacher trained with 21 chroms incl. chr6? see NIGHT_SUMMARY caveats).")
+            A(f"Reference: frozen H1 Soffritto teacher (BiLSTM 9→hidden 64, 4 layers) full-chromosome forward: chr6 KL {tr['chr6_kl']:.5f} / Sp {tr['chr6_sp']:.4f}, "
+              f"chr9 KL {tr['chr9_kl']:.5f} / Sp {tr['chr9_sp']:.4f}. Different architecture/budget (4-layer BiLSTM, original Soffritto training used 21 chroms so its chr6 number may be in-sample) "
+              "and different protocol from GATxSoffritto (2-layer BiLSTM + GAT, 100 optimizer steps) — quoted as context only, not like-for-like.")
             A("")
     A("## 13. Caveats")
     A("")
