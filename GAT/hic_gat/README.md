@@ -1,0 +1,83 @@
+# `hic_gat` — Hi-C as a 10th node feature in GATxSoffritto (GATv2 + BiLSTM)
+
+Self-contained re-implementation of the repo's GAT+BiLSTM per-chromosome model
+(`repo/GAT/train_intra_cell.py`: `LocalGATEncoder`, `GATxSoffritto`) with an optional
+10th Hi-C node feature and a protocol-honest training loop. Branch `hic-integration`.
+
+```
+nodes         : 50 kb bins of ONE full chromosome (no batching over chroms)
+node features : 9 base [H3K27ac, H3K27me3, H3K36me3, H3K4me1, H3K4me3, H3K9me3,
+                         GC_content, gene_density, 2-stage]  (+ 10th: HiC = hic_eig100)
+edges         : undirected band hops (1,2,4) + self-loops  (build_full_edges)
+model         : GATv2Conv(in_dim, 8, heads=2, dropout=0.10) -> ELU -> LayerNorm(res + proj)
+                -> BiLSTM(16, 64, 2 layers, bidirectional) -> Linear(128, 16) -> LogSoftmax
+loss          : KLDivLoss(reduction='batchmean') per full chromosome; grads accumulated
+                over all train chroms; clip_grad_norm 1.0; ONE AdamW step/epoch (lr 1e-3, wd 1e-6)
+```
+
+## Honest protocol (default)
+
+* train chroms = all chroms in the features file except val & test (human 1–22 except 6, 9;
+  mouse 1–19 except 6, 9);
+* `StandardScaler` fit on concatenated **train-chrom** features only (labels never scaled);
+* checkpoint selection + early stopping on **val chr6 KL** (patience 20, min_delta 1e-5);
+* **test chr9** is forwarded once after training with the best checkpoint (reload-verified);
+* `--protocol legacy` reproduces the old repo behaviour (chr6 in training, select/stop on
+  test chr9) for reference only — never use those numbers as held-out results.
+
+## Layout
+
+| file | purpose |
+|---|---|
+| `build_hic_features.py` | builds `data/gat_hic/{cell}_features_hic.npz` (N_bins, 10): cols 0–8 byte-identical to `repo/GAT/data/{cell}_features.npz`, col 9 = `HiC`; H1 candidates `hic_{eig250,locoe50,insul50}`; alignment JSONs |
+| `train_gat_hic.py` | training CLI (GAT backend, MPS, metrics, checkpoint, preds, `metrics.json`, `run_meta.json`, `.ivmex` record) |
+| `run_paired_h1.sh` | paired H1 runner: 3 seeds × conditions (`9f`, `10f`, `10f_eig250`, `10f_locoe50`, `10f_insul50`) |
+| `optuna_tune_gat_hic.py` | Optuna TPE on 10-feature H1, objective = val chr6 KL (test never touched in search) |
+| `make_summary.py` | builds `transofritto/runs/GAT_HIC_SUMMARY.md` from saved `metrics.json` files |
+
+## Environment
+
+`/opt/anaconda3/envs/sago/bin/python` — torch 2.6.0 (MPS), `torch_geometric` 2.8.1
+(installed via `pip install torch_geometric`; `GATv2Conv` works on MPS), optuna 4.3.0.
+If PyG is unavailable, `train_gat_hic.py` falls back to the built-in pure-PyTorch
+`TorchGATv2Conv` (`--gat_impl auto|pyg|torch`).
+
+## Commands
+
+```bash
+cd "/Users/ozgun/ivmeX/Default Project/transofritto"
+PY=/opt/anaconda3/envs/sago/bin/python
+
+# 1) Hi-C-augmented feature files + alignment checks (all 5 cells + H1 candidates)
+$PY repo/GAT/hic_gat/build_hic_features.py
+
+# 2) single honest run — 9 features (no Hi-C)
+$PY repo/GAT/hic_gat/train_gat_hic.py --cell H1 --n_features 9 --seed 42 --device mps \
+    --run_id gat_hic_h1_9f_seed42 --out_dir runs/gat_hic/gat_hic_h1_9f_seed42
+
+#    single honest run — 10 features (+HiC; default features_file = data/gat_hic/H1_features_hic.npz)
+$PY repo/GAT/hic_gat/train_gat_hic.py --cell H1 --n_features 10 --seed 42 --device mps \
+    --run_id gat_hic_h1_10f_seed42 --out_dir runs/gat_hic/gat_hic_h1_10f_seed42
+
+#    candidate channels
+$PY repo/GAT/hic_gat/train_gat_hic.py --cell H1 --n_features 10 --seed 42 --device mps \
+    --features_file data/gat_hic/H1_features_hic_eig250.npz --hic_col_name HiC_eig250 \
+    --run_id gat_hic_h1_10f_eig250_seed42 --out_dir runs/gat_hic/gat_hic_h1_10f_eig250_seed42
+
+# 3) paired H1 experiment (3 seeds x {9f, 10f}, 3 concurrent processes, ~20 min on M3 MPS)
+bash repo/GAT/hic_gat/run_paired_h1.sh 3 9f 10f
+bash repo/GAT/hic_gat/run_paired_h1.sh 3 10f_eig250 10f_locoe50
+
+# 4) optional: honest Optuna search on 10-feature H1 (val chr6 objective)
+$PY repo/GAT/hic_gat/optuna_tune_gat_hic.py --n_trials 20 --epochs 50 --patience 10 --min_delta 1e-4 \
+    --out_dir runs/gat_hic/_optuna
+
+# 5) summary
+$PY repo/GAT/hic_gat/make_summary.py
+```
+
+Outputs per run: `<project>/runs/gat_hic/<run_id>/{best_model.pt, metrics.json, run_meta.json,
+preds_test.npy, preds_val.npy, preds_logp.npz, train.log}` and
+`<project>/../.ivmex/experiments/<run_id>/{run.json, notes.md, config/, logs/, artifacts/}`.
+
+See `transofritto/runs/GAT_HIC_SUMMARY.md` for the results table, paired deltas, caveats.
