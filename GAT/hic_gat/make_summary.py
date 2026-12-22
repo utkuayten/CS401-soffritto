@@ -26,6 +26,7 @@ SEEDS = [42, 43, 44]
 CONDS = [
     ("9f", "9 features (no Hi-C)"),
     ("10f", "10 features (+HiC = hic_eig100)"),
+    ("10f_eig50", "10 features (+HiC_eig50, native 50 kb)"),
     ("10f_eig250", "10 features (+HiC_eig250)"),
     ("10f_locoe50", "10 features (+HiC_locoe50)"),
     ("10f_insul50", "10 features (+HiC_insul50)"),
@@ -159,6 +160,29 @@ def main():
                 tail = "→ Evidence for Hi-C is mixed; see the per-seed rows above."
             A(f"- **Verdict:** {verdict[0]}; {verdict[1]}. {tail} See §8 for alternative Hi-C channels, §9 for the legacy-protocol "
               "anchor, §11–§12 for the historical/hybrid comparisons.")
+            A("")
+    if "10f_eig50" in table and "9f" in table:
+        e50 = {r["seed"]: r for r in table["10f_eig50"]}
+        b9 = {r["seed"]: r for r in table["9f"]}
+        e100 = {r["seed"]: r for r in table.get("10f", [])}
+        common = sorted(set(e50) & set(b9))
+        if common:
+            v = ms([e50[s]["val_kl"] for s in common]); t = ms([e50[s]["test_kl"] for s in common])
+            vs = ms([e50[s]["val_sp"] for s in common]); ts = ms([e50[s]["test_sp"] for s in common])
+            dv9 = [e50[s]["val_kl"] - b9[s]["val_kl"] for s in common]
+            dt9 = [e50[s]["test_kl"] - b9[s]["test_kl"] for s in common]
+            A(f"- **NATIVE 50 kb Hi-C (`HiC_eig50`, follow-up section §8b):** GATxSoffritto 10f_eig50 VAL chr6 KL {fmt_ms(*v)} (Sp {fmt_ms(*vs)}) / "
+              f"TEST chr9 KL {fmt_ms(*t)} (Sp {fmt_ms(*ts)}). Paired Δ vs 9f no-Hi-C: val per seed "
+              + ", ".join(f"s{s}: {d:+.5f}" for s, d in zip(common, dv9))
+              + f" (mean {st.mean(dv9):+.5f}, {sum(d < 0 for d in dv9)}/{len(dv9)} better); test per seed "
+              + ", ".join(f"s{s}: {d:+.5f}" for s, d in zip(common, dt9))
+              + f" (mean {st.mean(dt9):+.5f}, {sum(d < 0 for d in dt9)}/{len(dt9)} better).")
+            if e100 and set(common) <= set(e100):
+                dv10 = [e50[s]["val_kl"] - e100[s]["val_kl"] for s in common]
+                dt10 = [e50[s]["test_kl"] - e100[s]["test_kl"] for s in common]
+                A(f"  Paired Δ vs eig100 (10f): val mean {st.mean(dv10):+.5f} ({sum(d < 0 for d in dv10)}/{len(common)} better), "
+                  f"test mean {st.mean(dt10):+.5f} ({sum(d < 0 for d in dt10)}/{len(common)} better).")
+            A("  Full tables: §8b (`10f_eig50`) and `runs/HIC50_SUMMARY.md` (GAT + hybrid native-50kb summary).")
             A("")
     A("## 1. What was asked")
     A("")
@@ -352,7 +376,17 @@ def main():
     for cond, label in CONDS:
         if cond in ("9f", "10f") or cond not in table:
             continue
-        A(f"### {cond} — {label}")
+        if cond == "10f_eig50":
+            A(f"### 8b. {cond} — {label}")
+            A("")
+            A("*Native 50 kb compartment eigenvector (added 2026-12-22, data-scientist Round 3). `HiC_eig50` = `hic_eig50` "
+              "(z-scored genome-wide, masked bins 0.0, 51,685 valid / 1,085 masked bins of 52,770) — replaces the 100 kb "
+              "`hic_eig100` (which was repeated over each pair of 50 kb rows) as the 10th node feature. "
+              "Same honest protocol, same hyperparameters, same features file layout (`data/gat_hic/H1_features_hic_eig50.npz`).*")
+            A("")
+            A(f"### {cond} — {label}")
+        else:
+            A(f"### {cond} — {label}")
         A("")
         A("| seed | val chr6 KL | val Spearman | test chr9 KL | test Spearman | best epoch | epochs run | wall s |")
         A("|---|---|---|---|---|---|---|---|")

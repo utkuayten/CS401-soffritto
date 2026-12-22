@@ -29,11 +29,12 @@ loss          : KLDivLoss(reduction='batchmean') per full chromosome; grads accu
 
 | file | purpose |
 |---|---|
-| `build_hic_features.py` | builds `data/gat_hic/{cell}_features_hic.npz` (N_bins, 10): cols 0–8 byte-identical to `repo/GAT/data/{cell}_features.npz`, col 9 = `HiC`; H1 candidates `hic_{eig250,locoe50,insul50}`; alignment JSONs |
+| `build_hic_features.py` | builds `data/gat_hic/{cell}_features_hic.npz` (N_bins, 10): cols 0–8 byte-identical to `repo/GAT/data/{cell}_features.npz`, col 9 = `HiC`; H1 candidates `hic_{eig50,eig250,locoe50,insul50}` (`--candidates_only --candidate_tags eig50` rebuilds only a selected candidate); alignment JSONs |
 | `train_gat_hic.py` | training CLI (GAT backend, MPS, metrics, checkpoint, preds, `metrics.json`, `run_meta.json`, `.ivmex` record) |
-| `run_paired_h1.sh` | paired H1 runner: 3 seeds × conditions (`9f`, `10f`, `10f_eig250`, `10f_locoe50`, `10f_insul50`) |
+| `run_paired_h1.sh` | paired H1 runner: 3 seeds × conditions (`9f`, `10f`, `10f_eig50`, `10f_eig250`, `10f_locoe50`, `10f_insul50`, `9f_legacy`, `10f_legacy`) |
 | `optuna_tune_gat_hic.py` | Optuna TPE on 10-feature H1, objective = val chr6 KL (test never touched in search) |
-| `make_summary.py` | builds `transofritto/runs/GAT_HIC_SUMMARY.md` from saved `metrics.json` files |
+| `make_summary.py` | builds `transofritto/runs/GAT_HIC_SUMMARY.md` (eig100 + candidates, incl. `10f_eig50`) from saved `metrics.json` files |
+| `make_hic50_summary.py` | builds `transofritto/runs/HIC50_SUMMARY.md` (native 50 kb `HiC_eig50`: GAT + HiCHybrid H1 reruns, paired Δ, verdict) |
 
 ## Environment
 
@@ -50,6 +51,8 @@ PY=/opt/anaconda3/envs/sago/bin/python
 
 # 1) Hi-C-augmented feature files + alignment checks (all 5 cells + H1 candidates)
 $PY repo/GAT/hic_gat/build_hic_features.py
+#    rebuild only one H1 candidate (e.g. native 50 kb HiC_eig50 -> H1_features_hic_eig50.npz + alignment_H1_eig50.json)
+$PY repo/GAT/hic_gat/build_hic_features.py --candidates_only --candidate_tags eig50
 
 # 2) single honest run — 9 features (no Hi-C)
 $PY repo/GAT/hic_gat/train_gat_hic.py --cell H1 --n_features 9 --seed 42 --device mps \
@@ -59,25 +62,29 @@ $PY repo/GAT/hic_gat/train_gat_hic.py --cell H1 --n_features 9 --seed 42 --devic
 $PY repo/GAT/hic_gat/train_gat_hic.py --cell H1 --n_features 10 --seed 42 --device mps \
     --run_id gat_hic_h1_10f_seed42 --out_dir runs/gat_hic/gat_hic_h1_10f_seed42
 
-#    candidate channels
+#    candidate channels (incl. native 50 kb HiC_eig50)
 $PY repo/GAT/hic_gat/train_gat_hic.py --cell H1 --n_features 10 --seed 42 --device mps \
-    --features_file data/gat_hic/H1_features_hic_eig250.npz --hic_col_name HiC_eig250 \
-    --run_id gat_hic_h1_10f_eig250_seed42 --out_dir runs/gat_hic/gat_hic_h1_10f_eig250_seed42
+    --features_file data/gat_hic/H1_features_hic_eig50.npz --hic_col_name HiC_eig50 \
+    --run_id gat_hic_h1_10f_eig50_seed42 --out_dir runs/gat_hic/gat_hic_h1_10f_eig50_seed42
 
 # 3) paired H1 experiment (3 seeds x {9f, 10f}, 3 concurrent processes, ~20 min on M3 MPS)
 bash repo/GAT/hic_gat/run_paired_h1.sh 3 9f 10f
 bash repo/GAT/hic_gat/run_paired_h1.sh 3 10f_eig250 10f_locoe50
+bash repo/GAT/hic_gat/run_paired_h1.sh 3 10f_eig50
 
 # 4) optional: honest Optuna search on 10-feature H1 (val chr6 objective)
 $PY repo/GAT/hic_gat/optuna_tune_gat_hic.py --n_trials 20 --epochs 50 --patience 10 --min_delta 1e-4 \
     --out_dir runs/gat_hic/_optuna
 
-# 5) summary
-$PY repo/GAT/hic_gat/make_summary.py
+# 5) summaries
+$PY repo/GAT/hic_gat/make_summary.py        # -> runs/GAT_HIC_SUMMARY.md (100 kb eig100 + candidates incl. eig50)
+$PY repo/GAT/hic_gat/make_hic50_summary.py  # -> runs/HIC50_SUMMARY.md (native 50 kb eig50: GAT + HiCHybrid)
 ```
 
 Outputs per run: `<project>/runs/gat_hic/<run_id>/{best_model.pt, metrics.json, run_meta.json,
 preds_test.npy, preds_val.npy, preds_logp.npz, train.log}` and
 `<project>/../.ivmex/experiments/<run_id>/{run.json, notes.md, config/, logs/, artifacts/}`.
 
-See `transofritto/runs/GAT_HIC_SUMMARY.md` for the results table, paired deltas, caveats.
+See `transofritto/runs/GAT_HIC_SUMMARY.md` (100 kb `HiC` = eig100 + candidate channels, incl. the
+`10f_eig50` native-50kb section) and `transofritto/runs/HIC50_SUMMARY.md` (native 50 kb `HiC_eig50`
+H1 reruns for GATxSoffritto and the HiCHybrid: tables, paired deltas, verdict, caveats).
