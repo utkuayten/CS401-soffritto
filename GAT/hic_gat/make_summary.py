@@ -463,10 +463,15 @@ def main():
     A("")
     A("## 14. What remains / next steps")
     A("")
-    A("- Optional: run legacy-protocol anchor, Optuna tune for 10f (val-chr6 objective) — see §9/§10 if present.")
-    A("- Optional: other cells (H9, HCT116, mESC, mNPC) with the same honest protocol (feature files already built: "
-      "`data/gat_hic/{cell}_features_hic.npz`, alignment JSONs present).")
-    A("- Optional: Hi-C as edge/attention prior (graph topology) rather than node feature; per-bin random-walk or insulation-weighted edges.")
+    A("- **Not run (out of time budget this round):** Optuna tune on 10-feature H1 (`optuna_tune_gat_hic.py`, honest val-chr6 objective, "
+      "test never touched in search — driver is ready; estimate 2–4 min per trial at epochs 50 / patience 10 → ~40–80 min for 20 trials), "
+      "`HiC_insul50` channel, other cells (H9, HCT116, mESC, mNPC — 10-col feature files and alignment JSONs are already built: "
+      "`data/gat_hic/{cell}_features_hic.npz`), and multi-seed legacy anchors (only seed 42 run, §9).")
+    A("- **Longer budget:** all runs hit the 100-epoch cap with val KL still decreasing (best epoch 98–100); a longer budget (e.g. 300–500 epochs, "
+      "still one step/epoch) or a higher-LR / minibatched variant may move absolute numbers; the paired comparison would need to be repeated at that budget.")
+    A("- **Hi-C as topology:** the 10th node feature is the only way Hi-C entered here. Using Hi-C (e.g. eigenvector/insulation-weighted edges or attention bias) "
+      "in the graph structure is the untried direction most consistent with the negative/neutral feature result.")
+    A("- **Tuning per-channel** (eig250 vs eig100) or per-cell before concluding for other cells.")
     A("")
     A("## 15. Artifacts")
     A("")
