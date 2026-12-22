@@ -6,7 +6,7 @@
 # Usage:
 #   bash run_paired_h1.sh [max_jobs] [conditions...]
 #     max_jobs   : number of concurrent processes (default 3; each ~1.7 GB RSS, MPS)
-#     conditions : any of 9f 10f 10f_eig250 10f_locoe50 10f_insul50 9f_legacy 10f_legacy (default: 9f 10f)
+#     conditions : any of 9f 10f 10f_eig50 10f_eig250 10f_locoe50 10f_insul50 9f_legacy 10f_legacy (default: 9f 10f)
 #                  (*_legacy = old repo selection on test chr9, chr6 in training; reference only — not honest)
 # Environment overrides: SEEDS="42 43 44" EPOCHS=100 PATIENCE=20 DEVICE=mps
 #
@@ -41,6 +41,8 @@ launch() {
       extra=(--n_features 9) ;;
     10f|hic)
       extra=(--n_features 10) ;;
+    10f_eig50)
+      extra=(--n_features 10 --features_file "$PROJECT/data/gat_hic/H1_features_hic_eig50.npz" --hic_col_name HiC_eig50) ;;
     10f_eig250)
       extra=(--n_features 10 --features_file "$PROJECT/data/gat_hic/H1_features_hic_eig250.npz" --hic_col_name HiC_eig250) ;;
     10f_locoe50)

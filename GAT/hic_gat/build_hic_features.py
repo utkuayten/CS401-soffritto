@@ -40,6 +40,8 @@ PRIMARY_SRC = "HiC"
 PRIMARY_HIC50KB = "hic_eig100"
 # candidate variants built for H1 only (name -> source column in genomic_hic.csv)
 H1_CANDIDATES = {
+    # native 50 kb compartment eigenvector (added 2026-12-22, data-scientist Round 3)
+    "eig50": "HiC_eig50",
     "eig250": "HiC_eig250",
     "locoe50": "HiC_locoe50",
     "insul50": "HiC_insul50",
@@ -199,6 +201,11 @@ def main():
     ap.add_argument("--project", type=str, default=None)
     ap.add_argument("--out_dir", type=str, default=None)
     ap.add_argument("--no_candidates", action="store_true")
+    ap.add_argument("--candidates_only", action="store_true",
+                    help="Only (re)build H1 candidate 10th-column files; do not rebuild the primary files. "
+                         "Existing alignment_summary.json entries are preserved/updated.")
+    ap.add_argument("--candidate_tags", nargs="+", default=None,
+                    help="Subset of H1 candidate tags to build (e.g. eig50). Default: all.")
     args = ap.parse_args()
 
     project = Path(args.project) if args.project else find_project_root()
@@ -206,9 +213,14 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     print(f"project={project} out_dir={out_dir}")
 
+    summary_path = out_dir / "alignment_summary.json"
     summary = {"created_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "project": str(project),
                "out_dir": str(out_dir), "files": {}}
-    for cell in args.cells:
+    if args.candidates_only and summary_path.exists():
+        summary = json.loads(summary_path.read_text())
+        summary["updated_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+    cells = ["H1"] if args.candidates_only else args.cells
+    for cell in cells if not args.candidates_only else []:
         out_path = out_dir / f"{cell}_features_hic.npz"
         checks = build_one(cell, project, PRIMARY_SRC, out_path)
         (out_dir / f"alignment_{cell}.json").write_text(json.dumps(checks, indent=2))
@@ -221,23 +233,44 @@ def main():
         print(f"[OK] {cell}: {out_path} rows={checks['total_rows']} "
               f"sha256={checks['out_sha256'][:12]} mean10={checks['add_col_mean']:.4f} std10={checks['add_col_std']:.4f}")
 
-        if cell == "H1" and not args.no_candidates:
-            for tag, src in H1_CANDIDATES.items():
-                cpath = out_dir / f"{cell}_features_hic_{tag}.npz"
-                cchecks = build_one(cell, project, src, cpath)
-                cchecks["candidate_tag"] = tag
-                (out_dir / f"alignment_{cell}_{tag}.json").write_text(json.dumps(cchecks, indent=2))
-                summary["files"][str(cpath)] = {
-                    "cell": cell, "add_col": src, "sha256": cchecks["out_sha256"],
-                    "total_rows": cchecks["total_rows"], "n_chroms": cchecks["n_chroms"],
-                    "max_abs_diff_first9": cchecks["saved_max_abs_diff_first9_vs_original_npz"],
-                    "add_col_mean": cchecks["add_col_mean"], "add_col_std": cchecks["add_col_std"],
-                }
-                print(f"[OK] {cell} candidate {tag}={src}: {cpath} sha256={cchecks['out_sha256'][:12]} "
-                      f"mean10={cchecks['add_col_mean']:.4f} std10={cchecks['add_col_std']:.4f}")
+    def build_candidates(cell: str):
+        tags = args.candidate_tags or list(H1_CANDIDATES)
+        for tag in tags:
+            src = H1_CANDIDATES[tag]
+            cpath = out_dir / f"{cell}_features_hic_{tag}.npz"
+            cchecks = build_one(cell, project, src, cpath)
+            cchecks["candidate_tag"] = tag
+            (out_dir / f"alignment_{cell}_{tag}.json").write_text(json.dumps(cchecks, indent=2))
+            summary["files"][str(cpath)] = {
+                "cell": cell, "add_col": src, "sha256": cchecks["out_sha256"],
+                "total_rows": cchecks["total_rows"], "n_chroms": cchecks["n_chroms"],
+                "max_abs_diff_first9": cchecks["saved_max_abs_diff_first9_vs_original_npz"],
+                "add_col_mean": cchecks["add_col_mean"], "add_col_std": cchecks["add_col_std"],
+                "candidate_tag": tag,
+            }
+            print(f"[OK] {cell} candidate {tag}={src}: {cpath} sha256={cchecks['out_sha256'][:12]} "
+                  f"mean10={cchecks['add_col_mean']:.4f} std10={cchecks['add_col_std']:.4f} "
+                  f"nan/Inf-free={cchecks['add_col_finite']}")
 
-    (out_dir / "alignment_summary.json").write_text(json.dumps(summary, indent=2))
-    print("wrote", out_dir / "alignment_summary.json")
+    if args.candidates_only:
+        build_candidates("H1")
+    for cell in args.cells if not args.candidates_only else []:
+        out_path = out_dir / f"{cell}_features_hic.npz"
+        checks = build_one(cell, project, PRIMARY_SRC, out_path)
+        (out_dir / f"alignment_{cell}.json").write_text(json.dumps(checks, indent=2))
+        summary["files"][str(out_path)] = {
+            "cell": cell, "add_col": PRIMARY_SRC, "sha256": checks["out_sha256"],
+            "total_rows": checks["total_rows"], "n_chroms": checks["n_chroms"],
+            "max_abs_diff_first9": checks["saved_max_abs_diff_first9_vs_original_npz"],
+            "add_col_mean": checks["add_col_mean"], "add_col_std": checks["add_col_std"],
+        }
+        print(f"[OK] {cell}: {out_path} rows={checks['total_rows']} "
+              f"sha256={checks['out_sha256'][:12]} mean10={checks['add_col_mean']:.4f} std10={checks['add_col_std']:.4f}")
+        if cell == "H1" and not args.no_candidates:
+            build_candidates(cell)
+
+    summary_path.write_text(json.dumps(summary, indent=2))
+    print("wrote", summary_path)
 
 
 if __name__ == "__main__":
