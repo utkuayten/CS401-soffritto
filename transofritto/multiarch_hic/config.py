@@ -9,9 +9,13 @@ Architecture hyperparameters are the repo's genomic-tuned values:
                   n_heads 8, e_layers 2, d_ff 1024, dropout 0.2474417505, patch_len 8, stride 2,
                   fc_dropout 0.001834363147, head_dropout 0.006436888576, revin 0,
                   decomposition 1, kernel_size 25, lr 4.894470598e-4, wd 0.00555477304)
-  * Autoformer  : same run_longExp.py parser defaults (d_model 64, n_heads 8, e_layers 2,
-                  d_layers 1, d_ff 1024, moving_avg 25, factor 5, dropout 0.2474417505,
-                  lr 4.894470598e-4, wd 0.00555477304, embed timeF, freq w)
+  * Autoformer  : run_longExp.py parser defaults (d_model 64, n_heads 8, e_layers 2,
+                  d_layers 1, d_ff 1024, moving_avg 25, factor 5,
+                  lr 4.894470598e-4, wd 0.00555477304, embed timeF, freq w) with
+                  **dropout 0.0** (was 0.2474417505).  The 0.2474 dropout was tuned for
+                  PatchTST and made Autoformer diverge / behave pathologically in eval mode
+                  (README §10); dropout 0.0 was chosen by validation-only tuning on H1 chr6
+                  (`tune_autoformer.py`, `runs/multiarch_hic/_tune_autoformer/TRIALS.md`).
 
 Common geometry for every model: ``seq_len=32, label_len=16, pred_len=1``.
 Batch size: 128 for all three windowed architectures (the repo defaults are 128 for
@@ -41,9 +45,15 @@ ARCH_DEFAULTS: Dict[str, Dict[str, Any]] = {
         lr=1e-3, weight_decay=0.01, batch_size=32, grad_clip=1.0,
         epochs=200, patience=30,
     ),
+    # Autoformer: repo parser defaults (d_model 64, n_heads 8, e 2 / d 1, d_ff 1024,
+    # moving_avg 25, factor 5, lr 4.894470598e-4, wd 5.55477304e-3, batch 128) with ONE change:
+    # dropout 0.0 instead of the PatchTST-tuned 0.2474 (validation-only tuning on H1 chr6:
+    # dropout 0.2474 -> training divergence / pathological eval-mode output; dropout 0.0 is
+    # stable, val chr6 0.164 (9f) / 0.178 (10f) in the tuning trials, see
+    # runs/multiarch_hic/_tune_autoformer/TRIALS.md and README §10).
     "autoformer": dict(
         d_model=64, n_heads=8, e_layers=2, d_layers=1, d_ff=1024, moving_avg=25, factor=5,
-        dropout=0.2474417505, embed_type=1, embed="timeF", freq="w", activation="gelu",
+        dropout=0.0, embed_type=1, embed="timeF", freq="w", activation="gelu",
         lr=4.894470598e-4, weight_decay=0.00555477304, batch_size=128, grad_clip=1.0,
         epochs=150, patience=25,
     ),
