@@ -18,7 +18,10 @@ Batch size: 128 for all three windowed architectures (the repo defaults are 128 
 iTransformer and 512 for PatchTST/Autoformer; 128 is used uniformly for MPS memory safety and
 so every windowed architecture has the same 363 optimizer steps per epoch on H1).
 LR schedule: constant by default (``--lr_schedule`` supports cosine / warmup_cosine / step).
-Epoch budgets: long-budget defaults set after the speed benchmark (see README).
+Epoch budgets (long-budget defaults, set after the speed/batch benchmark, see README §6):
+Soffritto 200/patience 30; Autoformer 150/25; iTransformer 150/25; PatchTST 100/20.
+Batch size stays 128 for every windowed architecture (256/512 gave <=13% gain or were
+slower; 2-process MPS concurrency gave only ~1.1x throughput -> sequential).
 """
 
 from __future__ import annotations
@@ -36,19 +39,19 @@ ARCH_DEFAULTS: Dict[str, Dict[str, Any]] = {
     "soffritto": dict(
         hidden_dim=64, num_layers=4,
         lr=1e-3, weight_decay=0.01, batch_size=32, grad_clip=1.0,
-        epochs=250, patience=40,
+        epochs=200, patience=30,
     ),
     "autoformer": dict(
         d_model=64, n_heads=8, e_layers=2, d_layers=1, d_ff=1024, moving_avg=25, factor=5,
         dropout=0.2474417505, embed_type=1, embed="timeF", freq="w", activation="gelu",
         lr=4.894470598e-4, weight_decay=0.00555477304, batch_size=128, grad_clip=1.0,
-        epochs=200, patience=35,
+        epochs=150, patience=25,
     ),
     "itransformer": dict(
         d_model=256, n_heads=2, e_layers=2, d_ff=2048, dropout=0.1572093622, factor=2,
         embed="timeF", freq="w", use_norm=0, activation="gelu",
         lr=4.952468083e-4, weight_decay=0.0, batch_size=128, grad_clip=1.0,
-        epochs=200, patience=35,
+        epochs=150, patience=25,
     ),
     "patchtst": dict(
         d_model=64, n_heads=8, e_layers=2, d_ff=1024, dropout=0.2474417505,
@@ -56,7 +59,7 @@ ARCH_DEFAULTS: Dict[str, Dict[str, Any]] = {
         padding_patch="None", revin=0, affine=0, subtract_last=0, decomposition=1,
         kernel_size=25, individual=0,
         lr=4.894470598e-4, weight_decay=0.00555477304, batch_size=128, grad_clip=1.0,
-        epochs=200, patience=35,
+        epochs=100, patience=20,
     ),
 }
 

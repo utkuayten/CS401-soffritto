@@ -183,11 +183,13 @@ def bench_soffritto(nf: int, chunk: int, device: torch.device, csv: str,
 # Wall-time estimates for the 42-run suite
 # ---------------------------------------------------------------------------
 RECOMMENDED_BUDGETS: Dict[str, Dict[str, Any]] = {
-    # filled/updated from the benchmark in README; keys: epochs, patience
-    "soffritto": {"epochs": 250, "patience": 40},
-    "autoformer": {"epochs": 200, "patience": 35},
-    "itransformer": {"epochs": 200, "patience": 35},
-    "patchtst": {"epochs": 200, "patience": 35},
+    # long-budget defaults (identical to config.ARCH_DEFAULTS; chosen after the batch-size /
+    # concurrency benchmark: batch 128 kept, sequential execution): Soffritto 200/30,
+    # Autoformer 150/25, iTransformer 150/25, PatchTST 100/20 (min 100 for transformers).
+    "soffritto": {"epochs": 200, "patience": 30},
+    "autoformer": {"epochs": 150, "patience": 25},
+    "itransformer": {"epochs": 150, "patience": 25},
+    "patchtst": {"epochs": 100, "patience": 20},
 }
 
 

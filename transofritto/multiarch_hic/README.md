@@ -120,6 +120,7 @@ transofritto/multiarch_hic/
   smoke_test.py              invariants + repo-equivalence + 14 tiny smoke trainings
   checks_repo_equivalence.py subprocess helper: plain-mode equality vs repo models (+ repo bugs)
   bench_speed.py             full-epoch speed benchmark + wall-time estimates
+  bench_batch.py             batch-size (128/256/512) + 2-process concurrency benchmark
   run_suite.sh               42-run resumable launcher (caffeinate -dimsu)
   summarize.py               paired aggregation (mean±sd, Δ10f−9f, Δteacher−plain, vs teacher)
   cores/
@@ -354,6 +355,9 @@ $PY repo/transofritto/multiarch_hic/smoke_test.py            # -> runs/multiarch
 $PY repo/transofritto/multiarch_hic/bench_speed.py           # -> runs/multiarch_hic/_bench/
 $PY repo/transofritto/multiarch_hic/bench_speed.py --recompute   # recompute estimates only
 
+# batch-size (128/256/512) + 2-process concurrency benchmark (~8 min)
+$PY repo/transofritto/multiarch_hic/bench_batch.py --batch_sizes 256 512 --include_teacher patchtst
+
 # aggregate completed runs into paired tables
 $PY repo/transofritto/multiarch_hic/summarize.py --runs_root runs/multiarch_hic
 # -> runs/multiarch_hic/SUMMARY.md + summary.json
@@ -363,11 +367,21 @@ $PY repo/transofritto/multiarch_hic/summarize.py --runs_root runs/multiarch_hic
 
 ## 6. Epoch budgets (long-budget defaults) & speed benchmark
 
-Previous runs used 10–15 epochs (transformers/hybrid) or 100 epochs (GAT). This package
-defaults to long budgets: **Soffritto 250 epochs / patience 40**, **Autoformer, iTransformer,
-PatchTST 200 epochs / patience 35** (patience 30–40 as requested; `--epochs`/`--patience`
-override). Best-val chr6 checkpoint, `cap_binding` and `best_epoch_is_last` are recorded in
-`metrics.json` so the Lead can see whether the cap was binding.
+Previous runs used 10–15 epochs (transformers/hybrid) or 100 epochs (GAT) / up to 300 (GAT
+rerun). This package defaults to long budgets (within-architecture identical for all
+conditions and seeds; `--epochs`/`--patience` override):
+
+| arch | epochs | patience |
+|---|---|---|
+| Soffritto | 200 | 30 |
+| Autoformer | 150 | 25 |
+| iTransformer | 150 | 25 |
+| PatchTST | 100 | 20 |
+
+Best-val chr6 checkpoint, `cap_binding` and `best_epoch_is_last` are recorded in
+`metrics.json` so the Lead can see whether the cap was binding. Batch size stays **128** for
+all windowed archives (and chunk 32 for Soffritto) — see §6.3 for why 256/512 and
+2-process concurrency were not adopted.
 
 ### 6.1 Measured speed — H1, Apple M3 (8-core, 16 GB unified memory), MPS, torch 2.6.0
 
@@ -406,40 +420,51 @@ steps per epoch; at equal number of updates it is not faster (~375–500 epochs 
 needed), so **chunk 32 is kept as the default/recommended** (faithful to the original
 Soffritto recipe and the frozen teacher's training).
 
-### 6.2 Recommended budgets and worst-case wall time for the 42-run suite
+### 6.2 Chosen budgets and worst-case wall time
 
 Per-run time = `epochs × (epoch_sec + val_KL_sec)` (cap binding, i.e. no early stopping;
 early stopping with the stated patience can only reduce it). Per-arch epoch cost uses the
 slowest measured condition (teacher_history 10f).
 
-| arch | recommended epochs | patience | epoch cost incl. val (s) | per run (worst case) | runs | arch total (worst case) |
+| arch | epochs | patience | epoch cost incl. val (s) | per run (worst case) | runs (3 seeds) | arch total (worst case) |
 |---|---|---|---|---|---|---|
-| iTransformer | 200 | 35 | 19.45 | 64.8 min (1.08 h) | 12 | **12.97 h** |
-| Autoformer | 200 | 35 | 24.13 | 80.4 min (1.34 h) | 12 | **16.09 h** |
-| Soffritto (chunk 32) | 250 | 40 | 26.83 | 111.8 min (1.86 h) | 6 | **11.18 h** |
-| PatchTST | 200 | 35 | 64.99 | 216.6 min (3.61 h) | 12 | **43.33 h** |
-| **total** | | | | | **42** | **≈ 83.6 h (≈ 3.5 days)** |
+| iTransformer | 150 | 25 | 19.45 | 48.6 min (0.81 h) | 12 | **9.72 h** |
+| Autoformer | 150 | 25 | 24.13 | 60.3 min (1.01 h) | 12 | **12.06 h** |
+| Soffritto (chunk 32) | 200 | 30 | 26.83 | 89.4 min (1.49 h) | 6 | **8.94 h** |
+| PatchTST | 100 | 20 | 64.99 | 108.3 min (1.81 h) | 12 | **21.66 h** |
+| **total (42 runs)** | | | | | **42** | **≈ 52.4 h** |
 
-(Mean over conditions instead of max: ≈ 11.1 + 15.4 + 11.8 + 40.3 ≈ **78.6 h**.)
+**Seed-42 stage (14 conditions, 1 seed):** worst case 2×1.49 + 4×1.01 + 4×0.81 + 4×1.81 ≈
+**17.5 h** (mean-condition ≈ 16.5 h). The full 42-run suite at these budgets ≈ 52.4 h
+worst case (~49 h mean-condition). Early stopping on val chr6 KL (patience 20–30) cuts runs
+that plateau; runs where the cap is binding cost the full amount. The suite still does not
+fit "a few hours" → run staged in the background (`--seeds 42` first, then 43/44; or
+`--archs` per architecture). Runs are strictly sequential: one MPS process at a time, peak
+memory ≤ 2.5 GB MPS driver + ≤ 2.1 GB RSS.
 
-**Answer to "does it fit in a few hours?": no.** The 42-run suite at the long budgets needs
-**staged background execution (~3–3.5 days worst case on this M3**; early stopping on val
-chr6 KL may shorten some runs, but the previous 100-epoch GAT runs had their best epoch at
-98–100, so assume caps are binding). Options to fit a shorter window (all supported by
-`run_suite.sh`; all resumable so any stage can be stopped/restarted freely):
+### 6.3 Batch-size and concurrency benchmark (why batch 128 / sequential)
 
-| plan | command | worst-case time |
-|---|---|---|
-| full suite, recommended (200/250 epochs) | `bash repo/transofritto/multiarch_hic/run_suite.sh` | ≈ 83.6 h |
-| staged by arch: iTransformer → Autoformer → Soffritto → PatchTST | `--archs "itransformer"` etc. (see below) | 13.0 / 16.1 / 11.2 / 43.3 h |
-| seed 42 first (14 conditions, all archs), then seeds 43/44 | `--seeds "42"` then `--seeds "43 44"` | seed-42 stage ≈ 27.8 h; remaining 28 runs ≈ 55.8 h |
-| PatchTST at 100 epochs (`--epochs 100 --patience 20`), others at recommended | `--archs "patchtst" --epochs 100 --patience 20` + default for the rest | PatchTST 21.7 h → total ≈ 62 h |
-| fast signal: seed 42 + PatchTST 100 epochs | `--seeds "42"` + `--epochs 100` for `--archs "patchtst"` | ≈ 20.6 h |
+`bench_batch.py` (results: `_bench/BATCH_BENCH.md`, `batch_bench.json`), full real epochs,
+plain 10f, batch-128 baseline from §6.1:
 
-Recommended execution: launch the full suite in the background under `caffeinate` and let
-it run; check progress with `runs/multiarch_hic/_suite_logs/suite_driver.log`, and
-`summarize.py` at any time for partial results. Runs are strictly sequential (one MPS
-process at a time; peak memory ~2.5 GB MPS driver + ≤ 2.1 GB RSS).
+| arch | batch 128 (s/epoch) | batch 256 (s/epoch, MPS peak MB) | batch 512 (s/epoch, MPS peak MB) | decision |
+|---|---|---|---|---|
+| Autoformer | 21.29 | 19.47 (1207 MB) | 19.22 (2441 MB) | **keep 128** (≤ 10% gain; changing batch halves steps/epoch & doubles effective batch with unchanged lr/tuned config) |
+| iTransformer | 15.57 | 14.05 (1184 MB) | 13.55 (1218 MB) | **keep 128** (≤ 13% gain, same tradeoff) |
+| PatchTST | 60.66 | 68.60 (4350 MB) | 68.48 (7424 MB) | **keep 128** (larger batch is 13% *slower*; memory 4.4–7.7 GB) |
+
+PatchTST teacher_history at 256 / 512: 72.9 s / 71.5 s per epoch, 4429 / 7741 MB MPS peak.
+Memory fits at all batch sizes tested, but no batch size gives a large (>15%) speed-up and
+larger batches would change training dynamics (half the optimizer steps per epoch at the
+same constant LR) — so batch 128 is kept for every windowed architecture (and chunk 32 for
+Soffritto). 9f/10f/teacher_history all use the same batch.
+
+**Concurrency:** two identical iTransformer plain-10f full-epoch workers (batch 128) run
+sequentially vs simultaneously: sequential wall 41.9 s (2×21 s incl. ~5 s data-load startup
+each; epoch 15.6 s), concurrent wall 35.3 s; each concurrent epoch took **28.4 s** instead of
+15.6 s. Steady-state throughput gain is only ~1.1× (startup overlap explains the rest) —
+i.e. mostly contention on the single MPS GPU. Concurrency is therefore **not used**; the
+suite runs one process at a time (also safest for 16 GB unified memory).
 
 ---
 
