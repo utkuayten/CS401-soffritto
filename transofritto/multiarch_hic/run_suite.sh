@@ -12,6 +12,9 @@
 #   bash repo/transofritto/multiarch_hic/run_suite.sh --archs "itransformer autoformer"     # staged subset
 #   bash repo/transofritto/multiarch_hic/run_suite.sh --run_id mh_patchtst_10f_teacher_s42 # one run
 #   bash repo/transofritto/multiarch_hic/run_suite.sh --epochs 150 --patience 30          # override budgets
+#   bash repo/transofritto/multiarch_hic/run_suite.sh --seeds "43 44" --skip_teacher_9f  # reduced set (22 runs:
+#       seeds 43/44 for Soffritto 9f/10f, and each transformer's 9f plain, 10f plain, 10f teacher;
+#       the 9f teacher_history conditions stay seed-42 only). Default (no flag) = full 42-run suite.
 #
 # Resumable: a run whose <RUNS_ROOT>/<run_id>/metrics.json exists is skipped. Each run writes
 # its own train.log under <RUNS_ROOT>/<run_id>/ and its stdout to <SUITE_LOG_DIR>/<run_id>.out;
@@ -40,6 +43,7 @@ EPOCH_OPT=""
 PATIENCE_OPT=""
 ONLY_RUN_ID=""
 DRY_RUN=0
+SKIP_TEACHER_9F=0
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -54,6 +58,7 @@ while [ $# -gt 0 ]; do
     --runs_root) RUNS_ROOT="$2"; SUITE_LOG_DIR="$RUNS_ROOT/_suite_logs"; shift 2;;
     --exp_root) EXP_ROOT="$2"; shift 2;;
     --dry_run) DRY_RUN=1; shift;;
+    --skip_teacher_9f) SKIP_TEACHER_9F=1; shift;;
     -h|--help) sed -n '2,22p' "$0"; exit 0;;
     *) echo "unknown argument: $1" >&2; exit 2;;
   esac
@@ -77,6 +82,11 @@ for arch in $ARCHS; do
   for nf in 9 10; do
     for mode in $modes; do
       if [ "$mode" = "plain" ]; then mshort="plain"; else mshort="teacher"; fi
+      # optional reduced-condition set (e.g. --seeds "43 44" --skip_teacher_9f): skip the
+      # 9f teacher_history conditions (kept seed-42 only) for the transformer architectures
+      if [ "$SKIP_TEACHER_9F" = "1" ] && [ "$arch" != "soffritto" ] && [ "$mode" = "teacher_history" ] && [ "$nf" = "9" ]; then
+        continue
+      fi
       for seed in $SEEDS; do
         run_id="mh_${arch}_${nf}f_${mshort}_s${seed}"
         if [ -n "$ONLY_RUN_ID" ] && [ "$run_id" != "$ONLY_RUN_ID" ]; then continue; fi
