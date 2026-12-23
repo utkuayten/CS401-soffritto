@@ -568,3 +568,37 @@ nohup bash repo/transofritto/multiarch_hic/run_suite.sh \
 * `HiC` is the primary channel (hic_eig100); `HiC_eig50`, `HiC_eig250`, `HiC_locoe50` are
   available via `--hic_col` (10f only) with no other change. H9/HCT116/mESC/mNPC CSVs have
   the same columns; the suite defaults to H1 (`--cell`).
+
+---
+
+## 10. Seed-42 H1 run findings (2026-12-23) and Autoformer instability
+
+The 14 seed-42 conditions were run with the budgets of §6 (Soffritto 200/30, Autoformer
+150/25, iTransformer 150/25, PatchTST 100/20; batch 128 / chunk 32; sequential; code
+`614fd41`). All 14 completed (rc=0, records under `.ivmex/experiments/mh_*`, 7 h 01 min
+wall); full tables and paired Δs are in `runs/multiarch_hic/SUMMARY.md`,
+`summary.json` and `SEED42_REPORT.md`. Headlines:
+
+* **Soffritto anchor PASS**: retrained 9f Soffritto (early stop 47, best 17) val chr6 KL
+  0.03821 (Sp 0.9393) / test chr9 0.04230 (Sp 0.9290) vs frozen teacher 0.03687 / 0.03883
+  (+3.6% / +8.9%). Retrained 10f: val 0.03936 / test 0.04270.
+* **Teacher-history helps iTransformer and PatchTST** (val / test Δ teacher − plain, n=1):
+  iTransformer 9f −0.0040 / −0.0170, 10f −0.0076 / −0.0225; PatchTST 9f −0.0235 / −0.0225,
+  10f −0.0228 / −0.0201. Best seed-42 transformer: PatchTST 10f teacher val 0.05850 / test
+  0.06416; lowest test KL PatchTST 9f teacher 0.06391.
+* **Hi-C 10f − 9f is mixed and small** (n=1): PatchTST plain −0.0022 / −0.0022 (better),
+  iTransformer plain +0.0025 / +0.0064 (worse), teacher modes ≈ flat, Soffritto +0.0012 /
+  +0.0004 → no consistent Hi-C gain at seed 42 (signs flip across arch/mode).
+* **Cap not binding**: 0/14 runs reached their epoch cap; all early-stopped on patience
+  (best epochs: Soffritto 17, iTransformer 26–29, PatchTST 15–47).
+* **Autoformer failed under the repo parser defaults** (all 4 runs; not a crash): with
+  dropout 0.2474 and lr 4.894e-4 (PatchTST-tuned defaults inherited from `run_longExp.py`)
+  training KL falls to ~0.11–0.13 then diverges (train/val KL → 1e2–1e4); best-val
+  checkpoints give val 0.377–0.959 / test 0.410–1.183. The deterministic eval-mode output is
+  much worse than the dropout-on output on the same weights (val 0.959 vs 0.147 for the 9f
+  plain best checkpoint; trend residual magnitude grows ~3× without dropout). Diagnostics
+  (`runs/multiarch_hic/_diag/`, not part of the suite): lr 1e-4 with dropout 0.247 does not
+  fix the eval-mode pathology (val ~1.7), while **dropout 0.0** with the repo lr is stable
+  (val chr6 0.1642@8, test 0.1684, Sp 0.7985). Autoformer therefore needs its own tuning
+  (dropout/lr, e.g. a val-chr6 sweep) before it can be compared with the other
+  architectures; the seed-42 Autoformer numbers must not be used for architecture rankings.
