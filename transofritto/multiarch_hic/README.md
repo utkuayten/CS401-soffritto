@@ -121,6 +121,7 @@ transofritto/multiarch_hic/
   checks_repo_equivalence.py subprocess helper: plain-mode equality vs repo models (+ repo bugs)
   bench_speed.py             full-epoch speed benchmark + wall-time estimates
   bench_batch.py             batch-size (128/256/512) + 2-process concurrency benchmark
+  tune_autoformer.py         validation-only (val chr6, no test split built) Autoformer tuning trials
   run_suite.sh               42-run resumable launcher (caffeinate -dimsu)
   summarize.py               paired aggregation (mean±sd, Δ10f−9f, Δteacher−plain, vs teacher)
   cores/
@@ -154,7 +155,7 @@ every windowed architecture has the same 363 optimizer steps/epoch on H1).
 | arch | source (repo) | d_model | heads | layers | d_ff | other | lr | wd | batch | trainable params (9f/10f, plain; teacher) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | soffritto | `soffritto/train_intra_cell_line.py` + frozen H1 hparams | hidden 64 | bi-LSTM | 4 | — | `fc=Linear(128,16)` | 1e-3 | 0.01 | chunk 32 bins | 338,448 / 338,960 |
-| autoformer | `PatchTST_supervised/models/Autoformer.py` | 64 | 8 | enc 2, dec 1 | 1024 | `moving_avg 25, factor 5, dropout 0.2474, embed_type 1, embed timeF, freq w, gelu` | 4.894e-4 | 5.555e-3 | 128 | 469,344 / 469,552 |
+| autoformer | `PatchTST_supervised/models/Autoformer.py` | 64 | 8 | enc 2, dec 1 | 1024 | `moving_avg 25, factor 5, dropout 0.0 (tuned; was 0.2474), embed_type 1, embed timeF, freq w, gelu` | 4.894e-4 | 5.555e-3 | 128 | 469,344 / 469,552 |
 | itransformer | `iTransformer/model/iTransformer.py` | 256 | 2 | enc 2 | 2048 | `dropout 0.1572, factor 2, use_norm 0, class_strategy projection` | 4.952e-4 | 0.0 | 128 | 2,639,521 / 2,639,537; teacher 2,710,257 / 2,710,273 |
 | patchtst | `PatchTST_supervised/models/PatchTST.py` | 64 | 8 | 2 | 1024 | `dropout 0.2474, fc_dropout 0.001834, head_dropout 0.006437, patch_len 8, stride 2, revin 0, decomposition 1, kernel_size 25, individual 0, norm BatchNorm` | 4.894e-4 | 5.555e-3 | 128 | 601,026 / 601,058; teacher 761,874 / 761,906 |
 
@@ -357,6 +358,10 @@ $PY repo/transofritto/multiarch_hic/bench_speed.py --recompute   # recompute est
 
 # batch-size (128/256/512) + 2-process concurrency benchmark (~8 min)
 $PY repo/transofritto/multiarch_hic/bench_batch.py --batch_sizes 256 512 --include_teacher patchtst
+
+# Autoformer validation-only tuning trials (val chr6 only; no test split built)
+$PY repo/transofritto/multiarch_hic/tune_autoformer.py --trials all --epochs 55 --patience 10
+# -> runs/multiarch_hic/_tune_autoformer/{TRIALS.md, trials_summary.json, <trial>/metrics_val_only.json}
 
 # aggregate completed runs into paired tables
 $PY repo/transofritto/multiarch_hic/summarize.py --runs_root runs/multiarch_hic
@@ -571,34 +576,52 @@ nohup bash repo/transofritto/multiarch_hic/run_suite.sh \
 
 ---
 
-## 10. Seed-42 H1 run findings (2026-12-23) and Autoformer instability
+## 10. Seed-42 H1 run findings (2026-12-23), Autoformer tuning and re-run
 
 The 14 seed-42 conditions were run with the budgets of §6 (Soffritto 200/30, Autoformer
-150/25, iTransformer 150/25, PatchTST 100/20; batch 128 / chunk 32; sequential; code
-`614fd41`). All 14 completed (rc=0, records under `.ivmex/experiments/mh_*`, 7 h 01 min
-wall); full tables and paired Δs are in `runs/multiarch_hic/SUMMARY.md`,
-`summary.json` and `SEED42_REPORT.md`. Headlines:
+150/25, iTransformer 150/25, PatchTST 100/20; batch 128 / chunk 32; sequential). The
+non-Autoformer runs and the first (failed-default) Autoformer runs were produced at code
+`614fd41`; Autoformer was then tuned on **val chr6 only** and re-run at code `7f4796f`
+(`_tune_autoformer/TRIALS.md`, 19 trials, `test_chroms=[]` during tuning). Old Autoformer
+runs/records are archived under `_superseded_autoformer_default/` (both
+`runs/multiarch_hic/` and `.ivmex/experiments/`) and excluded from `summarize.py`. Full
+tables and paired Δs: `runs/multiarch_hic/SUMMARY.md`, `summary.json`, `SEED42_REPORT.md`.
+Headlines:
 
 * **Soffritto anchor PASS**: retrained 9f Soffritto (early stop 47, best 17) val chr6 KL
   0.03821 (Sp 0.9393) / test chr9 0.04230 (Sp 0.9290) vs frozen teacher 0.03687 / 0.03883
   (+3.6% / +8.9%). Retrained 10f: val 0.03936 / test 0.04270.
-* **Teacher-history helps iTransformer and PatchTST** (val / test Δ teacher − plain, n=1):
-  iTransformer 9f −0.0040 / −0.0170, 10f −0.0076 / −0.0225; PatchTST 9f −0.0235 / −0.0225,
-  10f −0.0228 / −0.0201. Best seed-42 transformer: PatchTST 10f teacher val 0.05850 / test
-  0.06416; lowest test KL PatchTST 9f teacher 0.06391.
+* **Teacher-history helps all three transformer architectures** (val / test Δ teacher −
+  plain, n=1): iTransformer 9f −0.0040 / −0.0170, 10f −0.0076 / −0.0225; PatchTST 9f
+  −0.0235 / −0.0225, 10f −0.0228 / −0.0201; tuned Autoformer 9f −0.0075 / −0.0008, 10f
+  −0.0468 / −0.0423. Best seed-42 results: PatchTST 10f teacher val 0.05850 / test 0.06416;
+  lowest test KL PatchTST 9f teacher 0.06391; iTransformer 10f teacher val 0.06114 / test
+  0.06595; best Autoformer 10f teacher val 0.13134 / test 0.13837 (still 2.1–3.0× worse than
+  iTransformer/PatchTST teacher-history — Autoformer is the weakest architecture here).
 * **Hi-C 10f − 9f is mixed and small** (n=1): PatchTST plain −0.0022 / −0.0022 (better),
-  iTransformer plain +0.0025 / +0.0064 (worse), teacher modes ≈ flat, Soffritto +0.0012 /
-  +0.0004 → no consistent Hi-C gain at seed 42 (signs flip across arch/mode).
+  iTransformer plain +0.0025 / +0.0064 (worse), Autoformer plain +0.0139 / +0.0123 (worse)
+  and Autoformer teacher −0.0253 / −0.0292 (better), other teacher modes ≈ flat, Soffritto
+  +0.0012 / +0.0004 → no consistent Hi-C gain at seed 42 (signs flip across arch/mode).
 * **Cap not binding**: 0/14 runs reached their epoch cap; all early-stopped on patience
-  (best epochs: Soffritto 17, iTransformer 26–29, PatchTST 15–47).
-* **Autoformer failed under the repo parser defaults** (all 4 runs; not a crash): with
-  dropout 0.2474 and lr 4.894e-4 (PatchTST-tuned defaults inherited from `run_longExp.py`)
-  training KL falls to ~0.11–0.13 then diverges (train/val KL → 1e2–1e4); best-val
-  checkpoints give val 0.377–0.959 / test 0.410–1.183. The deterministic eval-mode output is
-  much worse than the dropout-on output on the same weights (val 0.959 vs 0.147 for the 9f
-  plain best checkpoint; trend residual magnitude grows ~3× without dropout). Diagnostics
-  (`runs/multiarch_hic/_diag/`, not part of the suite): lr 1e-4 with dropout 0.247 does not
-  fix the eval-mode pathology (val ~1.7), while **dropout 0.0** with the repo lr is stable
-  (val chr6 0.1642@8, test 0.1684, Sp 0.7985). Autoformer therefore needs its own tuning
-  (dropout/lr, e.g. a val-chr6 sweep) before it can be compared with the other
-  architectures; the seed-42 Autoformer numbers must not be used for architecture rankings.
+  (best epochs: Soffritto 17, Autoformer 3–13, iTransformer 26–29, PatchTST 15–47).
+* **Autoformer default-config failure (superseded)**: with the PatchTST-tuned parser
+  defaults (dropout 0.2474, lr 4.894e-4) training KL fell to ~0.11–0.13 then diverged
+  (train/val KL → 1e2–1e4); best-val checkpoints val 0.377–0.959 / test 0.410–1.183; the
+  deterministic eval-mode output was pathological (same weights: val 0.147 with dropout on
+  vs 0.959 in eval mode; trend residual ~3× larger without dropout).
+* **Autoformer tuned config (validation-only)**: 19 val-chr6 trials (`tune_autoformer.py`)
+  over dropout {0, 0.05, 0.1}, lr {1e-4, 2e-4, 3e-4, 4e-4, 4.894e-4}, d_model {64, 128},
+  d_ff {1024, 2048}, moving_avg {5, 25}, factor {1, 5}, embed_type {1, 0}. Chosen: **repo
+  parser defaults with dropout 0.0** (d_model 64, n_heads 8, e 2 / d 1, d_ff 1024,
+  moving_avg 25, factor 5, lr 4.894e-4, wd 5.5548e-3, embed_type 1, batch 128, constant LR,
+  150/25) — the smallest change from the repo defaults; val chr6 plain 0.164 (9f) / 0.178
+  (10f) in tuning, better balanced than d128/lr 2e-4 (10f 0.171, 9f 0.255) or
+  embed_type 0/lr 1e-4 (10f 0.162 at the 55-epoch cap, 9f 0.307). Tuned seed-42: 9f plain
+  val 0.16421 / test 0.16838; 9f teacher 0.15666 / 0.16762; 10f plain 0.17810 / 0.18063;
+  10f teacher 0.13134 / 0.13837 (2.1–5.8× better than the failed defaults).
+* **Autoformer residual caveat**: the tuned config is stable for the first ~12–26 epochs
+  (all best checkpoints are at epochs 3, 4, 8, 13) but 3 of 4 runs destabilize later and
+  are cut by patience-25 (e.g. 9f teacher spikes at epoch 13, train KL 31.5). Best-val
+  checkpoints are pre-divergence, reload check Δ = 0.0, test evaluated once — results are
+  valid — but Autoformer still needs an LR schedule/decay or lower lr for full stability;
+  tuning used a single seed and val chr6 only.
