@@ -18,6 +18,11 @@
 # driver log: <SUITE_LOG_DIR>/suite_driver.log. One run at a time (16 GB unified memory).
 set -u
 
+# keep the original CLI arguments: the option-parsing loop below shifts "$@" to empty, and
+# the caffeinate re-exec further down must receive the ORIGINAL arguments (bug fixed:
+# re-exec without them silently fell back to the default seeds 42 43 44).
+ORIG_ARGS=("$@")
+
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$HERE/../.." && pwd)"            # repo clone
 PROJ="$(cd "$REPO_ROOT/.." && pwd)"               # <project>/transofritto
@@ -54,10 +59,10 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-# keep the Mac awake for the whole suite (re-exec once under caffeinate)
+# keep the Mac awake for the whole suite (re-exec once under caffeinate, with the ORIGINAL args)
 if [ "$DRY_RUN" != "1" ] && [ "${MH_CAFFEINATED:-0}" != "1" ] && command -v caffeinate >/dev/null 2>&1; then
   export MH_CAFFEINATED=1
-  exec caffeinate -dimsu bash "$0" "$@"
+  exec caffeinate -dimsu bash "$0" ${ORIG_ARGS[@]+"${ORIG_ARGS[@]}"}
 fi
 
 mkdir -p "$RUNS_ROOT" "$EXP_ROOT" "$SUITE_LOG_DIR"
