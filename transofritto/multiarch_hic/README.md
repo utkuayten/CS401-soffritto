@@ -576,52 +576,111 @@ nohup bash repo/transofritto/multiarch_hic/run_suite.sh \
 
 ---
 
-## 10. Seed-42 H1 run findings (2026-12-23), Autoformer tuning and re-run
+## 10. H1 results — 3-seed suite (seeds 42, 43, 44; 2026-12-23/24)
 
-The 14 seed-42 conditions were run with the budgets of §6 (Soffritto 200/30, Autoformer
-150/25, iTransformer 150/25, PatchTST 100/20; batch 128 / chunk 32; sequential). The
-non-Autoformer runs and the first (failed-default) Autoformer runs were produced at code
-`614fd41`; Autoformer was then tuned on **val chr6 only** and re-run at code `7f4796f`
-(`_tune_autoformer/TRIALS.md`, 19 trials, `test_chroms=[]` during tuning). Old Autoformer
-runs/records are archived under `_superseded_autoformer_default/` (both
-`runs/multiarch_hic/` and `.ivmex/experiments/`) and excluded from `summarize.py`. Full
-tables and paired Δs: `runs/multiarch_hic/SUMMARY.md`, `summary.json`, `SEED42_REPORT.md`.
-Headlines:
+**Run matrix (36 runs).** `soffritto`: 9f/10f plain × seeds 42/43/44 (6 runs).
+`autoformer` / `itransformer` / `patchtst` each: 9f plain × 3, 10f plain × 3, 10f
+teacher_history × 3, **9f teacher_history × seed 42 only** (10 runs each; the 9f
+teacher_history conditions are a supplementary seed-42 datapoint — the teacher-history
+comparison is 10f teacher vs 10f plain over 3 seeds). Seeds 43/44 (22 runs; skip flag
+`run_suite.sh --seeds "43 44" --skip_teacher_9f`) ran 21:19:13 → 08:57:18 = 11 h 38 min,
+all rc=0, 0 failures; seed-42 runs took 7 h 01 min + 47 min tuned Autoformer re-run.
+Configs/protocol identical to seed 42: tuned Autoformer (dropout 0.0, §4.2/§10 below),
+budgets Soffritto 200/30, Autoformer 150/25, iTransformer 150/25, PatchTST 100/20, batch
+128 / chunk 32, honest protocol (val chr6 selection, chr9 test once), `HiC` = eig100.
+Verified: 36 run dirs, 36 `metrics.json`, 36 `.ivmex/experiments/mh_*/` records
+(`status=completed`, reload Δ = 0.0, no NaN), **cap binding 0/36** (every run early-stopped
+on patience). New runs recorded at commit `2e5cd26` (`dirty=false`).
 
-* **Soffritto anchor PASS**: retrained 9f Soffritto (early stop 47, best 17) val chr6 KL
-  0.03821 (Sp 0.9393) / test chr9 0.04230 (Sp 0.9290) vs frozen teacher 0.03687 / 0.03883
-  (+3.6% / +8.9%). Retrained 10f: val 0.03936 / test 0.04270.
-* **Teacher-history helps all three transformer architectures** (val / test Δ teacher −
-  plain, n=1): iTransformer 9f −0.0040 / −0.0170, 10f −0.0076 / −0.0225; PatchTST 9f
-  −0.0235 / −0.0225, 10f −0.0228 / −0.0201; tuned Autoformer 9f −0.0075 / −0.0008, 10f
-  −0.0468 / −0.0423. Best seed-42 results: PatchTST 10f teacher val 0.05850 / test 0.06416;
-  lowest test KL PatchTST 9f teacher 0.06391; iTransformer 10f teacher val 0.06114 / test
-  0.06595; best Autoformer 10f teacher val 0.13134 / test 0.13837 (still 2.1–3.0× worse than
-  iTransformer/PatchTST teacher-history — Autoformer is the weakest architecture here).
-* **Hi-C 10f − 9f is mixed and small** (n=1): PatchTST plain −0.0022 / −0.0022 (better),
-  iTransformer plain +0.0025 / +0.0064 (worse), Autoformer plain +0.0139 / +0.0123 (worse)
-  and Autoformer teacher −0.0253 / −0.0292 (better), other teacher modes ≈ flat, Soffritto
-  +0.0012 / +0.0004 → no consistent Hi-C gain at seed 42 (signs flip across arch/mode).
-* **Cap not binding**: 0/14 runs reached their epoch cap; all early-stopped on patience
-  (best epochs: Soffritto 17, Autoformer 3–13, iTransformer 26–29, PatchTST 15–47).
-* **Autoformer default-config failure (superseded)**: with the PatchTST-tuned parser
-  defaults (dropout 0.2474, lr 4.894e-4) training KL fell to ~0.11–0.13 then diverged
-  (train/val KL → 1e2–1e4); best-val checkpoints val 0.377–0.959 / test 0.410–1.183; the
-  deterministic eval-mode output was pathological (same weights: val 0.147 with dropout on
-  vs 0.959 in eval mode; trend residual ~3× larger without dropout).
-* **Autoformer tuned config (validation-only)**: 19 val-chr6 trials (`tune_autoformer.py`)
-  over dropout {0, 0.05, 0.1}, lr {1e-4, 2e-4, 3e-4, 4e-4, 4.894e-4}, d_model {64, 128},
-  d_ff {1024, 2048}, moving_avg {5, 25}, factor {1, 5}, embed_type {1, 0}. Chosen: **repo
-  parser defaults with dropout 0.0** (d_model 64, n_heads 8, e 2 / d 1, d_ff 1024,
-  moving_avg 25, factor 5, lr 4.894e-4, wd 5.5548e-3, embed_type 1, batch 128, constant LR,
-  150/25) — the smallest change from the repo defaults; val chr6 plain 0.164 (9f) / 0.178
-  (10f) in tuning, better balanced than d128/lr 2e-4 (10f 0.171, 9f 0.255) or
-  embed_type 0/lr 1e-4 (10f 0.162 at the 55-epoch cap, 9f 0.307). Tuned seed-42: 9f plain
-  val 0.16421 / test 0.16838; 9f teacher 0.15666 / 0.16762; 10f plain 0.17810 / 0.18063;
-  10f teacher 0.13134 / 0.13837 (2.1–5.8× better than the failed defaults).
-* **Autoformer residual caveat**: the tuned config is stable for the first ~12–26 epochs
-  (all best checkpoints are at epochs 3, 4, 8, 13) but 3 of 4 runs destabilize later and
-  are cut by patience-25 (e.g. 9f teacher spikes at epoch 13, train KL 31.5). Best-val
-  checkpoints are pre-divergence, reload check Δ = 0.0, test evaluated once — results are
-  valid — but Autoformer still needs an LR schedule/decay or lower lr for full stability;
-  tuning used a single seed and val chr6 only.
+### 10.1 3-seed results (mean ± sample sd; 9f teacher = seed 42 only)
+
+| arch | nf | mode | n | val chr6 KL | val Sp | test chr9 KL | test Sp | test MAE | best ep | epochs run | cap binding |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| soffritto | 9 | plain | 3 | 0.03932 ± 0.00102 | 0.9391 | 0.04096 ± 0.00219 | 0.9288 | 0.00995 | 14.7 | 44.7 | 0/3 |
+| soffritto | 10 | plain | 3 | 0.03887 ± 0.00098 | 0.9402 | 0.04073 ± 0.00171 | 0.9309 | 0.00996 | 16.0 | 46.0 | 0/3 |
+| autoformer | 9 | plain | 3 | 0.17509 ± 0.01567 | 0.8101 | 0.20257 ± 0.03696 | 0.7724 | 0.02497 | 10.0 | 35.0 | 0/3 |
+| autoformer | 9 | teacher_history *(s42 only)* | 1 | 0.15666 ± 0.00000 | 0.8303 | 0.16762 ± 0.00000 | 0.7990 | 0.02275 | 3.0 | 28.0 | 0/1 |
+| autoformer | 10 | plain | 3 | 0.16551 ± 0.01135 | 0.8126 | 0.17713 ± 0.00451 | 0.7884 | 0.02355 | 8.3 | 33.3 | 0/3 |
+| autoformer | 10 | teacher_history | 3 | 0.15972 ± 0.03212 | 0.8233 | 0.16017 ± 0.02796 | 0.8134 | 0.02229 | 7.0 | 32.0 | 0/3 |
+| itransformer | 9 | plain | 3 | 0.06682 ± 0.00078 | 0.9113 | 0.08156 ± 0.00280 | 0.8836 | 0.01462 | 43.3 | 68.3 | 0/3 |
+| itransformer | 9 | teacher_history *(s42 only)* | 1 | 0.06225 ± 0.00000 | 0.9209 | 0.06504 ± 0.00000 | 0.9027 | 0.01317 | 29.0 | 54.0 | 0/1 |
+| itransformer | 10 | plain | 3 | 0.07018 ± 0.00225 | 0.9084 | 0.09155 ± 0.00277 | 0.8726 | 0.01545 | 32.3 | 57.3 | 0/3 |
+| itransformer | 10 | teacher_history | 3 | 0.06005 ± 0.00095 | 0.9229 | 0.06454 ± 0.00123 | 0.9033 | 0.01303 | 42.3 | 67.3 | 0/3 |
+| patchtst | 9 | plain | 3 | 0.08358 ± 0.00054 | 0.8778 | 0.08695 ± 0.00105 | 0.8510 | 0.01486 | 25.7 | 45.7 | 0/3 |
+| patchtst | 9 | teacher_history *(s42 only)* | 1 | 0.06002 ± 0.00000 | 0.9237 | 0.06391 ± 0.00000 | 0.9037 | 0.01295 | 41.0 | 61.0 | 0/1 |
+| patchtst | 10 | plain | 3 | 0.08264 ± 0.00125 | 0.8790 | 0.08527 ± 0.00121 | 0.8533 | 0.01474 | 24.0 | 44.0 | 0/3 |
+| patchtst | 10 | teacher_history | 3 | 0.05851 ± 0.00016 | 0.9233 | 0.06428 ± 0.00090 | 0.9022 | 0.01307 | 36.7 | 56.7 | 0/3 |
+
+Soffritto window-matched (same target rows as the windowed models): 9f val 0.03926 ± 0.00104 / test 0.04100 ± 0.00227; 10f val 0.03870 ± 0.00090 / test 0.04078 ± 0.00168.
+
+### 10.2 Paired Δ 10f(+HiC) − 9f (negative = 10f better; paired on identical seeds)
+
+Plain conditions: 3 paired seeds. Teacher conditions: seed 42 only (9f teacher_history is seed-42 only) — indicative, n=1.
+
+| arch | group | paired seeds | val Δ per seed | val Δ mean ± sd | val better | test Δ per seed | test Δ mean ± sd | test better |
+|---|---|---|---|---|---|---|---|---|
+| soffritto | plain | [42, 43, 44] | [0.001148, -0.001778, -0.000706] | -0.00045 ± 0.00148 | 2/3 | [0.000403, 0.001144, -0.002213] | -0.00022 ± 0.00176 | 1/3 |
+| autoformer | plain | [42, 43, 44] | [0.013897, -0.030685, -0.011956] | -0.00958 ± 0.02239 | 2/3 | [0.01225, -0.069752, -0.018823] | -0.02544 ± 0.04140 | 2/3 |
+| autoformer | teacher_history | [42] | [-0.02532] | -0.02532 ± 0.00000 | 1/1 | [-0.029243] | -0.02924 ± 0.00000 | 1/1 |
+| itransformer | plain | [42, 43, 44] | [0.002517, 0.006272, 0.001286] | +0.00336 ± 0.00260 | 0/3 | [0.006373, 0.009616, 0.013973] | +0.00999 ± 0.00381 | 0/3 |
+| itransformer | teacher_history | [42] | [-0.001112] | -0.00111 ± 0.00000 | 1/1 | [0.000916] | +0.00092 ± 0.00000 | 0/1 |
+| patchtst | plain | [42, 43, 44] | [-0.002228, -0.00119, 0.000602] | -0.00094 ± 0.00143 | 2/3 | [-0.002204, -0.003137, 0.000299] | -0.00168 ± 0.00178 | 2/3 |
+| patchtst | teacher_history | [42] | [-0.001521] | -0.00152 ± 0.00000 | 1/1 | [0.000247] | +0.00025 ± 0.00000 | 0/1 |
+
+### 10.3 Paired Δ teacher_history − plain (negative = teacher better)
+
+10f rows: 3 paired seeds (the primary teacher-history comparison). 9f rows: seed 42 only.
+
+| arch | nf | paired seeds | val Δ per seed | val Δ mean ± sd | val better | test Δ per seed | test Δ mean ± sd | test better |
+|---|---|---|---|---|---|---|---|---|
+| autoformer | 10f | [42, 43, 44] | [-0.046761, 0.032234, -0.002839] | -0.00579 ± 0.03958 | 2/3 | [-0.042258, 0.019655, -0.028277] | -0.01696 ± 0.03247 | 2/3 |
+| autoformer | 9f | [42] | [-0.007544] | -0.00754 ± 0.00000 | 1/1 | [-0.000764] | -0.00076 ± 0.00000 | 1/1 |
+| itransformer | 10f | [42, 43, 44] | [-0.007629, -0.013382, -0.009375] | -0.01013 ± 0.00295 | 3/3 | [-0.022472, -0.029842, -0.028732] | -0.02702 ± 0.00397 | 3/3 |
+| itransformer | 9f | [42] | [-0.004] | -0.00400 ± 0.00000 | 1/1 | [-0.017015] | -0.01701 ± 0.00000 | 1/1 |
+| patchtst | 10f | [42, 43, 44] | [-0.022757, -0.024624, -0.025019] | -0.02413 ± 0.00121 | 3/3 | [-0.02005, -0.019788, -0.023121] | -0.02099 ± 0.00185 | 3/3 |
+| patchtst | 9f | [42] | [-0.023464] | -0.02346 ± 0.00000 | 1/1 | [-0.022501] | -0.02250 ± 0.00000 | 1/1 |
+
+### 10.4 Verdicts
+
+* **Hi-C as 10th input — no seed-robust gain for any architecture/mode.**
+  iTransformer plain is the only consistent effect and it is **negative**: val +0.00336 ±
+  0.00260 (0/3 seeds better), test +0.00999 ± 0.00381 (0/3). PatchTST plain is tiny and
+  within noise (val −0.00094 ± 0.00143, 2/3; test −0.00168 ± 0.00178, 2/3). Soffritto is
+  null (val −0.00045 ± 0.00148, 2/3; test −0.00022 ± 0.00176, 1/3). Autoformer plain mean
+  favours 10f but with 4–5× larger seed spread (val −0.00958 ± 0.02239; test −0.02544 ±
+  0.04140; 2/3) and Autoformer's own noise — not established. Teacher-condition Δ is
+  seed-42-paired only (n=1, see table).
+* **LSTM teacher history — robust gain for iTransformer and PatchTST (10f, 3 seeds).**
+  iTransformer val −0.01013 ± 0.00295 (3/3), test −0.02702 ± 0.00397 (3/3); PatchTST val
+  −0.02413 ± 0.00121 (3/3), test −0.02099 ± 0.00185 (3/3). Autoformer: val −0.00579 ±
+  0.03958 (2/3), test −0.01696 ± 0.03247 (2/3) — seed 43 flips sign, so a weak/noisy trend,
+  not established at n=3.
+* **Best overall: Soffritto (full-chromosome BiLSTM, retrained from scratch)** — 9f val
+  0.03932 ± 0.00102 / test 0.04096 ± 0.00219; 10f val 0.03887 ± 0.00098 / test 0.04073 ±
+  0.00171 → matches the frozen teacher (0.03687 / 0.03883) within 1.07× / 1.05× (9f) and
+  1.05× / 1.05× (10f); the 3-seed anchor confirms the retraining recipe.
+* **Best windowed: PatchTST 10f teacher_history** val 0.05851 ± 0.00016 / test 0.06428 ±
+  0.00090 (1.59× / 1.66× frozen teacher); **iTransformer 10f teacher_history** val 0.06005
+  ± 0.00095 / test 0.06454 ± 0.00123 (1.63× / 1.66×); PatchTST 9f teacher (s42) val 0.06002
+  / test 0.06391; best plain windowed: iTransformer 9f plain val 0.06682 ± 0.00078 / test
+  0.08156 ± 0.00280. Soffritto beats every windowed model; windowed models are 1.6–5.2× the
+  frozen teacher's error.
+* **Autoformer (tuned, dropout 0.0) caveat** — usable but the weakest and noisiest
+  architecture: val sd 0.011–0.032, test sd 0.0045–0.037; 3-seed val 0.156–0.175 / test
+  0.160–0.203 (4.1–5.2× frozen teacher, ~2.5–3.2× worse than PatchTST/iTransformer
+  teacher_history). Best checkpoints are at epochs 2–13, runs early-stop after late
+  val/train rises (max train KL 0.3–8.2 in seeds 43/44; 31.5 in 9f teacher s42; the
+  superseded default-config runs diverged to 1e2–1e4). Selection is on val chr6 KL with the
+  best checkpoint saved pre-divergence, so all reported numbers use valid checkpoints; a
+  fully stable Autoformer would need an LR schedule/decay or lower lr. Tuning (19 val-chr6
+  trials, no test built) is in `_tune_autoformer/TRIALS.md`; the original failed-default
+  Autoformer runs/records are archived under `_superseded_autoformer_default/`.
+* **Budgets**: cap binding 0/36 — the long budgets were sufficient; best epochs Soffritto
+  12–17, Autoformer 2–13, iTransformer 26–60, PatchTST 7–52; epochs run 27–85.
+
+**Caveats**: n = 3 seeds (paired Δs are mean ± sd and better-counts, not formal significance
+tests); 9f teacher_history is seed-42 only; Autoformer tuning was val-chr6-only, single-seed
+(42); frozen teacher/Soffritto use the full-chromosome protocol while windowed models use
+32-bin windows (Soffritto window-matched metrics bridge this); H1 only, `HiC` = eig100; no
+other cells or eig50 run. Full tables: `runs/multiarch_hic/MULTISEED_REPORT.md`,
+`SUMMARY.md`, `summary.json` (`SEED42_REPORT.md` is the seed-42 snapshot).
