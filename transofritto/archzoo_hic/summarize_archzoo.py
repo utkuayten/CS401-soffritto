@@ -280,27 +280,25 @@ def main() -> int:
             if a in r["arms"]:
                 v = r["arms"][a]
                 L.append(f"| {rid} | {r['seed']} | {a} | {v['val']:.5f} | {_ft(v['test'])} | {v['best_epoch']} |")
-    L += ["", "### Option 2.2 — grouped per arm (mean ± sd over seeds)", "",
-          "| arm | n | val KL | test KL | paired Δ val vs baseline 9f raw | paired Δ test vs baseline 9f raw |",
-          "|---|---|---|---|---|---|"]
-    for a in arm_names:
-        rows = [(r["seed"], r["arms"][a]) for r in ef.values() if a in r["arms"] and r["arms"][a]["test"] is not None]
+    L += ["", "### Option 2.2 — grouped per (nf, arm) (mean ± sd over seeds)", "",
+          "| nf | arm | n | val KL | test KL | paired Δ val vs Soffritto baseline (same nf, raw) | paired Δ test vs Soffritto baseline (same nf, raw) |",
+          "|---|---|---|---|---|---|---|"]
+    for nf_, a in sorted({(int(r["n_features"]), a) for r in ef.values() for a in r["arms"]}):
+        rows = [(r["seed"], r["arms"][a]) for r in ef.values()
+                if int(r["n_features"]) == nf_ and a in r["arms"] and r["arms"][a]["test"] is not None]
         if not rows:
             continue
         v = mean_sd([x[1]["val"] for x in rows]); t = mean_sd([x[1]["test"] for x in rows])
-        # baseline: mh_soffritto_{nf}f_plain same seeds
         dvs, dts = {}, {}
         for sd_, arm in rows:
-            nf = next(r["n_features"] for r in ef.values() if r["seed"] == sd_ and a in r["arms"])
-            bm = base.get(f"{nf}f", {}).get(str(sd_))
+            bm = base.get(f"{nf_}f", {}).get(str(sd_))
             if bm:
                 dvs[sd_] = arm["val"] - bm["val"]; dts[sd_] = arm["test"] - bm["test"]
-        res.setdefault("ema_grouped", {})[a] = {
-            "val": v, "test": t, "paired_val_vs_baseline": paired(list(dvs.values()), [0.0] * len(dvs)) if dvs else None,
-            "paired_test_vs_baseline": paired(list(dts.values()), [0.0] * len(dts)) if dts else None}
-        pv = paired([v for v in dvs.values()], [0.0] * len(dvs)) if dvs else None
-        pt = paired([v for v in dts.values()], [0.0] * len(dts)) if dts else None
-        L.append(f"| {a} | {v['n']} | {v['mean']:.5f} ± {v['sd']:.5f} | {t['mean']:.5f} ± {t['sd']:.5f} | "
+        pv = paired(list(dvs.values()), [0.0] * len(dvs)) if dvs else None
+        pt = paired(list(dts.values()), [0.0] * len(dts)) if dts else None
+        res.setdefault("ema_grouped", {})[f"{nf_}f_{a}"] = {
+            "val": v, "test": t, "paired_val_vs_baseline": pv, "paired_test_vs_baseline": pt}
+        L.append(f"| {nf_}f | {a} | {v['n']} | {v['mean']:.5f} ± {v['sd']:.5f} | {t['mean']:.5f} ± {t['sd']:.5f} | "
                  + (f"{pv['mean']:+.5f} ± {pv['sd']:.5f} ({pv['better']}/{pv['n']}) | " if pv else "n/a | ")
                  + (f"{pt['mean']:+.5f} ± {pt['sd']:.5f} ({pt['better']}/{pt['n']}) |" if pt else "n/a |"))
     L.append("")

@@ -120,6 +120,19 @@ caffeinate -dimsu $PY repo/transofritto/archzoo_hic/ensemble_offline.py
 $PY repo/transofritto/archzoo_hic/summarize_archzoo.py
 ```
 
+## Bugs found and fixed in the new code (during development; no changes to `hic_hybrid` / `multiarch_hic`)
+
+1. Multi-layer `conv` residual: kernel `2k+1` per layer gives receptive field `layers*k` but the segment
+   halo was `k` → segment vs full-chromosome outputs differed (up to 0.17). Fixed: per-layer radius
+   `k // layers`, total halo `layers*r` (`smoke_stack.py` I4 now exactly 0.0).
+2. `SegmentIndex.batch`: tail segments shorter than `T` are now zero-padded (broadcast error before).
+3. `features_only` ablation: input has no teacher channels → target-slice and teacher-logp handling fixed
+   (its `train.log` keeps the failed first attempt; metrics are from the successful re-run).
+4. Optuna 4.3: `MedianPruner(interval_steps=...)` (not `interval`) and no per-trial dynamic categorical
+   choices → one shared `context` list.
+5. EMA trainer: load the arm's best state into the eval model before `save_checkpoint` (fixed before any
+   final run).
+
 ## Caveats
 
 * The stack residual corrector reads a **frozen** teacher; its gains are corrections on
