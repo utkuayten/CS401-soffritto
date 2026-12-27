@@ -113,7 +113,8 @@ class TorchGATv2Conv(nn.Module):
         if self.bias is not None:
             nn.init.zeros_(self.bias)
 
-    def forward(self, x: torch.Tensor, edge_index: torch.Tensor) -> torch.Tensor:
+    def forward(self, x: torch.Tensor, edge_index: torch.Tensor,
+                edge_attr: Optional[torch.Tensor] = None) -> torch.Tensor:
         H, C = self.heads, self.out_channels
         n = x.size(0)
         src, dst = edge_index[0], edge_index[1]
@@ -123,6 +124,8 @@ class TorchGATv2Conv(nn.Module):
         xi = x_r[dst]                                  # [E,H,C] target value
         alpha = F.leaky_relu(xi + xj, self.negative_slope)
         alpha = (alpha * self.att).sum(dim=-1)         # [E,H]
+        if edge_attr is not None:                      # additive scalar bias on attention logits
+            alpha = alpha + edge_attr.view(-1, 1).to(alpha.dtype)
         # softmax per (destination node, head) on flattened [n*H] arrays
         flat_idx = (dst.unsqueeze(-1) * H + torch.arange(H, device=x.device)).reshape(-1)  # [E*H]
         a_flat = alpha.reshape(-1)
@@ -142,17 +145,49 @@ class TorchGATv2Conv(nn.Module):
         return out
 
 
-def make_gat_layer(gat_impl: str):
+if _PyGGATv2 is not None:
+    class BiasGATv2Conv(_PyGGATv2):  # type: ignore[misc,valid-type]
+        """PyG GATv2Conv + additive scalar edge bias on the attention logits (Option 8B).
+
+        alpha_ij = softmax_j( LeakyReLU(a^T [W_r x_i + W_l x_j]) + b_ij ),  b_ij = edge_attr[e].
+
+        With ``edge_attr=None`` this is *exactly* ``GATv2Conv`` (same __init__ / RNG stream,
+        same forward: ``propagate(edge_index, x=(x_l, x_r), alpha=alpha)`` ignores edge_attr
+        in the message step).  Self-loop edges dropped/re-added by ``add_self_loops`` receive
+        ``fill_value=0.0`` (no bias), so the bias only acts on the band-hop edges.
+        """
+
+        def __init__(self, *args, **kwargs):
+            kwargs.setdefault("fill_value", 0.0)
+            super().__init__(*args, **kwargs)
+
+        def edge_update(self, x_j, x_i, edge_attr, index, ptr, dim_size):
+            from torch_geometric.utils import softmax as _pyg_softmax
+            x = x_i + x_j
+            x = F.leaky_relu(x, self.negative_slope)
+            alpha = (x * self.att).sum(dim=-1)                 # [E, heads]
+            if edge_attr is not None:
+                ea = edge_attr.view(-1, 1) if edge_attr.dim() == 1 else edge_attr
+                alpha = alpha + ea.to(alpha.dtype)             # broadcast over heads
+            alpha = _pyg_softmax(alpha, index, ptr, dim_size)
+            alpha = F.dropout(alpha, p=self.dropout, training=self.training)
+            return alpha
+else:  # pragma: no cover
+    BiasGATv2Conv = None
+
+
+def make_gat_layer(gat_impl: str, edge_bias: bool = False):
     """Return (class, label) for the requested GAT implementation."""
     if gat_impl == "pyg":
         if _PyGGATv2 is None:
             raise RuntimeError("--gat_impl pyg requested but torch_geometric is not importable")
-        return _PyGGATv2, "pyg:GATv2Conv"
+        return (BiasGATv2Conv if edge_bias else _PyGGATv2), ("pyg:GATv2Conv+edgebias" if edge_bias else "pyg:GATv2Conv")
     if gat_impl == "torch":
-        return TorchGATv2Conv, "torch:TorchGATv2Conv"
+        return TorchGATv2Conv, ("torch:TorchGATv2Conv+edgebias" if edge_bias else "torch:TorchGATv2Conv")
     if _PyGGATv2 is not None:
-        return _PyGGATv2, "pyg:GATv2Conv"
-    return TorchGATv2Conv, "torch:TorchGATv2Conv"
+        return ((BiasGATv2Conv if edge_bias else _PyGGATv2),
+                ("pyg:GATv2Conv+edgebias" if edge_bias else "pyg:GATv2Conv"))
+    return TorchGATv2Conv, ("torch:TorchGATv2Conv+edgebias" if edge_bias else "torch:TorchGATv2Conv")
 
 
 # ---------------------------------------------------------------------------
@@ -179,23 +214,32 @@ def build_full_edges(n: int, hop_list: Sequence[int] = (1, 2, 4), device=None) -
 
 
 class LocalGATEncoder(nn.Module):
-    """GAT applied over the whole chromosome graph (identical to train_intra_cell.py)."""
+    """GAT applied over the whole chromosome graph (identical to train_intra_cell.py).
+
+    Option 8B: with ``edge_bias=True`` the GAT layer is :class:`BiasGATv2Conv`
+    (GATv2Conv + additive scalar edge bias b_ij on the attention logits); with
+    ``edge_bias=False`` it is the unmodified GATv2Conv and ``edge_attr`` is never passed.
+    """
 
     def __init__(self, in_dim: int, hidden_dim: int, heads: int, dropout: float,
-                 gat_impl: str = "auto"):
+                 gat_impl: str = "auto", edge_bias: bool = False):
         super().__init__()
         self.dropout = dropout
-        gat_cls, label = make_gat_layer(gat_impl)
+        self.edge_bias = bool(edge_bias)
+        gat_cls, label = make_gat_layer(gat_impl, edge_bias=self.edge_bias)
         self.gat_impl_label = label
         self.gat = gat_cls(in_dim, hidden_dim, heads=heads, dropout=dropout, concat=True)
         self.out_dim = hidden_dim * heads
         self.norm = nn.LayerNorm(self.out_dim)
         self.proj = nn.Linear(in_dim, self.out_dim) if in_dim != self.out_dim else nn.Identity()
 
-    def forward(self, x, edge_index):
+    def forward(self, x, edge_index, edge_attr=None):
         h0 = self.proj(x)
         h = F.dropout(x, p=self.dropout, training=self.training)
-        h = self.gat(h, edge_index)
+        if edge_attr is None:
+            h = self.gat(h, edge_index)
+        else:
+            h = self.gat(h, edge_index, edge_attr=edge_attr)
         h = F.elu(h)
         return self.norm(h + h0)
 
@@ -205,9 +249,10 @@ class GATxSoffritto(nn.Module):
 
     def __init__(self, in_dim: int, gat_hidden: int, gat_heads: int, lstm_hidden: int,
                  lstm_layers: int, out_dim: int, dropout: float = 0.1,
-                 gat_impl: str = "auto"):
+                 gat_impl: str = "auto", edge_bias: bool = False):
         super().__init__()
-        self.gat = LocalGATEncoder(in_dim, gat_hidden, gat_heads, dropout, gat_impl=gat_impl)
+        self.gat = LocalGATEncoder(in_dim, gat_hidden, gat_heads, dropout, gat_impl=gat_impl,
+                                   edge_bias=edge_bias)
         d = self.gat.out_dim
         self.lstm = nn.LSTM(d, lstm_hidden, lstm_layers, bidirectional=True)
         self.fc = nn.Linear(2 * lstm_hidden, out_dim)
@@ -224,10 +269,11 @@ class GATxSoffritto(nn.Module):
     def reset_hidden(self, device):
         self.hidden = self.init_hidden(device)
 
-    def forward_full(self, x: torch.Tensor, edge_index: torch.Tensor):
+    def forward_full(self, x: torch.Tensor, edge_index: torch.Tensor,
+                     edge_attr: Optional[torch.Tensor] = None):
         if self.hidden is None:
             self.hidden = self.init_hidden(x.device)
-        z = self.gat(x, edge_index)                   # [N, D]
+        z = self.gat(x, edge_index, edge_attr)        # [N, D]
         out, self.hidden = self.lstm(z, self.hidden)  # [N, 2H]
         self.hidden = (self.hidden[0].detach(), self.hidden[1].detach())
         logits = self.fc(out)                         # [N, C]
@@ -397,6 +443,13 @@ class GATHiCTrainer:
         device: str = "auto",
         protocol: str = "honest",
         gat_impl: str = "auto",
+        hic_edge_mode: str = "none",
+        hic_edge_kernel: str = "laplace",
+        hic_edge_temp: float = 0.5,
+        hic_edge_scale: float = 1.0,
+        hic_edge_features_file: Optional[str] = None,
+        hic_edge_col: int = 9,
+        val_only: bool = False,
         log=print,
     ):
         self.cell = cell
@@ -423,6 +476,16 @@ class GATHiCTrainer:
         self.device = resolve_device(device)
         self.protocol = protocol
         self.gat_impl = gat_impl
+        # ---- Option 8B: Hi-C edge bias (structure, not a node feature) ----
+        assert hic_edge_mode in ("none", "similarity"), f"unknown hic_edge_mode {hic_edge_mode}"
+        self.hic_edge_mode = hic_edge_mode
+        self.hic_edge_kernel = str(hic_edge_kernel)
+        self.hic_edge_temp = float(hic_edge_temp)
+        self.hic_edge_scale = float(hic_edge_scale)
+        self.hic_edge_features_file = (str(hic_edge_features_file) if hic_edge_features_file else None)
+        self.hic_edge_col = int(hic_edge_col)
+        self.val_only = bool(val_only)
+        self._edge_attr_cache: Dict[str, torch.Tensor] = {}
         self.log = log
 
         assert protocol in ("honest", "legacy"), f"unknown protocol {protocol}"
@@ -464,7 +527,7 @@ class GATHiCTrainer:
         needed = [(c, "train") for c in self.train_chroms]
         if self.val_chromosome not in self.train_chroms:
             needed.append((self.val_chromosome, "val"))
-        if self.test_chromosome not in self.train_chroms:
+        if self.test_chromosome not in self.train_chroms and not self.val_only:
             needed.append((self.test_chromosome, "test"))
         for chrom, _role in needed:
             ck = _get_chrom_key(F, chrom)
@@ -475,6 +538,19 @@ class GATHiCTrainer:
             x = torch.from_numpy(xc).to(self.device)
             y = torch.from_numpy(yc).to(self.device)
             self.data[str(chrom)] = {"x": x, "y": y, "n": int(x.size(0)), "role": _role}
+        # ---- Option 8B: raw Hi-C eigenvector per bin (edge bias signal; never a node feature here) ----
+        if self.hic_edge_mode != "none":
+            assert self.hic_edge_features_file, "hic_edge_mode != none requires an edge features file"
+            FE = np.load(self.hic_edge_features_file, allow_pickle=False)
+            for chrom, _role in needed:
+                ck = _get_chrom_key(FE, chrom)
+                e = np.ascontiguousarray(FE[ck][:, self.hic_edge_col]).astype(np.float32)
+                assert e.shape[0] == self.data[str(chrom)]["n"], (
+                    f"Hi-C edge column row mismatch chr{chrom}: {e.shape[0]} vs {self.data[str(chrom)]['n']}")
+                valid = np.isfinite(e) & (e != 0.0)      # masked Hi-C bins are stored as 0.0
+                self.data[str(chrom)]["eig"] = torch.from_numpy(e).to(self.device)
+                self.data[str(chrom)]["valid"] = torch.from_numpy(valid).to(self.device)
+            self.data[self.train_chroms[0]]["eig"]  # sanity: present
         in_dim = int(self.data[self.train_chroms[0]]["x"].shape[1])
         out_dim = int(self.data[self.train_chroms[0]]["y"].shape[1])
         assert in_dim == self.in_dim, f"in_dim {in_dim} != selected cols {self.in_dim}"
@@ -486,6 +562,37 @@ class GATHiCTrainer:
             ei = build_full_edges(n, hop_list=self.hop_list, device="cpu").to(self.device)
             self._edge_cache[n] = ei
         return ei
+
+    def _edge_attr(self, chrom: str) -> Optional[torch.Tensor]:
+        """Option 8B: scalar Hi-C edge bias per band-hop edge, b_ij = s * (k_ij - 1) <= 0.
+
+        k_ij = exp(-|eig_i - eig_j| / tau)        (kernel='laplace')
+             = exp(-(eig_i - eig_j)^2 / (2 tau^2)) (kernel='gauss')
+        multiplied by valid_i * valid_j (masked Hi-C bins, raw 0.0, are excluded) and mapped to
+        [-s, 0]: edges between Hi-C-similar valid bins keep bias ~0; dissimilar / masked edges are
+        penalised by up to s attention logits.  self-loops re-added by PyG get bias 0.
+        Computed per chromosome from that chromosome's edge_index only (never crosses chroms).
+        """
+        if self.hic_edge_mode == "none":
+            return None
+        ca = self._edge_attr_cache.get(chrom)
+        if ca is None:
+            d = self.data[chrom]
+            ei = self._edges(d["n"])
+            eig, valid = d["eig"], d["valid"]
+            src, dst = ei[0], ei[1]
+            de = (eig[src] - eig[dst]).abs()
+            if self.hic_edge_kernel == "laplace":
+                k = torch.exp(-de / max(self.hic_edge_temp, 1e-8))
+            elif self.hic_edge_kernel == "gauss":
+                k = torch.exp(-(de * de) / (2.0 * max(self.hic_edge_temp, 1e-8) ** 2))
+            else:
+                raise ValueError(f"unknown hic_edge_kernel {self.hic_edge_kernel!r}")
+            k = k * (valid[src] & valid[dst]).float()
+            bias = self.hic_edge_scale * (k - 1.0)
+            ca = bias.view(-1, 1).to(self.device).contiguous()
+            self._edge_attr_cache[chrom] = ca
+        return ca
 
     # -- model / training ---------------------------------------------------
     def build_model(self, in_dim: int, out_dim: int):
@@ -499,6 +606,7 @@ class GATHiCTrainer:
             out_dim=out_dim,
             dropout=self.dropout,
             gat_impl=self.gat_impl,
+            edge_bias=(self.hic_edge_mode != "none"),
         ).to(self.device)
         self.gat_impl_label = self.model.gat.gat_impl_label
 
@@ -508,7 +616,7 @@ class GATHiCTrainer:
         x, y = d["x"], d["y"]
         self.model.reset_hidden(x.device)
         ei = self._edges(d["n"])
-        log_q = self.model.forward_full(x, ei)
+        log_q = self.model.forward_full(x, ei, self._edge_attr(chrom))
         loss = F.kl_div(log_q, y, reduction="batchmean")
         if train:
             loss.backward()
@@ -522,7 +630,7 @@ class GATHiCTrainer:
         x = d["x"]
         self.model.reset_hidden(x.device)
         ei = self._edges(d["n"])
-        log_q = self.model.forward_full(x, ei)
+        log_q = self.model.forward_full(x, ei, self._edge_attr(chrom))
         return log_q.detach().cpu().numpy().astype(np.float64)
 
     def _save_best(self):
@@ -634,7 +742,10 @@ class GATHiCTrainer:
         out = {"best_epoch": self.best_epoch, "epochs_run": self.epochs_run,
                "selection_split": self.selection_split, "best_sel_kl": float(self.best_sel_kl)}
         preds = {}
-        for split, chrom in (("val", self.val_chromosome), ("test", self.test_chromosome)):
+        splits = [("val", self.val_chromosome)] + ([] if self.val_only else [("test", self.test_chromosome)])
+        for split, chrom in splits:
+            if chrom not in self.data:          # val_only: test chrom is never loaded
+                continue
             d = self.data[chrom]
             logp = self._predict_logp(chrom)
             y = d["y"].detach().cpu().numpy().astype(np.float64)
@@ -694,6 +805,17 @@ def parse_args(argv=None):
     ap.add_argument("--run_id", type=str, default=None)
     ap.add_argument("--record_root", type=str, default=None,
                     help=".ivmex/experiments root; default <project>/../.ivmex/experiments")
+    # ---- Option 8B: Hi-C edge bias (Hi-C eigenvector used as graph structure, not a node feature) ----
+    ap.add_argument("--hic_edge_mode", type=str, default="none", choices=["none", "similarity"],
+                    help="none: unchanged GATxSoffritto. similarity: add a scalar Hi-C-similarity bias to the GATv2 attention logits of the band-hop edges.")
+    ap.add_argument("--hic_edge_kernel", type=str, default="laplace", choices=["laplace", "gauss"])
+    ap.add_argument("--hic_edge_temp", type=float, default=0.5, help="kernel temperature tau (eig100 units, ~N(0,1))")
+    ap.add_argument("--hic_edge_scale", type=float, default=1.0, help="bias scale s: b_ij = s * (k_ij - 1) in [-s, 0]")
+    ap.add_argument("--hic_edge_features_file", type=str, default=None,
+                    help="npz with the raw Hi-C column for edge bias (default: <project>/data/gat_hic/<cell>_features_hic.npz; for H1 candidates pass the matching candidate file)")
+    ap.add_argument("--hic_edge_col", type=int, default=9, help="column index of the raw Hi-C eigenvector in the edge features file")
+    ap.add_argument("--val_only", action="store_true",
+                    help="HPO/tuning mode: do not load the test chromosome at all; final_eval only on val (test is never built).")
     ap.add_argument("--no_record", action="store_true", help="Do not write a .ivmex experiment record.")
     ap.add_argument("--tags", nargs="*", default=[])
     ap.add_argument("--objective", type=str, default=None)
@@ -746,7 +868,7 @@ def build_record(record_root: Path, run_id: str, meta: dict, metrics_payload: di
             "selection_split": fin["selection_split"],
             "best_sel_kl": fin["best_sel_kl"],
             "val": fin["val"],
-            "test": fin["test"],
+            "test": fin.get("test"),
             "test_reload_check_abs_delta": fin.get("test_reload_check_abs_delta"),
         },
         "history": metrics_payload["history"],
@@ -811,7 +933,7 @@ def build_record(record_root: Path, run_id: str, meta: dict, metrics_payload: di
     lines.append("## Final metrics (best checkpoint)\n")
     lines.append("```json")
     lines.append(json.dumps({"best_epoch": fin["best_epoch"], "epochs_run": fin["epochs_run"],
-                             "val": fin["val"], "test": fin["test"],
+                             "val": fin["val"], "test": fin.get("test"),
                              "test_reload_check_abs_delta": fin.get("test_reload_check_abs_delta")}, indent=2))
     lines.append("```\n")
     lines.append("## Notes\n")
@@ -855,6 +977,8 @@ def main(argv=None):
             args.features_file = str(project / "repo" / "GAT" / "data" / f"{args.cell}_features.npz")
     if args.labels_file is None:
         args.labels_file = str(project / "repo" / "GAT" / "data" / f"{args.cell}_labels.npz")
+    if args.hic_edge_features_file is None:
+        args.hic_edge_features_file = str(project / "data" / "gat_hic" / f"{args.cell}_features_hic.npz")
 
     # selected cols
     if args.selected_cols is not None:
@@ -907,13 +1031,23 @@ def main(argv=None):
         device=args.device,
         protocol=args.protocol,
         gat_impl=args.gat_impl,
+        hic_edge_mode=args.hic_edge_mode,
+        hic_edge_kernel=args.hic_edge_kernel,
+        hic_edge_temp=args.hic_edge_temp,
+        hic_edge_scale=args.hic_edge_scale,
+        hic_edge_features_file=args.hic_edge_features_file if args.hic_edge_mode != "none" else None,
+        hic_edge_col=args.hic_edge_col,
+        val_only=bool(args.val_only),
         log=log,
     )
+    log(f"[train] hic_edge_mode={args.hic_edge_mode} kernel={args.hic_edge_kernel} temp={args.hic_edge_temp} "
+        f"scale={args.hic_edge_scale} val_only={bool(args.val_only)}")
     tr.fit()
     fin = tr.final_eval()
     preds = fin.pop("_preds")
     val_logp, val_y = preds["val"]
-    test_logp, test_y = preds["test"]
+    test_logp, test_y = preds["test"] if "test" in preds else (None, None)
+    test_y = test_y if test_y is not None else np.zeros((0, 16), dtype=np.float64)
 
     # --- save checkpoint (best state) ---
     n_params = int(sum(p.numel() for p in tr.model.parameters()))
@@ -924,40 +1058,52 @@ def main(argv=None):
             "hop_list": list(tr.hop_list), "gat_hidden": tr.gat_hidden, "gat_heads": tr.gat_heads,
             "lstm_hidden": tr.lstm_hidden, "lstm_layers": tr.lstm_layers, "dropout": tr.dropout,
             "gat_impl": tr.gat_impl_label, "protocol": tr.protocol, "seed": tr.seed,
+            "hic_edge_mode": tr.hic_edge_mode, "hic_edge_kernel": tr.hic_edge_kernel,
+            "hic_edge_temp": tr.hic_edge_temp, "hic_edge_scale": tr.hic_edge_scale,
         },
         "best_epoch": tr.best_epoch, "best_sel_kl": tr.best_sel_kl, "selection_split": tr.selection_split,
         "train_chroms": tr.train_chroms, "val_chromosome": tr.val_chromosome, "test_chromosome": tr.test_chromosome,
     }
     torch.save(ckpt, model_out)
 
-    # --- reload check: fresh model from saved checkpoint, recompute test KL ---
+    # --- reload check: fresh model from saved checkpoint, recompute selected-split KL ---
     reload_delta = None
     try:
         ck = torch.load(model_out, map_location="cpu", weights_only=False)
         reloaded = GATxSoffritto(
             in_dim=tr.in_dim, gat_hidden=tr.gat_hidden, gat_heads=tr.gat_heads,
             lstm_hidden=tr.lstm_hidden, lstm_layers=tr.lstm_layers,
-            out_dim=int(tr.data[tr.test_chromosome]["y"].shape[1]), dropout=tr.dropout,
-            gat_impl=tr.gat_impl,
+            out_dim=int(tr.data[tr.val_chromosome]["y"].shape[1]), dropout=tr.dropout,
+            gat_impl=tr.gat_impl, edge_bias=(tr.hic_edge_mode != "none"),
         ).to(tr.device)
         reloaded.load_state_dict(ck["state_dict"])
         old_model = tr.model
         tr.model = reloaded
-        logp_re = tr._predict_logp(tr.test_chromosome)
-        tr.model = old_model
-        kl_re = compute_metrics_from_logp(logp_re, test_y)["KL"]
-        reload_delta = float(abs(kl_re - fin["test"]["KL"]))
-        log(f"[reload-check] test KL reloaded={kl_re:.8f} vs trained={fin['test']['KL']:.8f} | delta={reload_delta:.2e}")
+        if args.val_only:
+            logp_re = tr._predict_logp(tr.val_chromosome)
+            tr.model = old_model
+            kl_re = compute_metrics_from_logp(logp_re, val_y)["KL"]
+            reload_delta = float(abs(kl_re - fin["val"]["KL"]))
+            log(f"[reload-check] val KL reloaded={kl_re:.8f} vs trained={fin['val']['KL']:.8f} | delta={reload_delta:.2e}")
+        else:
+            logp_re = tr._predict_logp(tr.test_chromosome)
+            tr.model = old_model
+            kl_re = compute_metrics_from_logp(logp_re, test_y)["KL"]
+            reload_delta = float(abs(kl_re - fin["test"]["KL"]))
+            log(f"[reload-check] test KL reloaded={kl_re:.8f} vs trained={fin['test']['KL']:.8f} | delta={reload_delta:.2e}")
     except Exception as e:  # pragma: no cover
         log(f"[reload-check] FAILED: {e!r}")
         reload_delta = None
     fin["test_reload_check_abs_delta"] = reload_delta
 
     # --- save predictions ---
-    np.save(pred_out, np.exp(test_logp).astype(np.float32))
     np.save(preds_val_out, np.exp(val_logp).astype(np.float32))
-    np.savez_compressed(out_dir / "preds_logp.npz", val_logp=val_logp, val_y=val_y,
-                        test_logp=test_logp, test_y=test_y)
+    if test_logp is not None:
+        np.save(pred_out, np.exp(test_logp).astype(np.float32))
+        np.savez_compressed(out_dir / "preds_logp.npz", val_logp=val_logp, val_y=val_y,
+                            test_logp=test_logp, test_y=test_y)
+    else:
+        np.savez_compressed(out_dir / "preds_logp.npz", val_logp=val_logp, val_y=val_y)
 
     # --- hardware / env info ---
     device_type = tr.device.type
@@ -1010,7 +1156,7 @@ def main(argv=None):
     duration = time.time() - t_wall
     rows_per_split = {"train": int(sum(tr.data[c]["n"] for c in tr.train_chroms)),
                       "val": int(tr.data[tr.val_chromosome]["n"]),
-                      "test": int(tr.data[tr.test_chromosome]["n"])}
+                      "test": int(tr.data[tr.test_chromosome]["n"]) if tr.test_chromosome in tr.data else 0}
     meta = {
         "run_id": run_id,
         "created_at": created_at,
@@ -1021,7 +1167,8 @@ def main(argv=None):
         "labels_file": str(Path(args.labels_file).resolve()),
         "labels_sha256": sha256_file(Path(args.labels_file)),
         "selected_cols": selected_cols,
-        "split": {"train": tr.train_chroms, "val": [tr.val_chromosome], "test": [tr.test_chromosome]},
+        "split": {"train": tr.train_chroms, "val": [tr.val_chromosome],
+                  "test": ([] if tr.val_only else [tr.test_chromosome])},
         "rows_total": int(sum(len(F[k]) for k in F.files)),
         "rows_per_split": rows_per_split,
         "seed": tr.seed,
@@ -1039,6 +1186,10 @@ def main(argv=None):
             "optimizer": "AdamW", "grad_accum": "sum over all train chroms, one step/epoch",
             "loss": "KLDivLoss(batchmean)",
             "seed": tr.seed, "protocol": tr.protocol,
+            "hic_edge_mode": tr.hic_edge_mode, "hic_edge_kernel": tr.hic_edge_kernel,
+            "hic_edge_temp": tr.hic_edge_temp, "hic_edge_scale": tr.hic_edge_scale,
+            "hic_edge_features_file": (str(Path(tr.hic_edge_features_file).resolve()) if tr.hic_edge_features_file else None),
+            "hic_edge_col": tr.hic_edge_col, "val_only": tr.val_only,
         },
         "eval_protocol": eval_protocol,
         "code": git_info(repo),
@@ -1065,7 +1216,7 @@ def main(argv=None):
             "selection_split": fin["selection_split"],
             "best_sel_kl": fin["best_sel_kl"],
             "val": fin["val"],
-            "test": fin["test"],
+            "test": fin.get("test"),
             "test_reload_check_abs_delta": reload_delta,
         },
         "history": tr.history,
@@ -1084,12 +1235,13 @@ def main(argv=None):
     conclusion = (
         f"[{tr.protocol}] best epoch {fin['best_epoch']} ({fin['epochs_run']} epochs run, {duration:.1f}s on {tr.device}, "
         f"{tr.gat_impl_label}). VAL chr{tr.val_chromosome}: KL {fin['val']['KL']:.5f}, Sp {fin['val']['SpearmanR']:.4f}. "
-        f"TEST chr{tr.test_chromosome}: KL {fin['test']['KL']:.5f}, Sp {fin['test']['SpearmanR']:.4f}"
+        + (f"TEST chr{tr.test_chromosome}: KL {fin['test']['KL']:.5f}, Sp {fin['test']['SpearmanR']:.4f}"
+           if "test" in fin else "TEST: not built/evaluated (--val_only)")
         + ("" if tr.protocol == "honest" else " (LEGACY: test used for selection — optimistic, not like-for-like)")
         + f". Reload delta {reload_delta:.2e}."
     )
     log(f"[final] VAL  : {json.dumps(fin['val'])}")
-    log(f"[final] TEST : {json.dumps(fin['test'])}")
+    log(f"[final] TEST : {json.dumps(fin['test']) if 'test' in fin else 'not evaluated (--val_only)'}")
     log(f"[final] best_epoch={fin['best_epoch']} epochs_run={fin['epochs_run']} duration={duration:.1f}s")
     log(f"[final] {conclusion}")
 
