@@ -192,6 +192,19 @@ def main() -> int:
     res["ema_finals"] = ema_finals()
     res["cv5"] = cv5()
     res["offline_ensemble"] = offline()
+    # ---- Options 7 & 8 (loss variants / Hi-C topology); optional, read from the same saved JSONs ----
+    try:
+        from transofritto.archzoo_hic.summarize_opt78 import collect as _collect78, render_tables as _render78
+        _o78 = _collect78()
+        res["opt7"] = {"hpo": {k: v for k, v in _o78["hpo"].items() if k.startswith("opt7_")},
+                       "finals": _o78["finals"]["opt7"], "groups": _o78["groups"]["opt7"]}
+        res["opt8"] = {"hpo": {k: v for k, v in _o78["hpo"].items() if k.startswith("opt8a_")},
+                       "finals_a": _o78["finals"]["opt8a"], "groups_a": _o78["groups"]["opt8a"],
+                       "gat_hpo": _o78["gat"]["hpo"], "gat_finals": _o78["gat"]["finals"],
+                       "gat_groups": _o78["gat"]["groups"]}
+    except Exception as _e:  # noqa: BLE001
+        _o78 = None
+        print(f"[opt78] skipped: {_e!r}")
     write_json(os.path.join(str(ARCHZOO_RUNS_DIR), "RESULTS.json"), jsonable(res))
 
     L: List[str] = ["# archzoo_hic — auto-generated tables (from saved metrics JSONs)", "",
@@ -325,6 +338,8 @@ def main() -> int:
               f"{min(vals['vals']):.5f}–{max(vals['vals']):.5f}); test {tests['mean']:.5f} ± {tests['sd']:.5f} "
               f"(range {min(tests['vals']):.5f}–{max(tests['vals']):.5f})", ""]
 
+    if _o78 is not None:
+        L += ["", "---", ""] + _render78(_o78)
     with open(os.path.join(str(ARCHZOO_RUNS_DIR), "TABLES.md"), "w") as f:
         f.write("\n".join(L) + "\n")
     print(f"wrote RESULTS.json and TABLES.md ({len(L)} lines); stack runs={len(sf)}, ema finals={len(ef)}, "

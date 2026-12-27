@@ -41,12 +41,12 @@ def job_cmd(j: Dict[str, Any], epochs: int, patience: int, device: str) -> List[
            "--graph_kernel", j.get("graph_kernel", "gauss"), "--graph_tau", str(j.get("graph_tau", 0.5)),
            "--gate", str(j.get("gate", 0.5)), "--graph_layers", str(j.get("graph_layers", 1)),
            "--objective", j.get("objective", "Extended Soffritto final"),
-           "--notes", j.get("notes", ""), "--tags"]
+           "--notes", j.get("notes", "")]
     if j.get("learn_gate"):
         cmd.append("--learn_gate")
     if j.get("ema_decay") is not None:
         cmd += ["--ema_decay", str(j["ema_decay"])]
-    cmd += list(j.get("tags", []))
+    cmd += ["--tags"] + list(j.get("tags", []))      # --tags (nargs=*) must be the last option
     return cmd
 
 

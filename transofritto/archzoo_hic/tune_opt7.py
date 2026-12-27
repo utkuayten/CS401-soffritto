@@ -66,21 +66,23 @@ def grid_9f() -> List[Dict[str, Any]]:
 
 
 def grid_10f() -> List[Dict[str, Any]]:
-    """Reduced 10f grid (best families from 9f + baseline): all label smoothing, the
-    lower/mid lambda range of cdf_bce and wasserstein, 1 entropy, 1 tv, 1 sinkhorn."""
+    """Reduced 10f grid (chosen after the 9f stage: 9f winner was wasserstein around lam 0.1;
+    label smoothing hurt at every eps on 9f; cdf_bce best at the smallest lam 0.005).
+    15 trials: baseline; wasserstein lam {0.05, 0.1, 0.2, 0.5}; entropy lam {0.002, 0.005, 0.01};
+    cdf_bce lam {0.005, 0.01, 0.05}; label_ordinal eps {0.03, 0.1}; label_uniform eps 0.01;
+    tv lam 0.1; sinkhorn (lam 0.1, tau 0.1)."""
     g: List[Dict[str, Any]] = [{"variant": "none", "eps": 0.0, "lam": 0.0, "sinkhorn_tau": 0.1}]
-    for eps in (0.01, 0.03, 0.05, 0.1):
-        g.append({"variant": "label_uniform", "eps": eps, "lam": 0.0})
-        g.append({"variant": "label_ordinal", "eps": eps, "lam": 0.0})
-    for lam in (0.005, 0.01, 0.05, 0.1):
-        g.append({"variant": "cdf_bce", "eps": 0.0, "lam": lam})
-    for lam in (0.1, 0.5, 1.0):
+    for lam in (0.05, 0.1, 0.2, 0.5):
         g.append({"variant": "wasserstein", "eps": 0.0, "lam": lam})
-    g.append({"variant": "sinkhorn", "eps": 0.0, "lam": 0.5, "sinkhorn_tau": 0.1})
-    for lam in (0.002, 0.01):
+    for lam in (0.002, 0.005, 0.01):
         g.append({"variant": "entropy", "eps": 0.0, "lam": lam})
-    for lam in (0.05, 0.1):
-        g.append({"variant": "tv", "eps": 0.0, "lam": lam})
+    for lam in (0.005, 0.01, 0.05):
+        g.append({"variant": "cdf_bce", "eps": 0.0, "lam": lam})
+    for eps in (0.03, 0.1):
+        g.append({"variant": "label_ordinal", "eps": eps, "lam": 0.0})
+    g.append({"variant": "label_uniform", "eps": 0.01, "lam": 0.0})
+    g.append({"variant": "tv", "eps": 0.0, "lam": 0.1})
+    g.append({"variant": "sinkhorn", "eps": 0.0, "lam": 0.1, "sinkhorn_tau": 0.1})
     return g
 
 
