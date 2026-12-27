@@ -88,3 +88,36 @@ preds_test.npy, preds_val.npy, preds_logp.npz, train.log}` and
 See `transofritto/runs/GAT_HIC_SUMMARY.md` (100 kb `HiC` = eig100 + candidate channels, incl. the
 `10f_eig50` native-50kb section) and `transofritto/runs/HIC50_SUMMARY.md` (native 50 kb `HiC_eig50`
 H1 reruns for GATxSoffritto and the HiCHybrid: tables, paired deltas, verdict, caveats).
+
+## Option 8B — Hi-C as topology: attention edge bias (`--hic_edge_mode similarity`)
+
+Hi-C eigenvector (`HiC` = hic_eig100, `data/gat_hic/H1_features_hic.npz` col 9, raw) used as
+**graph structure** on the existing band-hop edges (hops 1, 2, 4; PyG re-added self-loops get
+bias 0):
+
+```
+b_ij = s * (k_ij - 1) in [-s, 0],  k_ij = exp(-|eig_i - eig_j| / tau)  (laplace) | exp(-(eig_i-eig_j)^2/(2 tau^2)) (gauss)
+k_ij *= valid_i * valid_j          (masked Hi-C bins, raw 0.0, and their edges get bias -s)
+alpha_ij = softmax_j( LeakyReLU(a^T [W_r x_i + W_l x_j]) + b_ij )      (BiasGATv2Conv.edge_update)
+```
+
+* `BiasGATv2Conv` (subclass of `torch_geometric.nn.GATv2Conv`, only used when
+  `--hic_edge_mode similarity`) has identical parameters/init to `GATv2Conv`; with
+  `--hic_edge_mode none` the unmodified GATv2Conv path is used (2-epoch smoke reproduces
+  `_smoke/h1_9f_mps` val 0.58451 / test 0.57359 exactly; over 100 epochs MPS scatter atomics make
+  runs non-bit-deterministic at the ~1e-4 val level — trajectories identical through epoch 50).
+* Node features stay 9f (no Hi-C channel) or 10f (+Hi-C scalar) — the edge bias is the only Hi-C signal in 9f.
+* New flags: `--hic_edge_mode {none,similarity} --hic_edge_kernel {laplace,gauss} --hic_edge_temp τ
+  --hic_edge_scale s --hic_edge_features_file --hic_edge_col 9 --val_only` (`--val_only` = HPO mode:
+  the test chromosome is never loaded/evaluated).
+* `run_gat_edge.py hpo` (val chr6 only, seed 42, 100 ep / patience 20, 6 concurrent) and
+  `run_gat_edge.py finals` (3 seeds × {9f, 10f} × {none, best edge config}, 200 ep / patience 30
+  because the existing 100-epoch cap is binding: best epoch 97–100 in every run).
+* Results: `transofritto/runs/archzoo/OPT8_HIC_TOPOLOGY_REPORT.md` (Design B) and
+  `transofritto/runs/gat_hic/_opt8b_hpo/`, `_opt8b_finals/`.
+
+```bash
+cd "/Users/ozgun/ivmeX/Default Project/transofritto"; PY=/opt/anaconda3/envs/sago/bin/python
+PYTHONPATH=repo caffeinate -dimsu $PY -u repo/GAT/hic_gat/run_gat_edge.py hpo --concurrency 6 --epochs 100 --patience 20
+PYTHONPATH=repo caffeinate -dimsu $PY -u repo/GAT/hic_gat/run_gat_edge.py finals --concurrency 6 --epochs 200 --patience 30
+```

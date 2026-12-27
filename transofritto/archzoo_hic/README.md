@@ -40,7 +40,15 @@ under `transofritto/runs/archzoo/az_*` and `.ivmex/experiments/az_*`.
 | `ensemble_offline.py` | offline ensembling of *saved* predictions (multiarch + GAT + archzoo + frozen teacher); `val`-selected protocol (`logp_avg` in the final run), full tables in `runs/archzoo/_ensemble/OFFLINE_ENSEMBLE.md`. |
 | `train_ema_soffritto.py` | Soffritto full-chromosome trainer + per-step EMA (`EMAAdamW`: shadows updated after every `AdamW.step`, 1-epoch warm-up copies the weights) and sliding-window SWA of epoch-end weight snapshots; raw arm is bit-identical to the `multiarch_hic` Soffritto baseline for the same seed. |
 | `cv5_soffritto.py` | 5-fold chromosome CV driver (greedy balanced folds of the 20 training chroms, fold-only scalers, val chr6 early stop, test chr9 once per fold) + fold ensemble (protocol by val chr6). |
-| `summarize_archzoo.py` | aggregates every saved `metrics.json` into `runs/archzoo/{RESULTS.json,TABLES.md}`. |
+| `summarize_archzoo.py` | aggregates every saved `metrics.json` into `runs/archzoo/{RESULTS.json,TABLES.md}` (also embeds the Option 7/8 tables via `summarize_opt78.collect`). |
+| `losses_opt7.py` | Option 7 losses: `label_uniform`, `label_ordinal` (1-step neighbour diffusion on the 16-class fraction axis), `cdf_bce` (soft-target BCE over the 15 interior CDF thresholds), `wasserstein` (exact 1-D W1 = mean_k |CDF_p − CDF_y|), `sinkhorn` (entropic OT on |i−j|/15), `entropy`, `tv`; `compute_loss(logp, y, variant, eps, lam, tau, iters)`. |
+| `hic_graph.py` | Option 8A topology: `hic_edge_weights` (row-normalised local Hi-C-similarity adjacency, masked bins isolated, never crosses chromosomes), `HiCGraphLayer`, `SoffrittoHiCGraph` (hidden-state residual graph smoothing), `diffuse_inputs` (parameter-free input diffusion). |
+| `train_soffritto_ext.py` | extended honest Soffritto trainer: `--variant/--eps/--lam/--sinkhorn_tau` (Option 7), `--graph_mode {none,hidden,input} --K --graph_kernel --graph_tau --gate --graph_layers --learn_gate --topo_hic_col` (Option 8A), optional `--ema_decay` arm, `--val_only`; **bit-identical to the baseline at `--variant none --graph_mode none`** (smoke T1) and same structure/summary fields as `train_ema_soffritto.py`. |
+| `tune_opt7.py` | Option 7 val-chr6-only calibrated grid HPO (parallel subprocess pool, `--val_only`, 60 ep / patience 12); `_opt78_hpo/opt7_{9f,10f}/{TRIALS.md,trials.json,trials_summary.json}`. |
+| `tune_opt8_graph.py` | Option 8A val-chr6-only Optuna TPE HPO, parallel workers on one SQLite study (`--val_only`); also `--fixed_configs` list mode; `_opt78_hpo/opt8a_graph_9f/{TRIALS.md,trials.json,best_config.json,study.db}`. |
+| `run_ext_finals.py` | final-run launcher for `train_soffritto_ext.py` from a JSON job list (honest final mode, `.ivmex` records). |
+| `smoke_opt7_opt8.py` | invariants L1–L6 (losses), G1–G6 (graph), T1–T6 (trainer) → `runs/archzoo/_smoke/opt78/smoke_opt78_invariants.json` (29/29 PASS). |
+| `summarize_opt78.py` | reads saved HPO/final JSONs → `runs/archzoo/{OPT7_LOSSES_REPORT.md,OPT8_HIC_TOPOLOGY_REPORT.md,OPT78_RESULTS.json,OPT78_TABLES.md}`. |
 
 ## Option 1 — teacher-stacked residual corrector
 
@@ -86,6 +94,76 @@ Search space: `model_type ∈ {conv, mlp, bilstm}`, `context ∈ {0,4,8,16,32,64
   `[1,2,3,4,5,7,8,10..22]`; per-fold scaler on the 16 fold-train chroms; early stop on
   global val chr6; test chr9 once per fold; ensemble via `ensemble_runs`.
 
+## Option 7 — distribution-aware auxiliary losses on the Soffritto BiLSTM
+
+Full report: `runs/archzoo/OPT7_LOSSES_REPORT.md` (+ `OPT78_TABLES.md`, `OPT78_RESULTS.json`).
+Backbone/optimiser identical to the Soffritto baseline; selection/early stopping ALWAYS on plain
+val chr6 KL. Variants: `label_uniform` (ε-mix with uniform), `label_ordinal` (ε-mix with a 1-step
+neighbour diffusion along the 16-class fraction axis), `cdf_bce` (KL + λ·BCE over the 15 interior
+CDF thresholds), `wasserstein` (KL + λ·W1, exact 1-D EMD = mean_k |CDF_p−CDF_y|), `sinkhorn`
+(KL + λ·entropic OT on |i−j|/15), `entropy` (KL + λ·H(p); λ<0 = confidence penalty), `tv`.
+
+* **HPO (val chr6 only, seed 42, 60 ep cap / patience 12).** 9f: 27 trials (87.8 min) — baseline
+  trial 0.03821; best `entropy λ=0.002` 0.03754 and `wasserstein λ=0.1` 0.03754, `sinkhorn λ=0.1 τ=0.1`
+  0.03777, `tv λ=0.1` 0.03793, `entropy λ=0.01` 0.03800, `cdf_bce λ=0.005` 0.03809; label smoothing
+  hurt monotonically (uniform ε 0.01→0.03919, 0.1→0.06356; ordinal 0.03856–0.03967); large λ hurt
+  (cdf_bce 0.01→0.04085, w1 2.0→0.04188). 10f: 16 trials (81.8 min) — baseline 0.03936; best
+  `label_ordinal ε=0.03` 0.03808, `cdf_bce 0.01` 0.03862, `entropy 0.002` 0.03864, `w1 0.2` 0.03899.
+  Only `entropy λ≈0.002` improved consistently on both feature sets; gains are ≤ 0.0007 (1–2%).
+* **Finals (3 seeds, 200 ep / patience 30, cap non-binding; raw arm + EMA 0.9999 arm).**
+
+  | config | nf | arm | val KL | test KL | paired Δ val vs ref | paired Δ test vs ref |
+  |---|---|---|---|---|---|---|
+  | entropy λ=0.002 | 9f | raw | 0.03908 ± 0.00139 | 0.04072 ± 0.00264 | −0.00024 ± 0.00038 (2/3) | −0.00024 ± 0.00116 (2/3) |
+  | entropy λ=0.002 | 9f | ema0.9999 | 0.03742 ± 0.00122 | 0.03561 ± 0.00009 | +0.00002 ± 0.00084 (1/3) | −0.00024 ± 0.00040 (2/3) |
+  | wasserstein λ=0.1 | 9f | raw | 0.03931 ± 0.00163 | 0.04137 ± 0.00265 | −0.00001 ± 0.00061 (1/3) | +0.00042 ± 0.00150 (1/3) |
+  | wasserstein λ=0.1 | 9f | ema0.9999 | 0.03764 ± 0.00109 | 0.03565 ± 0.00015 | +0.00024 ± 0.00058 (1/3) | −0.00020 ± 0.00042 (2/3) |
+  | entropy λ=0.002 | 10f | raw | 0.03931 ± 0.00114 | 0.04209 ± 0.00252 | +0.00044 ± 0.00101 (1/3) | +0.00135 ± 0.00128 (1/3) |
+  | entropy λ=0.002 | 10f | ema0.9999 | 0.03685 ± 0.00017 | 0.03532 ± 0.00065 | −0.00013 ± 0.00027 (2/3) | −0.00004 ± 0.00047 (2/3) |
+  | label_ordinal ε=0.03 | 10f | raw | 0.03915 ± 0.00108 | 0.04186 ± 0.00239 | +0.00028 ± 0.00197 (2/3) | +0.00112 ± 0.00159 (1/3) |
+  | label_ordinal ε=0.03 | 10f | ema0.9999 | 0.03685 ± 0.00025 | 0.03573 ± 0.00160 | −0.00013 ± 0.00049 (1/3) | +0.00037 ± 0.00102 (2/3) |
+
+  (reference: raw baseline for the raw arm, EMA baseline for the ema arm — same nf/seed.)
+  **Verdict: no material gain.** The single-seed HPO gains do not replicate on 3 seeds (raw arm
+  ≈ baseline within ±0.0005; 10f raw slightly worse); EMA + loss ≈ EMA alone (test −0.0002 on 9f,
+  −0.00004 on 10f). Nothing beats EMA / stack / teacher. No NaNs or divergence in any trial/final.
+* Determinism: same seed + config → identical val trajectories (smoke T2; two identical Optuna
+  trials t01/t04 of Option 8A also produced the identical val 0.04406).
+
+## Option 8A — Hi-C as topology: Hi-C-guided graph smoothing on Soffritto
+
+Full report: `runs/archzoo/OPT8_HIC_TOPOLOGY_REPORT.md`. The raw per-bin Hi-C column (`HiC` =
+hic_eig100) is used as *structure* only (masked bins — raw 0.0, 1,109 on H1 — are isolated;
+edges never cross chromosomes):
+
+* `hidden` mode: on the BiLSTM output features h_i (2·64 = 128),
+  `h'_i = h_i + g · Σ_j α_ij (W h_j + b)`, `α_ij ∝ [|i−j| ≤ K] valid_i valid_j sim(eig_i, eig_j)`
+  row-normalised; `sim` ∈ {gauss, laplace, cosine3 (multi-scale local Hi-C embedding)}; `W` (128×128)
+  identity-init; `graph_layers` ∈ {1,2}; gate g fixed or learnable sigmoid. Train = chunk-32 window
+  (truncated at chunk edges, re-normalised), eval = full-chromosome ±K window.
+* `input` mode: parameter-free diffusion `X' = X + g(A X − X)` pre-computed on the full chromosome
+  (no chunk-boundary mismatch), then the unmodified baseline loop.
+* Equivalence: gate = 0 (or K = 0) → exactly `SoffrittoBiLSTM` (same RNG stream, same outputs; the
+  baseline ckpt loaded with gate 0 gives val 0.038209 == recorded).
+* **HPO (val chr6 only, Optuna TPE 6 parallel workers, 14 trials, 60 ep / patience 12; canonical
+  config enqueued first).** All 5 `hidden` configs were worse than the seed-42 baseline 0.03821
+  (0.04061–0.04406; e.g. hidden gauss K=8 τ=0.5 g=0.5 L=1 → 0.04061, laplace K=16 → 0.04104).
+  `input` mode best (and overall best): cosine3 K=8 τ=0.807 g=0.137 → **0.03878** (+0.00057 vs
+  baseline, i.e. still no gain); larger gates/K worse (0.0395–0.0441).
+* **Finals (best config `input cosine3 K=8 τ=0.8074 g=0.1366`, 3 seeds, 200 ep / patience 30).**
+
+  | nf | arm | val KL | test KL | paired Δ val vs ref | paired Δ test vs ref |
+  |---|---|---|---|---|---|
+  | 9f (topology only, no scalar Hi-C) | raw | 0.03998 ± 0.00114 | 0.04087 ± 0.00113 | +0.00066 ± 0.00083 (1/3) | −0.00008 ± 0.00120 (2/3) |
+  | 9f | ema0.9999 | 0.03801 ± 0.00061 | 0.03643 ± 0.00055 | +0.00061 ± 0.00033 (0/3) | +0.00058 ± 0.00057 (0/3) |
+  | 10f (+ Hi-C scalar) | raw | 0.03970 ± 0.00060 | 0.04105 ± 0.00276 | +0.00083 ± 0.00038 (0/3) | +0.00032 ± 0.00105 (2/3) |
+  | 10f (+ Hi-C scalar) | ema0.9999 | 0.03760 ± 0.00025 | 0.03560 ± 0.00055 | +0.00062 ± 0.00041 (0/3) | +0.00024 ± 0.00025 (0/3) |
+
+  **Verdict: Hi-C topology does not help Soffritto** — the best HPO config is ≈ baseline (slightly
+  worse on val); hidden-state smoothing is consistently worse (val-only HPO, seed 42);
+  topology + scalar (10f) is not better than scalar only; nothing beats EMA / stack / teacher.
+  Option 8B (GAT attention edge bias) is in `repo/GAT/hic_gat/README.md`.
+
 ## Invariants (`smoke_stack.py`, all PASS; `runs/archzoo/_smoke/smoke_stack_invariants.json`)
 
 I1 zero-init head → δ = 0 exactly (all model types) · I2 target perturbation → forward
@@ -118,7 +196,28 @@ caffeinate -dimsu $PY repo/transofritto/archzoo_hic/cv5_soffritto.py --n_feature
 # Option 2.1 offline ensembling (seconds) + aggregate tables
 caffeinate -dimsu $PY repo/transofritto/archzoo_hic/ensemble_offline.py
 $PY repo/transofritto/archzoo_hic/summarize_archzoo.py
+# Option 7 + Option 8A invariants (losses / graph / trainer; 29 checks, ~4 min)
+caffeinate -dimsu $PY repo/transofritto/archzoo_hic/smoke_opt7_opt8.py
+# Option 7 HPO (val chr6 only; 6 concurrent processes; 9f 27 trials ~88 min, 10f 16 trials ~82 min)
+caffeinate -dimsu $PY -u repo/transofritto/archzoo_hic/tune_opt7.py --nf 9  --concurrency 6
+caffeinate -dimsu $PY -u repo/transofritto/archzoo_hic/tune_opt7.py --nf 10 --concurrency 6
+# Option 7 finals (3 seeds, 200 ep / patience 30, raw + EMA 0.9999 arms)
+caffeinate -dimsu $PY -u repo/transofritto/archzoo_hic/run_ext_finals.py --jobs runs/archzoo/_opt78_hpo/opt7_finals_9f_jobs.json --concurrency 6
+caffeinate -dimsu $PY -u repo/transofritto/archzoo_hic/run_ext_finals.py --jobs runs/archzoo/_opt78_hpo/opt7_finals_10f_jobs.json --concurrency 6
+# Option 8A HPO (Optuna TPE, val chr6 only; batches of 6 parallel workers on one study) + finals
+caffeinate -dimsu $PY -u repo/transofritto/archzoo_hic/tune_opt8_graph.py --study opt8a_graph_9f --nf 9 --workers 6 --trials_per_worker 1
+caffeinate -dimsu $PY -u repo/transofritto/archzoo_hic/run_ext_finals.py --jobs runs/archzoo/_opt78_hpo/opt8a_finals_jobs.json --concurrency 6
+$PY repo/transofritto/archzoo_hic/summarize_opt78.py
+# Option 8B (GAT Hi-C edge bias): val-only grid then 3-seed finals at 200 ep / patience 30
+caffeinate -dimsu $PY -u repo/GAT/hic_gat/run_gat_edge.py hpo --concurrency 6 --epochs 100 --patience 20
+caffeinate -dimsu $PY -u repo/GAT/hic_gat/run_gat_edge.py finals --concurrency 6 --epochs 200 --patience 30
 ```
+
+**Concurrency note (measured on the M3, 16 GB):** a single `train_soffritto_ext.py` process is
+CPU-dispatch bound (~20.5 ms/chunk); 6 concurrent processes run at ~the same per-process speed
+(≈6× aggregate throughput, ~0.7–1.2 GB RSS each), 8 concurrent is slower per process (33 ms/chunk,
+no aggregate gain). GAT processes on MPS collide with Soffritto processes (Soffritto epoch 36 s →
+85–95 s), so GAT runs were executed separately from Soffritto HPO/finals.
 
 ## Bugs found and fixed in the new code (during development; no changes to `hic_hybrid` / `multiarch_hic`)
 

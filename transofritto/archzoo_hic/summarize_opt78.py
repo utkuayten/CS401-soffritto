@@ -524,37 +524,42 @@ def _inputs_label(kind: str, g: Dict[str, Any]) -> str:
     nf = g["n_features"]
     base = "9f (Hi-C-free features)" if nf == "9f" else "10f (9f + HiC eig100 scalar)"
     if kind == "opt7":
-        return base + f" · loss {g['config']}"
+        return base + f" · {g['config']}"
     if kind == "opt8a":
         return base + f" · {g['config']} (Hi-C topology only when 9f)"
     return g["condition"] + f" · {nf} node features"
 
 
 def verdict_rows(res: Dict[str, Any]) -> List[str]:
-    """Light final-report rows: every 3-seed final group (raw arms) against the reference models."""
+    """Light final-report rows: every 3-seed final group against the reference models.
+
+    Verdict tiers (mean val AND mean test both lower): NEW BEST (beats stack residual or the
+    frozen teacher), beats EMA baseline, beats raw baseline only, no gain (does not beat the
+    raw Soffritto baseline of the same feature set on both splits).  References are paired by
+    feature set (9f/10f) where a feature-set-specific baseline exists; the frozen teacher
+    (9f, Hi-C-free) is a common reference for all rows."""
     base = res["baselines"]
-    refs: List[Tuple[str, Dict[str, Any]]] = []
-    for nf in ("9f", "10f"):
+    gg = {(g["n_features"], g["condition"]): g for g in res["gat"].get("groups", [])}
+
+    def refs_for(nf: str) -> Dict[str, Dict[str, float]]:
+        out: Dict[str, Dict[str, float]] = {}
         for name, src in (("raw Soffritto", base["raw"]), ("EMA Soffritto", base["ema"]), ("stack residual", base["stack"])):
             b = src.get(nf, {})
             if b:
-                v = mean_sd([x["val"] for x in b.values()]); t = mean_sd([x["test"] for x in b.values()])
-                refs.append((f"{name} {nf}", {"val": v["mean"], "test": t["mean"]}))
-    refs.append(("frozen teacher (9f)", {"val": TEACHER_REF["val"], "test": TEACHER_REF["test"]}))
-    for nf in ("9f", "10f"):
-        refs.append((f"GATxSoffritto {nf} (100 ep)", {"val": GAT_EXISTING[nf]["val"], "test": GAT_EXISTING[nf]["test"]}))
-    refs.append(("GAT none 200 ep 9f", None)); refs.append(("GAT none 200 ep 10f", None))
-    gg = {(g["n_features"], g["condition"]): g for g in res["gat"].get("groups", [])}
-    refs = [r for r in refs if r[1] is not None]
-    for nf in ("9f", "10f"):
+                out[f"{name} {nf}"] = {"val": float(np.mean([x["val"] for x in b.values()])),
+                                       "test": float(np.mean([x["test"] for x in b.values()]))}
+        out["frozen teacher"] = {"val": TEACHER_REF["val"], "test": TEACHER_REF["test"]}
+        out[f"GATxSoffritto {nf} 100ep"] = {"val": GAT_EXISTING[nf]["val"], "test": GAT_EXISTING[nf]["test"]}
         g = gg.get((nf, "none"))
         if g and g["val"]["mean"] is not None:
-            refs.append((f"GAT none 200 ep {nf}", {"val": g["val"]["mean"], "test": g["test"]["mean"]}))
+            out[f"GATxSoffritto {nf} none 200ep"] = {"val": g["val"]["mean"], "test": g["test"]["mean"]}
+        return out
+
     L = ["", "## Verdict — light final-report rows (all 3-seed finals, raw arms + EMA arms)", "",
          "Reference points: raw Soffritto 9f 0.03932 / 0.04096, 10f 0.03887 / 0.04073; EMA Soffritto 9f 0.03740 / 0.03585, "
          "10f 0.03698 / 0.03536; stack residual 9f 0.03610 / 0.03783, 10f 0.03575 / 0.03727; frozen teacher 0.03687 / 0.03883; "
          "GATxSoffritto 9f 0.05632 / 0.05679, 10f 0.05799 / 0.05546 (val chr6 / test chr9 KL).", "",
-         "| candidate | inputs / features | arm | val KL | test KL | beats → | verdict |", "|---|---|---|---|---|---|---|"]
+         "| candidate | inputs / features | arm | val KL | test KL | verdict |", "|---|---|---|---|---|---|"]
     cands: List[Tuple[str, Dict[str, Any], str]] = []
     for kind, pref in (("opt7", "Option 7"), ("opt8a", "Option 8A")):
         for g in res["groups"][kind]:
@@ -567,19 +572,28 @@ def verdict_rows(res: Dict[str, Any]) -> List[str]:
         v, t = g["val"]["mean"], g["test"]["mean"]
         if v is None or t is None:
             continue
-        beats = [rn for rn, rv in refs if v < rv["val"] and t < rv["test"]]
-        # keep only the strongest reference beaten for the verdict string
-        strongest = None
-        for key in ("frozen teacher (9f)", "stack residual 9f", "stack residual 10f", "EMA Soffritto 9f", "EMA Soffritto 10f"):
-            if key in beats:
-                strongest = key
-        if strongest:
-            verdict = f"beats {strongest} on val & test"
+        refs = refs_for(g["n_features"])
+        arm = g.get("arm", "raw")
+        if arm.startswith("ema"):
+            # an EMA arm is only comparable to the EMA baseline (and the external references)
+            refs = {k: rv for k, rv in refs.items() if not k.startswith("raw Soffritto")}
+        beats = [rn for rn, rv in refs.items() if v < rv["val"] and t < rv["test"]]
+        beats_stack = [rn for rn in beats if rn.startswith("stack residual")]
+        beats_ema = [rn for rn in beats if rn.startswith("EMA Soffritto")]
+        beats_raw = [rn for rn in beats if rn.startswith("raw Soffritto")]
+        beats_teacher = "frozen teacher" in beats
+        if beats_stack:
+            verdict = f"beats {', '.join(beats_stack)} on val & test (means)"
+        elif beats_ema:
+            verdict = f"beats {', '.join(beats_ema)} on val & test (means)"
+        elif beats_raw:
+            verdict = f"beats {', '.join(beats_raw)} on val & test (means), not EMA/stack"
         else:
-            beaten_by = [rn for rn, rv in refs if v > rv["val"] and t > rv["test"]]
-            verdict = "beats only weaker refs" if beats else "no reference beaten on both splits"
-        L.append(f"| {name} | {inp} | {g.get('arm', 'raw')} | {v:.5f} ± {g['val']['sd']:.5f} | {t:.5f} ± {g['test']['sd']:.5f} | "
-                 f"{', '.join(beats) if beats else '—'} | {verdict} |")
+            base_ref = "EMA baseline" if arm.startswith("ema") else "raw baseline"
+            verdict = f"no gain vs its {base_ref} (not better on both splits)"
+        if beats_teacher and not beats_stack:
+            verdict += "; below the frozen teacher on val & test"
+        L.append(f"| {name} | {inp} | {g.get('arm', 'raw')} | {v:.5f} ± {g['val']['sd']:.5f} | {t:.5f} ± {g['test']['sd']:.5f} | {verdict} |")
     L.append("")
     return L
 

@@ -172,8 +172,9 @@ def cmd_finals(a) -> int:
         nf, c, seed = j
         rid = f"gat_hic_h1_{nf}f_opt8b_{tag_of(c)}_e{a.epochs}_s{seed}"
         return run_one(GAT_RUNS / rid, rid, nf, c, seed, a.epochs, a.patience, val_only=False, record=True,
-                       extra=["--objective", f"Option 8B honest final: GATxSoffritto {nf}f Hi-C edge bias ({tag_of(c)}) seed {seed}",
-                              "--notes", f"Option 8B Hi-C edge bias final ({tag_of(c)}); budget {a.epochs}/{a.patience}; paired against none at identical budget."])
+                       extra=["--objective", f"Option 8B honest final: GATxSoffritto {nf}f Hi-C edge bias ({tag_of(c)}) seed {seed}; "
+                              f"budget {a.epochs} epochs / patience {a.patience} (existing 100-epoch cap was binding); "
+                              f"paired against the none rerun at the identical budget."])
 
     with cf.ThreadPoolExecutor(max_workers=a.concurrency) as ex:
         for res in ex.map(one, jobs):
