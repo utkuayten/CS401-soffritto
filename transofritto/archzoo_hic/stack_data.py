@@ -126,7 +126,8 @@ class SegmentIndex:
             chunk = p[s:s + T + 2 * k]
             x[b, :chunk.shape[0]] = chunk       # tail segments stay zero-padded past chrom end
             y[b, :tv] = self.arrays_y[c][s:s + tv]
-            t[b, :tv] = p[s + k:s + k + tv, :N_CLASSES]
+            if C >= N_CLASSES:      # features_only input has no teacher channels (targets unused)
+                t[b, :tv] = p[s + k:s + k + tv, :N_CLASSES]
             mask[b, :tv] = 1.0
         return (torch.from_numpy(x).to(device), torch.from_numpy(y).to(device),
                 torch.from_numpy(t).to(device), torch.from_numpy(mask).to(device))
@@ -154,7 +155,10 @@ def predict_chrom(model, inp_chrom: np.ndarray, device: torch.device,
         x = torch.from_numpy(np.ascontiguousarray(padded[s:s + t + 2 * k][None])).to(device)
         d = model(x)[0].float().cpu().numpy()
         delta[s:s + t] = d
-    t_logp = inp_chrom[:, :N_CLASSES].astype(np.float32).copy()
+    if C >= N_CLASSES:
+        t_logp = inp_chrom[:, :N_CLASSES].astype(np.float32).copy()
+    else:  # features_only: no teacher channels
+        t_logp = np.zeros((L, N_CLASSES), dtype=np.float32)
     if was_training:
         model.train()
     return delta, t_logp
@@ -172,8 +176,11 @@ def evaluate_stack_chrom(model, inp_chrom: np.ndarray, device: torch.device,
                          eval_len: int = 1024) -> Dict[str, Any]:
     """Returns delta, teacher_logp, final logp [L, 16] (float32)."""
     delta, t_logp = predict_chrom(model, inp_chrom, device, eval_len=eval_len)
-    logp = log_softmax_np(t_logp.astype(np.float64) + delta.astype(np.float64))
-    return {"delta": delta, "teacher_logp": t_logp, "logp": logp}
+    if inp_chrom.shape[1] >= N_CLASSES:
+        logp = log_softmax_np(t_logp.astype(np.float64) + delta.astype(np.float64))
+    else:  # features_only: delta is the logit vector itself
+        logp = log_softmax_np(delta.astype(np.float64))
+    return {"delta": delta, "teacher_logp": t_logp, "logp": logp, "features_only": inp_chrom.shape[1] < N_CLASSES}
 
 
 def kl_batchmean_np(logp: np.ndarray, y: np.ndarray) -> float:

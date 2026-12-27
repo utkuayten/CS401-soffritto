@@ -346,12 +346,43 @@ def main(argv=None) -> int:
         add("full::gat10f_seeds", "full_chrom", gat10)
         add("full::teacher+gat9f+gat10f", "full_chrom", T + gat9 + gat10)
         add("full::teacher+soffritto+gat", "full_chrom", T + sof9 + sof10 + gat9 + gat10)
-    # archzoo full-chrom members (stack residual finals etc.) if present
+    # archzoo full-chrom members (stack residual finals, EMA/SWA finals, CV5 folds/ensembles)
     az_full = ids_of(lambda r, m: m.group == "archzoo")
+    stack9 = ids_of(lambda r, m: re.match(r"^az_stack_(?!teacher_only|features_only).+_9f_s\d+$", r))
+    stack10 = ids_of(lambda r, m: re.match(r"^az_stack_(?!teacher_only|features_only).+_10f_s\d+$", r))
+    ema9 = ids_of(lambda r, m: re.match(r"^az_soffritto_ema_9f_s\d+$", r))
+    ema10 = ids_of(lambda r, m: re.match(r"^az_soffritto_ema_10f_s\d+$", r))
+    cv5ens = ids_of(lambda r, m: re.match(r"^az_cv5_.*_ens$", r))
+    cv5folds = ids_of(lambda r, m: re.match(r"^az_cv5_.*_fold\d+$", r))
     if az_full:
         add("full::archzoo_all", "full_chrom", az_full)
         add("full::teacher+archzoo", "full_chrom", T + az_full)
         add("full::teacher+soffritto+archzoo", "full_chrom", T + sof9 + sof10 + az_full)
+    if stack9 or stack10:
+        add("full::stack9f_seeds", "full_chrom", stack9)
+        add("full::stack10f_seeds", "full_chrom", stack10)
+        add("full::stack9f+stack10f_seeds", "full_chrom", stack9 + stack10)
+        add("full::teacher+stack9f", "full_chrom", T + stack9)
+        add("full::teacher+stack10f", "full_chrom", T + stack10)
+        add("full::teacher+stack9f+stack10f", "full_chrom", T + stack9 + stack10)
+        add("full::teacher+soffritto9f10f+stack9f+stack10f", "full_chrom", T + sof9 + sof10 + stack9 + stack10)
+        add("full::teacher+soffritto+stack", "full_chrom", T + sof9 + sof10 + stack9 + stack10)
+    if ema9 or ema10:
+        add("full::ema_9f_seeds", "full_chrom", ema9)
+        add("full::ema_10f_seeds", "full_chrom", ema10)
+        add("full::ema_all_seeds", "full_chrom", ema9 + ema10)
+        add("full::teacher+ema_9f", "full_chrom", T + ema9)
+        add("full::soffritto9f_raw_vs_ema9", "full_chrom", sof9 + ema9)
+    if cv5folds or cv5ens:
+        add("full::cv5_folds_all", "full_chrom", cv5folds)
+        add("full::teacher+cv5_ens", "full_chrom", T + cv5ens)
+        add("full::soffritto10f_seeds+cv5_ens", "full_chrom", sof10 + cv5ens)
+    if T and (stack9 or ema9 or cv5ens):
+        best_pool = T + sof9 + sof10 + stack9 + stack10 + ema9 + ema10 + cv5ens
+        add("full::POSTHOC_teacher+soffritto+stack+ema+cv5", "posthoc_ensemble", best_pool,
+            note="post-hoc: frozen teacher + best-val checkpoints of every Option-1/Option-2 arm")
+        add("full::POSTHOC_teacher+stack10f+cv5_ens", "posthoc_ensemble", T + stack10 + cv5ens)
+        add("full::POSTHOC_teacher+soffritto10f+stack10f", "posthoc_ensemble", T + sof10 + stack10)
 
     # (e) mixed protocol: teacher restricted to windowed rows + windowed teacher-conditioned ensembles
     if T:
@@ -363,14 +394,17 @@ def main(argv=None) -> int:
     # protocol selection by val chr6 only (primary = prob_avg unless logp_avg wins on val)
     # ------------------------------------------------------------------
     proto_votes = {"prob_avg": 0, "logp_avg": 0}
-    for r in results:
-        if r["kind"] == "single":
-            continue
+    ens_rows = [r for r in results if r["kind"] != "single"]
+    for r in ens_rows:
         v = r["splits"]["val"]
         proto_votes["prob_avg" if v["prob_avg_kl"] <= v["logp_avg_kl"] else "logp_avg"] += 1
-    selected_protocol = "prob_avg" if proto_votes["prob_avg"] >= proto_votes["logp_avg"] else "logp_avg"
-    log(f"protocol selected by val chr6 across {sum(proto_votes.values())} ensembles: "
-        f"votes {proto_votes} -> {selected_protocol}")
+    # VAL-only rule: lower MEAN val chr6 KL across all (non-single) ensembles wins.
+    mean_val = {p: float(np.mean([r["splits"]["val"][p + "_kl"] for r in ens_rows])) for p in ("prob_avg", "logp_avg")}
+    selected_protocol = "prob_avg" if mean_val["prob_avg"] <= mean_val["logp_avg"] else "logp_avg"
+    proto_votes["mean_val_kl"] = mean_val
+    proto_votes["n_ensembles"] = len(ens_rows)
+    log(f"protocol selected by MEAN val chr6 KL over {len(ens_rows)} ensembles: {mean_val} "
+        f"(wins: {proto_votes}) -> {selected_protocol}")
 
     # ---- save ensemble predictions for key ensembles (prob_avg of the selected protocol) ----
     saved_preds = {}
@@ -390,7 +424,10 @@ def main(argv=None) -> int:
             saved_preds[f"{row['name'].replace('::', '__')}_{split}"] = True
 
     key_names = {"full::soffritto9f_seeds", "full::soffritto10f_seeds", "full::teacher+soffritto9f10f",
-                 "xarch::it10t+pt10t", "xarch::it10t+pt10t+it10p+pt10p", "full::teacher+soffritto+gat"}
+                 "xarch::it10t+pt10t", "xarch::it10t+pt10t+it10p+pt10p", "full::teacher+soffritto+gat",
+                 "full::stack9f_seeds", "full::stack10f_seeds", "full::ema_9f_seeds", "full::cv5_folds_all",
+                 "full::POSTHOC_teacher+soffritto+stack+ema+cv5", "full::POSTHOC_teacher+stack10f+cv5_ens",
+                 "full::teacher+soffritto9f10f+stack9f+stack10f", "full::teacher+ema_9f", "full::teacher+cv5_ens"}
     for r in results:
         if r["name"] in key_names or r["name"].startswith("seeds::mh_soffritto"):
             save_preds(r)
@@ -445,29 +482,31 @@ def main(argv=None) -> int:
              "* Protocols: `prob_avg` = arithmetic mean of member probability distributions, renormalised "
              "(KL(q‖p) is convex in p, so prob_avg KL ≤ mean single KL always); `logp_avg` = "
              "`log_softmax(mean logp)` (normalised geometric mean).",
-             f"* **Protocol chosen by VAL chr6 only:** `{selected_protocol}` (val votes over ensembles: "
-             f"{proto_votes}); test chr9 is reported once for the chosen protocol and the other protocol is "
+             f"* **Protocol chosen by VAL chr6 only:** `{selected_protocol}` (rule: lower MEAN val chr6 KL across "
+             f"the {len(ens_rows)} ensembles: prob_avg {mean_val['prob_avg']:.6f}, logp_avg {mean_val['logp_avg']:.6f}; "
+             f"val win counts prob {proto_votes['prob_avg']} / logp {proto_votes['logp_avg']}); test chr9 is reported "
+             f"once for the chosen protocol and the other protocol is "
              "shown for comparison only. Nothing (member, weight, protocol) was selected on test chr9.",
              f"* Sanity: recomputed single-run KL from the npz files matches saved `metrics.json` for "
              f"{len(sanity)} runs (max abs diff {max_diff:.2e}).", "",
-             "## ENSEMBLES (val = chr6, test = chr9; KL lower is better)", "",
-             f"| ensemble | n | rows | val mean single | val {selected_protocol} | val Δ vs mean single | "
-             f"val {('logp_avg' if selected_protocol == 'prob_avg' else 'prob_avg')} | test mean single | "
-             f"test {selected_protocol} | test Δ vs mean single | test {('logp_avg' if selected_protocol == 'prob_avg' else 'prob_avg')} |",
-             "|---|---|---|---|---|---|---|---|---|---|---|"]
+             "## ENSEMBLES (val = chr6, test = chr9; KL lower is better)", ""]
+    other = "logp_avg" if selected_protocol == "prob_avg" else "prob_avg"
+    hdr = ["", f"| ensemble | n | rows | val mean single | val {selected_protocol} (val-selected) | val Δ vs mean single | "
+               f"val {other} | test mean single | test {selected_protocol} | test Δ vs mean single | test {other} |",
+           "|---|---|---|---|---|---|---|---|---|---|---|"]
 
     def section(title: str, kinds: Sequence[str]):
-        out = ["", f"### {title}", ""]
-        seen = False
-        for r in results:
-            if r["kind"] in kinds:
-                out.append(fmt_row(r)); seen = True
-        return out if seen else []
+        rows = [fmt_row(r) for r in results if r["kind"] in kinds]
+        if not rows:
+            return []
+        return ["", f"### {title}", ""] + hdr + rows
 
     lines += section("Within-condition seed ensembles (same arch/features/mode, 3 seeds)", ["same_condition_seeds"])
     lines += section("Cross-architecture ensembles (windowed models, common rows [32:])", ["cross_arch"])
     lines += section("Full-chromosome ensembles (all rows; teacher / Soffritto / GAT / archzoo)", ["full_chrom"])
     lines += section("Mixed-protocol ensembles (teacher restricted to windowed rows [32:])", ["mixed_protocol"])
+    lines += section("POST-HOC ensembles (teacher + Option-1 stack residual + Option-2 EMA/CV arms; members are "
+                     "best-val checkpoints, combined by uniform probability averaging selected on val chr6)", ["posthoc_ensemble"])
 
     lines += ["", "## SINGLES (reference; from saved predictions)", "",
               "| member | n | rows val | val KL | test KL | test rows |", "|---|---|---|---|---|---|"]
