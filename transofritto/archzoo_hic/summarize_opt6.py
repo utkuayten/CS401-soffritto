@@ -463,7 +463,10 @@ def render_report(res: Dict[str, Any]) -> str:
     if res.get("bench"):
         b = res["bench"]
         L += [f"Full table: `runs/archzoo/_bench/BENCH_OPT6.md` ({b.get('steps_per_worker')} timed steps per worker; "
-              f"training epoch = 363 steps x batch 128 = 46,584 windows).", ""]
+              f"training epoch = 363 steps x batch 128 = 46,584 windows).  These are synthetic steady-state steps "
+              f"(fixed tensors, no optimizer step / data loading / val pass): measured `epoch_sec_median` in the real "
+              f"final runs was 14-20 s under 4-process MPS concurrency (vs 2-4 s/epoch aggregate here at 3 processes), "
+              f"so the benchmark is a lower bound; peak RSS per process ~350-460 MB, MPS driver 92-187 MB.", ""]
         for g in b.get("groups", []):
             if "error" in g:
                 L.append(f"- `{g['config']}` {g['device']} x{g['workers']}: ERROR {str(g['error'])[:120]}")

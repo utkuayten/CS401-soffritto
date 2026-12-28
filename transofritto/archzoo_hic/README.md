@@ -679,6 +679,8 @@ $PY repo/transofritto/archzoo_hic/summarize_opt6.py && $PY repo/transofritto/arc
   the runtime computation, D4 = 0.0e+00) to remove the frozen BiLSTM from every optimizer step;
   it is cached by CSV sha256 + split signature (val-only caches contain train+val only; final
   caches include test — separate files).
+* HPO wall time 2,985 s (21 trials, 3 MPS workers); the matched ablation (5 runs, 3 workers) took ~9 min per run
+  because real epochs cost 14-20 s under concurrency (see bench note).
 * The 6th ablation variant (`abs_gate`) was killed at a shell timeout and is not reported; the
   fusion comparison relies on HPO trials t04/t06/t07 (gate best 0.06093 vs concat 0.05838–0.06058).
 * MPS non-determinism: the same config/seed gave val 0.06022 (HPO t08) vs 0.06058 (ablation rerun).
