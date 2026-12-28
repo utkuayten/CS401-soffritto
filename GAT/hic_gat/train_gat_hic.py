@@ -244,15 +244,66 @@ class LocalGATEncoder(nn.Module):
         return self.norm(h + h0)
 
 
+class GatStackEncoder(nn.Module):
+    """Option 9: ``n_layers >= 2`` stacked GATv2 layers over the full-chromosome graph.
+
+    Layer i: ``h <- LayerNorm( ELU( GATv2_i(dropout(h)) ) + proj_i(h) )`` with
+    ``out = gat_hidden * gat_heads`` for every layer (first layer ``in_dim -> out``, later
+    layers ``out -> out``, residual projection only when dims differ).  Same edge_index
+    (band hops + self-loops) and, with ``edge_bias=True``, the same Hi-C scalar edge bias
+    (Option 8B) on every layer.  Only used when ``gat_layers > 1``; the default
+    ``gat_layers == 1`` path builds the untouched :class:`LocalGATEncoder` (module names
+    and RNG stream identical to the previous code).
+    """
+
+    def __init__(self, in_dim: int, hidden_dim: int, heads: int, dropout: float,
+                 n_layers: int = 2, gat_impl: str = "auto", edge_bias: bool = False):
+        super().__init__()
+        self.dropout = float(dropout)
+        self.edge_bias = bool(edge_bias)
+        self.n_layers = int(n_layers)
+        if self.n_layers < 2:
+            raise ValueError("GatStackEncoder is for n_layers >= 2")
+        gat_cls, label = make_gat_layer(gat_impl, edge_bias=self.edge_bias)
+        self.gat_impl_label = label
+        self.out_dim = int(hidden_dim) * int(heads)
+        self.layers = nn.ModuleList()
+        self.norms = nn.ModuleList()
+        self.projs = nn.ModuleList()
+        for i in range(self.n_layers):
+            din = int(in_dim) if i == 0 else self.out_dim
+            self.layers.append(gat_cls(din, int(hidden_dim), heads=int(heads), dropout=float(dropout),
+                                       concat=True))
+            self.norms.append(nn.LayerNorm(self.out_dim))
+            self.projs.append(nn.Linear(din, self.out_dim) if din != self.out_dim else nn.Identity())
+
+    def forward(self, x, edge_index, edge_attr=None):
+        h = x
+        for gat, norm, proj in zip(self.layers, self.norms, self.projs):
+            h0 = proj(h)
+            hd = F.dropout(h, p=self.dropout, training=self.training)
+            if edge_attr is None:
+                h = gat(hd, edge_index)
+            else:
+                h = gat(hd, edge_index, edge_attr=edge_attr)
+            h = norm(F.elu(h) + h0)
+        return h
+
+
 class GATxSoffritto(nn.Module):
     """x [N,F] -> GAT over full graph -> z [N,D] -> BiLSTM -> fc -> log_softmax."""
 
     def __init__(self, in_dim: int, gat_hidden: int, gat_heads: int, lstm_hidden: int,
                  lstm_layers: int, out_dim: int, dropout: float = 0.1,
-                 gat_impl: str = "auto", edge_bias: bool = False):
+                 gat_impl: str = "auto", edge_bias: bool = False, gat_layers: int = 1):
         super().__init__()
-        self.gat = LocalGATEncoder(in_dim, gat_hidden, gat_heads, dropout, gat_impl=gat_impl,
-                                   edge_bias=edge_bias)
+        if int(gat_layers) <= 1:
+            # default path — unchanged (identical module names / parameter init order)
+            self.gat = LocalGATEncoder(in_dim, gat_hidden, gat_heads, dropout, gat_impl=gat_impl,
+                                       edge_bias=edge_bias)
+        else:
+            self.gat = GatStackEncoder(in_dim, gat_hidden, gat_heads, dropout, n_layers=int(gat_layers),
+                                       gat_impl=gat_impl, edge_bias=edge_bias)
         d = self.gat.out_dim
         self.lstm = nn.LSTM(d, lstm_hidden, lstm_layers, bidirectional=True)
         self.fc = nn.Linear(2 * lstm_hidden, out_dim)
@@ -430,6 +481,7 @@ class GATHiCTrainer:
         hop_list: Sequence[int] = (1, 2, 4),
         gat_hidden: int = 8,
         gat_heads: int = 2,
+        gat_layers: int = 1,
         lstm_hidden: int = 64,
         lstm_layers: int = 2,
         dropout: float = 0.10,
@@ -463,6 +515,8 @@ class GATHiCTrainer:
         self.hop_list = tuple(int(h) for h in hop_list)
         self.gat_hidden = int(gat_hidden)
         self.gat_heads = int(gat_heads)
+        self.gat_layers = int(gat_layers)
+        assert self.gat_layers >= 1, "gat_layers must be >= 1"
         self.lstm_hidden = int(lstm_hidden)
         self.lstm_layers = int(lstm_layers)
         self.dropout = float(dropout)
@@ -607,6 +661,7 @@ class GATHiCTrainer:
             dropout=self.dropout,
             gat_impl=self.gat_impl,
             edge_bias=(self.hic_edge_mode != "none"),
+            gat_layers=self.gat_layers,
         ).to(self.device)
         self.gat_impl_label = self.model.gat.gat_impl_label
 
@@ -782,6 +837,7 @@ def parse_args(argv=None):
     ap.add_argument("--hop_list", nargs="+", type=int, default=[1, 2, 4])
     ap.add_argument("--gat_hidden", type=int, default=8)
     ap.add_argument("--gat_heads", type=int, default=2)
+    ap.add_argument("--gat_layers", type=int, default=1, help="GATv2 layers stacked (default 1 = original model)")
     ap.add_argument("--lstm_hidden", type=int, default=64)
     ap.add_argument("--lstm_layers", type=int, default=2)
     ap.add_argument("--dropout", type=float, default=0.10)
@@ -1056,6 +1112,7 @@ def main(argv=None):
         "config": {
             "cell": args.cell, "n_features": n_features, "selected_cols": selected_cols,
             "hop_list": list(tr.hop_list), "gat_hidden": tr.gat_hidden, "gat_heads": tr.gat_heads,
+            "gat_layers": tr.gat_layers,
             "lstm_hidden": tr.lstm_hidden, "lstm_layers": tr.lstm_layers, "dropout": tr.dropout,
             "gat_impl": tr.gat_impl_label, "protocol": tr.protocol, "seed": tr.seed,
             "hic_edge_mode": tr.hic_edge_mode, "hic_edge_kernel": tr.hic_edge_kernel,
@@ -1071,7 +1128,7 @@ def main(argv=None):
     try:
         ck = torch.load(model_out, map_location="cpu", weights_only=False)
         reloaded = GATxSoffritto(
-            in_dim=tr.in_dim, gat_hidden=tr.gat_hidden, gat_heads=tr.gat_heads,
+            in_dim=tr.in_dim, gat_hidden=tr.gat_hidden, gat_heads=tr.gat_heads, gat_layers=tr.gat_layers,
             lstm_hidden=tr.lstm_hidden, lstm_layers=tr.lstm_layers,
             out_dim=int(tr.data[tr.val_chromosome]["y"].shape[1]), dropout=tr.dropout,
             gat_impl=tr.gat_impl, edge_bias=(tr.hic_edge_mode != "none"),
@@ -1178,7 +1235,7 @@ def main(argv=None):
         "hyperparameters": {
             "n_features": n_features,
             "hop_list": list(tr.hop_list),
-            "gat_hidden": tr.gat_hidden, "gat_heads": tr.gat_heads,
+            "gat_hidden": tr.gat_hidden, "gat_heads": tr.gat_heads, "gat_layers": tr.gat_layers,
             "lstm_hidden": tr.lstm_hidden, "lstm_layers": tr.lstm_layers,
             "dropout": tr.dropout, "lr": tr.lr, "weight_decay": tr.weight_decay,
             "epochs": tr.epochs, "grad_clip": tr.grad_clip,

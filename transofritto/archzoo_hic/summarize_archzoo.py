@@ -237,6 +237,16 @@ def main() -> int:
     except Exception as _e:  # noqa: BLE001
         _o6 = None
         print(f"[opt6] skipped: {_e!r}")
+    # ---- Options 9 & 10 (GATxSoffritto honest tuning + long epochs; GenomicBERT + masked-patch pretraining) ----
+    _o910 = None
+    try:
+        from transofritto.archzoo_hic.summarize_opt910 import collect as _collect910, render_tables as _render910
+        _o910 = _collect910()
+        res["opt9"] = _o910["opt9"]
+        res["opt10"] = _o910["opt10"]
+    except Exception as _e:  # noqa: BLE001
+        _o910 = None
+        print(f"[opt910] skipped: {_e!r}")
     write_json(os.path.join(str(ARCHZOO_RUNS_DIR), "RESULTS.json"), jsonable(res))
 
     L: List[str] = ["# archzoo_hic — auto-generated tables (from saved metrics JSONs)", "",
@@ -378,6 +388,8 @@ def main() -> int:
         L += ["", "---", ""] + _render5(_o5)
     if _o6 is not None and (_o6["finals"] or _o6["hpo"]):
         L += ["", "---", ""] + _render6(_o6)
+    if _o910 is not None and (_o910["opt9"]["hpo"] or _o910["opt9"]["groups"] or _o910["opt10"]["bert"]["groups"]):
+        L += ["", "---", ""] + _render910(_o910)
     with open(os.path.join(str(ARCHZOO_RUNS_DIR), "TABLES.md"), "w") as f:
         f.write("\n".join(L) + "\n")
     print(f"wrote RESULTS.json and TABLES.md ({len(L)} lines); stack runs={len(sf)}, ema finals={len(ef)}, "

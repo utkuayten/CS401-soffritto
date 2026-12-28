@@ -686,3 +686,143 @@ $PY repo/transofritto/archzoo_hic/summarize_opt6.py && $PY repo/transofritto/arc
 * MPS non-determinism: the same config/seed gave val 0.06022 (HPO t08) vs 0.06058 (ablation rerun).
 * The ablation matching uses patch-family configs only (RPE is undefined for the unordered
   variate tokens of `inv`).
+
+---
+
+## Option 9 — GATxSoffritto honest tuning + longer epochs
+
+Code and full detail live in `repo/GAT/hic_gat/` (see its README "Option 9" section and
+`repo/GAT/hic_gat/{tune_gat_honest.py, make_opt9_finals_jobs.py, bench_opt9.py}`; `train_gat_hic.py`
+gained `--gat_layers`). Reports: `transofritto/runs/archzoo/OPT9_GAT_TUNING_REPORT.md`,
+`OPT910_TABLES.md`, `OPT910_RESULTS.json`; bench `_bench/BENCH_OPT9.md`; runs
+`runs/gat_hic/_opt9_*`, `runs/gat_hic/gat_hic_h1_*_opt9_*`.
+
+* **HPO (val chr6 only, test never loaded):** Optuna TPE, 9f study 24 trials (90 ep / patience 12,
+  seed 42, 6 workers, 4,913 s) → best `0.04507` (vs default config 0.05609 at the same budget);
+  10f warm-started study 7 trials (70 ep, 5 complete + 2 failed enqueues) → best `0.04460`.
+  Winning region: GATv2 64 x 8 heads (512-d, 1-2 layers), band hops 1-2-4-8, BiLSTM 64 x 1,
+  dropout ~0.2-0.27, lr 1.5-4.3e-3, wd ~1e-4-6e-3; 9f keeps the Option 8B gauss Hi-C edge bias
+  (tau 0.5, s 2); 10f is better without it (Hi-C scalar node feature only).
+* **Confirm (val only, 220 ep / patience 30):** 10f none 0.03964; 9f gauss 0.04135; 10f + gauss
+  edge 0.04280 (edge hurts on 10f); 10f L1 none 0.03984; 9f L1 gauss 0.04141.
+* **Finals (honest, seeds 42/43/44, 240 ep / patience 40, test chr9 once per run):**
+
+  | nf | val chr6 KL | test chr9 KL | best ep (cap 240) | Δ val / test vs 100-ep GAT | Δ val / test vs 200-ep GAT (none) |
+  |---|---|---|---|---|---|
+  | 9f (gauss edge) | 0.04219 ± 0.00104 | 0.04384 ± 0.00103 | 202, 108, 205 | −0.01413 / −0.01295 (3/3) | −0.00395 / −0.00241 (3/3) |
+  | 10f (no edge) | 0.04022 ± 0.00099 | 0.04295 ± 0.00171 | 199, 234, 216 | −0.01777 / −0.01251 (3/3) | −0.00753 (3/3) / −0.00175 (2/3) |
+
+  **Verdict:** a large, honest gain over the earlier GAT runs (mostly epoch budget + tuned
+  LR/capacity), but GATxSoffritto still does not reach any full-chromosome reference (teacher
+  0.03687/0.03883, raw Soffritto 10f 0.03887/0.04073, EMA 0.03698/0.03536, stack 0.03575/0.03727,
+  TimeMixer 0.03734/0.03829). The 240-epoch cap is binding in 3/6 runs; a 6-worker finals attempt
+  was killed (swap, ~33 s/epoch) → finals ran at 4 workers (10-11.5 s/epoch).
+* **Benchmark** `_bench/BENCH_OPT9.md`: default config 4.37 s/epoch single → 0.54 ep/s aggregate at
+  6 workers (saturated; 8 workers same) with ~6.8 GB summed RSS; large 10f config 4.9 → 16.3 s/epoch
+  at 6 workers (swap growth at 8). No swap at 6 workers.
+
+---
+
+## Option 10 — GenomicBERT (10A) + masked-patch pretraining (10B)
+
+Full reports: `transofritto/runs/archzoo/OPT10_GENOMICBERT_PRETRAIN_REPORT.md` (+ `OPT910_TABLES.md`,
+`OPT910_RESULTS.json`); bench `_bench/BENCH_OPT10.md`; invariants `_smoke/opt10/smoke_opt10_invariants.json`
+(10/10) and `smoke_opt10b_invariants.json` (11/11). Teacher-history caches
+`runs/archzoo/_opt10_cache/thist_{trainval,all}_{9,10}f_s{32,64,128}_l16_p1.npz` (built with the frozen
+teacher; identical to `multiarch_hic.teacher.teacher_prob_history`).
+
+| file | purpose |
+|---|---|
+| `bert_window.py` | faithful port of `repo/GenomicBert/bert_genomic.py::GenomicBERT` (`feat_proj`, `pos_embed`, `encoder`, `head`; same state_dict → identical log-probs) + `GenomicBERTWindow` wrapper (teacher-history conditioning via the shared `TeacherHistoryConditioner`, query = last-token repr; `rt2_concat` and `norm_first` switches) |
+| `train_bert_window.py` | honest windowed trainer (same windows / scalers / metrics as multiarch_hic; select/early-stop on val chr6; test chr9 once; `--val_only`; run dir + .ivmex record) |
+| `patch_mask.py` | `PatchMaskPretrainer` (patch embed + mask token + encoder + patch decoder, masked-patch MSE) and `PatchMaskFinetune` (same encoder + flatten head + teacher-history conditioner, `load_pretrained` copies embed+encoder strictly) |
+| `train_patch_mask.py` | `--stage pretrain` (train chromosomes only, checkpoints at `--ckpt_epochs`) and `--stage finetune` (honest windowed protocol, `--init_from`, records) |
+| `tune_opt10.py` | Optuna TPE val-only HPO driver for GenomicBERT (static space, large long-sequence combos projected out) + fixed-config runner |
+| `opt10_jobs.py`, `run_opt10_jobs.py`, `make_opt10_jobs.py` | declarative job files (confirm / finals / pretrain / fine-tune HPO / 10B finals) and a small concurrent launcher |
+| `bench_opt10.py` | throughput / memory benchmark (`_bench/BENCH_OPT10.md`) |
+| `smoke_opt10.py`, `smoke_opt10b.py` | invariants (A1-A10, B1-B11) |
+| `summarize_opt910.py` | collects Option 9 + 10 results → reports/tables/JSON; hooked into `summarize_archzoo.py` |
+
+### 10A — GenomicBERT (seeds 42/43/44, honest; cap 100 ep / patience 16 — non-binding, runs stop at 22-35 ep)
+
+| condition | val chr6 KL | test chr9 KL | paired Δ val / test vs PatchTST teacher | paired Δ val / test vs iTransformer teacher |
+|---|---|---|---|---|
+| **10f teacher_history** | **0.05714 ± 0.00111** | **0.06131 ± 0.00087** | −0.00137 ± 0.00125 (2/3) / −0.00297 ± 0.00065 (3/3) | −0.00291 ± 0.00186 (3/3) / −0.00323 ± 0.00197 (3/3) |
+| 10f plain | 0.05976 ± 0.00166 | 0.06214 ± 0.00165 | +0.00125 (1/3) / −0.00215 (3/3) | −0.00029 (2/3) / −0.00240 (3/3) |
+| 9f teacher_history | 0.06013 ± 0.00127 | 0.06320 ± 0.00063 | −0.00125 (1/1, seed 42) / −0.00134 | −0.00348 / −0.00247 (1/1) |
+| 9f plain | 0.06100 ± 0.00188 | 0.06398 ± 0.00133 | −0.00112 / −0.00146 (1/1) | −0.00334 / −0.00259 (1/1) |
+
+(only seed 42 of the 9f PatchTST/iTransformer teacher baselines exists in `runs/multiarch_hic` → n=1.)
+Chosen config: d64, 2 layers, 4 heads, d_ff 256, dropout 0.1, post-norm, `rt2_concat=False`, seq 32,
+lr 1e-3, wd 1e-2, batch 256 (201k params with the conditioner). Search: 8-trial Optuna study
+(`opt10_bert_10f`: 3 complete, rest killed — d128/d256/seq128 cost 36-135 s/epoch at 3 workers) + a
+7-probe val-only grid (`opt10_bert_grid`) + 4-run confirm (`opt10_bert_confirm`). Val-only ablations
+(seed 42, 100 ep): prototype `rt2_concat` 0.05736 vs no-rt2 0.05648; pre-norm 0.05786 vs post-norm
+0.05736; seq 64 0.05962; seq 128 0.06125-0.064; d128 0.05905-0.05968. **Verdict:** the best
+windowed variant so far (beats both vendored teacher baselines on val and test; teacher_history
+and the Hi-C scalar both help) but still ~+0.018-0.026 KL above every full-chromosome model.
+
+### 10B — masked-patch pretraining (train chroms only) → fine-tune (seeds 42/43/44, cap 60 ep / patience 15)
+
+| condition | val chr6 KL | test chr9 KL | paired Δ pretrained − scratch val / test | paired Δ val / test vs PatchTST teacher |
+|---|---|---|---|---|
+| **10f pretrained** | **0.05787 ± 0.00134** | **0.06183 ± 0.00128** | −0.00437 ± 0.00053 (3/3) / −0.00483 ± 0.00148 (3/3) | −0.00064 ± 0.00139 (2/3) / −0.00246 ± 0.00048 (3/3) |
+| 10f from scratch | 0.06223 ± 0.00112 | 0.06666 ± 0.00152 | reference | +0.00373 (0/3) / +0.00237 (0/3) |
+| 9f pretrained | 0.06123 ± 0.00025 | 0.06381 ± 0.00131 | −0.00303 ± 0.00119 (3/3) / −0.00281 ± 0.00060 (3/3) | +0.00093 (0/1) / −0.00063 (1/1) |
+| 9f from scratch | 0.06426 ± 0.00117 | 0.06662 ± 0.00072 | reference | +0.00464 / +0.00251 (0/1) |
+
+Chosen: patch_len 8 / stride 2 (N=13), d64, 2 layers, 4 heads, d_ff 256, dropout 0.1, pre-norm,
+mask_ratio 0.5, pretrain 40 ep on train chroms (masked-patch MSE 0.64 → 0.18, ~6 s/epoch at 3
+workers), fine-tune lr 3e-4, wd 0.01, batch 256, teacher_history. 8 pretrain runs (7 configs 10f +
+the chosen config 9f) and 15 val-only fine-tune trials (13 + 2 refine) are tabulated in the report:
+mask 0.5 > 0.3 > 0.6, pretrain 40 > 20 > 10 epochs, fine-tune lr 3e-4 > 1e-3 > 3e-3, patch 8/2 ≥
+8/4 > 4/2, d128 worse; from-scratch controls 0.06122-0.06178. **Verdict:** masked-patch pretraining
+on the train chromosomes is a consistent −0.003 to −0.005 KL gain for the identical windowed patch
+model and brings it into the same band as the best GenomicBERT-teacher variant
+(0.05787/0.06183 vs 0.05714/0.06131); the windowed ↔ full-chromosome gap is unchanged. The optional
+"masked-bin pretraining on the Soffritto feature encoder" bonus was not run (out of budget).
+
+### Option 10 benchmark (`_bench/BENCH_OPT10.md`, synthetic batches, MPS)
+
+GenomicBERT d64 e2 s32 b256: 4.6 s/epoch single → 2.4 s/epoch aggregate at 3 workers (1.9x); d128 e3:
+11.6 s/epoch regardless of 1 or 3 workers (MPS-saturated, 1.1 GB MPS driver); d256 e4: 29 s/epoch;
+d128 e3 s128: 56 s/epoch; batch 128/256/512 equal throughput. Masked-patch pretrainer p8s2 d64 e2
+b256: 2.3 s/epoch single → 0.9 s/epoch at 3 workers (2.6x); fine-tune: 2.5 s/epoch, little gain from
+concurrency. Real epochs are data-loader bound (~7-20 s at 3 workers). ⇒ 3 workers for d64/patch
+families, no benefit above 3; 4-6 workers only for the GAT family.
+
+```bash
+cd "/Users/ozgun/ivmeX/Default Project/transofritto"; PY=/opt/anaconda3/envs/sago/bin/python
+$PY repo/transofritto/archzoo_hic/smoke_opt10.py && $PY repo/transofritto/archzoo_hic/smoke_opt10b.py
+$PY -u repo/transofritto/archzoo_hic/bench_opt10.py --steps 8
+# 10A: Optuna study (3 workers) -> where it stalled, a targeted val-only grid + confirm were run
+PYTHONPATH=repo caffeinate -dimsu $PY -u repo/transofritto/archzoo_hic/tune_opt10.py --study opt10_bert_10f --nf 10 --workers 3 --trials_per_worker 5 --epochs 32 --patience 10 --device mps
+PYTHONPATH=repo caffeinate -dimsu $PY -u repo/transofritto/archzoo_hic/run_opt10_jobs.py --jobs runs/archzoo/_opt10_hpo/opt10_bert_grid/jobs.json --concurrency 3
+PYTHONPATH=repo caffeinate -dimsu $PY -u repo/transofritto/archzoo_hic/run_opt10_jobs.py --jobs runs/archzoo/_opt10_hpo/opt10_bert_confirm/jobs.json --concurrency 3
+PYTHONPATH=repo caffeinate -dimsu $PY -u repo/transofritto/archzoo_hic/run_opt10_jobs.py --jobs runs/archzoo/_opt10_hpo/opt10_bert_finals/jobs.json --concurrency 3
+# 10B: pretraining (train chroms only) -> fine-tune trials -> finals
+PYTHONPATH=repo caffeinate -dimsu $PY -u repo/transofritto/archzoo_hic/run_opt10_jobs.py --jobs runs/archzoo/_opt10_hpo/pretrain/jobs.json --concurrency 3
+PYTHONPATH=repo caffeinate -dimsu $PY -u repo/transofritto/archzoo_hic/run_opt10_jobs.py --jobs runs/archzoo/_opt10_hpo/pretrain9/jobs.json --concurrency 1
+PYTHONPATH=repo caffeinate -dimsu $PY -u repo/transofritto/archzoo_hic/run_opt10_jobs.py --jobs runs/archzoo/_opt10_hpo/opt10b_ft_trials/jobs.json --concurrency 3
+PYTHONPATH=repo caffeinate -dimsu $PY -u repo/transofritto/archzoo_hic/run_opt10_jobs.py --jobs runs/archzoo/_opt10_hpo/opt10b_refine/jobs.json --concurrency 2
+PYTHONPATH=repo caffeinate -dimsu $PY -u repo/transofritto/archzoo_hic/run_opt10_jobs.py --jobs runs/archzoo/_opt10_hpo/opt10b_finals/jobs.json --concurrency 3
+$PY repo/transofritto/archzoo_hic/summarize_opt910.py && $PY repo/transofritto/archzoo_hic/summarize_archzoo.py
+```
+
+### Option 10 caveats
+
+* The 10A Optuna study did not converge (3 complete trials): d128/d256/seq128 trials are 4-10x
+  slower per epoch and MPS concurrency does not increase aggregate throughput for them, so the
+  search was finished with a targeted grid + confirm. The grid is not an unbiased TPE sample.
+* The 10A arch config was selected on val chr6 with seed 42 only and then re-used unchanged for
+  all four finals conditions; the `rt2_concat=False` choice is a one-seed ablation.
+* 9f windowed reference baselines (PatchTST/iTransformer teacher) exist for seed 42 only in
+  `runs/multiarch_hic`, so those paired deltas have n=1.
+* 10B fine-tune selection used seed 42 val-only trials (15 runs); final numbers are 3 seeds.
+  Pretraining selection (mask ratio, epochs, patch geometry) is therefore downstream-val based,
+  never test based. A single pretraining run per config (seed 42); the 9f pretraining uses the
+  chosen 10f config rather than its own search.
+* Windowed models peak at epoch 4-17 and overfit afterwards; the 60-100 epoch caps never bind
+  (best-val checkpoint used, early stopping on val chr6).
+* Run-time provenance: the final runs were executed with the new Option 9/10 files uncommitted on
+  top of `e628af0` (`code.dirty=true` in the .ivmex records); they were committed afterwards.

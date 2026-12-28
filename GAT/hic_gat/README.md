@@ -141,3 +141,79 @@ cd "/Users/ozgun/ivmeX/Default Project/transofritto"; PY=/opt/anaconda3/envs/sag
 PYTHONPATH=repo caffeinate -dimsu $PY -u repo/GAT/hic_gat/run_gat_edge.py hpo --concurrency 6 --epochs 100 --patience 20
 PYTHONPATH=repo caffeinate -dimsu $PY -u repo/GAT/hic_gat/run_gat_edge.py finals --concurrency 6 --epochs 200 --patience 30
 ```
+
+## Option 9 — honest HPO + longer epochs (GATxSoffritto)
+
+Full report: `transofritto/runs/archzoo/OPT9_GAT_TUNING_REPORT.md` (+ `OPT910_TABLES.md`,
+`OPT910_RESULTS.json`); trial tables `runs/gat_hic/_opt9_hpo/{opt9_gat_9f,opt9_gat_10f}/TRIALS.md`,
+confirm `runs/gat_hic/_opt9_confirm/TRIALS.md`, finals `runs/gat_hic/_opt9_finals/TRIALS.md`;
+bench `runs/archzoo/_bench/BENCH_OPT9.md`.
+
+New code (default path unchanged — `gat_layers=1` builds the untouched `LocalGATEncoder`, module
+names and RNG stream identical; a 2-epoch smoke reproduces `_smoke/h1_9f_mps` val 0.58451 / test
+0.57359 and the saved 9f checkpoint loads strictly):
+
+| file | purpose |
+|---|---|
+| `train_gat_hic.py` | + `--gat_layers` (1/2/3) → `GatStackEncoder` (stacked GATv2 layers, residual + LayerNorm each, same edges / edge bias); default 1 = original model |
+| `tune_gat_honest.py` | val-chr6-only Optuna TPE HPO (multi-worker SQLite study, every trial `train_gat_hic.py --val_only --no_record`) + `--fixed_configs` runner (confirm / finals / list root separated via `--run_root`/`--list_dir`) |
+| `make_opt9_finals_jobs.py` | builds the finals job list from the val-only confirm results (best config per feature set) |
+| `bench_opt9.py` | throughput/memory vs concurrency (`_bench/BENCH_OPT9.md`) |
+
+Search space (static; seed 42 for all trials; AdamW, grad clip 1.0, one step/epoch over all train
+chroms, KL batchmean, min_delta 1e-5): `gat_hidden {8,16,32,64}`, `gat_heads {2,4,8}`,
+`gat_layers {1,2,3}`, `hop_set {"1-2-4","1-2-4-8"}`, `lstm_hidden {16,32,64}`, `lstm_layers {1,2,3}`,
+`dropout U(0,0.3)`, `lr logU(1e-4,5e-3)`, `weight_decay logU(1e-5,1e-1)`, `edge_mode` (9f:
+`{none, l0.5_s2, g0.5_s2}`; 10f: `{none, l0.5_s2}` — Option 8B edge bias, structure only).
+
+* **HPO 9f** (`opt9_gat_9f`, 24/24 trials, 90 ep / patience 12, seed 42, 6 workers, 4,913 s wall,
+  sum of trial wall 26,797 s): default config 0.05609 = the 100-ep honest baseline; best trial
+  **t015 0.04507** (`gh64 h8 L2 hop 1-2-4-8 lstm 64x1 dropout 0.251 lr 3.0e-3 wd 3.7e-3 edge
+  gauss tau 0.5 s 2`, 315k params, best ep 90/90 = cap binding). Top-5 all share that region and
+  all use an edge bias; low LR (<1e-3) is budget-limited at 90 ep (marginals in the report).
+* **HPO 10f** (`opt9_gat_10f`, warm-started from the 9f top configs, 70 ep, 4 workers, 950 s):
+  7 trials, 5 complete (+2 enqueued trials failed: `g0.5_s2` is not in the 10f categorical space);
+  best `t001 0.04460` = t015 arch with `edge_mode none`; the same arch with `l0.5_s2` edge bias
+  0.04603 (edge bias does not help on top of the Hi-C scalar, consistent with Option 8B).
+* **Confirm (val chr6 only, 220 ep / patience 30, seed 42, 5 workers, ~54 min):** 10f none
+  **0.03964** (best ep 217/220), 10f L1 none 0.03984, 9f gauss 0.04135, 9f L1 gauss 0.04141, 10f
+  gauss edge 0.04280.
+* **Finals (honest, seeds 42/43/44, 240 ep cap / patience 40, 4 workers, ~75 min; test chr9 once
+  per run, .ivmex record per run):**
+
+  | nf | config | val chr6 KL | test chr9 KL | best ep / epochs run | paired Δ val / test vs 100-ep baseline | paired Δ val / test vs 200-ep none |
+  |---|---|---|---|---|---|---|
+  | 9f | t015 arch + gauss edge | **0.04219 ± 0.00104** | **0.04384 ± 0.00103** | 202,108,205 / 240,148,240 | −0.01413 / −0.01295 (3/3) | −0.00395 / −0.00241 (3/3) |
+  | 10f | t015 arch, no edge | **0.04022 ± 0.00099** | **0.04295 ± 0.00171** | 199,234,216 / 239,240,240 | −0.01777 / −0.01251 (3/3) | −0.00753 (3/3) / −0.00175 (2/3) |
+
+  **Verdict:** honest tuning + long epochs cut GATxSoffritto by ~0.013-0.018 KL vs the 100-epoch
+  runs and ~0.002-0.008 vs the 200-epoch runs, but GAT still does not beat any full-chromosome
+  reference (frozen teacher 0.03687/0.03883; raw Soffritto 10f 0.03887/0.04073; EMA 0.03698/0.03536;
+  stack 0.03575/0.03727; TimeMixer 0.03734/0.03829). The 240-epoch cap is still binding in 3/6
+  runs (best epochs 199-234), so the numbers are conservative; the final budget was 240 (not
+  300-600) because the tuned large GAT costs 10-11.5 s/epoch at 4 workers, and a 6-worker attempt
+  was killed when the machine swapped (5.5 GB swap, 33 s/epoch).
+* **Benchmark** (`_bench/BENCH_OPT9.md`, 5 epochs/run, default and large 10f config): default
+  4.37 s/epoch single → 11.0 s/epoch at 6 workers (0.54 ep/s aggregate, saturates: 8 workers
+  0.546 ep/s), ~1.1-1.7 GB RSS per proc (6-worker group ≈ 6.8 GB); large config (64x8, 2 layers,
+  hops 1-2-4-8) 4.9 s single → 16.3 s at 6 workers and swap growth at 8 workers. Concurrency 6
+  is the throughput sweet spot; the HPO runs had no swap.
+
+```bash
+cd "/Users/ozgun/ivmeX/Default Project/transofritto"; PY=/opt/anaconda3/envs/sago/bin/python
+PYTHONPATH=repo caffeinate -dimsu $PY -u repo/GAT/hic_gat/tune_gat_honest.py --study opt9_gat_9f --nf 9 \
+    --workers 6 --trials_per_worker 4 --epochs 90 --patience 12 --seed 42 --device mps \
+    --extra_enqueue "$(cat runs/gat_hic/_opt9_hpo/opt9_gat_9f_extra_enqueue.json 2>/dev/null || echo '[]')"
+PYTHONPATH=repo caffeinate -dimsu $PY -u repo/GAT/hic_gat/tune_gat_honest.py --study opt9_gat_10f --nf 10 \
+    --workers 4 --trials_per_worker 2 --epochs 70 --patience 12 --seed 42 --device mps \
+    --extra_enqueue "$(cat runs/gat_hic/_opt9_hpo/opt9_gat_10f_extra_enqueue.json)"
+PYTHONPATH=repo caffeinate -dimsu $PY -u repo/GAT/hic_gat/tune_gat_honest.py --study opt9_confirm \
+    --fixed_configs runs/gat_hic/_opt9_hpo/confirm_jobs.json --run_root runs/gat_hic/_opt9_confirm \
+    --list_dir runs/gat_hic/_opt9_confirm --workers 5 --epochs 220 --patience 30 --val_only --no_record --device mps
+$PY repo/GAT/hic_gat/make_opt9_finals_jobs.py --confirm runs/gat_hic/_opt9_confirm/trials.json \
+    --out runs/gat_hic/_opt9_hpo/finals_jobs.json --epochs 240 --patience 40
+PYTHONPATH=repo caffeinate -dimsu $PY -u repo/GAT/hic_gat/tune_gat_honest.py --study opt9_finals \
+    --fixed_configs runs/gat_hic/_opt9_hpo/finals_jobs.json --run_root runs/gat_hic \
+    --list_dir runs/gat_hic/_opt9_finals --workers 4 --epochs 240 --patience 40 --device mps
+$PY repo/GAT/hic_gat/bench_opt9.py --epochs 5 --concurrency 1 4 6 8
+```
