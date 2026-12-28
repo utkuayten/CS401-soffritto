@@ -1,0 +1,1 @@
+aborted GAT-HPO attempt (2026-12-27 ~22:02-22:13): 2-3 GAT processes run alongside 6 Soffritto HPO processes -> MPS contention (Soffritto epoch 36 s -> 85-95 s); killed after 1 trial (none val=0.05436) + 1 partial (edge laplace tau0.5 s1); rerun separately with no Soffritto load.

@@ -1,0 +1,10 @@
+2026-12-23 20:29:05 === multiarch_hic suite driver start: archs=[autoformer] seeds=[42] cell=H1 hic_col=HiC device=mps epochs='default' patience='default' dry_run=0 ===
+2026-12-23 20:29:05 START mh_autoformer_9f_plain_s42
+2026-12-23 20:40:38 END mh_autoformer_9f_plain_s42 rc=0 wall=693s val_kl=0.16421@ep8/33 test_kl=0.16838
+2026-12-23 20:40:38 START mh_autoformer_9f_teacher_s42
+2026-12-23 20:51:31 END mh_autoformer_9f_teacher_s42 rc=0 wall=653s val_kl=0.15666@ep3/28 test_kl=0.16762
+2026-12-23 20:51:31 START mh_autoformer_10f_plain_s42
+2026-12-23 21:01:42 END mh_autoformer_10f_plain_s42 rc=0 wall=611s val_kl=0.17810@ep4/29 test_kl=0.18063
+2026-12-23 21:01:42 START mh_autoformer_10f_teacher_s42
+2026-12-23 21:16:12 END mh_autoformer_10f_teacher_s42 rc=0 wall=870s val_kl=0.13134@ep13/38 test_kl=0.13837
+2026-12-23 21:16:12 === driver done: planned=4 completed=4 skipped=0 failed=0 ===

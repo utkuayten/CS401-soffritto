@@ -1,0 +1,23 @@
+[2026-12-28 14:41:27] [ft_base_scratch_lr1e-3] === START FINETUNE ft_base_scratch_lr1e-3 mode=teacher_history nf=10 seed=42 val_only=True device=mps arch={"patch_len": 8, "stride": 2, "d_model": 64, "n_heads": 4, "n_layers": 2, "d_ff": 256, "dropout": 0.1, "norm_first": true, "mask_ratio": 0.4} init_from=None lr=0.001 wd=0.01 ===
+[2026-12-28 14:41:27] [ft_base_scratch_lr1e-3] windows: {"train": 46584, "val": 3310}
+[2026-12-28 14:41:28] [ft_base_scratch_lr1e-3] model: PatchMaskFinetune params_total=321376 trainable=321376 N_patches=13 steps/epoch=181
+[2026-12-28 14:41:48] [ft_base_scratch_lr1e-3] epoch 001 train_kl=0.11901 val_kl=0.07681 best=0.07681@1 18.82s
+[2026-12-28 14:42:05] [ft_base_scratch_lr1e-3] epoch 002 train_kl=0.06413 val_kl=0.06783 best=0.06783@2 16.90s
+[2026-12-28 14:42:22] [ft_base_scratch_lr1e-3] epoch 003 train_kl=0.05859 val_kl=0.06374 best=0.06374@3 16.62s
+[2026-12-28 14:42:39] [ft_base_scratch_lr1e-3] epoch 004 train_kl=0.05632 val_kl=0.06410 best=0.06374@3 16.91s
+[2026-12-28 14:42:58] [ft_base_scratch_lr1e-3] epoch 005 train_kl=0.05325 val_kl=0.06178 best=0.06178@5 17.91s
+[2026-12-28 14:43:16] [ft_base_scratch_lr1e-3] epoch 006 train_kl=0.05087 val_kl=0.06267 best=0.06178@5 17.61s
+[2026-12-28 14:43:33] [ft_base_scratch_lr1e-3] epoch 007 train_kl=0.04950 val_kl=0.06320 best=0.06178@5 16.75s
+[2026-12-28 14:43:51] [ft_base_scratch_lr1e-3] epoch 008 train_kl=0.04658 val_kl=0.06341 best=0.06178@5 17.64s
+[2026-12-28 14:44:08] [ft_base_scratch_lr1e-3] epoch 009 train_kl=0.04485 val_kl=0.06303 best=0.06178@5 16.73s
+[2026-12-28 14:44:26] [ft_base_scratch_lr1e-3] epoch 010 train_kl=0.04210 val_kl=0.06489 best=0.06178@5 17.18s
+[2026-12-28 14:44:44] [ft_base_scratch_lr1e-3] epoch 011 train_kl=0.03987 val_kl=0.06615 best=0.06178@5 17.75s
+[2026-12-28 14:45:02] [ft_base_scratch_lr1e-3] epoch 012 train_kl=0.03787 val_kl=0.06940 best=0.06178@5 17.55s
+[2026-12-28 14:45:20] [ft_base_scratch_lr1e-3] epoch 013 train_kl=0.03598 val_kl=0.07068 best=0.06178@5 17.89s
+[2026-12-28 14:45:38] [ft_base_scratch_lr1e-3] epoch 014 train_kl=0.03391 val_kl=0.06923 best=0.06178@5 17.80s
+[2026-12-28 14:45:56] [ft_base_scratch_lr1e-3] epoch 015 train_kl=0.03236 val_kl=0.06922 best=0.06178@5 17.82s
+[2026-12-28 14:46:15] [ft_base_scratch_lr1e-3] epoch 016 train_kl=0.03062 val_kl=0.07122 best=0.06178@5 18.00s
+[2026-12-28 14:46:33] [ft_base_scratch_lr1e-3] epoch 017 train_kl=0.02980 val_kl=0.07042 best=0.06178@5 18.15s
+[2026-12-28 14:46:33] [ft_base_scratch_lr1e-3] early stop at epoch 17 (val no improvement for 12 epochs)
+[2026-12-28 14:46:36] [ft_base_scratch_lr1e-3] VAL @ep5: KL=0.06178 Sp=0.9205 (reload delta 0.00e+00)
+[2026-12-28 14:46:36] [ft_base_scratch_lr1e-3] === DONE FINETUNE ft_base_scratch_lr1e-3 duration=309.4s PatchMaskFinetune[p8s2N13_d64_e2_h4_ff256_dr0.1_nf1_mr0.4][teacher_history] 10f seed 42 from-scratch: best val(chr6) KL 0.06178 @ep5 (run 17/45, cap_binding=False); no test split; reload_delta=0.00e+00 ===

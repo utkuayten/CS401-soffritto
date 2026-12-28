@@ -1,0 +1,1 @@
+[2026-12-27 14:56:06] [t13] model: input=stack type=conv in_ch=25 ctx=32 hidden=64 layers=2 dropout=0.0 params=189136 lr=0.004336693299229456 wd=0.000341582399121656 lam=0.0717499852514528 seg_len=256 seg_batch=16 segments=195 steps/epoch=13

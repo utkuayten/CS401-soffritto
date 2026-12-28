@@ -1,0 +1,7 @@
+[2026-12-28 05:03:57] [smoke_dlinear] === START smoke_dlinear arch=dlinear nf=10 seed=42 val_only=True device=mps threads=4 arch_config={"seg_len": 256, "moving_avg": 25, "individual": false} lr=0.001 wd=0.01 ===
+[2026-12-28 05:03:57] [smoke_dlinear] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {}}
+[2026-12-28 05:03:58] [smoke_dlinear] model: DLinearHiCModel params=131760 arch_config={"seg_len": 256, "moving_avg": 25, "individual": false} steps/epoch~24 batch_size=8 ema_decay=0.0
+[2026-12-28 05:03:58] [smoke_dlinear] epoch 1/2 loss=0.69473 train_kl=0.69473 val_kl=0.64396 best=0.64396@1 ep_sec=0.19 rss=486.9MB
+[2026-12-28 05:03:58] [smoke_dlinear] epoch 2/2 loss=0.69108 train_kl=0.69108 val_kl=0.63878 best=0.63878@2 ep_sec=0.02 rss=487.2MB
+[2026-12-28 05:04:01] [smoke_dlinear] VAL [raw] @ep2: KL=0.63878 Sp=0.0659 (reload delta 0.00e+00)
+[2026-12-28 05:04:01] [smoke_dlinear] === DONE smoke_dlinear duration=3.9s dlinear[S256_ma25_ind0] 10f seed 42: raw best val 0.63878@ep2 (run 2/2 epochs, cap_binding=True) ===

@@ -1,0 +1,7 @@
+[2026-12-28 05:49:17] [az_dlinear_S128_ma51_ind0_9f_s42] === START az_dlinear_S128_ma51_ind0_9f_s42 arch=dlinear nf=9 seed=42 val_only=False device=mps threads=4 arch_config={"seg_len": 128, "moving_avg": 51, "individual": false} lr=0.000563703939073907 wd=4.544704141904794e-05 ===
+[2026-12-28 05:49:17] [az_dlinear_S128_ma51_ind0_9f_s42] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {"9": 2204}}
+[2026-12-28 05:49:18] [az_dlinear_S128_ma51_ind0_9f_s42] model: DLinearHiCModel params=33184 arch_config={"seg_len": 128, "moving_avg": 51, "individual": false} steps/epoch~46 batch_size=8 ema_decay=0.0
+[2026-12-28 05:51:02] [az_dlinear_S128_ma51_ind0_9f_s42] early stop at epoch 380 (val no improvement for 80 epochs)
+[2026-12-28 05:51:06] [az_dlinear_S128_ma51_ind0_9f_s42] VAL [raw] @ep300: KL=0.08021 Sp=0.8824 (reload delta 0.00e+00)
+[2026-12-28 05:51:08] [az_dlinear_S128_ma51_ind0_9f_s42] TEST (once) [raw] @ep300: KL=0.07876 Sp=0.8602
+[2026-12-28 05:51:08] [az_dlinear_S128_ma51_ind0_9f_s42] === DONE az_dlinear_S128_ma51_ind0_9f_s42 duration=110.7s dlinear[S128_ma51_ind0] 9f seed 42: raw best val 0.08021@ep300 (run 380/800 epochs, cap_binding=False); test 0.07876@300 ===

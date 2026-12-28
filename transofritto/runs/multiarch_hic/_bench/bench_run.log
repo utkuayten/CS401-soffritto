@@ -1,0 +1,60 @@
+[bench] device=mps csv=/Users/ozgun/ivmeX/Default Project/transofritto/data/H1_genomic_hic.csv
+[bench] autoformer   10f plain           epoch=21.29s (57.5 ms/step) val=0.89s mps_drv_peak=1198.8MB rss=826.4MB
+[bench] autoformer   9f plain           epoch=21.14s (57.3 ms/step) val=0.73s mps_drv_peak=1229.4MB rss=910.6MB
+[bench] autoformer   10f teacher_history epoch=23.25s (63.0 ms/step) val=0.88s mps_drv_peak=1285.7MB rss=970.9MB
+[bench] autoformer   9f teacher_history epoch=23.19s (62.8 ms/step) val=0.87s mps_drv_peak=1273.8MB rss=1028.9MB
+[bench] itransformer 10f plain           epoch=15.57s (41.9 ms/step) val=0.38s mps_drv_peak=1274.5MB rss=1150.2MB
+[bench] itransformer 9f plain           epoch=15.53s (41.9 ms/step) val=0.37s mps_drv_peak=1223.2MB rss=1206.0MB
+[bench] itransformer 10f teacher_history epoch=18.88s (50.9 ms/step) val=0.57s mps_drv_peak=1317.6MB rss=1337.0MB
+[bench] itransformer 9f teacher_history epoch=18.88s (50.9 ms/step) val=0.52s mps_drv_peak=1317.7MB rss=1359.1MB
+[bench] patchtst     10f plain           epoch=60.66s (164.3 ms/step) val=1.21s mps_drv_peak=2286.2MB rss=1489.8MB
+[bench] patchtst     9f plain           epoch=54.68s (147.9 ms/step) val=1.09s mps_drv_peak=2286.8MB rss=1551.5MB
+[bench] patchtst     10f teacher_history epoch=63.57s (173.1 ms/step) val=1.42s mps_drv_peak=2444.9MB rss=1585.9MB
+[bench] patchtst     9f teacher_history epoch=57.6s (156.9 ms/step) val=1.27s mps_drv_peak=2378.9MB rss=1605.3MB
+[bench] soffritto    10f chunk=32 epoch=26.63s (17.9 ms/step, 1484 steps) val_fullchrom=0.2s rss=1884.4MB
+[bench] soffritto    9f chunk=32 epoch=26.08s (17.6 ms/step, 1484 steps) val_fullchrom=0.18s rss=1977.5MB
+[bench] soffritto    10f chunk=64 epoch=15.02s (20.1 ms/step, 747 steps) val_fullchrom=0.17s rss=2075.4MB
+[bench] soffritto    9f chunk=64 epoch=15.22s (20.4 ms/step, 747 steps) val_fullchrom=0.17s rss=2117.2MB
+[bench] wrote /Users/ozgun/ivmeX/Default Project/transofritto/runs/multiarch_hic/_bench/speed_benchmark.json (552.5s)
+{
+ "per_arch": {
+  "soffritto": {
+   "epochs_cap": 250,
+   "patience": 40,
+   "epoch_cost_sec_incl_val": 26.83,
+   "per_run_minutes_worst_case": 111.8,
+   "per_run_hours_worst_case": 1.86,
+   "n_runs": 6,
+   "arch_total_hours_worst_case": 11.18
+  },
+  "autoformer": {
+   "epochs_cap": 200,
+   "patience": 35,
+   "epoch_cost_sec_incl_val": 24.13,
+   "per_run_minutes_worst_case": 80.4,
+   "per_run_hours_worst_case": 1.34,
+   "n_runs": 12,
+   "arch_total_hours_worst_case": 16.09
+  },
+  "itransformer": {
+   "epochs_cap": 200,
+   "patience": 35,
+   "epoch_cost_sec_incl_val": 19.45,
+   "per_run_minutes_worst_case": 64.8,
+   "per_run_hours_worst_case": 1.08,
+   "n_runs": 12,
+   "arch_total_hours_worst_case": 12.97
+  },
+  "patchtst": {
+   "epochs_cap": 200,
+   "patience": 35,
+   "epoch_cost_sec_incl_val": 64.99,
+   "per_run_minutes_worst_case": 216.6,
+   "per_run_hours_worst_case": 3.61,
+   "n_runs": 12,
+   "arch_total_hours_worst_case": 43.33
+  }
+ },
+ "total_hours_worst_case": 83.56,
+ "n_runs_total": 42
+}

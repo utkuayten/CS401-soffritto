@@ -1,0 +1,42 @@
+{
+  "run_id": "az_cv5_soffritto_9f_s42_fold0",
+  "fold": 0,
+  "held_out_chroms": [
+    2,
+    12,
+    15,
+    22
+  ],
+  "fold_train_chroms": [
+    1,
+    3,
+    4,
+    5,
+    7,
+    8,
+    10,
+    11,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "seed": 42,
+  "epochs_run": 44,
+  "best_epoch": 14,
+  "best_val_kl": 0.041935306042432785,
+  "cap_binding": false,
+  "val_kl": 0.04193530702343632,
+  "test_kl": 0.04281686783145137,
+  "duration_seconds": 1127.2072372436523,
+  "params": {
+    "params_total": 338448,
+    "params_trainable": 338448
+  },
+  "device": "mps",
+  "command": "repo/transofritto/archzoo_hic/cv5_soffritto.py --n_features 9 --seed 42 --epochs 200 --patience 30 --device mps --tags h1 soffritto cv5 option2 --notes '5-fold chromosome CV: fold scaler fit on fold-train chroms only; early stop/select on global val chr6; test chr9 once per fold; fold ensemble by prob-avg (protocol chosen on val chr6).'"
+}

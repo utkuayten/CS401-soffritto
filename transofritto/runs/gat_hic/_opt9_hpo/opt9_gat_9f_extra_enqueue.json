@@ -1,0 +1,26 @@
+[
+ {
+  "gat_hidden": 16,
+  "gat_heads": 2,
+  "gat_layers": 1,
+  "hop_set": "1-2-4",
+  "lstm_hidden": 64,
+  "lstm_layers": 2,
+  "dropout": 0.1,
+  "lr": 0.001,
+  "weight_decay": 1e-06,
+  "edge_mode": "l0.5_s2"
+ },
+ {
+  "gat_hidden": 16,
+  "gat_heads": 4,
+  "gat_layers": 2,
+  "hop_set": "1-2-4-8",
+  "lstm_hidden": 32,
+  "lstm_layers": 2,
+  "dropout": 0.15,
+  "lr": 0.0005,
+  "weight_decay": 0.0001,
+  "edge_mode": "none"
+ }
+]

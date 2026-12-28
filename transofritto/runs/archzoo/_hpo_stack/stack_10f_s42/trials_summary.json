@@ -1,0 +1,82 @@
+{
+  "created_at": "2026-12-27T15:29:28+03:00",
+  "n_features": 10,
+  "study_name": "stack_resid_10f_s42",
+  "n_trials": 45,
+  "n_complete": 22,
+  "n_pruned": 23,
+  "n_fail": 0,
+  "elapsed_sec": 1248.2209012508392,
+  "teacher_val_kl_chr6": 0.03686950441705372,
+  "epochs_cap": 120,
+  "patience": 40,
+  "seed": 42,
+  "note": "val chr6 only; test chr9 never built or evaluated during HPO",
+  "best": {
+    "number": 38,
+    "params": {
+      "model_type": "mlp",
+      "context": 4,
+      "hidden": 256,
+      "layers": 1,
+      "dropout": 0.1,
+      "lr": 0.0006254570938720956,
+      "weight_decay": 0.002128610880058942,
+      "lam": 0.006219189854745831
+    },
+    "value_best_val_kl": 0.03545272075142142,
+    "best_epoch": 85,
+    "epochs_run": 120,
+    "params_count": 64272
+  },
+  "best_per_model_type": {
+    "conv": {
+      "number": 39,
+      "params": {
+        "model_type": "conv",
+        "context": 4,
+        "hidden": 256,
+        "layers": 1,
+        "dropout": 0.1,
+        "lr": 0.00052238022758744,
+        "weight_decay": 0.0038850872808006754,
+        "lam": 0.00975984498926461
+      },
+      "value_best_val_kl": 0.035595482301502605,
+      "best_epoch": 78,
+      "epochs_run": 118
+    },
+    "mlp": {
+      "number": 38,
+      "params": {
+        "model_type": "mlp",
+        "context": 4,
+        "hidden": 256,
+        "layers": 1,
+        "dropout": 0.1,
+        "lr": 0.0006254570938720956,
+        "weight_decay": 0.002128610880058942,
+        "lam": 0.006219189854745831
+      },
+      "value_best_val_kl": 0.03545272075142142,
+      "best_epoch": 85,
+      "epochs_run": 120
+    },
+    "bilstm": {
+      "number": 10,
+      "params": {
+        "model_type": "bilstm",
+        "context": 16,
+        "hidden": 64,
+        "layers": 1,
+        "dropout": 0.1,
+        "lr": 0.0018438327811534977,
+        "weight_decay": 0.0033476091278678696,
+        "lam": 0.001861210824796412
+      },
+      "value_best_val_kl": 0.03561101521897286,
+      "best_epoch": 27,
+      "epochs_run": 67
+    }
+  }
+}

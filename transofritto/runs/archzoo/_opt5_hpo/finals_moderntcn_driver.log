@@ -1,0 +1,7 @@
+[1/6] az_moderntcn_d26-52_b1-1_k15-15_ps16_dr0_9f_s43: completed val=0.04979802668094635 test=0.04989201680974217 ep=29/69 wall=109s elapsed=109s
+[2/6] az_moderntcn_d26-52_b1-1_k15-15_ps16_dr0_9f_s42: completed val=0.051318153738975525 test=0.055235774007612856 ep=80/120 wall=155s elapsed=155s
+[3/6] az_moderntcn_d26-52_b1-1_k15-15_ps16_dr0_9f_s44: completed val=0.0574786439538002 test=0.04894324497113045 ep=51/91 wall=137s elapsed=246s
+[4/6] az_moderntcn_d26-52_b1-1_k15-15_ps16_dr0_10f_s42: completed val=0.048942409455776215 test=0.04760325187477495 ep=50/90 wall=134s elapsed=289s
+[5/6] az_moderntcn_d26-52_b1-1_k15-15_ps16_dr0_10f_s43: completed val=0.04608144983649254 test=0.04586344954655225 ep=43/83 wall=129s elapsed=375s
+[6/6] az_moderntcn_d26-52_b1-1_k15-15_ps16_dr0_10f_s44: completed val=0.04627956822514534 test=0.04604871760676585 ep=44/84 wall=121s elapsed=410s
+wrote /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt5_hpo/finals_results_finals_moderntcn_jobs.json

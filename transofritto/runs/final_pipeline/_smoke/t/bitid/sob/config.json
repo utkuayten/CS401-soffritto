@@ -1,0 +1,53 @@
+{
+  "run_id": "sob",
+  "family": "soffritto",
+  "protocol": "intra",
+  "protocol_tag": "intra_H1",
+  "cell": "H1",
+  "fold": null,
+  "n_features": 9,
+  "hic_col": null,
+  "model_config": {
+    "hidden": 64,
+    "layers": 4
+  },
+  "tag": "h64_l4",
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "grad_clip": 1.0,
+  "optimizer": "AdamW+EMA/SWA",
+  "lr_schedule": "constant",
+  "epochs": 1,
+  "patience": 30,
+  "min_delta": 1e-05,
+  "batch_size": 32,
+  "seg_len": null,
+  "seg_batch": null,
+  "eval_len": null,
+  "lam": null,
+  "ema_decays": [
+    0.9999
+  ],
+  "ema_warmup_epochs": 1.0,
+  "swa_windows": [
+    5
+  ],
+  "early_stop_criterion": "any-arm patience (stop when every tracked arm has gone `patience` epochs without its own best)",
+  "seed": 42,
+  "device": "auto",
+  "val_only": true,
+  "log_every": 0,
+  "max_chunks_per_epoch": null,
+  "max_train_rows": null,
+  "save_checkpoints": false,
+  "primary_arm": null,
+  "run_dir": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/_smoke/t/bitid/sob",
+  "runs_root": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/_smoke/t/bitid",
+  "exp_dir": "/Users/ozgun/ivmeX/Default Project/.ivmex/experiments/sob",
+  "exp_root": "/Users/ozgun/ivmeX/Default Project/.ivmex/experiments",
+  "write_record": false,
+  "objective": null,
+  "notes": "",
+  "tags": [],
+  "protocol_description": "train chroms excl. val/test; protocol scalers fit on training rows only; select/early-stop on val split full-coverage KL; test evaluated once at the end with the best-val checkpoint (final mode only); intra: train all cell chroms \\ {6,9}, val chr6, test chr9; loclo: pooled 4-cell train rows + one global scaler, val = chr6 of the 4 training cells (aggregate), test = held-out cell chr9; loco: fold t, val = chr6 (or chr5 if t==6), train = all \\ {t, v(t)}, test = t"
+}

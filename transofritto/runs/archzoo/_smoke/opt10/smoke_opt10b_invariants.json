@@ -1,0 +1,155 @@
+{
+  "n_checks": 11,
+  "n_pass": 11,
+  "elapsed_sec": 0.3295152187347412,
+  "results": [
+    {
+      "check": "B1 pretraining windows = train chroms only (no 6/9, no val/test split)",
+      "pass": true,
+      "detail": {
+        "splits": [
+          "train"
+        ],
+        "chroms": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "n_windows": 46584,
+        "train_windows_with_val_test_built": 46584
+      }
+    },
+    {
+      "check": "B2 patchify (patch n = x[:, n*S:n*S+P, :] flattened (P,C))",
+      "pass": true,
+      "detail": {
+        "n_patches": 13,
+        "patch_dim": 80,
+        "last_patch_end": 32
+      }
+    },
+    {
+      "check": "B3 masking (exact count, mask token + pos emb, recon shape)",
+      "pass": true,
+      "detail": {
+        "masked_per_window": 5,
+        "expected": 5,
+        "recon_shape": [
+          5,
+          13,
+          80
+        ],
+        "masked_token_is_mask_token_plus_pos": true
+      }
+    },
+    {
+      "check": "B4 masked-patch MSE (only masked patches; matches manual)",
+      "pass": true,
+      "detail": {
+        "manual_mse": 1.0701967477798462,
+        "delta_unmasked_target_ignored": 0.0
+      }
+    },
+    {
+      "check": "B5 load_pretrained copies embed+encoder strictly, head/cond stay fresh; mismatched enc_in rejected",
+      "pass": true,
+      "detail": {
+        "loaded_keys": 16,
+        "fresh_head_cond_keys": 27,
+        "unexpected": [],
+        "mismatched_enc_in_rejected": true
+      }
+    },
+    {
+      "check": "B6 plain ignores teacher history; teacher_history uses it; log-probs normalised",
+      "pass": true,
+      "detail": {
+        "plain_delta": 0.0,
+        "teacher_delta": 0.009675025939941406
+      }
+    },
+    {
+      "check": "B7 target never an input (finetune signature + y perturb; pretrain loop reads batch[0] only)",
+      "pass": true,
+      "detail": {
+        "delta": 0.0,
+        "forward_params": [
+          "self",
+          "bx",
+          "bc",
+          "bm",
+          "bxt"
+        ],
+        "pretrain_reads_only_features": true
+      }
+    },
+    {
+      "check": "B8 reload delta == 0",
+      "pass": true,
+      "detail": {
+        "max_abs_delta": 0.0
+      }
+    },
+    {
+      "check": "B9 finetune windows/rows identical to windowed protocol (3310 / 2172)",
+      "pass": true,
+      "detail": {
+        "val": 3310,
+        "test": 2172
+      }
+    },
+    {
+      "check": "B10 mask determinism (same seed identical; other seed different)",
+      "pass": true,
+      "detail": {
+        "identical_same_seed": true
+      }
+    },
+    {
+      "check": "B11 pretraining target rows never on chr6/chr9",
+      "pass": true,
+      "detail": {
+        "n_rows": 46584,
+        "chroms": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[2026-12-28 03:41:12] [pilot_xlstm_d128L4] === START pilot_xlstm_d128L4 arch=xlstm nf=9 seed=42 val_only=True device=cpu threads=1 arch_config={"d_model": 128, "num_blocks": 4, "num_heads": 4, "ffn_factor": 1.3, "chunk_len": 128} lr=0.001 wd=0.01 ===
+[2026-12-28 03:41:12] [pilot_xlstm_d128L4] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {}}
+[2026-12-28 03:41:13] [pilot_xlstm_d128L4] model: XLSTMHiCModel params=696752 arch_config={"d_model": 128, "num_blocks": 4, "num_heads": 4, "ffn_factor": 1.3, "chunk_len": 128} steps/epoch~361 batch_size=8
+[2026-12-28 03:41:23] [pilot_xlstm_d128L4] epoch 1/40 loss=0.08770 train_kl=0.08770 val_kl=0.07560 best=0.07560@1 ep_sec=10.43 rss=485.1MB
+[2026-12-28 03:41:35] [pilot_xlstm_d128L4] epoch 2/40 loss=0.06396 train_kl=0.06396 val_kl=0.07503 best=0.07503@2 ep_sec=10.95 rss=487.1MB
+[2026-12-28 03:41:58] [pilot_xlstm_d128L4] epoch 4/40 loss=0.05621 train_kl=0.05621 val_kl=0.05477 best=0.05477@4 ep_sec=11.72 rss=490.8MB
+[2026-12-28 03:42:17] [pilot_xlstm_d128L4] epoch 6/40 loss=0.05086 train_kl=0.05086 val_kl=0.05867 best=0.05350@5 ep_sec=9.03 rss=494.4MB
+[2026-12-28 03:42:35] [pilot_xlstm_d128L4] epoch 8/40 loss=0.04697 train_kl=0.04697 val_kl=0.06103 best=0.05350@5 ep_sec=9.02 rss=494.5MB
+[2026-12-28 03:42:57] [pilot_xlstm_d128L4] epoch 10/40 loss=0.04678 train_kl=0.04678 val_kl=0.05432 best=0.05350@5 ep_sec=11.05 rss=498.4MB
+[2026-12-28 03:43:19] [pilot_xlstm_d128L4] epoch 12/40 loss=0.04327 train_kl=0.04327 val_kl=0.05064 best=0.05064@12 ep_sec=10.83 rss=499.2MB
+[2026-12-28 03:43:38] [pilot_xlstm_d128L4] epoch 14/40 loss=0.04376 train_kl=0.04376 val_kl=0.06110 best=0.05064@12 ep_sec=8.79 rss=501.9MB
+[2026-12-28 03:43:56] [pilot_xlstm_d128L4] epoch 16/40 loss=0.04180 train_kl=0.04180 val_kl=0.05468 best=0.05064@12 ep_sec=8.60 rss=505.1MB
+[2026-12-28 03:44:13] [pilot_xlstm_d128L4] epoch 18/40 loss=0.04157 train_kl=0.04157 val_kl=0.04974 best=0.04974@18 ep_sec=8.59 rss=505.3MB
+[2026-12-28 03:44:31] [pilot_xlstm_d128L4] epoch 20/40 loss=0.04072 train_kl=0.04072 val_kl=0.05321 best=0.04974@18 ep_sec=8.61 rss=505.3MB
+[2026-12-28 03:44:49] [pilot_xlstm_d128L4] epoch 22/40 loss=0.03783 train_kl=0.03783 val_kl=0.05727 best=0.04974@18 ep_sec=8.80 rss=505.3MB
+[2026-12-28 03:45:07] [pilot_xlstm_d128L4] epoch 24/40 loss=0.03805 train_kl=0.03805 val_kl=0.05947 best=0.04974@18 ep_sec=8.86 rss=505.3MB
+[2026-12-28 03:45:24] [pilot_xlstm_d128L4] epoch 26/40 loss=0.03612 train_kl=0.03612 val_kl=0.05150 best=0.04974@18 ep_sec=8.58 rss=505.4MB
+[2026-12-28 03:45:42] [pilot_xlstm_d128L4] epoch 28/40 loss=0.03675 train_kl=0.03675 val_kl=0.05209 best=0.04974@18 ep_sec=8.57 rss=506.5MB
+[2026-12-28 03:45:59] [pilot_xlstm_d128L4] epoch 30/40 loss=0.03544 train_kl=0.03544 val_kl=0.05569 best=0.04974@18 ep_sec=8.64 rss=506.5MB
+[2026-12-28 03:46:17] [pilot_xlstm_d128L4] epoch 32/40 loss=0.03465 train_kl=0.03465 val_kl=0.05637 best=0.04974@18 ep_sec=8.63 rss=506.5MB
+[2026-12-28 03:46:35] [pilot_xlstm_d128L4] epoch 34/40 loss=0.03609 train_kl=0.03609 val_kl=0.05622 best=0.04974@18 ep_sec=8.55 rss=506.5MB
+[2026-12-28 03:46:52] [pilot_xlstm_d128L4] epoch 36/40 loss=0.03308 train_kl=0.03308 val_kl=0.05470 best=0.04974@18 ep_sec=8.61 rss=506.5MB
+[2026-12-28 03:47:10] [pilot_xlstm_d128L4] epoch 38/40 loss=0.03305 train_kl=0.03305 val_kl=0.05105 best=0.04974@18 ep_sec=8.68 rss=506.5MB
+[2026-12-28 03:47:28] [pilot_xlstm_d128L4] epoch 40/40 loss=0.03165 train_kl=0.03165 val_kl=0.05911 best=0.04974@18 ep_sec=8.69 rss=506.5MB
+[2026-12-28 03:47:31] [pilot_xlstm_d128L4] VAL @ep18: KL=0.04974 Sp=0.9307 (reload delta 0.00e+00)
+[2026-12-28 03:47:31] [pilot_xlstm_d128L4] === DONE pilot_xlstm_d128L4 duration=378.8s xlstm[d128_L4_h4_ffn1.3_bi0_ck128_dr0] 9f seed 42: best val 0.04974@ep18 (run 40/40 epochs, cap_binding=True) ===

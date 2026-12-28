@@ -1,0 +1,18 @@
+=== train_gat_hic run_id=bench_opt9_c8_w2_default_gh8_h2_L1_hop124_lh64ll2 ===
+cmd: /opt/anaconda3/envs/sago/bin/python /Users/ozgun/ivmeX/Default Project/transofritto/repo/GAT/hic_gat/train_gat_hic.py --cell H1 --n_features 9 --seed 42 --device mps --epochs 5 --patience 10 --val_only --no_record --run_id bench_opt9_c8_w2_default_gh8_h2_L1_hop124_lh64ll2 --out_dir /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_bench/opt9_tmp/c8_w2_default_gh8_h2_L1_hop124_lh64ll2 --gat_hidden 8 --gat_heads 2 --gat_layers 1 --hop_list 1 2 4 --lstm_hidden 64 --lstm_layers 2
+[train] hic_edge_mode=none kernel=laplace temp=0.5 scale=1.0 val_only=True
+[train] device=mps gat_impl=pyg:GATv2Conv in_dim=9 out_dim=16 seed=42 protocol=honest
+[train] features=/Users/ozgun/ivmeX/Default Project/transofritto/repo/GAT/data/H1_features.npz labels=/Users/ozgun/ivmeX/Default Project/transofritto/repo/GAT/data/H1_labels.npz
+[train] train_chroms=['1', '2', '3', '4', '5', '7', '8', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22'] val=6 test=9
+[train] selected_cols=['H3K27ac', 'H3K27me3', 'H3K36me3', 'H3K4me1', 'H3K4me3', 'H3K9me3', 'GC_content', 'gene_density', '2-stage']
+epoch 001 | train_KL=0.638269 | val_KL=0.596922 | best_val=0.596922@001 | 16.050s
+epoch 002 | train_KL=0.625885 | val_KL=0.584513 | best_val=0.584513@002 | 14.411s
+epoch 003 | train_KL=0.613566 | val_KL=0.571400 | best_val=0.571400@003 | 14.811s
+epoch 004 | train_KL=0.600544 | val_KL=0.556979 | best_val=0.556979@004 | 14.333s
+epoch 005 | train_KL=0.586259 | val_KL=0.540722 | best_val=0.540722@005 | 13.551s
+[reload-check] val KL reloaded=0.54072165 vs trained=0.54072165 | delta=8.15e-10
+[final] VAL  : {"KL": 0.5407216509113647, "MAE": 0.05324929340563409, "MSE": 0.0037024608147362254, "RMSE": 0.0608478497133319, "SpearmanR": 0.4890511777542482, "Wasserstein": 3.228316686808549, "KSstat": 0.5444531717534411, "KL_batchmean_rows": 0.5407216509179473}
+[final] TEST : not evaluated (--val_only)
+[final] best_epoch=5 epochs_run=5 duration=79.8s
+[final] [honest] best epoch 5 (5 epochs run, 79.8s on mps, pyg:GATv2Conv). VAL chr6: KL 0.54072, Sp 0.4891. TEST: not built/evaluated (--val_only). Reload delta 8.15e-10.
+=== done run_id=bench_opt9_c8_w2_default_gh8_h2_L1_hop124_lh64ll2 duration=79.8s ===

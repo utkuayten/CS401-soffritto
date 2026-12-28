@@ -1,0 +1,35 @@
+[2026-12-27 21:24:53] [t19_sinkhorn_l0.1_t0.1] === START t19_sinkhorn_l0.1_t0.1 soffritto_ext nf=9 seed=42 val_only=True loss={'variant': 'sinkhorn', 'eps': 0.0, 'lam': 0.1, 'sinkhorn_tau': 0.1, 'sinkhorn_iters': 40} graph={'mode': 'none', 'K': 8, 'kernel': 'gauss', 'tau': 0.5, 'gate': 0.5, 'layers': 1, 'learn_gate': False, 'topo_hic_col': None} ema=None ===
+[2026-12-27 21:24:53] [t19_sinkhorn_l0.1_t0.1] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {}}
+[2026-12-27 21:24:53] [t19_sinkhorn_l0.1_t0.1] model: SoffrittoBiLSTM hidden=64 layers=4 params=338448 (graph 0) chunk=32 steps/epoch~1466
+[2026-12-27 21:26:07] [t19_sinkhorn_l0.1_t0.1] epoch 1/60 loss=0.10416 train_kl=0.09478 aux=0.09386 val_kl=0.06921 best=0.06921@1 ep_sec=73.2
+[2026-12-27 21:27:16] [t19_sinkhorn_l0.1_t0.1] epoch 2/60 loss=0.06194 train_kl=0.05357 aux=0.08374 val_kl=0.07625 best=0.06921@1 ep_sec=68.9
+[2026-12-27 21:28:28] [t19_sinkhorn_l0.1_t0.1] epoch 3/60 loss=0.05754 train_kl=0.04925 aux=0.08296 val_kl=0.05917 best=0.05917@3 ep_sec=72.0
+[2026-12-27 21:29:37] [t19_sinkhorn_l0.1_t0.1] epoch 4/60 loss=0.05346 train_kl=0.04524 aux=0.08219 val_kl=0.04986 best=0.04986@4 ep_sec=68.7
+[2026-12-27 21:30:46] [t19_sinkhorn_l0.1_t0.1] epoch 5/60 loss=0.04969 train_kl=0.04154 aux=0.08152 val_kl=0.04417 best=0.04417@5 ep_sec=69.1
+[2026-12-27 21:31:55] [t19_sinkhorn_l0.1_t0.1] epoch 6/60 loss=0.04757 train_kl=0.03946 aux=0.08111 val_kl=0.05194 best=0.04417@5 ep_sec=68.0
+[2026-12-27 21:33:04] [t19_sinkhorn_l0.1_t0.1] epoch 7/60 loss=0.04671 train_kl=0.03861 aux=0.08099 val_kl=0.05190 best=0.04417@5 ep_sec=69.1
+[2026-12-27 21:34:13] [t19_sinkhorn_l0.1_t0.1] epoch 8/60 loss=0.04502 train_kl=0.03696 aux=0.08066 val_kl=0.04699 best=0.04417@5 ep_sec=68.7
+[2026-12-27 21:35:21] [t19_sinkhorn_l0.1_t0.1] epoch 9/60 loss=0.04355 train_kl=0.03551 aux=0.08034 val_kl=0.04854 best=0.04417@5 ep_sec=68.5
+[2026-12-27 21:36:30] [t19_sinkhorn_l0.1_t0.1] epoch 10/60 loss=0.04248 train_kl=0.03446 aux=0.08017 val_kl=0.04245 best=0.04245@10 ep_sec=68.3
+[2026-12-27 21:37:39] [t19_sinkhorn_l0.1_t0.1] epoch 11/60 loss=0.04162 train_kl=0.03362 aux=0.08004 val_kl=0.04764 best=0.04245@10 ep_sec=68.7
+[2026-12-27 21:38:48] [t19_sinkhorn_l0.1_t0.1] epoch 12/60 loss=0.03947 train_kl=0.03152 aux=0.07955 val_kl=0.04521 best=0.04245@10 ep_sec=68.7
+[2026-12-27 21:39:57] [t19_sinkhorn_l0.1_t0.1] epoch 13/60 loss=0.03879 train_kl=0.03085 aux=0.07942 val_kl=0.04415 best=0.04245@10 ep_sec=69.0
+[2026-12-27 21:41:06] [t19_sinkhorn_l0.1_t0.1] epoch 14/60 loss=0.03743 train_kl=0.02952 aux=0.07910 val_kl=0.04566 best=0.04245@10 ep_sec=69.0
+[2026-12-27 21:42:16] [t19_sinkhorn_l0.1_t0.1] epoch 15/60 loss=0.03678 train_kl=0.02889 aux=0.07896 val_kl=0.04246 best=0.04245@10 ep_sec=69.1
+[2026-12-27 21:43:25] [t19_sinkhorn_l0.1_t0.1] epoch 16/60 loss=0.03607 train_kl=0.02819 aux=0.07883 val_kl=0.05004 best=0.04245@10 ep_sec=69.4
+[2026-12-27 21:44:34] [t19_sinkhorn_l0.1_t0.1] epoch 17/60 loss=0.03413 train_kl=0.02630 aux=0.07835 val_kl=0.03777 best=0.03777@17 ep_sec=69.0
+[2026-12-27 21:45:44] [t19_sinkhorn_l0.1_t0.1] epoch 18/60 loss=0.03355 train_kl=0.02572 aux=0.07827 val_kl=0.04103 best=0.03777@17 ep_sec=69.4
+[2026-12-27 21:46:53] [t19_sinkhorn_l0.1_t0.1] epoch 19/60 loss=0.03218 train_kl=0.02439 aux=0.07792 val_kl=0.04641 best=0.03777@17 ep_sec=68.8
+[2026-12-27 21:48:02] [t19_sinkhorn_l0.1_t0.1] epoch 20/60 loss=0.03195 train_kl=0.02417 aux=0.07783 val_kl=0.04762 best=0.03777@17 ep_sec=68.8
+[2026-12-27 21:49:06] [t19_sinkhorn_l0.1_t0.1] epoch 21/60 loss=0.03008 train_kl=0.02234 aux=0.07740 val_kl=0.05525 best=0.03777@17 ep_sec=64.1
+[2026-12-27 21:50:09] [t19_sinkhorn_l0.1_t0.1] epoch 22/60 loss=0.02895 train_kl=0.02123 aux=0.07715 val_kl=0.05470 best=0.03777@17 ep_sec=62.9
+[2026-12-27 21:51:13] [t19_sinkhorn_l0.1_t0.1] epoch 23/60 loss=0.02843 train_kl=0.02073 aux=0.07698 val_kl=0.05230 best=0.03777@17 ep_sec=63.4
+[2026-12-27 21:52:17] [t19_sinkhorn_l0.1_t0.1] epoch 24/60 loss=0.02722 train_kl=0.01955 aux=0.07667 val_kl=0.04451 best=0.03777@17 ep_sec=63.6
+[2026-12-27 21:53:20] [t19_sinkhorn_l0.1_t0.1] epoch 25/60 loss=0.02679 train_kl=0.01913 aux=0.07655 val_kl=0.04083 best=0.03777@17 ep_sec=63.4
+[2026-12-27 21:54:25] [t19_sinkhorn_l0.1_t0.1] epoch 26/60 loss=0.02527 train_kl=0.01765 aux=0.07615 val_kl=0.04587 best=0.03777@17 ep_sec=64.1
+[2026-12-27 21:55:28] [t19_sinkhorn_l0.1_t0.1] epoch 27/60 loss=0.02520 train_kl=0.01759 aux=0.07615 val_kl=0.04770 best=0.03777@17 ep_sec=63.5
+[2026-12-27 21:56:32] [t19_sinkhorn_l0.1_t0.1] epoch 28/60 loss=0.02446 train_kl=0.01686 aux=0.07603 val_kl=0.04507 best=0.03777@17 ep_sec=63.5
+[2026-12-27 21:57:36] [t19_sinkhorn_l0.1_t0.1] epoch 29/60 loss=0.02381 train_kl=0.01623 aux=0.07581 val_kl=0.04847 best=0.03777@17 ep_sec=63.7
+[2026-12-27 21:57:36] [t19_sinkhorn_l0.1_t0.1] early stop at epoch 29 (raw val no improvement for 12 epochs)
+[2026-12-27 21:57:45] [t19_sinkhorn_l0.1_t0.1] VAL arm raw @ep17: KL=0.03777 (reload delta 0.00e+00)
+[result] status=completed run_id=t19_sinkhorn_l0.1_t0.1 raw_val=0.037773@ep17  epochs_run=29 duration=1971.9s

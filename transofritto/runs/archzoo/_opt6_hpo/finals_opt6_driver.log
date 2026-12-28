@@ -1,0 +1,16 @@
+[1/15] az_ms_inv_d128_e2_noscale_dr0_9f_teacher_s42: completed val=0.060004866879512175 test=0.06569858965573644 ep=7/27 wall=399s elapsed=399s
+[2/15] az_ms_inv_d128_e2_noscale_dr0_10f_teacher_s42: completed val=0.058321153289241735 test=0.06541565247896698 ep=9/29 wall=433s elapsed=433s
+[3/15] az_ms_patch_abs_concat_d128_e3_pl8s8_sc10x8_dr0.1_10f_teacher_s42: completed val=0.060090903501136064 test=0.06317565367746501 ep=9/29 wall=586s elapsed=586s
+[4/15] az_ms_patch_alibi_concat_d128_e3_pl8s8_sc10x8_dr0.1_10f_teacher_s42: completed val=0.05837994428559733 test=0.06285226397693143 ep=13/33 wall=676s elapsed=676s
+[5/15] az_ms_inv_d128_e2_noscale_dr0_10f_teacher_s43: completed val=0.05991482821115914 test=0.06382782455290331 ep=9/29 wall=439s elapsed=872s
+[6/15] az_ms_patch_alibi_concat_d128_e3_pl8s8_sc10x8_dr0.1_9f_teacher_s42: completed val=0.0618505985715238 test=0.06573723337035364 ep=7/27 wall=559s elapsed=958s
+[7/15] az_ms_inv_d128_e2_noscale_dr0_9f_teacher_s43: completed val=0.062436918333577965 test=0.06609950849670909 ep=9/29 wall=435s elapsed=1021s
+[8/15] az_ms_patch_abs_concat_d128_e3_pl8s8_sc10x8_dr0.1_10f_teacher_s43: completed val=0.06049621198832809 test=0.06291692388668807 ep=12/32 wall=655s elapsed=1331s
+[9/15] az_ms_inv_d128_e2_noscale_dr0_10f_teacher_s44: completed val=0.0585287676837149 test=0.06392497307488475 ep=6/26 wall=406s elapsed=1427s
+[10/15] az_ms_patch_alibi_concat_d128_e3_pl8s8_sc10x8_dr0.1_10f_teacher_s43: completed val=0.060356129908489674 test=0.06315564922213646 ep=12/32 wall=674s elapsed=1546s
+[11/15] az_ms_patch_alibi_concat_d128_e3_pl8s8_sc10x8_dr0.1_9f_teacher_s43: completed val=0.06214801307171133 test=0.06503001272179455 ep=10/30 wall=633s elapsed=1590s
+[12/15] az_ms_inv_d128_e2_noscale_dr0_9f_teacher_s44: completed val=0.061573681730518165 test=0.06537374847739716 ep=5/25 wall=377s elapsed=1709s
+[13/15] az_ms_patch_abs_concat_d128_e3_pl8s8_sc10x8_dr0.1_10f_teacher_s44: completed val=0.06153195113213761 test=0.06317399363193864 ep=6/26 wall=493s elapsed=1919s
+[14/15] az_ms_patch_alibi_concat_d128_e3_pl8s8_sc10x8_dr0.1_9f_teacher_s44: completed val=0.062360369258776895 test=0.06469624936173256 ep=7/27 wall=471s elapsed=2061s
+[15/15] az_ms_patch_alibi_concat_d128_e3_pl8s8_sc10x8_dr0.1_10f_teacher_s44: completed val=0.06129247436350566 test=0.0653327528908982 ep=11/31 wall=538s elapsed=2084s
+wrote /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/finals_results_finals_opt6_jobs.json

@@ -1,0 +1,3 @@
+[1/6] az_timemixer_ema_9f_s44: completed val=0.12822608649730682 test=0.11998527367715747 ep=202/256 wall=397s elapsed=397s
+[2/6] az_timemixer_ema_9f_s43: completed val=0.13344168663024902 test=0.12846756001975412 ep=241/266 wall=409s elapsed=409s
+[3/6] az_timemixer_ema_9f_s42: completed val=0.13293911516666412 test=0.12703419440478397 ep=194/373 wall=559s elapsed=559s

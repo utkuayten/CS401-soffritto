@@ -1,0 +1,65 @@
+/opt/anaconda3/envs/sago/lib/python3.11/site-packages/optuna/_experimental.py:31: ExperimentalWarning: Argument ``multivariate`` is an experimental feature. The interface can change in the future.
+  warnings.warn(
+[W 2026-12-28 09:52:31,754] Trial 2 failed with parameters: {'gat_hidden': 64, 'gat_heads': 8, 'gat_layers': 2, 'hop_set': '1-2-4-8', 'lstm_hidden': 64, 'lstm_layers': 1, 'dropout': 0.25102237795745364, 'lr': 0.0030000221506422367, 'weight_decay': 0.0037088389398181507} because of the following error: ValueError("'g0.5_s2' not in ('none', 'l0.5_s2').").
+Traceback (most recent call last):
+  File "/opt/anaconda3/envs/sago/lib/python3.11/site-packages/optuna/study/_optimize.py", line 197, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "/Users/ozgun/ivmeX/Default Project/transofritto/repo/GAT/hic_gat/tune_gat_honest.py", line 213, in objective
+    c = suggest_cfg(trial, a.nf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ozgun/ivmeX/Default Project/transofritto/repo/GAT/hic_gat/tune_gat_honest.py", line 180, in suggest_cfg
+    "edge_mode": trial.suggest_categorical("edge_mode", (["none", "l0.5_s2", "g0.5_s2"] if nf == 9
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/sago/lib/python3.11/site-packages/optuna/trial/_trial.py", line 402, in suggest_categorical
+    return self._suggest(name, CategoricalDistribution(choices=choices))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/sago/lib/python3.11/site-packages/optuna/trial/_trial.py", line 623, in _suggest
+    if self._is_fixed_param(name, distribution):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/sago/lib/python3.11/site-packages/optuna/trial/_trial.py", line 648, in _is_fixed_param
+    param_value_in_internal_repr = distribution.to_internal_repr(param_value)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/sago/lib/python3.11/site-packages/optuna/distributions.py", line 535, in to_internal_repr
+    raise ValueError(f"'{param_value_in_external_repr}' not in {self.choices}.")
+ValueError: 'g0.5_s2' not in ('none', 'l0.5_s2').
+[W 2026-12-28 09:52:31,755] Trial 2 failed with value None.
+Traceback (most recent call last):
+  File "/Users/ozgun/ivmeX/Default Project/transofritto/repo/GAT/hic_gat/tune_gat_honest.py", line 355, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/ozgun/ivmeX/Default Project/transofritto/repo/GAT/hic_gat/tune_gat_honest.py", line 330, in main
+    return worker(a)
+           ^^^^^^^^^
+  File "/Users/ozgun/ivmeX/Default Project/transofritto/repo/GAT/hic_gat/tune_gat_honest.py", line 226, in worker
+    study.optimize(objective, n_trials=a.trials_per_worker, gc_after_trial=True)
+  File "/opt/anaconda3/envs/sago/lib/python3.11/site-packages/optuna/study/study.py", line 475, in optimize
+    _optimize(
+  File "/opt/anaconda3/envs/sago/lib/python3.11/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/opt/anaconda3/envs/sago/lib/python3.11/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial = _run_trial(study, func, catch)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/sago/lib/python3.11/site-packages/optuna/study/_optimize.py", line 248, in _run_trial
+    raise func_err
+  File "/opt/anaconda3/envs/sago/lib/python3.11/site-packages/optuna/study/_optimize.py", line 197, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "/Users/ozgun/ivmeX/Default Project/transofritto/repo/GAT/hic_gat/tune_gat_honest.py", line 213, in objective
+    c = suggest_cfg(trial, a.nf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ozgun/ivmeX/Default Project/transofritto/repo/GAT/hic_gat/tune_gat_honest.py", line 180, in suggest_cfg
+    "edge_mode": trial.suggest_categorical("edge_mode", (["none", "l0.5_s2", "g0.5_s2"] if nf == 9
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/sago/lib/python3.11/site-packages/optuna/trial/_trial.py", line 402, in suggest_categorical
+    return self._suggest(name, CategoricalDistribution(choices=choices))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/sago/lib/python3.11/site-packages/optuna/trial/_trial.py", line 623, in _suggest
+    if self._is_fixed_param(name, distribution):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/sago/lib/python3.11/site-packages/optuna/trial/_trial.py", line 648, in _is_fixed_param
+    param_value_in_internal_repr = distribution.to_internal_repr(param_value)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/sago/lib/python3.11/site-packages/optuna/distributions.py", line 535, in to_internal_repr
+    raise ValueError(f"'{param_value_in_external_repr}' not in {self.choices}.")
+ValueError: 'g0.5_s2' not in ('none', 'l0.5_s2').

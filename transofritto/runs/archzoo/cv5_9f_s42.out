@@ -1,0 +1,298 @@
+[2026-12-27 17:25:49] [cv5_9f_s42] folds (held-out train chroms): [[2, 12, 15, 22], [1, 11, 17, 21], [3, 10, 13, 19], [4, 8, 14, 20], [5, 7, 16, 18]]; row counts [9432, 9355, 9412, 9453, 9572]
+[2026-12-27 17:25:49] [cv5_f0] fold 0: held-out [2, 12, 15, 22]; fold-train [1, 3, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 18, 19, 20, 21]; rows train={1: 4509, 3: 3794, 4: 3716, 5: 3451, 7: 3074, 8: 2803, 10: 2615, 11: 2607, 13: 1921, 14: 1715, 16: 1569, 17: 1552, 18: 1478, 19: 1082, 20: 1219, 21: 687}
+[2026-12-27 17:26:16] [cv5_f0] epoch 1/200 train_kl=0.11486 val_kl=0.06480 best=0.06480@1 ep_sec=26.7
+[2026-12-27 17:26:41] [cv5_f0] epoch 2/200 train_kl=0.05667 val_kl=0.05345 best=0.05345@2 ep_sec=25.2
+[2026-12-27 17:27:07] [cv5_f0] epoch 3/200 train_kl=0.05178 val_kl=0.05715 best=0.05345@2 ep_sec=25.0
+[2026-12-27 17:27:32] [cv5_f0] epoch 4/200 train_kl=0.04646 val_kl=0.06032 best=0.05345@2 ep_sec=24.9
+[2026-12-27 17:27:57] [cv5_f0] epoch 5/200 train_kl=0.04539 val_kl=0.05407 best=0.05345@2 ep_sec=24.9
+[2026-12-27 17:28:22] [cv5_f0] epoch 6/200 train_kl=0.04215 val_kl=0.06572 best=0.05345@2 ep_sec=24.9
+[2026-12-27 17:28:47] [cv5_f0] epoch 7/200 train_kl=0.04049 val_kl=0.04529 best=0.04529@7 ep_sec=24.9
+[2026-12-27 17:29:12] [cv5_f0] epoch 8/200 train_kl=0.03835 val_kl=0.06176 best=0.04529@7 ep_sec=25.0
+[2026-12-27 17:29:37] [cv5_f0] epoch 9/200 train_kl=0.03722 val_kl=0.04920 best=0.04529@7 ep_sec=24.9
+[2026-12-27 17:30:02] [cv5_f0] epoch 10/200 train_kl=0.03651 val_kl=0.05103 best=0.04529@7 ep_sec=25.0
+[2026-12-27 17:30:27] [cv5_f0] epoch 11/200 train_kl=0.03411 val_kl=0.04602 best=0.04529@7 ep_sec=24.9
+[2026-12-27 17:30:52] [cv5_f0] epoch 12/200 train_kl=0.03337 val_kl=0.04631 best=0.04529@7 ep_sec=25.0
+[2026-12-27 17:31:18] [cv5_f0] epoch 13/200 train_kl=0.03191 val_kl=0.05068 best=0.04529@7 ep_sec=25.1
+[2026-12-27 17:31:43] [cv5_f0] epoch 14/200 train_kl=0.03149 val_kl=0.04194 best=0.04194@14 ep_sec=25.1
+[2026-12-27 17:32:08] [cv5_f0] epoch 15/200 train_kl=0.02988 val_kl=0.04740 best=0.04194@14 ep_sec=25.1
+[2026-12-27 17:32:34] [cv5_f0] epoch 16/200 train_kl=0.02851 val_kl=0.04547 best=0.04194@14 ep_sec=25.1
+[2026-12-27 17:32:59] [cv5_f0] epoch 17/200 train_kl=0.02746 val_kl=0.04495 best=0.04194@14 ep_sec=25.2
+[2026-12-27 17:33:24] [cv5_f0] epoch 18/200 train_kl=0.02711 val_kl=0.04430 best=0.04194@14 ep_sec=25.1
+[2026-12-27 17:33:50] [cv5_f0] epoch 19/200 train_kl=0.02517 val_kl=0.04932 best=0.04194@14 ep_sec=25.1
+[2026-12-27 17:34:15] [cv5_f0] epoch 20/200 train_kl=0.02456 val_kl=0.06086 best=0.04194@14 ep_sec=25.1
+[2026-12-27 17:34:40] [cv5_f0] epoch 21/200 train_kl=0.02385 val_kl=0.05037 best=0.04194@14 ep_sec=25.1
+[2026-12-27 17:35:06] [cv5_f0] epoch 22/200 train_kl=0.02217 val_kl=0.04484 best=0.04194@14 ep_sec=25.2
+[2026-12-27 17:35:31] [cv5_f0] epoch 23/200 train_kl=0.02180 val_kl=0.04858 best=0.04194@14 ep_sec=25.1
+[2026-12-27 17:35:56] [cv5_f0] epoch 24/200 train_kl=0.02047 val_kl=0.04832 best=0.04194@14 ep_sec=24.9
+[2026-12-27 17:36:21] [cv5_f0] epoch 25/200 train_kl=0.02045 val_kl=0.04858 best=0.04194@14 ep_sec=25.2
+[2026-12-27 17:36:47] [cv5_f0] epoch 26/200 train_kl=0.01927 val_kl=0.04717 best=0.04194@14 ep_sec=25.2
+[2026-12-27 17:37:12] [cv5_f0] epoch 27/200 train_kl=0.01793 val_kl=0.05116 best=0.04194@14 ep_sec=25.1
+[2026-12-27 17:37:37] [cv5_f0] epoch 28/200 train_kl=0.01764 val_kl=0.04638 best=0.04194@14 ep_sec=25.2
+[2026-12-27 17:38:03] [cv5_f0] epoch 29/200 train_kl=0.01705 val_kl=0.05091 best=0.04194@14 ep_sec=25.2
+[2026-12-27 17:38:28] [cv5_f0] epoch 30/200 train_kl=0.01667 val_kl=0.05111 best=0.04194@14 ep_sec=25.1
+[2026-12-27 17:38:53] [cv5_f0] epoch 31/200 train_kl=0.01594 val_kl=0.05270 best=0.04194@14 ep_sec=25.1
+[2026-12-27 17:39:18] [cv5_f0] epoch 32/200 train_kl=0.01525 val_kl=0.04852 best=0.04194@14 ep_sec=25.2
+[2026-12-27 17:39:44] [cv5_f0] epoch 33/200 train_kl=0.01464 val_kl=0.04607 best=0.04194@14 ep_sec=25.2
+[2026-12-27 17:40:09] [cv5_f0] epoch 34/200 train_kl=0.01505 val_kl=0.04662 best=0.04194@14 ep_sec=25.1
+[2026-12-27 17:40:35] [cv5_f0] epoch 35/200 train_kl=0.01389 val_kl=0.04917 best=0.04194@14 ep_sec=25.2
+[2026-12-27 17:41:00] [cv5_f0] epoch 36/200 train_kl=0.01389 val_kl=0.04477 best=0.04194@14 ep_sec=25.2
+[2026-12-27 17:41:25] [cv5_f0] epoch 37/200 train_kl=0.01360 val_kl=0.05685 best=0.04194@14 ep_sec=25.2
+[2026-12-27 17:41:50] [cv5_f0] epoch 38/200 train_kl=0.01282 val_kl=0.04481 best=0.04194@14 ep_sec=25.2
+[2026-12-27 17:42:16] [cv5_f0] epoch 39/200 train_kl=0.01255 val_kl=0.04973 best=0.04194@14 ep_sec=25.2
+[2026-12-27 17:42:41] [cv5_f0] epoch 40/200 train_kl=0.01214 val_kl=0.04327 best=0.04194@14 ep_sec=25.2
+[2026-12-27 17:43:07] [cv5_f0] epoch 41/200 train_kl=0.01190 val_kl=0.04891 best=0.04194@14 ep_sec=25.2
+[2026-12-27 17:43:32] [cv5_f0] epoch 42/200 train_kl=0.01169 val_kl=0.04525 best=0.04194@14 ep_sec=25.2
+[2026-12-27 17:43:57] [cv5_f0] epoch 43/200 train_kl=0.01180 val_kl=0.05086 best=0.04194@14 ep_sec=25.2
+[2026-12-27 17:44:23] [cv5_f0] epoch 44/200 train_kl=0.01112 val_kl=0.04793 best=0.04194@14 ep_sec=25.2
+[2026-12-27 17:44:23] [cv5_f0] early stop at epoch 44
+[2026-12-27 17:44:36] [cv5_f0] TEST (once) fold 0 @ep14: KL=0.04282 Sp=0.9257 | val KL=0.04194 (reload delta 0.00e+00)
+[2026-12-27 17:44:36] [cv5_9f_s42] fold 0 done: val 0.04194 test 0.04282 best_ep 14 (44 ep, cap_binding=False, 1127s)
+[2026-12-27 17:44:36] [cv5_f1] fold 1: held-out [1, 11, 17, 21]; fold-train [2, 3, 4, 5, 7, 8, 10, 12, 13, 14, 15, 16, 18, 19, 20, 22]; rows train={2: 4631, 3: 3794, 4: 3716, 5: 3451, 7: 3074, 8: 2803, 10: 2615, 12: 2588, 13: 1921, 14: 1715, 15: 1531, 16: 1569, 18: 1478, 19: 1082, 20: 1219, 22: 682}
+[2026-12-27 17:45:02] [cv5_f1] epoch 1/200 train_kl=0.11055 val_kl=0.06373 best=0.06373@1 ep_sec=25.7
+[2026-12-27 17:45:28] [cv5_f1] epoch 2/200 train_kl=0.05574 val_kl=0.05375 best=0.05375@2 ep_sec=25.3
+[2026-12-27 17:45:53] [cv5_f1] epoch 3/200 train_kl=0.04942 val_kl=0.04879 best=0.04879@3 ep_sec=25.2
+[2026-12-27 17:46:19] [cv5_f1] epoch 4/200 train_kl=0.04591 val_kl=0.04786 best=0.04786@4 ep_sec=25.2
+[2026-12-27 17:46:44] [cv5_f1] epoch 5/200 train_kl=0.04302 val_kl=0.04590 best=0.04590@5 ep_sec=25.2
+[2026-12-27 17:47:09] [cv5_f1] epoch 6/200 train_kl=0.04050 val_kl=0.04747 best=0.04590@5 ep_sec=25.2
+[2026-12-27 17:47:35] [cv5_f1] epoch 7/200 train_kl=0.04036 val_kl=0.04483 best=0.04483@7 ep_sec=25.2
+[2026-12-27 17:48:00] [cv5_f1] epoch 8/200 train_kl=0.03870 val_kl=0.05797 best=0.04483@7 ep_sec=25.3
+[2026-12-27 17:48:26] [cv5_f1] epoch 9/200 train_kl=0.03727 val_kl=0.04211 best=0.04211@9 ep_sec=25.2
+[2026-12-27 17:48:51] [cv5_f1] epoch 10/200 train_kl=0.03543 val_kl=0.04226 best=0.04211@9 ep_sec=25.2
+[2026-12-27 17:49:16] [cv5_f1] epoch 11/200 train_kl=0.03500 val_kl=0.05100 best=0.04211@9 ep_sec=25.2
+[2026-12-27 17:49:42] [cv5_f1] epoch 12/200 train_kl=0.03319 val_kl=0.04236 best=0.04211@9 ep_sec=25.3
+[2026-12-27 17:50:07] [cv5_f1] epoch 13/200 train_kl=0.03222 val_kl=0.04724 best=0.04211@9 ep_sec=25.2
+[2026-12-27 17:50:32] [cv5_f1] epoch 14/200 train_kl=0.03162 val_kl=0.04216 best=0.04211@9 ep_sec=25.2
+[2026-12-27 17:50:58] [cv5_f1] epoch 15/200 train_kl=0.03033 val_kl=0.04760 best=0.04211@9 ep_sec=25.2
+[2026-12-27 17:51:23] [cv5_f1] epoch 16/200 train_kl=0.02923 val_kl=0.05076 best=0.04211@9 ep_sec=25.2
+[2026-12-27 17:51:49] [cv5_f1] epoch 17/200 train_kl=0.02840 val_kl=0.05008 best=0.04211@9 ep_sec=25.2
+[2026-12-27 17:52:14] [cv5_f1] epoch 18/200 train_kl=0.02732 val_kl=0.05183 best=0.04211@9 ep_sec=25.2
+[2026-12-27 17:52:39] [cv5_f1] epoch 19/200 train_kl=0.02614 val_kl=0.04671 best=0.04211@9 ep_sec=25.2
+[2026-12-27 17:53:05] [cv5_f1] epoch 20/200 train_kl=0.02556 val_kl=0.04800 best=0.04211@9 ep_sec=25.2
+[2026-12-27 17:53:30] [cv5_f1] epoch 21/200 train_kl=0.02370 val_kl=0.05022 best=0.04211@9 ep_sec=25.2
+[2026-12-27 17:53:55] [cv5_f1] epoch 22/200 train_kl=0.02282 val_kl=0.05040 best=0.04211@9 ep_sec=25.2
+[2026-12-27 17:54:19] [cv5_f1] epoch 23/200 train_kl=0.02122 val_kl=0.05049 best=0.04211@9 ep_sec=23.7
+[2026-12-27 17:54:44] [cv5_f1] epoch 24/200 train_kl=0.02129 val_kl=0.05379 best=0.04211@9 ep_sec=24.3
+[2026-12-27 17:55:09] [cv5_f1] epoch 25/200 train_kl=0.01941 val_kl=0.05385 best=0.04211@9 ep_sec=24.6
+[2026-12-27 17:55:33] [cv5_f1] epoch 26/200 train_kl=0.01874 val_kl=0.04778 best=0.04211@9 ep_sec=23.9
+[2026-12-27 17:55:57] [cv5_f1] epoch 27/200 train_kl=0.01803 val_kl=0.05920 best=0.04211@9 ep_sec=24.4
+[2026-12-27 17:56:23] [cv5_f1] epoch 28/200 train_kl=0.01801 val_kl=0.05197 best=0.04211@9 ep_sec=25.2
+[2026-12-27 17:56:47] [cv5_f1] epoch 29/200 train_kl=0.01640 val_kl=0.05719 best=0.04211@9 ep_sec=24.3
+[2026-12-27 17:57:11] [cv5_f1] epoch 30/200 train_kl=0.01542 val_kl=0.04918 best=0.04211@9 ep_sec=23.7
+[2026-12-27 17:57:35] [cv5_f1] epoch 31/200 train_kl=0.01596 val_kl=0.04789 best=0.04211@9 ep_sec=24.0
+[2026-12-27 17:58:00] [cv5_f1] epoch 32/200 train_kl=0.01478 val_kl=0.05550 best=0.04211@9 ep_sec=24.6
+[2026-12-27 17:58:25] [cv5_f1] epoch 33/200 train_kl=0.01430 val_kl=0.05382 best=0.04211@9 ep_sec=24.5
+[2026-12-27 17:58:49] [cv5_f1] epoch 34/200 train_kl=0.01376 val_kl=0.04720 best=0.04211@9 ep_sec=24.5
+[2026-12-27 17:59:14] [cv5_f1] epoch 35/200 train_kl=0.01478 val_kl=0.05020 best=0.04211@9 ep_sec=24.8
+[2026-12-27 17:59:39] [cv5_f1] epoch 36/200 train_kl=0.01302 val_kl=0.05310 best=0.04211@9 ep_sec=24.7
+[2026-12-27 18:00:05] [cv5_f1] epoch 37/200 train_kl=0.01330 val_kl=0.05276 best=0.04211@9 ep_sec=25.1
+[2026-12-27 18:00:30] [cv5_f1] epoch 38/200 train_kl=0.01351 val_kl=0.06029 best=0.04211@9 ep_sec=24.8
+[2026-12-27 18:00:54] [cv5_f1] epoch 39/200 train_kl=0.01237 val_kl=0.06036 best=0.04211@9 ep_sec=24.6
+[2026-12-27 18:00:54] [cv5_f1] early stop at epoch 39
+[2026-12-27 18:01:08] [cv5_f1] TEST (once) fold 1 @ep9: KL=0.04361 Sp=0.9241 | val KL=0.04211 (reload delta 0.00e+00)
+[2026-12-27 18:01:08] [cv5_9f_s42] fold 1 done: val 0.04211 test 0.04361 best_ep 9 (39 ep, cap_binding=False, 991s)
+[2026-12-27 18:01:08] [cv5_f2] fold 2: held-out [3, 10, 13, 19]; fold-train [1, 2, 4, 5, 7, 8, 11, 12, 14, 15, 16, 17, 18, 20, 21, 22]; rows train={1: 4509, 2: 4631, 4: 3716, 5: 3451, 7: 3074, 8: 2803, 11: 2607, 12: 2588, 14: 1715, 15: 1531, 16: 1569, 17: 1552, 18: 1478, 20: 1219, 21: 687, 22: 682}
+[2026-12-27 18:01:33] [cv5_f2] epoch 1/200 train_kl=0.10663 val_kl=0.05676 best=0.05676@1 ep_sec=25.1
+[2026-12-27 18:01:58] [cv5_f2] epoch 2/200 train_kl=0.05589 val_kl=0.05332 best=0.05332@2 ep_sec=24.9
+[2026-12-27 18:02:22] [cv5_f2] epoch 3/200 train_kl=0.04962 val_kl=0.04697 best=0.04697@3 ep_sec=23.9
+[2026-12-27 18:02:47] [cv5_f2] epoch 4/200 train_kl=0.04598 val_kl=0.04842 best=0.04697@3 ep_sec=24.9
+[2026-12-27 18:03:12] [cv5_f2] epoch 5/200 train_kl=0.04333 val_kl=0.06507 best=0.04697@3 ep_sec=24.7
+[2026-12-27 18:03:37] [cv5_f2] epoch 6/200 train_kl=0.04074 val_kl=0.04684 best=0.04684@6 ep_sec=24.4
+[2026-12-27 18:04:02] [cv5_f2] epoch 7/200 train_kl=0.03873 val_kl=0.04827 best=0.04684@6 ep_sec=24.8
+[2026-12-27 18:04:26] [cv5_f2] epoch 8/200 train_kl=0.03747 val_kl=0.05390 best=0.04684@6 ep_sec=24.6
+[2026-12-27 18:04:51] [cv5_f2] epoch 9/200 train_kl=0.03630 val_kl=0.06494 best=0.04684@6 ep_sec=24.2
+[2026-12-27 18:05:14] [cv5_f2] epoch 10/200 train_kl=0.03570 val_kl=0.05184 best=0.04684@6 ep_sec=23.1
+[2026-12-27 18:05:39] [cv5_f2] epoch 11/200 train_kl=0.03411 val_kl=0.04152 best=0.04152@11 ep_sec=24.8
+[2026-12-27 18:06:04] [cv5_f2] epoch 12/200 train_kl=0.03280 val_kl=0.04282 best=0.04152@11 ep_sec=24.7
+[2026-12-27 18:06:29] [cv5_f2] epoch 13/200 train_kl=0.03156 val_kl=0.04226 best=0.04152@11 ep_sec=24.8
+[2026-12-27 18:06:53] [cv5_f2] epoch 14/200 train_kl=0.03035 val_kl=0.04072 best=0.04072@14 ep_sec=23.9
+[2026-12-27 18:07:17] [cv5_f2] epoch 15/200 train_kl=0.02979 val_kl=0.04525 best=0.04072@14 ep_sec=23.9
+[2026-12-27 18:07:42] [cv5_f2] epoch 16/200 train_kl=0.02831 val_kl=0.04819 best=0.04072@14 ep_sec=24.2
+[2026-12-27 18:08:06] [cv5_f2] epoch 17/200 train_kl=0.02865 val_kl=0.04662 best=0.04072@14 ep_sec=24.6
+[2026-12-27 18:08:31] [cv5_f2] epoch 18/200 train_kl=0.02606 val_kl=0.04769 best=0.04072@14 ep_sec=24.6
+[2026-12-27 18:08:56] [cv5_f2] epoch 19/200 train_kl=0.02533 val_kl=0.04123 best=0.04072@14 ep_sec=24.2
+[2026-12-27 18:09:20] [cv5_f2] epoch 20/200 train_kl=0.02437 val_kl=0.04762 best=0.04072@14 ep_sec=24.7
+[2026-12-27 18:09:45] [cv5_f2] epoch 21/200 train_kl=0.02283 val_kl=0.04827 best=0.04072@14 ep_sec=24.5
+[2026-12-27 18:10:10] [cv5_f2] epoch 22/200 train_kl=0.02240 val_kl=0.04548 best=0.04072@14 ep_sec=24.3
+[2026-12-27 18:10:35] [cv5_f2] epoch 23/200 train_kl=0.02044 val_kl=0.05225 best=0.04072@14 ep_sec=24.7
+[2026-12-27 18:10:59] [cv5_f2] epoch 24/200 train_kl=0.02108 val_kl=0.04395 best=0.04072@14 ep_sec=24.2
+[2026-12-27 18:11:24] [cv5_f2] epoch 25/200 train_kl=0.01942 val_kl=0.04365 best=0.04072@14 ep_sec=25.0
+[2026-12-27 18:11:49] [cv5_f2] epoch 26/200 train_kl=0.01878 val_kl=0.04617 best=0.04072@14 ep_sec=24.8
+[2026-12-27 18:12:13] [cv5_f2] epoch 27/200 train_kl=0.01716 val_kl=0.04682 best=0.04072@14 ep_sec=24.3
+[2026-12-27 18:12:38] [cv5_f2] epoch 28/200 train_kl=0.01736 val_kl=0.04721 best=0.04072@14 ep_sec=24.3
+[2026-12-27 18:13:03] [cv5_f2] epoch 29/200 train_kl=0.01669 val_kl=0.04942 best=0.04072@14 ep_sec=24.4
+[2026-12-27 18:13:26] [cv5_f2] epoch 30/200 train_kl=0.01598 val_kl=0.04774 best=0.04072@14 ep_sec=23.4
+[2026-12-27 18:13:51] [cv5_f2] epoch 31/200 train_kl=0.01488 val_kl=0.04739 best=0.04072@14 ep_sec=24.1
+[2026-12-27 18:14:15] [cv5_f2] epoch 32/200 train_kl=0.01503 val_kl=0.04693 best=0.04072@14 ep_sec=24.1
+[2026-12-27 18:14:39] [cv5_f2] epoch 33/200 train_kl=0.01419 val_kl=0.05031 best=0.04072@14 ep_sec=24.0
+[2026-12-27 18:15:03] [cv5_f2] epoch 34/200 train_kl=0.01504 val_kl=0.04412 best=0.04072@14 ep_sec=23.8
+[2026-12-27 18:15:27] [cv5_f2] epoch 35/200 train_kl=0.01297 val_kl=0.04574 best=0.04072@14 ep_sec=24.0
+[2026-12-27 18:15:51] [cv5_f2] epoch 36/200 train_kl=0.01379 val_kl=0.04455 best=0.04072@14 ep_sec=23.8
+[2026-12-27 18:16:16] [cv5_f2] epoch 37/200 train_kl=0.01345 val_kl=0.04748 best=0.04072@14 ep_sec=24.5
+[2026-12-27 18:16:40] [cv5_f2] epoch 38/200 train_kl=0.01276 val_kl=0.04440 best=0.04072@14 ep_sec=23.5
+[2026-12-27 18:17:04] [cv5_f2] epoch 39/200 train_kl=0.01161 val_kl=0.04825 best=0.04072@14 ep_sec=23.8
+[2026-12-27 18:17:27] [cv5_f2] epoch 40/200 train_kl=0.01217 val_kl=0.04775 best=0.04072@14 ep_sec=22.8
+[2026-12-27 18:17:50] [cv5_f2] epoch 41/200 train_kl=0.01205 val_kl=0.04566 best=0.04072@14 ep_sec=23.6
+[2026-12-27 18:18:14] [cv5_f2] epoch 42/200 train_kl=0.01143 val_kl=0.04825 best=0.04072@14 ep_sec=23.3
+[2026-12-27 18:18:38] [cv5_f2] epoch 43/200 train_kl=0.01140 val_kl=0.04782 best=0.04072@14 ep_sec=23.7
+[2026-12-27 18:19:02] [cv5_f2] epoch 44/200 train_kl=0.01178 val_kl=0.04731 best=0.04072@14 ep_sec=23.6
+[2026-12-27 18:19:02] [cv5_f2] early stop at epoch 44
+[2026-12-27 18:19:15] [cv5_f2] TEST (once) fold 2 @ep14: KL=0.04063 Sp=0.9316 | val KL=0.04072 (reload delta 0.00e+00)
+[2026-12-27 18:19:15] [cv5_9f_s42] fold 2 done: val 0.04072 test 0.04063 best_ep 14 (44 ep, cap_binding=False, 1087s)
+[2026-12-27 18:19:15] [cv5_f3] fold 3: held-out [4, 8, 14, 20]; fold-train [1, 2, 3, 5, 7, 10, 11, 12, 13, 15, 16, 17, 18, 19, 21, 22]; rows train={1: 4509, 2: 4631, 3: 3794, 5: 3451, 7: 3074, 10: 2615, 11: 2607, 12: 2588, 13: 1921, 15: 1531, 16: 1569, 17: 1552, 18: 1478, 19: 1082, 21: 687, 22: 682}
+[2026-12-27 18:19:40] [cv5_f3] epoch 1/200 train_kl=0.10651 val_kl=0.05629 best=0.05629@1 ep_sec=24.6
+[2026-12-27 18:20:04] [cv5_f3] epoch 2/200 train_kl=0.05785 val_kl=0.05581 best=0.05581@2 ep_sec=23.4
+[2026-12-27 18:20:28] [cv5_f3] epoch 3/200 train_kl=0.05128 val_kl=0.05095 best=0.05095@3 ep_sec=23.9
+[2026-12-27 18:20:53] [cv5_f3] epoch 4/200 train_kl=0.04792 val_kl=0.04733 best=0.04733@4 ep_sec=24.7
+[2026-12-27 18:21:18] [cv5_f3] epoch 5/200 train_kl=0.04430 val_kl=0.05991 best=0.04733@4 ep_sec=25.1
+[2026-12-27 18:21:43] [cv5_f3] epoch 6/200 train_kl=0.04248 val_kl=0.05521 best=0.04733@4 ep_sec=24.8
+[2026-12-27 18:22:08] [cv5_f3] epoch 7/200 train_kl=0.04003 val_kl=0.05271 best=0.04733@4 ep_sec=25.0
+[2026-12-27 18:22:34] [cv5_f3] epoch 8/200 train_kl=0.03927 val_kl=0.04603 best=0.04603@8 ep_sec=25.6
+[2026-12-27 18:23:00] [cv5_f3] epoch 9/200 train_kl=0.03677 val_kl=0.05279 best=0.04603@8 ep_sec=25.5
+[2026-12-27 18:23:25] [cv5_f3] epoch 10/200 train_kl=0.03585 val_kl=0.04894 best=0.04603@8 ep_sec=25.2
+[2026-12-27 18:23:50] [cv5_f3] epoch 11/200 train_kl=0.03476 val_kl=0.04448 best=0.04448@11 ep_sec=25.3
+[2026-12-27 18:24:17] [cv5_f3] epoch 12/200 train_kl=0.03384 val_kl=0.04389 best=0.04389@12 ep_sec=26.0
+[2026-12-27 18:24:43] [cv5_f3] epoch 13/200 train_kl=0.03222 val_kl=0.04823 best=0.04389@12 ep_sec=25.8
+[2026-12-27 18:25:08] [cv5_f3] epoch 14/200 train_kl=0.03141 val_kl=0.05719 best=0.04389@12 ep_sec=25.8
+[2026-12-27 18:25:34] [cv5_f3] epoch 15/200 train_kl=0.03004 val_kl=0.04311 best=0.04311@15 ep_sec=25.5
+[2026-12-27 18:25:59] [cv5_f3] epoch 16/200 train_kl=0.02869 val_kl=0.04562 best=0.04311@15 ep_sec=24.9
+[2026-12-27 18:26:24] [cv5_f3] epoch 17/200 train_kl=0.02766 val_kl=0.04524 best=0.04311@15 ep_sec=25.1
+[2026-12-27 18:26:50] [cv5_f3] epoch 18/200 train_kl=0.02706 val_kl=0.05684 best=0.04311@15 ep_sec=25.4
+[2026-12-27 18:27:16] [cv5_f3] epoch 19/200 train_kl=0.02546 val_kl=0.04717 best=0.04311@15 ep_sec=25.7
+[2026-12-27 18:27:41] [cv5_f3] epoch 20/200 train_kl=0.02477 val_kl=0.04995 best=0.04311@15 ep_sec=24.8
+[2026-12-27 18:28:06] [cv5_f3] epoch 21/200 train_kl=0.02413 val_kl=0.04879 best=0.04311@15 ep_sec=25.2
+[2026-12-27 18:28:32] [cv5_f3] epoch 22/200 train_kl=0.02266 val_kl=0.04700 best=0.04311@15 ep_sec=25.4
+[2026-12-27 18:28:57] [cv5_f3] epoch 23/200 train_kl=0.02153 val_kl=0.05446 best=0.04311@15 ep_sec=25.4
+[2026-12-27 18:29:23] [cv5_f3] epoch 24/200 train_kl=0.02126 val_kl=0.05029 best=0.04311@15 ep_sec=25.5
+[2026-12-27 18:29:48] [cv5_f3] epoch 25/200 train_kl=0.01922 val_kl=0.05012 best=0.04311@15 ep_sec=25.3
+[2026-12-27 18:30:13] [cv5_f3] epoch 26/200 train_kl=0.01866 val_kl=0.05193 best=0.04311@15 ep_sec=24.5
+[2026-12-27 18:30:39] [cv5_f3] epoch 27/200 train_kl=0.01799 val_kl=0.04934 best=0.04311@15 ep_sec=25.3
+[2026-12-27 18:31:04] [cv5_f3] epoch 28/200 train_kl=0.01736 val_kl=0.05194 best=0.04311@15 ep_sec=25.1
+[2026-12-27 18:31:29] [cv5_f3] epoch 29/200 train_kl=0.01707 val_kl=0.04540 best=0.04311@15 ep_sec=25.0
+[2026-12-27 18:31:54] [cv5_f3] epoch 30/200 train_kl=0.01614 val_kl=0.05056 best=0.04311@15 ep_sec=25.1
+[2026-12-27 18:32:19] [cv5_f3] epoch 31/200 train_kl=0.01552 val_kl=0.04830 best=0.04311@15 ep_sec=24.8
+[2026-12-27 18:32:44] [cv5_f3] epoch 32/200 train_kl=0.01524 val_kl=0.04827 best=0.04311@15 ep_sec=25.0
+[2026-12-27 18:33:09] [cv5_f3] epoch 33/200 train_kl=0.01436 val_kl=0.05369 best=0.04311@15 ep_sec=24.3
+[2026-12-27 18:33:34] [cv5_f3] epoch 34/200 train_kl=0.01417 val_kl=0.05566 best=0.04311@15 ep_sec=24.4
+[2026-12-27 18:33:58] [cv5_f3] epoch 35/200 train_kl=0.01392 val_kl=0.04614 best=0.04311@15 ep_sec=24.4
+[2026-12-27 18:34:23] [cv5_f3] epoch 36/200 train_kl=0.01320 val_kl=0.05328 best=0.04311@15 ep_sec=24.9
+[2026-12-27 18:34:48] [cv5_f3] epoch 37/200 train_kl=0.01320 val_kl=0.05138 best=0.04311@15 ep_sec=24.7
+[2026-12-27 18:35:13] [cv5_f3] epoch 38/200 train_kl=0.01298 val_kl=0.04695 best=0.04311@15 ep_sec=24.3
+[2026-12-27 18:35:38] [cv5_f3] epoch 39/200 train_kl=0.01276 val_kl=0.04949 best=0.04311@15 ep_sec=24.8
+[2026-12-27 18:36:02] [cv5_f3] epoch 40/200 train_kl=0.01359 val_kl=0.05641 best=0.04311@15 ep_sec=23.8
+[2026-12-27 18:36:26] [cv5_f3] epoch 41/200 train_kl=0.01150 val_kl=0.04825 best=0.04311@15 ep_sec=24.1
+[2026-12-27 18:36:51] [cv5_f3] epoch 42/200 train_kl=0.01211 val_kl=0.04929 best=0.04311@15 ep_sec=24.5
+[2026-12-27 18:37:15] [cv5_f3] epoch 43/200 train_kl=0.01161 val_kl=0.04925 best=0.04311@15 ep_sec=24.3
+[2026-12-27 18:37:40] [cv5_f3] epoch 44/200 train_kl=0.01116 val_kl=0.05253 best=0.04311@15 ep_sec=24.8
+[2026-12-27 18:38:05] [cv5_f3] epoch 45/200 train_kl=0.01080 val_kl=0.04997 best=0.04311@15 ep_sec=24.4
+[2026-12-27 18:38:05] [cv5_f3] early stop at epoch 45
+[2026-12-27 18:38:18] [cv5_f3] TEST (once) fold 3 @ep15: KL=0.04350 Sp=0.9270 | val KL=0.04311 (reload delta 0.00e+00)
+[2026-12-27 18:38:18] [cv5_9f_s42] fold 3 done: val 0.04311 test 0.04350 best_ep 15 (45 ep, cap_binding=False, 1143s)
+[2026-12-27 18:38:18] [cv5_f4] fold 4: held-out [5, 7, 16, 18]; fold-train [1, 2, 3, 4, 8, 10, 11, 12, 13, 14, 15, 17, 19, 20, 21, 22]; rows train={1: 4509, 2: 4631, 3: 3794, 4: 3716, 8: 2803, 10: 2615, 11: 2607, 12: 2588, 13: 1921, 14: 1715, 15: 1531, 17: 1552, 19: 1082, 20: 1219, 21: 687, 22: 682}
+[2026-12-27 18:38:43] [cv5_f4] epoch 1/200 train_kl=0.10680 val_kl=0.07276 best=0.07276@1 ep_sec=24.5
+[2026-12-27 18:39:07] [cv5_f4] epoch 2/200 train_kl=0.05598 val_kl=0.09343 best=0.07276@1 ep_sec=24.5
+[2026-12-27 18:39:32] [cv5_f4] epoch 3/200 train_kl=0.05103 val_kl=0.05061 best=0.05061@3 ep_sec=24.2
+[2026-12-27 18:39:56] [cv5_f4] epoch 4/200 train_kl=0.04736 val_kl=0.05108 best=0.05061@3 ep_sec=24.0
+[2026-12-27 18:40:20] [cv5_f4] epoch 5/200 train_kl=0.04411 val_kl=0.04272 best=0.04272@5 ep_sec=24.1
+[2026-12-27 18:40:45] [cv5_f4] epoch 6/200 train_kl=0.04179 val_kl=0.04581 best=0.04272@5 ep_sec=24.4
+[2026-12-27 18:41:10] [cv5_f4] epoch 7/200 train_kl=0.03974 val_kl=0.05030 best=0.04272@5 ep_sec=25.2
+[2026-12-27 18:41:34] [cv5_f4] epoch 8/200 train_kl=0.03823 val_kl=0.05707 best=0.04272@5 ep_sec=23.7
+[2026-12-27 18:41:58] [cv5_f4] epoch 9/200 train_kl=0.03746 val_kl=0.06190 best=0.04272@5 ep_sec=24.2
+[2026-12-27 18:42:22] [cv5_f4] epoch 10/200 train_kl=0.03654 val_kl=0.05613 best=0.04272@5 ep_sec=23.9
+[2026-12-27 18:42:47] [cv5_f4] epoch 11/200 train_kl=0.03396 val_kl=0.04178 best=0.04178@11 ep_sec=24.7
+[2026-12-27 18:43:11] [cv5_f4] epoch 12/200 train_kl=0.03335 val_kl=0.06024 best=0.04178@11 ep_sec=23.3
+[2026-12-27 18:43:35] [cv5_f4] epoch 13/200 train_kl=0.03286 val_kl=0.04494 best=0.04178@11 ep_sec=23.8
+[2026-12-27 18:43:59] [cv5_f4] epoch 14/200 train_kl=0.03183 val_kl=0.04082 best=0.04082@14 ep_sec=24.4
+[2026-12-27 18:44:23] [cv5_f4] epoch 15/200 train_kl=0.03030 val_kl=0.04160 best=0.04082@14 ep_sec=24.0
+[2026-12-27 18:44:48] [cv5_f4] epoch 16/200 train_kl=0.02897 val_kl=0.04419 best=0.04082@14 ep_sec=24.0
+[2026-12-27 18:45:12] [cv5_f4] epoch 17/200 train_kl=0.02747 val_kl=0.04560 best=0.04082@14 ep_sec=24.2
+[2026-12-27 18:45:36] [cv5_f4] epoch 18/200 train_kl=0.02630 val_kl=0.04208 best=0.04082@14 ep_sec=23.6
+[2026-12-27 18:46:00] [cv5_f4] epoch 19/200 train_kl=0.02509 val_kl=0.04789 best=0.04082@14 ep_sec=23.6
+[2026-12-27 18:46:23] [cv5_f4] epoch 20/200 train_kl=0.02401 val_kl=0.04606 best=0.04082@14 ep_sec=23.5
+[2026-12-27 18:46:48] [cv5_f4] epoch 21/200 train_kl=0.02320 val_kl=0.04914 best=0.04082@14 ep_sec=24.1
+[2026-12-27 18:47:12] [cv5_f4] epoch 22/200 train_kl=0.02247 val_kl=0.04939 best=0.04082@14 ep_sec=24.4
+[2026-12-27 18:47:36] [cv5_f4] epoch 23/200 train_kl=0.02173 val_kl=0.04986 best=0.04082@14 ep_sec=24.1
+[2026-12-27 18:48:01] [cv5_f4] epoch 24/200 train_kl=0.02026 val_kl=0.05335 best=0.04082@14 ep_sec=24.2
+[2026-12-27 18:48:25] [cv5_f4] epoch 25/200 train_kl=0.01924 val_kl=0.05077 best=0.04082@14 ep_sec=23.9
+[2026-12-27 18:48:49] [cv5_f4] epoch 26/200 train_kl=0.01871 val_kl=0.05143 best=0.04082@14 ep_sec=23.8
+[2026-12-27 18:49:13] [cv5_f4] epoch 27/200 train_kl=0.01759 val_kl=0.05126 best=0.04082@14 ep_sec=23.8
+[2026-12-27 18:49:37] [cv5_f4] epoch 28/200 train_kl=0.01733 val_kl=0.05576 best=0.04082@14 ep_sec=23.7
+[2026-12-27 18:50:01] [cv5_f4] epoch 29/200 train_kl=0.01826 val_kl=0.04906 best=0.04082@14 ep_sec=24.1
+[2026-12-27 18:50:24] [cv5_f4] epoch 30/200 train_kl=0.01676 val_kl=0.04849 best=0.04082@14 ep_sec=23.2
+[2026-12-27 18:50:48] [cv5_f4] epoch 31/200 train_kl=0.01553 val_kl=0.05294 best=0.04082@14 ep_sec=23.7
+[2026-12-27 18:51:12] [cv5_f4] epoch 32/200 train_kl=0.01517 val_kl=0.05471 best=0.04082@14 ep_sec=23.9
+[2026-12-27 18:51:36] [cv5_f4] epoch 33/200 train_kl=0.01467 val_kl=0.04581 best=0.04082@14 ep_sec=23.7
+[2026-12-27 18:52:00] [cv5_f4] epoch 34/200 train_kl=0.01372 val_kl=0.05519 best=0.04082@14 ep_sec=23.6
+[2026-12-27 18:52:25] [cv5_f4] epoch 35/200 train_kl=0.01370 val_kl=0.05307 best=0.04082@14 ep_sec=24.6
+[2026-12-27 18:52:50] [cv5_f4] epoch 36/200 train_kl=0.01400 val_kl=0.04955 best=0.04082@14 ep_sec=24.9
+[2026-12-27 18:53:15] [cv5_f4] epoch 37/200 train_kl=0.01272 val_kl=0.05592 best=0.04082@14 ep_sec=25.5
+[2026-12-27 18:53:41] [cv5_f4] epoch 38/200 train_kl=0.01273 val_kl=0.05030 best=0.04082@14 ep_sec=25.7
+[2026-12-27 18:54:07] [cv5_f4] epoch 39/200 train_kl=0.01182 val_kl=0.04776 best=0.04082@14 ep_sec=25.8
+[2026-12-27 18:54:33] [cv5_f4] epoch 40/200 train_kl=0.01180 val_kl=0.04673 best=0.04082@14 ep_sec=26.0
+[2026-12-27 18:54:59] [cv5_f4] epoch 41/200 train_kl=0.01194 val_kl=0.05346 best=0.04082@14 ep_sec=25.7
+[2026-12-27 18:55:25] [cv5_f4] epoch 42/200 train_kl=0.01202 val_kl=0.04883 best=0.04082@14 ep_sec=25.7
+[2026-12-27 18:55:51] [cv5_f4] epoch 43/200 train_kl=0.01096 val_kl=0.05914 best=0.04082@14 ep_sec=25.4
+[2026-12-27 18:56:17] [cv5_f4] epoch 44/200 train_kl=0.01065 val_kl=0.04790 best=0.04082@14 ep_sec=25.8
+[2026-12-27 18:56:17] [cv5_f4] early stop at epoch 44
+[2026-12-27 18:56:30] [cv5_f4] TEST (once) fold 4 @ep14: KL=0.03999 Sp=0.9313 | val KL=0.04082 (reload delta 0.00e+00)
+[2026-12-27 18:56:30] [cv5_9f_s42] fold 4 done: val 0.04082 test 0.03999 best_ep 14 (44 ep, cap_binding=False, 1092s)
+[2026-12-27 18:56:48] [az_cv5_soffritto_9f_s42_ens] ensemble az_cv5_soffritto_9f_s42_ens over ['az_cv5_soffritto_9f_s42_fold0', 'az_cv5_soffritto_9f_s42_fold1', 'az_cv5_soffritto_9f_s42_fold2', 'az_cv5_soffritto_9f_s42_fold3', 'az_cv5_soffritto_9f_s42_fold4']: val single mean 0.04174 -> prob_avg 0.03641 / logp_avg 0.03621 (val-selected logp_avg); TEST single mean 0.04211 -> prob_avg 0.03631 / logp_avg 0.03656
+[2026-12-27 18:56:49] [cv5_9f_s42] CV5 ensemble az_cv5_soffritto_9f_s42_ens: val 0.03621 test 0.03656 (protocol logp_avg); per-fold val [0.04194, 0.04211, 0.04072, 0.04311, 0.04082] test [0.04282, 0.04361, 0.04063, 0.0435, 0.03999]
+{
+  "prefix": "az_cv5_soffritto_9f_s42",
+  "fold_results": [
+    {
+      "fold": 0,
+      "val_kl": 0.04193530702343632,
+      "test_kl": 0.04281686783145137,
+      "best_val_kl": 0.041935306042432785,
+      "best_epoch": 14,
+      "epochs_run": 44,
+      "cap_binding": false,
+      "duration_seconds": 1127.2072372436523
+    },
+    {
+      "fold": 1,
+      "val_kl": 0.04210799961880398,
+      "test_kl": 0.043608910677085326,
+      "best_val_kl": 0.04210800305008888,
+      "best_epoch": 9,
+      "epochs_run": 39,
+      "cap_binding": false,
+      "duration_seconds": 991.391979932785
+    },
+    {
+      "fold": 2,
+      "val_kl": 0.04072060068477379,
+      "test_kl": 0.0406289069484553,
+      "best_val_kl": 0.04072060063481331,
+      "best_epoch": 14,
+      "epochs_run": 44,
+      "cap_binding": false,
+      "duration_seconds": 1087.0546970367432
+    },
+    {
+      "fold": 3,
+      "val_kl": 0.04311399918809438,
+      "test_kl": 0.04349633327325911,
+      "best_val_kl": 0.04311399906873703,
+      "best_epoch": 15,
+      "epochs_run": 45,
+      "cap_binding": false,
+      "duration_seconds": 1142.6151008605957
+    },
+    {
+      "fold": 4,
+      "val_kl": 0.040821153867368135,
+      "test_kl": 0.03998913936970057,
+      "best_val_kl": 0.04082115367054939,
+      "best_epoch": 14,
+      "epochs_run": 44,
+      "cap_binding": false,
+      "duration_seconds": 1092.2057762145996
+    }
+  ],
+  "ensemble_val": 0.03620952132547224,
+  "ensemble_test": 0.03656021478833025,
+  "protocol": "logp_avg"
+}
+rc=0

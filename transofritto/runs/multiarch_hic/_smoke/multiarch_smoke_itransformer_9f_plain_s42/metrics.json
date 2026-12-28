@@ -1,0 +1,107 @@
+{
+  "final": {
+    "best_val_kl": 0.5664324909448624,
+    "best_epoch": 2,
+    "epochs_run": 2,
+    "epochs_cap": 2,
+    "cap_binding": true,
+    "best_epoch_is_last": true,
+    "val": {
+      "KL": 0.5664324228279702,
+      "MAE": 0.05248348122839973,
+      "MSE": 0.0039035539714992636,
+      "RMSE": 0.06247842804920162,
+      "SpearmanR": 0.17280246843427874,
+      "Wasserstein": 3.233161579913568,
+      "KSstat": 0.475341796875,
+      "KL_batchmean_rows": 0.5664324909448624
+    },
+    "val_reload_check_abs_delta": 0.0,
+    "test": {
+      "KL": 0.5307039195447302,
+      "MAE": 0.0500732307063049,
+      "MSE": 0.0035776037097216304,
+      "RMSE": 0.059813073067028,
+      "SpearmanR": 0.22929416472316586,
+      "Wasserstein": 2.930716909926948,
+      "KSstat": 0.4716796875,
+      "KL_batchmean_rows": 0.5307040214538574
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_kl": 0.6544113159179688,
+      "val_kl": 0.6070621907711029,
+      "val_spearman": null,
+      "val_mae": null,
+      "epoch_sec": 0.5227057933807373,
+      "ms_per_step": 130.67644834518433,
+      "steps": 4,
+      "final_lr": 0.0004952468083,
+      "best_val_kl": 0.6070621907711029,
+      "best_epoch": 1,
+      "mem_rss_mb": 571.0,
+      "mem_peak_rss_mb": 571.0,
+      "mem_mps_allocated_mb": 95.3,
+      "mem_mps_driver_mb": 1138.3
+    },
+    {
+      "epoch": 2,
+      "train_kl": 0.6151004135608673,
+      "val_kl": 0.5664324909448624,
+      "val_spearman": null,
+      "val_mae": null,
+      "epoch_sec": 0.19712376594543457,
+      "ms_per_step": 49.28094148635864,
+      "steps": 4,
+      "final_lr": 0.0004952468083,
+      "best_val_kl": 0.5664324909448624,
+      "best_epoch": 2,
+      "mem_rss_mb": 582.3,
+      "mem_peak_rss_mb": 582.3,
+      "mem_mps_allocated_mb": 95.4,
+      "mem_mps_driver_mb": 1138.3
+    }
+  ],
+  "duration_seconds": 1.772923231124878,
+  "hardware": {
+    "device": "mps",
+    "gpu_count": 1,
+    "peak_memory": "peak RSS 582 MB; peak mps_driver_allocated 1138 MB"
+  },
+  "model": {
+    "name": "itransformer[plain](enc_in=9)",
+    "params_total": 2639521,
+    "params_trainable": 2639521,
+    "arch_hparams": {
+      "d_model": 256,
+      "n_heads": 2,
+      "e_layers": 2,
+      "d_ff": 2048,
+      "dropout": 0.1572093622,
+      "factor": 2,
+      "embed": "timeF",
+      "freq": "w",
+      "use_norm": 0,
+      "activation": "gelu"
+    },
+    "cond_hparams": null,
+    "teacher": null
+  },
+  "teacher": null,
+  "run_id": "multiarch_smoke_itransformer_9f_plain_s42",
+  "arch": "itransformer",
+  "mode": "plain",
+  "n_features": 9,
+  "hic_col": null,
+  "seed": 42,
+  "cell": "H1",
+  "data_csv": "/Users/ozgun/ivmeX/Default Project/transofritto/data/H1_genomic_hic.csv",
+  "csv_sha256": "5caffa8f691bb129b04ca7b7a821901e25c4fcf3ffdd1ac4fb3a332f8fdcf4ab",
+  "num_windows": {
+    "train": 46584,
+    "val": 3310,
+    "test": 2172
+  }
+}

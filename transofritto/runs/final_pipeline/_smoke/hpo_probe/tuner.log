@@ -1,0 +1,5 @@
+[2026-12-28 21:32:46] [hpo:probe] === HPO probe model=stack protocol=intra cell=H1 nf=9 n_trials=3 epochs=300 patience=60 pruner=none seed=42 ===
+[2026-12-28 21:33:13] [hpo:probe] trial 0 DONE val=0.03671 best_ep=18 run=78 stop=early_stop dur=27s params={"model_config": {"model_type": "mlp", "context": 32, "hidden": 128, "layers": 1, "dropout": 0.1}, "lr": 0.0005418282319533242, "weight_decay": 0.0007476312062252305, "lam": 0.13411788774467906}
+[2026-12-28 21:34:20] [hpo:probe] trial 1 DONE val=0.03615 best_ep=47 run=107 stop=early_stop dur=67s params={"model_config": {"model_type": "bilstm", "context": 4, "hidden": 256, "layers": 1, "dropout": 0.1}, "lr": 0.0005595074635794797, "weight_decay": 0.00023233503515390126, "lam": 0.05269751777340593}
+[2026-12-28 21:34:40] [hpo:probe] trial 2 DONE val=0.03685 best_ep=3 run=63 stop=early_stop dur=20s params={"model_config": {"model_type": "mlp", "context": 64, "hidden": 64, "layers": 1, "dropout": 0.1}, "lr": 0.00045745782054754043, "weight_decay": 0.0006516990611177178, "lam": 0.7614139119869378}
+[2026-12-28 21:34:40] [hpo:probe] summary: 3 trials, 3 complete, pruned 0, fail 0, elapsed 114s; best=0.03615 t1

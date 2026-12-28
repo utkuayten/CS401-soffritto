@@ -1,0 +1,15 @@
+[2026-12-21 23:59:30] [20261221-235929-smoke-h1-hic0-50steps] === START run_id=20261221-235929-smoke-h1-hic0-50steps cell=H1 device=mps ===
+[2026-12-21 23:59:30] [20261221-235929-smoke-h1-hic0-50steps] data_csv=/Users/ozgun/ivmeX/Default Project/transofritto/data/tmp/H1_genomic_hic0.csv teacher_ckpt=/Users/ozgun/ivmeX/Default Project/transofritto/data/teachers/H1_intra_cell_line_model.pth decoding_mode=lstm-teacher
+[2026-12-21 23:59:30] [20261221-235929-smoke-h1-hic0-50steps] config: seq_len=32 label_len=16 pred_len=1 enc_in=10 d_model=128 n_heads=4 e_layers=2 d_layers=2 d_ff=1024 dropout=0.1 attn=prob lr=0.00025 wd=0.005 batch=128 epochs=1 patience=3 seed=42 sched=constant
+[2026-12-21 23:59:30] [20261221-235929-smoke-h1-hic0-50steps] system memory: {'total_gb': 16.0, 'available_gb': 10.46, 'used_gb': 3.57, 'percent': 34.6}
+[2026-12-21 23:59:30] [20261221-235929-smoke-h1-hic0-50steps] data: {"train": {"rows": 47224, "windows": 46584}, "val": {"rows": 3342, "windows": 3310}, "test": {"rows": 2204, "windows": 2172}}
+[2026-12-21 23:59:30] [20261221-235929-smoke-h1-hic0-50steps] data: selected_cols=['H3K27ac', 'H3K27me3', 'H3K36me3', 'H3K4me1', 'H3K4me3', 'H3K9me3', 'GC_content', 'gene_density', '2-stage', 'HiC'] rt2_idx=8 teacher_scaling=standard
+[2026-12-21 23:59:30] [20261221-235929-smoke-h1-hic0-50steps] teacher loaded: hidden=64 layers=4 params=338448 ckpt=/Users/ozgun/ivmeX/Default Project/transofritto/data/teachers/H1_intra_cell_line_model.pth
+[2026-12-21 23:59:30] [20261221-235929-smoke-h1-hic0-50steps] model: HiCHybrid(Informer+lstm-teacher) total_params=1804064 trainable=1465616 enc_in=10 dec_in=16 c_out=16
+[2026-12-21 23:59:31] [20261221-235929-smoke-h1-hic0-50steps]   epoch 1 step 1/363 loss=0.76814 lr=2.500e-04 grad_norm=1.867 577.7 ms/step rss=609MB mps_alloc=40.2MB mps_drv=1200.6MB
+[2026-12-21 23:59:34] [20261221-235929-smoke-h1-hic0-50steps]   epoch 1 step 25/363 loss=0.38486 lr=2.500e-04 grad_norm=0.335 134.8 ms/step rss=616MB mps_alloc=31.7MB mps_drv=1208.5MB
+[2026-12-21 23:59:38] [20261221-235929-smoke-h1-hic0-50steps]   epoch 1 step 50/363 loss=0.19239 lr=2.500e-04 grad_norm=0.369 151.0 ms/step rss=622MB mps_alloc=31.8MB mps_drv=1208.5MB
+[2026-12-21 23:59:42] [20261221-235929-smoke-h1-hic0-50steps] [epoch 1/1] train_kl=0.36821 val_kl=0.16844 val_spearman=0.8010 best=0.16844@1 time=7.7s (154.5 ms/step, 50 steps) lr=2.50e-04 mem={'rss_mb': 674.4, 'peak_rss_mb': 674.4, 'mps_allocated_mb': 30.2, 'mps_driver_mb': 1208.8} improved=True
+[2026-12-21 23:59:42] [20261221-235929-smoke-h1-hic0-50steps] loading best checkpoint /Users/ozgun/ivmeX/Default Project/transofritto/runs/20261221-235929-smoke-h1-hic0-50steps/best_model.pth (epoch 1, val_kl=0.16844) for final eval
+[2026-12-21 23:59:50] [20261221-235929-smoke-h1-hic0-50steps] FINAL best_val_kl=0.16844@epoch1 val_spearman=0.8010 | TEST KL=0.17168 MAE=0.02311 Spearman=0.7841 Wasserstein=1.0945 KS=0.3407
+[2026-12-21 23:59:50] [20261221-235929-smoke-h1-hic0-50steps] === DONE run_id=20261221-235929-smoke-h1-hic0-50steps status=completed duration=20.1s ===

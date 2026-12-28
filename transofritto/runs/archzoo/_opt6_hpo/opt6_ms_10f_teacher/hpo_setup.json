@@ -1,0 +1,84 @@
+{
+  "created_at": "2026-12-28T06:25:34",
+  "study": "opt6_ms_10f_teacher",
+  "n_features": 10,
+  "mode": "teacher_history",
+  "epochs_cap": 70,
+  "patience": 18,
+  "seed": 42,
+  "device": "mps",
+  "workers": 3,
+  "trials_per_worker": 7,
+  "search_space": {
+    "fine_mode": [
+      "patch",
+      "inv"
+    ],
+    "pos_enc": [
+      "abs",
+      "rope",
+      "alibi"
+    ],
+    "fusion": [
+      "concat",
+      "gate"
+    ],
+    "patch_cfg": [
+      "8x4",
+      "8x8",
+      "16x8",
+      "16x16"
+    ],
+    "scales": [
+      "none",
+      "10x8",
+      "10x8,100x4",
+      "10x8,100x8",
+      "10x16,100x8",
+      "10x8,100x8,1000x4"
+    ],
+    "d_model": [
+      64,
+      128
+    ],
+    "e_layers": [
+      2,
+      3
+    ],
+    "d_ff_factor": [
+      2.0,
+      4.0
+    ],
+    "dropout": [
+      0.0,
+      0.1
+    ],
+    "lr": "log-uniform [5e-4, 5e-3]",
+    "weight_decay": "log-uniform [1e-4, 1e-1]",
+    "fixed": {
+      "n_heads": 4,
+      "alibi_scale": 10.0,
+      "rope_base": 10000.0,
+      "batch_size": 128,
+      "mode": "teacher_history",
+      "n_features": 10,
+      "seq_len": 32,
+      "label_len": 16,
+      "pred_len": 1
+    },
+    "note": "inv family ignores pos_enc/fusion/patch_cfg (variates are unordered; no time PE); every categorical value space is static (Optuna multivariate TPE requirement)"
+  },
+  "optimizer": "AdamW, constant lr, grad_clip 1.0",
+  "data": {
+    "train_chroms": "1..22 except 6,9",
+    "val_chroms": [
+      6
+    ],
+    "test_chroms": [],
+    "note": "val chr6 only (3,310 windows, identical to multiarch_hic); test chr9 never built"
+  },
+  "objective": "best val chr6 KL within the trial epoch cap",
+  "pruning": "none during a trial; early stopping patience on val chr6 inside each trial",
+  "command": "/opt/anaconda3/envs/sago/bin/python /Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/archzoo_hic/tune_opt6.py --study opt6_ms_10f_teacher --nf 10 --mode teacher_history --workers 3 --trials_per_worker 7 --epochs 70 --patience 18 --seed 42 --device mps",
+  "elapsed_sec": 2985.1225838661194
+}

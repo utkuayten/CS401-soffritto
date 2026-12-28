@@ -1,0 +1,1 @@
+[2026-12-27 15:06:46] [t41] model: input=stack type=bilstm in_ch=25 ctx=8 hidden=256 layers=3 dropout=0.1 params=3741712 lr=0.0006091892287032486 wd=0.0002699281007263852 lam=0.0027113772939286167 seg_len=256 seg_batch=16 segments=195 steps/epoch=13

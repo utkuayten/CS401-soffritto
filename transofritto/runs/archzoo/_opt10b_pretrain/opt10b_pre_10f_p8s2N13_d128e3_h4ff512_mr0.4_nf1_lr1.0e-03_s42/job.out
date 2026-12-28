@@ -1,0 +1,21 @@
+[2026-12-28 14:11:12] [opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42] === PRETRAIN opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42 nf=10 seed=42 device=mps arch={"patch_len": 8, "stride": 2, "d_model": 128, "n_heads": 4, "n_layers": 3, "d_ff": 512, "dropout": 0.1, "norm_first": true, "mask_ratio": 0.4} lr=0.001 wd=0.01 batch=256 epochs=40 ===
+[2026-12-28 14:11:12] [opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42] train chroms (only) = [1, 2, 3, 4, 5, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]  (val/test chroms never loaded, no targets used)
+[2026-12-28 14:11:12] [opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42] model: PatchMaskPretrainer params=617296 N_patches=13 patch_len=8 stride=2 mask_ratio=0.4 windows=46584 steps/epoch=181
+[2026-12-28 14:11:29] [opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42] epoch 001/40 masked-MSE=0.61065 ep_sec=16.59 ms/step=91.7 masked_patches=231680
+[2026-12-28 14:11:51] [opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42] epoch 003/40 masked-MSE=0.32358 ep_sec=10.73 ms/step=59.3 masked_patches=231680
+[2026-12-28 14:12:23] [opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42] epoch 006/40 masked-MSE=0.17585 ep_sec=10.71 ms/step=59.1 masked_patches=231680
+[2026-12-28 14:12:55] [opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42] epoch 009/40 masked-MSE=0.14254 ep_sec=10.74 ms/step=59.3 masked_patches=231680
+[2026-12-28 14:13:06] [opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42] epoch 010/40 masked-MSE=0.13498 ep_sec=10.79 ms/step=59.6 masked_patches=231680
+[2026-12-28 14:13:28] [opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42] epoch 012/40 masked-MSE=0.12396 ep_sec=10.79 ms/step=59.6 masked_patches=231680
+[2026-12-28 14:14:00] [opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42] epoch 015/40 masked-MSE=0.11547 ep_sec=10.76 ms/step=59.4 masked_patches=231680
+[2026-12-28 14:14:33] [opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42] epoch 018/40 masked-MSE=0.11029 ep_sec=10.73 ms/step=59.3 masked_patches=231680
+[2026-12-28 14:14:54] [opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42] epoch 020/40 masked-MSE=0.10562 ep_sec=10.79 ms/step=59.6 masked_patches=231680
+[2026-12-28 14:15:05] [opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42] epoch 021/40 masked-MSE=0.10567 ep_sec=10.83 ms/step=59.8 masked_patches=231680
+[2026-12-28 14:15:45] [opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42] epoch 024/40 masked-MSE=0.10343 ep_sec=18.16 ms/step=100.3 masked_patches=231680
+[2026-12-28 14:17:11] [opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42] epoch 027/40 masked-MSE=0.10066 ep_sec=29.11 ms/step=160.8 masked_patches=231680
+[2026-12-28 14:18:38] [opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42] epoch 030/40 masked-MSE=0.09290 ep_sec=29.05 ms/step=160.5 masked_patches=231680
+[2026-12-28 14:20:04] [opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42] epoch 033/40 masked-MSE=0.09727 ep_sec=28.81 ms/step=159.1 masked_patches=231680
+[2026-12-28 14:21:30] [opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42] epoch 036/40 masked-MSE=0.09602 ep_sec=28.84 ms/step=159.4 masked_patches=231680
+[2026-12-28 14:22:56] [opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42] epoch 039/40 masked-MSE=0.08934 ep_sec=28.61 ms/step=158.1 masked_patches=231680
+[2026-12-28 14:23:25] [opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42] epoch 040/40 masked-MSE=0.08897 ep_sec=28.54 ms/step=157.7 masked_patches=231680
+[2026-12-28 14:23:26] [opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42] === DONE PRETRAIN opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42 duration=733.2s Option 10B masked-patch pretraining opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42: 10f p8s2N13_d128_e3_h4_ff512_dr0.1_nf1_mr0.4 seed 42, 40 epochs on train chroms only (46584 windows); masked-patch MSE 0.61065 -> 0.08897; duration 733s ===

@@ -1,0 +1,12 @@
+[1/11] hpo8b_9f_none_seed42: completed val=0.05421844412559018 ep=100 wall=1039s
+[2/11] hpo8b_9f_edge_l0.5_s0.5_seed42: completed val=0.05309215626221974 ep=99 wall=1115s
+[3/11] hpo8b_9f_edge_l0.5_s1_seed42: completed val=0.053546666757532876 ep=100 wall=1121s
+[4/11] hpo8b_9f_edge_l0.5_s2_seed42: completed val=0.05148592681193319 ep=99 wall=1122s
+[5/11] hpo8b_9f_edge_l0.5_s4_seed42: completed val=0.05177867822474064 ep=100 wall=1124s
+[6/11] hpo8b_9f_edge_g0.5_s0.5_seed42: completed val=0.05335434426389093 ep=99 wall=1117s
+[7/11] hpo8b_9f_edge_g0.5_s1_seed42: completed val=0.05301347637246277 ep=99 wall=947s
+[8/11] hpo8b_9f_edge_g0.5_s2_seed42: completed val=0.051872218772463466 ep=100 wall=928s
+[9/11] hpo8b_9f_edge_g0.5_s4_seed42: completed val=0.0527598304595175 ep=100 wall=927s
+[10/11] hpo8b_9f_edge_l1_s2_seed42: completed val=0.052460273696521946 ep=97 wall=924s
+[11/11] hpo8b_9f_edge_g1_s2_seed42: completed val=0.052126978230982106 ep=100 wall=923s
+[hpo done] {"best": "hpo8b_9f_edge_l0.5_s2_seed42", "val": 0.05148592681193319}

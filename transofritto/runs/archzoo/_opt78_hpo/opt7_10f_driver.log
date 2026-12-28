@@ -1,0 +1,17 @@
+[1/16] t02_wasserstein_l0.1: completed best_val_kl=0.039207056164741516 ep=15 wall=1432s elapsed=1432s
+[2/16] t03_wasserstein_l0.2: completed best_val_kl=0.038985129445791245 ep=15 wall=1436s elapsed=1436s
+[3/16] t00_kl: completed best_val_kl=0.03935740143060684 ep=17 wall=1486s elapsed=1486s
+[4/16] t05_entropy_l0.002: completed best_val_kl=0.03863667696714401 ep=17 wall=1503s elapsed=1503s
+[5/16] t01_wasserstein_l0.05: completed best_val_kl=0.039727210998535156 ep=17 wall=1510s elapsed=1510s
+[6/16] t04_wasserstein_l0.5: completed best_val_kl=0.04079512134194374 ep=17 wall=1514s elapsed=1514s
+[7/16] t06_entropy_l0.005: completed best_val_kl=0.039621591567993164 ep=15 wall=1017s elapsed=2449s
+[8/16] t07_entropy_l0.01: completed best_val_kl=0.038666948676109314 ep=17 wall=1094s elapsed=2529s
+[9/16] t08_cdf_bce_l0.005: completed best_val_kl=0.03936165198683739 ep=17 wall=1117s elapsed=2603s
+[10/16] t11_label_ordinal_e0.03: completed best_val_kl=0.03807893395423889 ep=17 wall=1098s elapsed=2612s
+[11/16] t09_cdf_bce_l0.01: completed best_val_kl=0.038624197244644165 ep=17 wall=1117s elapsed=2620s
+[12/16] t10_cdf_bce_l0.05: completed best_val_kl=0.038854748010635376 ep=17 wall=1114s elapsed=2624s
+[13/16] t12_label_ordinal_e0.1: completed best_val_kl=0.03944825753569603 ep=17 wall=1106s elapsed=3556s
+[14/16] t13_label_uniform_e0.01: completed best_val_kl=0.03994392976164818 ep=17 wall=1086s elapsed=3615s
+[15/16] t14_tv_l0.1: completed best_val_kl=0.039392441511154175 ep=17 wall=1075s elapsed=3678s
+[16/16] t15_sinkhorn_l0.1_t0.1: completed best_val_kl=0.039923045784235 ep=17 wall=2294s elapsed=4906s
+[done] {"n_features": 10, "seed": 42, "epochs_cap": 60, "patience": 12, "elapsed_sec": 4906.235049962997, "n_trials": 16, "n_completed": 16, "n_failed": 0, "best_per_variant": {"wasserstein": {"run_id": "t03_wasserstein_l0.2", "variant": "wasserstein", "eps": 0.0, "lam": 0.2, "best_val_kl": 0.038985129445791245, "best_epoch": 15, "epochs_run": 27}, "none": {"run_id": "t00_kl", "variant": "none", "eps": 0.0, "lam": 0.0, "best_val_kl": 0.03935740143060684, "best_epoch": 17, "epochs_run": 29}, "entropy": {"run_id": "t05_entropy_l0.002", "variant": "entropy", "eps": 0.0, "lam": 0.002, "best_val_kl": 0.03863667696714401, "best_epoch": 17, "epochs_run": 29}, "cdf_bce": {"run_id": "t09_cdf_bce_l0.01", "variant": "cdf_bce", "eps": 0.0, "lam": 0.01, "best_val_kl": 0.038624197244644165, "best_epoch": 17, "epochs_run": 29}, "label_ordinal": {"run_id": "t11_label_ordinal_e0.03", "variant": "label_ordinal", "eps": 0.03, "lam": 0.0, "best_val_kl": 0.03807893395423889, "best_epoch": 17, "epochs_run": 29}, "label_uniform": {"run_id": "t13_label_uniform_e0.01", "variant": "label_uniform", "eps": 0.01, "lam": 0.0, "best_val_kl": 0.03994392976164818, "best_epoch": 17, "epochs_run": 29}, "tv": {"run_id": "t14_tv_l0.1", "variant": "tv", "eps": 0.0, "lam": 0.1, "best_val_kl": 0.039392441511154175, "best_epoch": 17, "epochs_run": 29}, "sinkhorn": {"run_id": "t15_sinkhorn_l0.1_t0.1", "variant": "sinkhorn", "eps": 0.0, "lam": 0.1, "best_val_kl": 0.039923045784235, "best_epoch": 17, "epochs_run": 29}}}

@@ -1,0 +1,118 @@
+{
+  "n_checks": 10,
+  "n_pass": 10,
+  "elapsed_sec": 8.263554096221924,
+  "results": [
+    {
+      "check": "A1 windows/rows identical to windowed protocol",
+      "pass": true,
+      "detail": {
+        "val": 3310,
+        "test": 2172,
+        "val_rows_eq_opt6_ref": true,
+        "test_rows_eq_opt6_ref": true
+      }
+    },
+    {
+      "check": "A2 prototype equivalence (same state_dict -> identical output)",
+      "pass": true,
+      "detail": {
+        "prototype_path": "/Users/ozgun/ivmeX/Default Project/transofritto/repo/GenomicBert/bert_genomic.py",
+        "max_abs_delta": 0.0,
+        "shape_mine": [
+          7,
+          1,
+          16
+        ],
+        "shape_proto": [
+          7,
+          1,
+          16
+        ]
+      }
+    },
+    {
+      "check": "A3 plain ignores teacher history",
+      "pass": true,
+      "detail": {
+        "max_delta": 0.0
+      }
+    },
+    {
+      "check": "A4 teacher_history uses teacher history",
+      "pass": true,
+      "detail": {
+        "max_delta": 0.008188247680664062
+      }
+    },
+    {
+      "check": "A10 finite/normalised [B,16]/eval-deterministic",
+      "pass": true,
+      "detail": {
+        "sum_exp_err": 2.384185791015625e-07,
+        "shape": [
+          12,
+          16
+        ]
+      }
+    },
+    {
+      "check": "A5 teacher history == teacher_prob_history (16 probs + zero pad)",
+      "pass": true,
+      "detail": {
+        "max_abs_delta_vs_api": 8.940696716308594e-08,
+        "max_abs_delta_vs_manual": 8.940696716308594e-08,
+        "pad_step_zero": true
+      }
+    },
+    {
+      "check": "A6 target is never an input (forward signature; batch_y perturb delta 0)",
+      "pass": true,
+      "detail": {
+        "forward_params": [
+          "self",
+          "bx",
+          "bc",
+          "bm",
+          "bxt"
+        ],
+        "delta": 0.0
+      }
+    },
+    {
+      "check": "A7 reload delta == 0",
+      "pass": true,
+      "detail": {
+        "max_abs_delta": 0.0
+      }
+    },
+    {
+      "check": "A8 rt2_concat head dim + last-step 2-stage gradient",
+      "pass": true,
+      "detail": {
+        "head_in_true": 49,
+        "head_in_false": 48,
+        "grad_last_step_2stage": 2.8931517601013184,
+        "grad_last_step_2stage_nort2": 3.188498020172119
+      }
+    },
+    {
+      "check": "A9 no cross-chrom leakage; train-only scaler",
+      "pass": true,
+      "detail": {
+        "val_chroms": [
+          6
+        ],
+        "test_chroms": [
+          9
+        ],
+        "train_has_6_9": [
+          false,
+          false
+        ],
+        "train_z_mean_abs_max": 2.4347351427422836e-05,
+        "scaler_mean_vs_all_chroms_diff": 0.021827722008616712
+      }
+    }
+  ]
+}

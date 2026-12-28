@@ -1,0 +1,48 @@
+{
+  "run_id": "az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s42",
+  "arch": "soffritto_ext",
+  "seed": 42,
+  "n_features": 9,
+  "hic_col": null,
+  "epochs_run": 47,
+  "best_epoch_raw": 17,
+  "best_val_kl_raw": 0.03877600282430649,
+  "cap_binding": false,
+  "arms": {
+    "raw": {
+      "val": 0.03877600282430649,
+      "epoch": 17
+    },
+    "ema0.9999": {
+      "val": 0.03730962797999382,
+      "epoch": 23
+    }
+  },
+  "duration_seconds": 2224.5880992412567,
+  "params": {
+    "params_total": 338448,
+    "params_trainable": 338448,
+    "params_graph": 0
+  },
+  "device": "mps",
+  "command": "repo/transofritto/archzoo_hic/train_soffritto_ext.py --n_features 9 --seed 42 --epochs 200 --patience 30 --device mps --run_id az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s42 --runs_root '/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo' --variant none --eps 0.0 --lam 0.0 --sinkhorn_tau 0.1 --graph_mode input --K 8 --graph_kernel cosine3 --graph_tau 0.8074 --gate 0.1366 --graph_layers 2 --objective 'Option 8A final: Hi-C graph topology ({'\"'\"'graph_mode'\"'\"': '\"'\"'input'\"'\"', '\"'\"'K'\"'\"': 8, '\"'\"'graph_kernel'\"'\"': '\"'\"'cosine3'\"'\"', '\"'\"'graph_tau'\"'\"': 0.8074, '\"'\"'gate'\"'\"': 0.1366, '\"'\"'graph_layers'\"'\"': 2, '\"'\"'learn_gate'\"'\"': False}) on Soffritto 9f, seed 42 (+EMA 0.9999 arm)' --notes 'Option 8A HPO best config (val chr6 only, 14 trials, val 0.03878) on both feature sets; honest final 200 ep / patience 30, test chr9 once.' --ema_decay 0.9999 --tags opt8a input cosine3",
+  "tag": "gi_cosine3_K8_t0.8074_g0.1366_L2",
+  "loss": {
+    "variant": "none",
+    "eps": 0.0,
+    "lam": 0.0,
+    "sinkhorn_tau": 0.1,
+    "sinkhorn_iters": 40
+  },
+  "graph": {
+    "mode": "input",
+    "K": 8,
+    "kernel": "cosine3",
+    "tau": 0.8074,
+    "gate": 0.1366,
+    "layers": 2,
+    "learn_gate": false,
+    "topo_hic_col": "HiC"
+  },
+  "val_only": false
+}

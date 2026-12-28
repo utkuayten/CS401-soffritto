@@ -1,0 +1,3 @@
+[2026-12-27 15:14:24] [t9] model: input=stack type=bilstm in_ch=26 ctx=0 hidden=32 layers=2 dropout=0.1 params=41488 lr=0.0013405085969289577 wd=0.00010355826161899185 lam=0.0036236737796861416 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:15:43] [t9] early stop at epoch 68 (no val improvement > 1e-05 for 40 epochs)
+[2026-12-27 15:15:43] [t9] TRIAL 9 done: val_kl=0.03618 @ep28 (68 ep, 79.3s) model=bilstm ctx=0 h=32 l=2 drop=0.1 lr=1.34e-03 wd=1.04e-04 lam=0.00362

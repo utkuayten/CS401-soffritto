@@ -1,0 +1,79 @@
+[
+ {
+  "patch_len": 8,
+  "stride": 2,
+  "d_model": 64,
+  "n_layers": 2,
+  "n_heads": 4,
+  "d_ff": 256,
+  "dropout": 0.1,
+  "norm_first": true,
+  "mask_ratio": 0.4
+ },
+ {
+  "patch_len": 8,
+  "stride": 4,
+  "d_model": 64,
+  "n_layers": 2,
+  "n_heads": 4,
+  "d_ff": 256,
+  "dropout": 0.1,
+  "norm_first": true,
+  "mask_ratio": 0.4
+ },
+ {
+  "patch_len": 8,
+  "stride": 2,
+  "d_model": 128,
+  "n_layers": 3,
+  "n_heads": 4,
+  "d_ff": 512,
+  "dropout": 0.1,
+  "norm_first": true,
+  "mask_ratio": 0.4
+ },
+ {
+  "patch_len": 4,
+  "stride": 2,
+  "d_model": 64,
+  "n_layers": 2,
+  "n_heads": 4,
+  "d_ff": 256,
+  "dropout": 0.1,
+  "norm_first": true,
+  "mask_ratio": 0.4
+ },
+ {
+  "patch_len": 8,
+  "stride": 2,
+  "d_model": 64,
+  "n_layers": 2,
+  "n_heads": 4,
+  "d_ff": 256,
+  "dropout": 0.1,
+  "norm_first": true,
+  "mask_ratio": 0.3
+ },
+ {
+  "patch_len": 8,
+  "stride": 2,
+  "d_model": 64,
+  "n_layers": 2,
+  "n_heads": 4,
+  "d_ff": 256,
+  "dropout": 0.1,
+  "norm_first": true,
+  "mask_ratio": 0.6
+ },
+ {
+  "patch_len": 8,
+  "stride": 2,
+  "d_model": 64,
+  "n_layers": 2,
+  "n_heads": 4,
+  "d_ff": 256,
+  "dropout": 0.1,
+  "norm_first": true,
+  "mask_ratio": 0.5
+ }
+]

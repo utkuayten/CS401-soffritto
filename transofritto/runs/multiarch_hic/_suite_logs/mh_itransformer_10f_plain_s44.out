@@ -1,0 +1,572 @@
+[2026-12-24 01:27:58] [mh_itransformer_10f_plain_s44] === START run_id=mh_itransformer_10f_plain_s44 arch=itransformer mode=plain n_features=10 hic_col=HiC cell=H1 device=mps seed=44 ===
+[2026-12-24 01:27:58] [mh_itransformer_10f_plain_s44] config: {"epochs": 150, "patience": 25, "batch_size": 128, "lr": 0.0004952468083, "weight_decay": 0.0, "grad_clip": 1.0, "lr_schedule": "constant", "seq_len": 32, "label_len": 16, "pred_len": 1}
+[2026-12-24 01:27:58] [mh_itransformer_10f_plain_s44] arch_hparams={'d_model': 256, 'n_heads': 2, 'e_layers': 2, 'd_ff': 2048, 'dropout': 0.1572093622, 'factor': 2, 'embed': 'timeF', 'freq': 'w', 'use_norm': 0, 'activation': 'gelu'} cond_hparams=None
+[data] H1_genomic_hic.csv rows=52770 windows: train=46584, val=3310, test=2172
+[2026-12-24 01:27:58] [mh_itransformer_10f_plain_s44] data: {"train": {"rows": 47224, "windows": 46584}, "val": {"rows": 3342, "windows": 3310}, "test": {"rows": 2204, "windows": 2172}}
+[2026-12-24 01:27:58] [mh_itransformer_10f_plain_s44] model: arch=itransformer mode=plain enc_in=10 params_total=2639537 trainable=2639537 arch_hparams={'d_model': 256, 'n_heads': 2, 'e_layers': 2, 'd_ff': 2048, 'dropout': 0.1572093622, 'factor': 2, 'embed': 'timeF', 'freq': 'w', 'use_norm': 0, 'activation': 'gelu'}
+[2026-12-24 01:27:59] [mh_itransformer_10f_plain_s44]   epoch 1 step 1/363 loss=0.66611 lr=4.952e-04 grad_norm=0.503 431.4 ms/step rss=587MB mps_alloc=123MB
+[2026-12-24 01:28:02] [mh_itransformer_10f_plain_s44]   epoch 1 step 50/363 loss=0.59999 lr=4.952e-04 grad_norm=0.325 56.7 ms/step rss=592MB mps_alloc=101MB
+[2026-12-24 01:28:04] [mh_itransformer_10f_plain_s44]   epoch 1 step 100/363 loss=0.46938 lr=4.952e-04 grad_norm=0.638 58.3 ms/step rss=593MB mps_alloc=101MB
+[2026-12-24 01:28:07] [mh_itransformer_10f_plain_s44]   epoch 1 step 150/363 loss=0.30022 lr=4.952e-04 grad_norm=0.421 58.5 ms/step rss=594MB mps_alloc=101MB
+[2026-12-24 01:28:10] [mh_itransformer_10f_plain_s44]   epoch 1 step 200/363 loss=0.24814 lr=4.952e-04 grad_norm=0.812 58.5 ms/step rss=596MB mps_alloc=101MB
+[2026-12-24 01:28:13] [mh_itransformer_10f_plain_s44]   epoch 1 step 250/363 loss=0.21450 lr=4.952e-04 grad_norm=0.936 58.5 ms/step rss=596MB mps_alloc=101MB
+[2026-12-24 01:28:16] [mh_itransformer_10f_plain_s44]   epoch 1 step 300/363 loss=0.24256 lr=4.952e-04 grad_norm=1.004 58.8 ms/step rss=597MB mps_alloc=101MB
+[2026-12-24 01:28:19] [mh_itransformer_10f_plain_s44]   epoch 1 step 350/363 loss=0.15334 lr=4.952e-04 grad_norm=0.721 58.8 ms/step rss=598MB mps_alloc=101MB
+[2026-12-24 01:28:20] [mh_itransformer_10f_plain_s44] epoch 1/150 train_kl=0.34264 val_kl=0.13341 best=0.13341@1 epoch_sec=21.6 ms/step=59.5 rss=598.3MB mps_drv=1138.3MB
+[2026-12-24 01:28:20] [mh_itransformer_10f_plain_s44]   epoch 2 step 1/363 loss=0.19812 lr=4.952e-04 grad_norm=0.817 56.3 ms/step rss=610MB mps_alloc=101MB
+[2026-12-24 01:28:23] [mh_itransformer_10f_plain_s44]   epoch 2 step 50/363 loss=0.15114 lr=4.952e-04 grad_norm=0.614 56.9 ms/step rss=614MB mps_alloc=102MB
+[2026-12-24 01:28:26] [mh_itransformer_10f_plain_s44]   epoch 2 step 100/363 loss=0.16458 lr=4.952e-04 grad_norm=0.612 58.6 ms/step rss=615MB mps_alloc=102MB
+[2026-12-24 01:28:29] [mh_itransformer_10f_plain_s44]   epoch 2 step 150/363 loss=0.14236 lr=4.952e-04 grad_norm=0.864 58.7 ms/step rss=615MB mps_alloc=102MB
+[2026-12-24 01:28:32] [mh_itransformer_10f_plain_s44]   epoch 2 step 200/363 loss=0.14581 lr=4.952e-04 grad_norm=0.506 58.3 ms/step rss=616MB mps_alloc=102MB
+[2026-12-24 01:28:35] [mh_itransformer_10f_plain_s44]   epoch 2 step 250/363 loss=0.11862 lr=4.952e-04 grad_norm=0.627 58.8 ms/step rss=617MB mps_alloc=102MB
+[2026-12-24 01:28:38] [mh_itransformer_10f_plain_s44]   epoch 2 step 300/363 loss=0.14451 lr=4.952e-04 grad_norm=0.619 58.4 ms/step rss=618MB mps_alloc=102MB
+[2026-12-24 01:28:41] [mh_itransformer_10f_plain_s44]   epoch 2 step 350/363 loss=0.10964 lr=4.952e-04 grad_norm=0.307 58.8 ms/step rss=619MB mps_alloc=102MB
+[2026-12-24 01:28:42] [mh_itransformer_10f_plain_s44] epoch 2/150 train_kl=0.13873 val_kl=0.10932 best=0.10932@2 epoch_sec=21.3 ms/step=58.6 rss=618.8MB mps_drv=1138.5MB
+[2026-12-24 01:28:42] [mh_itransformer_10f_plain_s44]   epoch 3 step 1/363 loss=0.11244 lr=4.952e-04 grad_norm=0.941 57.3 ms/step rss=636MB mps_alloc=101MB
+[2026-12-24 01:28:45] [mh_itransformer_10f_plain_s44]   epoch 3 step 50/363 loss=0.12278 lr=4.952e-04 grad_norm=0.546 56.6 ms/step rss=637MB mps_alloc=102MB
+[2026-12-24 01:28:48] [mh_itransformer_10f_plain_s44]   epoch 3 step 100/363 loss=0.13132 lr=4.952e-04 grad_norm=0.667 58.6 ms/step rss=638MB mps_alloc=102MB
+[2026-12-24 01:28:51] [mh_itransformer_10f_plain_s44]   epoch 3 step 150/363 loss=0.11853 lr=4.952e-04 grad_norm=0.498 59.0 ms/step rss=639MB mps_alloc=102MB
+[2026-12-24 01:28:54] [mh_itransformer_10f_plain_s44]   epoch 3 step 200/363 loss=0.11307 lr=4.952e-04 grad_norm=0.440 58.8 ms/step rss=640MB mps_alloc=102MB
+[2026-12-24 01:28:57] [mh_itransformer_10f_plain_s44]   epoch 3 step 250/363 loss=0.13340 lr=4.952e-04 grad_norm=0.617 58.8 ms/step rss=640MB mps_alloc=102MB
+[2026-12-24 01:29:00] [mh_itransformer_10f_plain_s44]   epoch 3 step 300/363 loss=0.09361 lr=4.952e-04 grad_norm=0.548 58.9 ms/step rss=642MB mps_alloc=102MB
+[2026-12-24 01:29:03] [mh_itransformer_10f_plain_s44]   epoch 3 step 350/363 loss=0.12092 lr=4.952e-04 grad_norm=0.856 58.9 ms/step rss=642MB mps_alloc=102MB
+[2026-12-24 01:29:04] [mh_itransformer_10f_plain_s44] epoch 3/150 train_kl=0.11272 val_kl=0.09362 best=0.09362@3 epoch_sec=21.3 ms/step=58.7 rss=642.5MB mps_drv=1138.5MB
+[2026-12-24 01:29:04] [mh_itransformer_10f_plain_s44]   epoch 4 step 1/363 loss=0.10223 lr=4.952e-04 grad_norm=0.468 55.0 ms/step rss=647MB mps_alloc=101MB
+[2026-12-24 01:29:07] [mh_itransformer_10f_plain_s44]   epoch 4 step 50/363 loss=0.09901 lr=4.952e-04 grad_norm=0.347 56.8 ms/step rss=647MB mps_alloc=102MB
+[2026-12-24 01:29:10] [mh_itransformer_10f_plain_s44]   epoch 4 step 100/363 loss=0.09878 lr=4.952e-04 grad_norm=0.578 58.6 ms/step rss=648MB mps_alloc=102MB
+[2026-12-24 01:29:13] [mh_itransformer_10f_plain_s44]   epoch 4 step 150/363 loss=0.13309 lr=4.952e-04 grad_norm=0.534 58.6 ms/step rss=649MB mps_alloc=102MB
+[2026-12-24 01:29:15] [mh_itransformer_10f_plain_s44]   epoch 4 step 200/363 loss=0.08753 lr=4.952e-04 grad_norm=0.353 59.0 ms/step rss=650MB mps_alloc=102MB
+[2026-12-24 01:29:18] [mh_itransformer_10f_plain_s44]   epoch 4 step 250/363 loss=0.11251 lr=4.952e-04 grad_norm=0.559 59.0 ms/step rss=650MB mps_alloc=102MB
+[2026-12-24 01:29:21] [mh_itransformer_10f_plain_s44]   epoch 4 step 300/363 loss=0.12296 lr=4.952e-04 grad_norm=0.625 59.3 ms/step rss=651MB mps_alloc=102MB
+[2026-12-24 01:29:24] [mh_itransformer_10f_plain_s44]   epoch 4 step 350/363 loss=0.10369 lr=4.952e-04 grad_norm=0.602 58.7 ms/step rss=652MB mps_alloc=102MB
+[2026-12-24 01:29:26] [mh_itransformer_10f_plain_s44] epoch 4/150 train_kl=0.10102 val_kl=0.08332 best=0.08332@4 epoch_sec=21.3 ms/step=58.8 rss=652.4MB mps_drv=1138.5MB
+[2026-12-24 01:29:26] [mh_itransformer_10f_plain_s44]   epoch 5 step 1/363 loss=0.09230 lr=4.952e-04 grad_norm=0.467 57.8 ms/step rss=656MB mps_alloc=101MB
+[2026-12-24 01:29:28] [mh_itransformer_10f_plain_s44]   epoch 5 step 50/363 loss=0.09719 lr=4.952e-04 grad_norm=0.545 57.1 ms/step rss=658MB mps_alloc=102MB
+[2026-12-24 01:29:31] [mh_itransformer_10f_plain_s44]   epoch 5 step 100/363 loss=0.12772 lr=4.952e-04 grad_norm=0.744 58.8 ms/step rss=658MB mps_alloc=102MB
+[2026-12-24 01:29:34] [mh_itransformer_10f_plain_s44]   epoch 5 step 150/363 loss=0.08709 lr=4.952e-04 grad_norm=0.531 58.8 ms/step rss=659MB mps_alloc=102MB
+[2026-12-24 01:29:37] [mh_itransformer_10f_plain_s44]   epoch 5 step 200/363 loss=0.08726 lr=4.952e-04 grad_norm=0.362 59.2 ms/step rss=660MB mps_alloc=102MB
+[2026-12-24 01:29:40] [mh_itransformer_10f_plain_s44]   epoch 5 step 250/363 loss=0.08683 lr=4.952e-04 grad_norm=0.330 58.8 ms/step rss=661MB mps_alloc=102MB
+[2026-12-24 01:29:43] [mh_itransformer_10f_plain_s44]   epoch 5 step 300/363 loss=0.09531 lr=4.952e-04 grad_norm=0.558 58.6 ms/step rss=662MB mps_alloc=102MB
+[2026-12-24 01:29:46] [mh_itransformer_10f_plain_s44]   epoch 5 step 350/363 loss=0.08379 lr=4.952e-04 grad_norm=0.300 59.0 ms/step rss=662MB mps_alloc=102MB
+[2026-12-24 01:29:47] [mh_itransformer_10f_plain_s44] epoch 5/150 train_kl=0.09495 val_kl=0.08726 best=0.08332@4 epoch_sec=21.3 ms/step=58.8 rss=662.7MB mps_drv=1138.5MB
+[2026-12-24 01:29:47] [mh_itransformer_10f_plain_s44]   epoch 6 step 1/363 loss=0.08632 lr=4.952e-04 grad_norm=0.531 58.1 ms/step rss=667MB mps_alloc=101MB
+[2026-12-24 01:29:50] [mh_itransformer_10f_plain_s44]   epoch 6 step 50/363 loss=0.08507 lr=4.952e-04 grad_norm=0.327 56.7 ms/step rss=668MB mps_alloc=102MB
+[2026-12-24 01:29:53] [mh_itransformer_10f_plain_s44]   epoch 6 step 100/363 loss=0.09909 lr=4.952e-04 grad_norm=0.420 58.9 ms/step rss=669MB mps_alloc=102MB
+[2026-12-24 01:29:56] [mh_itransformer_10f_plain_s44]   epoch 6 step 150/363 loss=0.09305 lr=4.952e-04 grad_norm=0.383 58.3 ms/step rss=670MB mps_alloc=102MB
+[2026-12-24 01:29:59] [mh_itransformer_10f_plain_s44]   epoch 6 step 200/363 loss=0.09232 lr=4.952e-04 grad_norm=0.979 58.9 ms/step rss=671MB mps_alloc=102MB
+[2026-12-24 01:30:02] [mh_itransformer_10f_plain_s44]   epoch 6 step 250/363 loss=0.09057 lr=4.952e-04 grad_norm=0.460 59.1 ms/step rss=671MB mps_alloc=102MB
+[2026-12-24 01:30:05] [mh_itransformer_10f_plain_s44]   epoch 6 step 300/363 loss=0.08571 lr=4.952e-04 grad_norm=0.359 58.4 ms/step rss=672MB mps_alloc=102MB
+[2026-12-24 01:30:08] [mh_itransformer_10f_plain_s44]   epoch 6 step 350/363 loss=0.08936 lr=4.952e-04 grad_norm=0.484 58.9 ms/step rss=673MB mps_alloc=102MB
+[2026-12-24 01:30:09] [mh_itransformer_10f_plain_s44] epoch 6/150 train_kl=0.09083 val_kl=0.07731 best=0.07731@6 epoch_sec=21.3 ms/step=58.6 rss=673.7MB mps_drv=1138.5MB
+[2026-12-24 01:30:09] [mh_itransformer_10f_plain_s44]   epoch 7 step 1/363 loss=0.08275 lr=4.952e-04 grad_norm=0.270 55.8 ms/step rss=690MB mps_alloc=101MB
+[2026-12-24 01:30:12] [mh_itransformer_10f_plain_s44]   epoch 7 step 50/363 loss=0.08864 lr=4.952e-04 grad_norm=0.741 56.3 ms/step rss=691MB mps_alloc=102MB
+[2026-12-24 01:30:15] [mh_itransformer_10f_plain_s44]   epoch 7 step 100/363 loss=0.07088 lr=4.952e-04 grad_norm=0.192 59.2 ms/step rss=692MB mps_alloc=102MB
+[2026-12-24 01:30:18] [mh_itransformer_10f_plain_s44]   epoch 7 step 150/363 loss=0.08672 lr=4.952e-04 grad_norm=0.476 58.7 ms/step rss=693MB mps_alloc=102MB
+[2026-12-24 01:30:21] [mh_itransformer_10f_plain_s44]   epoch 7 step 200/363 loss=0.10582 lr=4.952e-04 grad_norm=0.424 59.2 ms/step rss=694MB mps_alloc=102MB
+[2026-12-24 01:30:24] [mh_itransformer_10f_plain_s44]   epoch 7 step 250/363 loss=0.09331 lr=4.952e-04 grad_norm=0.578 58.5 ms/step rss=695MB mps_alloc=102MB
+[2026-12-24 01:30:27] [mh_itransformer_10f_plain_s44]   epoch 7 step 300/363 loss=0.07665 lr=4.952e-04 grad_norm=0.448 58.7 ms/step rss=695MB mps_alloc=102MB
+[2026-12-24 01:30:30] [mh_itransformer_10f_plain_s44]   epoch 7 step 350/363 loss=0.07415 lr=4.952e-04 grad_norm=0.319 59.0 ms/step rss=696MB mps_alloc=102MB
+[2026-12-24 01:30:31] [mh_itransformer_10f_plain_s44] epoch 7/150 train_kl=0.08718 val_kl=0.07872 best=0.07731@6 epoch_sec=21.3 ms/step=58.7 rss=696.4MB mps_drv=1138.5MB
+[2026-12-24 01:30:31] [mh_itransformer_10f_plain_s44]   epoch 8 step 1/363 loss=0.09859 lr=4.952e-04 grad_norm=0.705 58.1 ms/step rss=703MB mps_alloc=101MB
+[2026-12-24 01:30:34] [mh_itransformer_10f_plain_s44]   epoch 8 step 50/363 loss=0.07721 lr=4.952e-04 grad_norm=0.262 56.6 ms/step rss=705MB mps_alloc=102MB
+[2026-12-24 01:30:37] [mh_itransformer_10f_plain_s44]   epoch 8 step 100/363 loss=0.07947 lr=4.952e-04 grad_norm=0.428 59.0 ms/step rss=706MB mps_alloc=102MB
+[2026-12-24 01:30:39] [mh_itransformer_10f_plain_s44]   epoch 8 step 150/363 loss=0.10689 lr=4.952e-04 grad_norm=0.549 58.7 ms/step rss=706MB mps_alloc=102MB
+[2026-12-24 01:30:42] [mh_itransformer_10f_plain_s44]   epoch 8 step 200/363 loss=0.08461 lr=4.952e-04 grad_norm=0.800 59.1 ms/step rss=707MB mps_alloc=102MB
+[2026-12-24 01:30:45] [mh_itransformer_10f_plain_s44]   epoch 8 step 250/363 loss=0.11116 lr=4.952e-04 grad_norm=0.510 59.0 ms/step rss=708MB mps_alloc=102MB
+[2026-12-24 01:30:48] [mh_itransformer_10f_plain_s44]   epoch 8 step 300/363 loss=0.07936 lr=4.952e-04 grad_norm=0.371 59.1 ms/step rss=709MB mps_alloc=102MB
+[2026-12-24 01:30:51] [mh_itransformer_10f_plain_s44]   epoch 8 step 350/363 loss=0.08127 lr=4.952e-04 grad_norm=0.349 58.5 ms/step rss=710MB mps_alloc=102MB
+[2026-12-24 01:30:52] [mh_itransformer_10f_plain_s44] epoch 8/150 train_kl=0.08452 val_kl=0.07696 best=0.07696@8 epoch_sec=21.3 ms/step=58.7 rss=710.3MB mps_drv=1138.5MB
+[2026-12-24 01:30:53] [mh_itransformer_10f_plain_s44]   epoch 9 step 1/363 loss=0.08978 lr=4.952e-04 grad_norm=0.296 57.3 ms/step rss=728MB mps_alloc=101MB
+[2026-12-24 01:30:55] [mh_itransformer_10f_plain_s44]   epoch 9 step 50/363 loss=0.07567 lr=4.952e-04 grad_norm=0.297 56.8 ms/step rss=730MB mps_alloc=102MB
+[2026-12-24 01:30:58] [mh_itransformer_10f_plain_s44]   epoch 9 step 100/363 loss=0.07368 lr=4.952e-04 grad_norm=0.230 59.4 ms/step rss=731MB mps_alloc=102MB
+[2026-12-24 01:31:01] [mh_itransformer_10f_plain_s44]   epoch 9 step 150/363 loss=0.08517 lr=4.952e-04 grad_norm=0.325 59.0 ms/step rss=732MB mps_alloc=102MB
+[2026-12-24 01:31:04] [mh_itransformer_10f_plain_s44]   epoch 9 step 200/363 loss=0.07152 lr=4.952e-04 grad_norm=0.273 59.5 ms/step rss=733MB mps_alloc=102MB
+[2026-12-24 01:31:07] [mh_itransformer_10f_plain_s44]   epoch 9 step 250/363 loss=0.06841 lr=4.952e-04 grad_norm=0.539 59.3 ms/step rss=734MB mps_alloc=102MB
+[2026-12-24 01:31:10] [mh_itransformer_10f_plain_s44]   epoch 9 step 300/363 loss=0.08910 lr=4.952e-04 grad_norm=0.310 59.0 ms/step rss=735MB mps_alloc=102MB
+[2026-12-24 01:31:13] [mh_itransformer_10f_plain_s44]   epoch 9 step 350/363 loss=0.10058 lr=4.952e-04 grad_norm=0.436 58.5 ms/step rss=736MB mps_alloc=102MB
+[2026-12-24 01:31:14] [mh_itransformer_10f_plain_s44] epoch 9/150 train_kl=0.08336 val_kl=0.07326 best=0.07326@9 epoch_sec=21.4 ms/step=58.9 rss=736.0MB mps_drv=1138.5MB
+[2026-12-24 01:31:14] [mh_itransformer_10f_plain_s44]   epoch 10 step 1/363 loss=0.06270 lr=4.952e-04 grad_norm=0.221 57.8 ms/step rss=752MB mps_alloc=101MB
+[2026-12-24 01:31:17] [mh_itransformer_10f_plain_s44]   epoch 10 step 50/363 loss=0.07368 lr=4.952e-04 grad_norm=0.232 56.8 ms/step rss=753MB mps_alloc=102MB
+[2026-12-24 01:31:20] [mh_itransformer_10f_plain_s44]   epoch 10 step 100/363 loss=0.07870 lr=4.952e-04 grad_norm=0.336 58.6 ms/step rss=754MB mps_alloc=102MB
+[2026-12-24 01:31:23] [mh_itransformer_10f_plain_s44]   epoch 10 step 150/363 loss=0.09494 lr=4.952e-04 grad_norm=0.410 59.3 ms/step rss=754MB mps_alloc=102MB
+[2026-12-24 01:31:26] [mh_itransformer_10f_plain_s44]   epoch 10 step 200/363 loss=0.09001 lr=4.952e-04 grad_norm=0.833 58.7 ms/step rss=755MB mps_alloc=102MB
+[2026-12-24 01:31:29] [mh_itransformer_10f_plain_s44]   epoch 10 step 250/363 loss=0.08189 lr=4.952e-04 grad_norm=0.358 58.7 ms/step rss=756MB mps_alloc=102MB
+[2026-12-24 01:31:32] [mh_itransformer_10f_plain_s44]   epoch 10 step 300/363 loss=0.08763 lr=4.952e-04 grad_norm=0.625 57.9 ms/step rss=757MB mps_alloc=102MB
+[2026-12-24 01:31:35] [mh_itransformer_10f_plain_s44]   epoch 10 step 350/363 loss=0.07761 lr=4.952e-04 grad_norm=0.393 58.5 ms/step rss=758MB mps_alloc=102MB
+[2026-12-24 01:31:36] [mh_itransformer_10f_plain_s44] epoch 10/150 train_kl=0.08182 val_kl=0.07228 best=0.07228@10 epoch_sec=21.2 ms/step=58.5 rss=758.0MB mps_drv=1138.5MB
+[2026-12-24 01:31:36] [mh_itransformer_10f_plain_s44]   epoch 11 step 1/363 loss=0.06648 lr=4.952e-04 grad_norm=0.292 58.0 ms/step rss=758MB mps_alloc=101MB
+[2026-12-24 01:31:39] [mh_itransformer_10f_plain_s44]   epoch 11 step 50/363 loss=0.08689 lr=4.952e-04 grad_norm=0.578 57.6 ms/step rss=759MB mps_alloc=102MB
+[2026-12-24 01:31:42] [mh_itransformer_10f_plain_s44]   epoch 11 step 100/363 loss=0.09440 lr=4.952e-04 grad_norm=0.276 55.2 ms/step rss=760MB mps_alloc=102MB
+[2026-12-24 01:31:44] [mh_itransformer_10f_plain_s44]   epoch 11 step 150/363 loss=0.07161 lr=4.952e-04 grad_norm=0.479 52.4 ms/step rss=761MB mps_alloc=102MB
+[2026-12-24 01:31:47] [mh_itransformer_10f_plain_s44]   epoch 11 step 200/363 loss=0.08146 lr=4.952e-04 grad_norm=0.366 53.2 ms/step rss=762MB mps_alloc=102MB
+[2026-12-24 01:31:50] [mh_itransformer_10f_plain_s44]   epoch 11 step 250/363 loss=0.06362 lr=4.952e-04 grad_norm=0.259 53.8 ms/step rss=762MB mps_alloc=102MB
+[2026-12-24 01:31:52] [mh_itransformer_10f_plain_s44]   epoch 11 step 300/363 loss=0.06731 lr=4.952e-04 grad_norm=0.301 52.5 ms/step rss=763MB mps_alloc=102MB
+[2026-12-24 01:31:55] [mh_itransformer_10f_plain_s44]   epoch 11 step 350/363 loss=0.07371 lr=4.952e-04 grad_norm=0.435 53.1 ms/step rss=764MB mps_alloc=102MB
+[2026-12-24 01:31:56] [mh_itransformer_10f_plain_s44] epoch 11/150 train_kl=0.07901 val_kl=0.07354 best=0.07228@10 epoch_sec=19.6 ms/step=54.1 rss=764.4MB mps_drv=1138.5MB
+[2026-12-24 01:31:56] [mh_itransformer_10f_plain_s44]   epoch 12 step 1/363 loss=0.08234 lr=4.952e-04 grad_norm=0.752 51.2 ms/step rss=764MB mps_alloc=101MB
+[2026-12-24 01:31:59] [mh_itransformer_10f_plain_s44]   epoch 12 step 50/363 loss=0.07936 lr=4.952e-04 grad_norm=0.661 51.5 ms/step rss=765MB mps_alloc=102MB
+[2026-12-24 01:32:01] [mh_itransformer_10f_plain_s44]   epoch 12 step 100/363 loss=0.06308 lr=4.952e-04 grad_norm=0.364 52.9 ms/step rss=766MB mps_alloc=102MB
+[2026-12-24 01:32:04] [mh_itransformer_10f_plain_s44]   epoch 12 step 150/363 loss=0.07365 lr=4.952e-04 grad_norm=0.269 53.1 ms/step rss=767MB mps_alloc=102MB
+[2026-12-24 01:32:07] [mh_itransformer_10f_plain_s44]   epoch 12 step 200/363 loss=0.07159 lr=4.952e-04 grad_norm=0.406 53.2 ms/step rss=768MB mps_alloc=102MB
+[2026-12-24 01:32:09] [mh_itransformer_10f_plain_s44]   epoch 12 step 250/363 loss=0.07732 lr=4.952e-04 grad_norm=0.322 53.2 ms/step rss=768MB mps_alloc=102MB
+[2026-12-24 01:32:12] [mh_itransformer_10f_plain_s44]   epoch 12 step 300/363 loss=0.08403 lr=4.952e-04 grad_norm=0.419 53.2 ms/step rss=769MB mps_alloc=102MB
+[2026-12-24 01:32:15] [mh_itransformer_10f_plain_s44]   epoch 12 step 350/363 loss=0.09179 lr=4.952e-04 grad_norm=0.385 53.3 ms/step rss=770MB mps_alloc=102MB
+[2026-12-24 01:32:16] [mh_itransformer_10f_plain_s44] epoch 12/150 train_kl=0.07888 val_kl=0.08259 best=0.07228@10 epoch_sec=19.3 ms/step=53.1 rss=770.4MB mps_drv=1138.5MB
+[2026-12-24 01:32:16] [mh_itransformer_10f_plain_s44]   epoch 13 step 1/363 loss=0.07943 lr=4.952e-04 grad_norm=1.018 49.9 ms/step rss=770MB mps_alloc=101MB
+[2026-12-24 01:32:18] [mh_itransformer_10f_plain_s44]   epoch 13 step 50/363 loss=0.06767 lr=4.952e-04 grad_norm=0.195 51.4 ms/step rss=771MB mps_alloc=102MB
+[2026-12-24 01:32:21] [mh_itransformer_10f_plain_s44]   epoch 13 step 100/363 loss=0.07043 lr=4.952e-04 grad_norm=0.303 53.6 ms/step rss=772MB mps_alloc=102MB
+[2026-12-24 01:32:24] [mh_itransformer_10f_plain_s44]   epoch 13 step 150/363 loss=0.08716 lr=4.952e-04 grad_norm=0.271 53.5 ms/step rss=773MB mps_alloc=102MB
+[2026-12-24 01:32:26] [mh_itransformer_10f_plain_s44]   epoch 13 step 200/363 loss=0.08664 lr=4.952e-04 grad_norm=0.502 53.0 ms/step rss=774MB mps_alloc=102MB
+[2026-12-24 01:32:29] [mh_itransformer_10f_plain_s44]   epoch 13 step 250/363 loss=0.07922 lr=4.952e-04 grad_norm=0.227 53.3 ms/step rss=774MB mps_alloc=102MB
+[2026-12-24 01:32:32] [mh_itransformer_10f_plain_s44]   epoch 13 step 300/363 loss=0.06181 lr=4.952e-04 grad_norm=0.241 53.2 ms/step rss=775MB mps_alloc=102MB
+[2026-12-24 01:32:34] [mh_itransformer_10f_plain_s44]   epoch 13 step 350/363 loss=0.09423 lr=4.952e-04 grad_norm=0.436 53.1 ms/step rss=776MB mps_alloc=102MB
+[2026-12-24 01:32:35] [mh_itransformer_10f_plain_s44] epoch 13/150 train_kl=0.07617 val_kl=0.07407 best=0.07228@10 epoch_sec=19.3 ms/step=53.1 rss=776.4MB mps_drv=1138.5MB
+[2026-12-24 01:32:35] [mh_itransformer_10f_plain_s44]   epoch 14 step 1/363 loss=0.06411 lr=4.952e-04 grad_norm=0.236 50.9 ms/step rss=776MB mps_alloc=101MB
+[2026-12-24 01:32:38] [mh_itransformer_10f_plain_s44]   epoch 14 step 50/363 loss=0.06975 lr=4.952e-04 grad_norm=0.313 51.9 ms/step rss=777MB mps_alloc=102MB
+[2026-12-24 01:32:41] [mh_itransformer_10f_plain_s44]   epoch 14 step 100/363 loss=0.06011 lr=4.952e-04 grad_norm=0.301 52.9 ms/step rss=778MB mps_alloc=102MB
+[2026-12-24 01:32:43] [mh_itransformer_10f_plain_s44]   epoch 14 step 150/363 loss=0.05906 lr=4.952e-04 grad_norm=0.256 53.0 ms/step rss=779MB mps_alloc=102MB
+[2026-12-24 01:32:46] [mh_itransformer_10f_plain_s44]   epoch 14 step 200/363 loss=0.08123 lr=4.952e-04 grad_norm=0.319 53.8 ms/step rss=780MB mps_alloc=102MB
+[2026-12-24 01:32:49] [mh_itransformer_10f_plain_s44]   epoch 14 step 250/363 loss=0.07284 lr=4.952e-04 grad_norm=0.375 53.2 ms/step rss=780MB mps_alloc=102MB
+[2026-12-24 01:32:51] [mh_itransformer_10f_plain_s44]   epoch 14 step 300/363 loss=0.07415 lr=4.952e-04 grad_norm=0.320 53.0 ms/step rss=781MB mps_alloc=102MB
+[2026-12-24 01:32:54] [mh_itransformer_10f_plain_s44]   epoch 14 step 350/363 loss=0.08926 lr=4.952e-04 grad_norm=0.623 53.3 ms/step rss=782MB mps_alloc=102MB
+[2026-12-24 01:32:55] [mh_itransformer_10f_plain_s44] epoch 14/150 train_kl=0.07672 val_kl=0.07063 best=0.07063@14 epoch_sec=19.3 ms/step=53.2 rss=782.4MB mps_drv=1138.5MB
+[2026-12-24 01:32:55] [mh_itransformer_10f_plain_s44]   epoch 15 step 1/363 loss=0.07238 lr=4.952e-04 grad_norm=0.320 49.9 ms/step rss=782MB mps_alloc=101MB
+[2026-12-24 01:32:58] [mh_itransformer_10f_plain_s44]   epoch 15 step 50/363 loss=0.06121 lr=4.952e-04 grad_norm=0.272 51.6 ms/step rss=783MB mps_alloc=102MB
+[2026-12-24 01:33:00] [mh_itransformer_10f_plain_s44]   epoch 15 step 100/363 loss=0.08422 lr=4.952e-04 grad_norm=0.462 53.3 ms/step rss=784MB mps_alloc=102MB
+[2026-12-24 01:33:03] [mh_itransformer_10f_plain_s44]   epoch 15 step 150/363 loss=0.07779 lr=4.952e-04 grad_norm=0.427 53.4 ms/step rss=785MB mps_alloc=102MB
+[2026-12-24 01:33:06] [mh_itransformer_10f_plain_s44]   epoch 15 step 200/363 loss=0.08038 lr=4.952e-04 grad_norm=0.640 53.2 ms/step rss=786MB mps_alloc=102MB
+[2026-12-24 01:33:08] [mh_itransformer_10f_plain_s44]   epoch 15 step 250/363 loss=0.08707 lr=4.952e-04 grad_norm=0.433 53.3 ms/step rss=787MB mps_alloc=102MB
+[2026-12-24 01:33:11] [mh_itransformer_10f_plain_s44]   epoch 15 step 300/363 loss=0.06345 lr=4.952e-04 grad_norm=0.527 53.5 ms/step rss=788MB mps_alloc=102MB
+[2026-12-24 01:33:14] [mh_itransformer_10f_plain_s44]   epoch 15 step 350/363 loss=0.06392 lr=4.952e-04 grad_norm=0.261 53.6 ms/step rss=788MB mps_alloc=102MB
+[2026-12-24 01:33:15] [mh_itransformer_10f_plain_s44] epoch 15/150 train_kl=0.07537 val_kl=0.07692 best=0.07063@14 epoch_sec=19.3 ms/step=53.3 rss=788.7MB mps_drv=1138.5MB
+[2026-12-24 01:33:15] [mh_itransformer_10f_plain_s44]   epoch 16 step 1/363 loss=0.07941 lr=4.952e-04 grad_norm=0.332 51.4 ms/step rss=791MB mps_alloc=101MB
+[2026-12-24 01:33:17] [mh_itransformer_10f_plain_s44]   epoch 16 step 50/363 loss=0.07033 lr=4.952e-04 grad_norm=0.685 51.7 ms/step rss=792MB mps_alloc=102MB
+[2026-12-24 01:33:20] [mh_itransformer_10f_plain_s44]   epoch 16 step 100/363 loss=0.07019 lr=4.952e-04 grad_norm=0.492 53.0 ms/step rss=792MB mps_alloc=102MB
+[2026-12-24 01:33:23] [mh_itransformer_10f_plain_s44]   epoch 16 step 150/363 loss=0.06642 lr=4.952e-04 grad_norm=0.289 53.3 ms/step rss=793MB mps_alloc=102MB
+[2026-12-24 01:33:25] [mh_itransformer_10f_plain_s44]   epoch 16 step 200/363 loss=0.07195 lr=4.952e-04 grad_norm=0.336 53.2 ms/step rss=794MB mps_alloc=102MB
+[2026-12-24 01:33:28] [mh_itransformer_10f_plain_s44]   epoch 16 step 250/363 loss=0.07558 lr=4.952e-04 grad_norm=0.650 53.4 ms/step rss=795MB mps_alloc=102MB
+[2026-12-24 01:33:31] [mh_itransformer_10f_plain_s44]   epoch 16 step 300/363 loss=0.06968 lr=4.952e-04 grad_norm=0.266 53.2 ms/step rss=796MB mps_alloc=102MB
+[2026-12-24 01:33:33] [mh_itransformer_10f_plain_s44]   epoch 16 step 350/363 loss=0.06202 lr=4.952e-04 grad_norm=0.282 53.1 ms/step rss=796MB mps_alloc=102MB
+[2026-12-24 01:33:34] [mh_itransformer_10f_plain_s44] epoch 16/150 train_kl=0.07365 val_kl=0.07308 best=0.07063@14 epoch_sec=19.3 ms/step=53.1 rss=796.6MB mps_drv=1138.5MB
+[2026-12-24 01:33:34] [mh_itransformer_10f_plain_s44]   epoch 17 step 1/363 loss=0.05483 lr=4.952e-04 grad_norm=0.246 51.5 ms/step rss=799MB mps_alloc=101MB
+[2026-12-24 01:33:37] [mh_itransformer_10f_plain_s44]   epoch 17 step 50/363 loss=0.08211 lr=4.952e-04 grad_norm=0.758 51.4 ms/step rss=800MB mps_alloc=102MB
+[2026-12-24 01:33:40] [mh_itransformer_10f_plain_s44]   epoch 17 step 100/363 loss=0.10581 lr=4.952e-04 grad_norm=0.498 53.6 ms/step rss=801MB mps_alloc=102MB
+[2026-12-24 01:33:42] [mh_itransformer_10f_plain_s44]   epoch 17 step 150/363 loss=0.07466 lr=4.952e-04 grad_norm=0.250 53.8 ms/step rss=802MB mps_alloc=102MB
+[2026-12-24 01:33:45] [mh_itransformer_10f_plain_s44]   epoch 17 step 200/363 loss=0.06274 lr=4.952e-04 grad_norm=0.301 53.2 ms/step rss=802MB mps_alloc=102MB
+[2026-12-24 01:33:48] [mh_itransformer_10f_plain_s44]   epoch 17 step 250/363 loss=0.07713 lr=4.952e-04 grad_norm=0.314 53.2 ms/step rss=803MB mps_alloc=102MB
+[2026-12-24 01:33:50] [mh_itransformer_10f_plain_s44]   epoch 17 step 300/363 loss=0.06827 lr=4.952e-04 grad_norm=0.334 53.0 ms/step rss=804MB mps_alloc=102MB
+[2026-12-24 01:33:53] [mh_itransformer_10f_plain_s44]   epoch 17 step 350/363 loss=0.06244 lr=4.952e-04 grad_norm=0.204 53.2 ms/step rss=805MB mps_alloc=102MB
+[2026-12-24 01:33:54] [mh_itransformer_10f_plain_s44] epoch 17/150 train_kl=0.07412 val_kl=0.07222 best=0.07063@14 epoch_sec=19.3 ms/step=53.2 rss=805.0MB mps_drv=1138.5MB
+[2026-12-24 01:33:54] [mh_itransformer_10f_plain_s44]   epoch 18 step 1/363 loss=0.07119 lr=4.952e-04 grad_norm=0.469 53.8 ms/step rss=810MB mps_alloc=101MB
+[2026-12-24 01:33:57] [mh_itransformer_10f_plain_s44]   epoch 18 step 50/363 loss=0.07259 lr=4.952e-04 grad_norm=0.747 52.0 ms/step rss=810MB mps_alloc=102MB
+[2026-12-24 01:33:59] [mh_itransformer_10f_plain_s44]   epoch 18 step 100/363 loss=0.06786 lr=4.952e-04 grad_norm=0.190 53.1 ms/step rss=811MB mps_alloc=102MB
+[2026-12-24 01:34:02] [mh_itransformer_10f_plain_s44]   epoch 18 step 150/363 loss=0.05655 lr=4.952e-04 grad_norm=0.279 53.0 ms/step rss=812MB mps_alloc=102MB
+[2026-12-24 01:34:05] [mh_itransformer_10f_plain_s44]   epoch 18 step 200/363 loss=0.09060 lr=4.952e-04 grad_norm=0.868 53.3 ms/step rss=812MB mps_alloc=102MB
+[2026-12-24 01:34:07] [mh_itransformer_10f_plain_s44]   epoch 18 step 250/363 loss=0.06306 lr=4.952e-04 grad_norm=0.289 53.0 ms/step rss=813MB mps_alloc=102MB
+[2026-12-24 01:34:10] [mh_itransformer_10f_plain_s44]   epoch 18 step 300/363 loss=0.06825 lr=4.952e-04 grad_norm=0.230 53.4 ms/step rss=814MB mps_alloc=102MB
+[2026-12-24 01:34:13] [mh_itransformer_10f_plain_s44]   epoch 18 step 350/363 loss=0.06641 lr=4.952e-04 grad_norm=0.379 53.2 ms/step rss=815MB mps_alloc=102MB
+[2026-12-24 01:34:14] [mh_itransformer_10f_plain_s44] epoch 18/150 train_kl=0.07247 val_kl=0.07513 best=0.07063@14 epoch_sec=19.3 ms/step=53.1 rss=815.0MB mps_drv=1138.5MB
+[2026-12-24 01:34:14] [mh_itransformer_10f_plain_s44]   epoch 19 step 1/363 loss=0.06283 lr=4.952e-04 grad_norm=0.350 50.2 ms/step rss=815MB mps_alloc=101MB
+[2026-12-24 01:34:16] [mh_itransformer_10f_plain_s44]   epoch 19 step 50/363 loss=0.08525 lr=4.952e-04 grad_norm=0.356 52.0 ms/step rss=816MB mps_alloc=102MB
+[2026-12-24 01:34:19] [mh_itransformer_10f_plain_s44]   epoch 19 step 100/363 loss=0.07230 lr=4.952e-04 grad_norm=0.376 52.7 ms/step rss=817MB mps_alloc=102MB
+[2026-12-24 01:34:22] [mh_itransformer_10f_plain_s44]   epoch 19 step 150/363 loss=0.06907 lr=4.952e-04 grad_norm=0.278 53.1 ms/step rss=818MB mps_alloc=102MB
+[2026-12-24 01:34:24] [mh_itransformer_10f_plain_s44]   epoch 19 step 200/363 loss=0.06506 lr=4.952e-04 grad_norm=0.356 53.2 ms/step rss=818MB mps_alloc=102MB
+[2026-12-24 01:34:27] [mh_itransformer_10f_plain_s44]   epoch 19 step 250/363 loss=0.07711 lr=4.952e-04 grad_norm=0.511 53.3 ms/step rss=819MB mps_alloc=102MB
+[2026-12-24 01:34:30] [mh_itransformer_10f_plain_s44]   epoch 19 step 300/363 loss=0.06799 lr=4.952e-04 grad_norm=0.318 53.1 ms/step rss=820MB mps_alloc=102MB
+[2026-12-24 01:34:32] [mh_itransformer_10f_plain_s44]   epoch 19 step 350/363 loss=0.07946 lr=4.952e-04 grad_norm=0.396 54.1 ms/step rss=821MB mps_alloc=102MB
+[2026-12-24 01:34:33] [mh_itransformer_10f_plain_s44] epoch 19/150 train_kl=0.07179 val_kl=0.07123 best=0.07063@14 epoch_sec=19.3 ms/step=53.2 rss=821.1MB mps_drv=1138.5MB
+[2026-12-24 01:34:33] [mh_itransformer_10f_plain_s44]   epoch 20 step 1/363 loss=0.06112 lr=4.952e-04 grad_norm=0.249 52.0 ms/step rss=821MB mps_alloc=101MB
+[2026-12-24 01:34:36] [mh_itransformer_10f_plain_s44]   epoch 20 step 50/363 loss=0.06309 lr=4.952e-04 grad_norm=0.323 51.4 ms/step rss=822MB mps_alloc=102MB
+[2026-12-24 01:34:39] [mh_itransformer_10f_plain_s44]   epoch 20 step 100/363 loss=0.06459 lr=4.952e-04 grad_norm=0.422 53.0 ms/step rss=823MB mps_alloc=102MB
+[2026-12-24 01:34:41] [mh_itransformer_10f_plain_s44]   epoch 20 step 150/363 loss=0.07449 lr=4.952e-04 grad_norm=0.318 53.4 ms/step rss=824MB mps_alloc=102MB
+[2026-12-24 01:34:44] [mh_itransformer_10f_plain_s44]   epoch 20 step 200/363 loss=0.08023 lr=4.952e-04 grad_norm=0.509 53.2 ms/step rss=824MB mps_alloc=102MB
+[2026-12-24 01:34:47] [mh_itransformer_10f_plain_s44]   epoch 20 step 250/363 loss=0.06149 lr=4.952e-04 grad_norm=0.305 53.0 ms/step rss=825MB mps_alloc=102MB
+[2026-12-24 01:34:49] [mh_itransformer_10f_plain_s44]   epoch 20 step 300/363 loss=0.06209 lr=4.952e-04 grad_norm=0.321 53.4 ms/step rss=826MB mps_alloc=102MB
+[2026-12-24 01:34:52] [mh_itransformer_10f_plain_s44]   epoch 20 step 350/363 loss=0.07073 lr=4.952e-04 grad_norm=0.410 53.4 ms/step rss=827MB mps_alloc=102MB
+[2026-12-24 01:34:53] [mh_itransformer_10f_plain_s44] epoch 20/150 train_kl=0.07273 val_kl=0.07130 best=0.07063@14 epoch_sec=19.3 ms/step=53.1 rss=827.1MB mps_drv=1138.5MB
+[2026-12-24 01:34:53] [mh_itransformer_10f_plain_s44]   epoch 21 step 1/363 loss=0.05700 lr=4.952e-04 grad_norm=0.222 52.6 ms/step rss=827MB mps_alloc=101MB
+[2026-12-24 01:34:56] [mh_itransformer_10f_plain_s44]   epoch 21 step 50/363 loss=0.06601 lr=4.952e-04 grad_norm=0.247 51.4 ms/step rss=828MB mps_alloc=102MB
+[2026-12-24 01:34:58] [mh_itransformer_10f_plain_s44]   epoch 21 step 100/363 loss=0.06810 lr=4.952e-04 grad_norm=0.376 53.2 ms/step rss=829MB mps_alloc=102MB
+[2026-12-24 01:35:01] [mh_itransformer_10f_plain_s44]   epoch 21 step 150/363 loss=0.07723 lr=4.952e-04 grad_norm=0.323 53.8 ms/step rss=830MB mps_alloc=102MB
+[2026-12-24 01:35:04] [mh_itransformer_10f_plain_s44]   epoch 21 step 200/363 loss=0.06532 lr=4.952e-04 grad_norm=0.215 53.4 ms/step rss=831MB mps_alloc=102MB
+[2026-12-24 01:35:06] [mh_itransformer_10f_plain_s44]   epoch 21 step 250/363 loss=0.07332 lr=4.952e-04 grad_norm=0.562 53.3 ms/step rss=831MB mps_alloc=102MB
+[2026-12-24 01:35:09] [mh_itransformer_10f_plain_s44]   epoch 21 step 300/363 loss=0.05961 lr=4.952e-04 grad_norm=0.403 53.7 ms/step rss=832MB mps_alloc=102MB
+[2026-12-24 01:35:12] [mh_itransformer_10f_plain_s44]   epoch 21 step 350/363 loss=0.07495 lr=4.952e-04 grad_norm=0.300 53.9 ms/step rss=833MB mps_alloc=102MB
+[2026-12-24 01:35:13] [mh_itransformer_10f_plain_s44] epoch 21/150 train_kl=0.07010 val_kl=0.07178 best=0.07063@14 epoch_sec=19.4 ms/step=53.4 rss=833.2MB mps_drv=1138.5MB
+[2026-12-24 01:35:13] [mh_itransformer_10f_plain_s44]   epoch 22 step 1/363 loss=0.06150 lr=4.952e-04 grad_norm=0.245 51.3 ms/step rss=833MB mps_alloc=101MB
+[2026-12-24 01:35:15] [mh_itransformer_10f_plain_s44]   epoch 22 step 50/363 loss=0.07454 lr=4.952e-04 grad_norm=0.305 52.2 ms/step rss=834MB mps_alloc=102MB
+[2026-12-24 01:35:18] [mh_itransformer_10f_plain_s44]   epoch 22 step 100/363 loss=0.07145 lr=4.952e-04 grad_norm=0.235 53.3 ms/step rss=835MB mps_alloc=102MB
+[2026-12-24 01:35:21] [mh_itransformer_10f_plain_s44]   epoch 22 step 150/363 loss=0.06164 lr=4.952e-04 grad_norm=0.202 53.6 ms/step rss=836MB mps_alloc=102MB
+[2026-12-24 01:35:23] [mh_itransformer_10f_plain_s44]   epoch 22 step 200/363 loss=0.07947 lr=4.952e-04 grad_norm=0.297 53.5 ms/step rss=837MB mps_alloc=102MB
+[2026-12-24 01:35:26] [mh_itransformer_10f_plain_s44]   epoch 22 step 250/363 loss=0.08008 lr=4.952e-04 grad_norm=0.312 53.6 ms/step rss=837MB mps_alloc=102MB
+[2026-12-24 01:35:29] [mh_itransformer_10f_plain_s44]   epoch 22 step 300/363 loss=0.06175 lr=4.952e-04 grad_norm=0.192 53.6 ms/step rss=838MB mps_alloc=102MB
+[2026-12-24 01:35:32] [mh_itransformer_10f_plain_s44]   epoch 22 step 350/363 loss=0.08407 lr=4.952e-04 grad_norm=0.407 53.3 ms/step rss=839MB mps_alloc=102MB
+[2026-12-24 01:35:33] [mh_itransformer_10f_plain_s44] epoch 22/150 train_kl=0.07092 val_kl=0.07333 best=0.07063@14 epoch_sec=19.4 ms/step=53.5 rss=839.2MB mps_drv=1138.5MB
+[2026-12-24 01:35:33] [mh_itransformer_10f_plain_s44]   epoch 23 step 1/363 loss=0.06241 lr=4.952e-04 grad_norm=0.414 50.7 ms/step rss=839MB mps_alloc=101MB
+[2026-12-24 01:35:35] [mh_itransformer_10f_plain_s44]   epoch 23 step 50/363 loss=0.06681 lr=4.952e-04 grad_norm=0.650 52.3 ms/step rss=840MB mps_alloc=102MB
+[2026-12-24 01:35:38] [mh_itransformer_10f_plain_s44]   epoch 23 step 100/363 loss=0.07396 lr=4.952e-04 grad_norm=0.549 53.1 ms/step rss=841MB mps_alloc=102MB
+[2026-12-24 01:35:41] [mh_itransformer_10f_plain_s44]   epoch 23 step 150/363 loss=0.06326 lr=4.952e-04 grad_norm=0.402 53.5 ms/step rss=842MB mps_alloc=102MB
+[2026-12-24 01:35:43] [mh_itransformer_10f_plain_s44]   epoch 23 step 200/363 loss=0.07049 lr=4.952e-04 grad_norm=0.332 53.4 ms/step rss=843MB mps_alloc=102MB
+[2026-12-24 01:35:46] [mh_itransformer_10f_plain_s44]   epoch 23 step 250/363 loss=0.07589 lr=4.952e-04 grad_norm=0.271 53.8 ms/step rss=844MB mps_alloc=102MB
+[2026-12-24 01:35:49] [mh_itransformer_10f_plain_s44]   epoch 23 step 300/363 loss=0.06927 lr=4.952e-04 grad_norm=0.341 53.3 ms/step rss=844MB mps_alloc=102MB
+[2026-12-24 01:35:51] [mh_itransformer_10f_plain_s44]   epoch 23 step 350/363 loss=0.07034 lr=4.952e-04 grad_norm=0.358 53.5 ms/step rss=845MB mps_alloc=102MB
+[2026-12-24 01:35:52] [mh_itransformer_10f_plain_s44] epoch 23/150 train_kl=0.07103 val_kl=0.07372 best=0.07063@14 epoch_sec=19.4 ms/step=53.5 rss=845.3MB mps_drv=1138.5MB
+[2026-12-24 01:35:52] [mh_itransformer_10f_plain_s44]   epoch 24 step 1/363 loss=0.06411 lr=4.952e-04 grad_norm=0.270 51.9 ms/step rss=845MB mps_alloc=101MB
+[2026-12-24 01:35:55] [mh_itransformer_10f_plain_s44]   epoch 24 step 50/363 loss=0.06592 lr=4.952e-04 grad_norm=0.236 52.3 ms/step rss=846MB mps_alloc=102MB
+[2026-12-24 01:35:58] [mh_itransformer_10f_plain_s44]   epoch 24 step 100/363 loss=0.06854 lr=4.952e-04 grad_norm=0.418 53.3 ms/step rss=847MB mps_alloc=102MB
+[2026-12-24 01:36:00] [mh_itransformer_10f_plain_s44]   epoch 24 step 150/363 loss=0.07149 lr=4.952e-04 grad_norm=0.246 53.8 ms/step rss=848MB mps_alloc=102MB
+[2026-12-24 01:36:03] [mh_itransformer_10f_plain_s44]   epoch 24 step 200/363 loss=0.06648 lr=4.952e-04 grad_norm=0.248 53.5 ms/step rss=849MB mps_alloc=102MB
+[2026-12-24 01:36:06] [mh_itransformer_10f_plain_s44]   epoch 24 step 250/363 loss=0.06896 lr=4.952e-04 grad_norm=0.283 53.2 ms/step rss=850MB mps_alloc=102MB
+[2026-12-24 01:36:08] [mh_itransformer_10f_plain_s44]   epoch 24 step 300/363 loss=0.06268 lr=4.952e-04 grad_norm=0.268 53.3 ms/step rss=850MB mps_alloc=102MB
+[2026-12-24 01:36:11] [mh_itransformer_10f_plain_s44]   epoch 24 step 350/363 loss=0.07039 lr=4.952e-04 grad_norm=0.324 53.7 ms/step rss=851MB mps_alloc=102MB
+[2026-12-24 01:36:12] [mh_itransformer_10f_plain_s44] epoch 24/150 train_kl=0.06938 val_kl=0.07093 best=0.07063@14 epoch_sec=19.4 ms/step=53.5 rss=851.3MB mps_drv=1138.5MB
+[2026-12-24 01:36:12] [mh_itransformer_10f_plain_s44]   epoch 25 step 1/363 loss=0.05800 lr=4.952e-04 grad_norm=0.317 52.5 ms/step rss=851MB mps_alloc=101MB
+[2026-12-24 01:36:15] [mh_itransformer_10f_plain_s44]   epoch 25 step 50/363 loss=0.07396 lr=4.952e-04 grad_norm=0.513 52.0 ms/step rss=852MB mps_alloc=102MB
+[2026-12-24 01:36:17] [mh_itransformer_10f_plain_s44]   epoch 25 step 100/363 loss=0.06176 lr=4.952e-04 grad_norm=0.229 53.3 ms/step rss=853MB mps_alloc=102MB
+[2026-12-24 01:36:20] [mh_itransformer_10f_plain_s44]   epoch 25 step 150/363 loss=0.06377 lr=4.952e-04 grad_norm=0.289 53.8 ms/step rss=854MB mps_alloc=102MB
+[2026-12-24 01:36:23] [mh_itransformer_10f_plain_s44]   epoch 25 step 200/363 loss=0.06620 lr=4.952e-04 grad_norm=0.339 53.8 ms/step rss=855MB mps_alloc=102MB
+[2026-12-24 01:36:26] [mh_itransformer_10f_plain_s44]   epoch 25 step 250/363 loss=0.05531 lr=4.952e-04 grad_norm=0.323 53.4 ms/step rss=855MB mps_alloc=102MB
+[2026-12-24 01:36:28] [mh_itransformer_10f_plain_s44]   epoch 25 step 300/363 loss=0.07112 lr=4.952e-04 grad_norm=0.217 53.4 ms/step rss=856MB mps_alloc=102MB
+[2026-12-24 01:36:31] [mh_itransformer_10f_plain_s44]   epoch 25 step 350/363 loss=0.06930 lr=4.952e-04 grad_norm=0.290 53.6 ms/step rss=857MB mps_alloc=102MB
+[2026-12-24 01:36:32] [mh_itransformer_10f_plain_s44] epoch 25/150 train_kl=0.06868 val_kl=0.07687 best=0.07063@14 epoch_sec=19.4 ms/step=53.5 rss=857.3MB mps_drv=1138.5MB
+[2026-12-24 01:36:32] [mh_itransformer_10f_plain_s44]   epoch 26 step 1/363 loss=0.07038 lr=4.952e-04 grad_norm=0.330 53.8 ms/step rss=863MB mps_alloc=101MB
+[2026-12-24 01:36:35] [mh_itransformer_10f_plain_s44]   epoch 26 step 50/363 loss=0.06128 lr=4.952e-04 grad_norm=0.291 52.0 ms/step rss=864MB mps_alloc=102MB
+[2026-12-24 01:36:37] [mh_itransformer_10f_plain_s44]   epoch 26 step 100/363 loss=0.06647 lr=4.952e-04 grad_norm=0.321 54.0 ms/step rss=864MB mps_alloc=102MB
+[2026-12-24 01:36:40] [mh_itransformer_10f_plain_s44]   epoch 26 step 150/363 loss=0.08726 lr=4.952e-04 grad_norm=0.401 54.0 ms/step rss=865MB mps_alloc=102MB
+[2026-12-24 01:36:43] [mh_itransformer_10f_plain_s44]   epoch 26 step 200/363 loss=0.06866 lr=4.952e-04 grad_norm=0.334 54.2 ms/step rss=866MB mps_alloc=102MB
+[2026-12-24 01:36:45] [mh_itransformer_10f_plain_s44]   epoch 26 step 250/363 loss=0.05665 lr=4.952e-04 grad_norm=0.261 52.9 ms/step rss=867MB mps_alloc=102MB
+[2026-12-24 01:36:48] [mh_itransformer_10f_plain_s44]   epoch 26 step 300/363 loss=0.05794 lr=4.952e-04 grad_norm=0.473 53.9 ms/step rss=868MB mps_alloc=102MB
+[2026-12-24 01:36:51] [mh_itransformer_10f_plain_s44]   epoch 26 step 350/363 loss=0.07834 lr=4.952e-04 grad_norm=0.473 53.8 ms/step rss=869MB mps_alloc=102MB
+[2026-12-24 01:36:52] [mh_itransformer_10f_plain_s44] epoch 26/150 train_kl=0.06732 val_kl=0.07359 best=0.07063@14 epoch_sec=19.5 ms/step=53.7 rss=868.9MB mps_drv=1138.5MB
+[2026-12-24 01:36:52] [mh_itransformer_10f_plain_s44]   epoch 27 step 1/363 loss=0.06658 lr=4.952e-04 grad_norm=0.305 52.0 ms/step rss=879MB mps_alloc=101MB
+[2026-12-24 01:36:55] [mh_itransformer_10f_plain_s44]   epoch 27 step 50/363 loss=0.05634 lr=4.952e-04 grad_norm=0.187 52.2 ms/step rss=880MB mps_alloc=102MB
+[2026-12-24 01:36:57] [mh_itransformer_10f_plain_s44]   epoch 27 step 100/363 loss=0.06640 lr=4.952e-04 grad_norm=0.270 54.1 ms/step rss=880MB mps_alloc=102MB
+[2026-12-24 01:37:00] [mh_itransformer_10f_plain_s44]   epoch 27 step 150/363 loss=0.06433 lr=4.952e-04 grad_norm=0.308 54.3 ms/step rss=881MB mps_alloc=102MB
+[2026-12-24 01:37:03] [mh_itransformer_10f_plain_s44]   epoch 27 step 200/363 loss=0.06714 lr=4.952e-04 grad_norm=0.382 53.8 ms/step rss=882MB mps_alloc=102MB
+[2026-12-24 01:37:05] [mh_itransformer_10f_plain_s44]   epoch 27 step 250/363 loss=0.06940 lr=4.952e-04 grad_norm=0.349 54.5 ms/step rss=883MB mps_alloc=102MB
+[2026-12-24 01:37:08] [mh_itransformer_10f_plain_s44]   epoch 27 step 300/363 loss=0.05805 lr=4.952e-04 grad_norm=0.219 53.9 ms/step rss=884MB mps_alloc=102MB
+[2026-12-24 01:37:11] [mh_itransformer_10f_plain_s44]   epoch 27 step 350/363 loss=0.07789 lr=4.952e-04 grad_norm=0.328 53.9 ms/step rss=884MB mps_alloc=102MB
+[2026-12-24 01:37:12] [mh_itransformer_10f_plain_s44] epoch 27/150 train_kl=0.06648 val_kl=0.07076 best=0.07063@14 epoch_sec=19.6 ms/step=54.0 rss=884.7MB mps_drv=1138.5MB
+[2026-12-24 01:37:12] [mh_itransformer_10f_plain_s44]   epoch 28 step 1/363 loss=0.06255 lr=4.952e-04 grad_norm=0.231 56.5 ms/step rss=885MB mps_alloc=101MB
+[2026-12-24 01:37:14] [mh_itransformer_10f_plain_s44]   epoch 28 step 50/363 loss=0.07097 lr=4.952e-04 grad_norm=0.249 52.4 ms/step rss=886MB mps_alloc=102MB
+[2026-12-24 01:37:17] [mh_itransformer_10f_plain_s44]   epoch 28 step 100/363 loss=0.06265 lr=4.952e-04 grad_norm=0.191 53.8 ms/step rss=886MB mps_alloc=102MB
+[2026-12-24 01:37:20] [mh_itransformer_10f_plain_s44]   epoch 28 step 150/363 loss=0.06495 lr=4.952e-04 grad_norm=0.192 54.1 ms/step rss=887MB mps_alloc=102MB
+[2026-12-24 01:37:23] [mh_itransformer_10f_plain_s44]   epoch 28 step 200/363 loss=0.07312 lr=4.952e-04 grad_norm=0.366 54.4 ms/step rss=888MB mps_alloc=102MB
+[2026-12-24 01:37:25] [mh_itransformer_10f_plain_s44]   epoch 28 step 250/363 loss=0.06624 lr=4.952e-04 grad_norm=0.452 53.6 ms/step rss=889MB mps_alloc=102MB
+[2026-12-24 01:37:28] [mh_itransformer_10f_plain_s44]   epoch 28 step 300/363 loss=0.06399 lr=4.952e-04 grad_norm=0.301 54.6 ms/step rss=890MB mps_alloc=102MB
+[2026-12-24 01:37:31] [mh_itransformer_10f_plain_s44]   epoch 28 step 350/363 loss=0.07148 lr=4.952e-04 grad_norm=0.399 53.8 ms/step rss=891MB mps_alloc=102MB
+[2026-12-24 01:37:32] [mh_itransformer_10f_plain_s44] epoch 28/150 train_kl=0.06633 val_kl=0.07375 best=0.07063@14 epoch_sec=19.6 ms/step=54.0 rss=890.8MB mps_drv=1138.5MB
+[2026-12-24 01:37:32] [mh_itransformer_10f_plain_s44]   epoch 29 step 1/363 loss=0.06784 lr=4.952e-04 grad_norm=0.348 53.0 ms/step rss=891MB mps_alloc=101MB
+[2026-12-24 01:37:34] [mh_itransformer_10f_plain_s44]   epoch 29 step 50/363 loss=0.06714 lr=4.952e-04 grad_norm=0.217 52.3 ms/step rss=892MB mps_alloc=102MB
+[2026-12-24 01:37:37] [mh_itransformer_10f_plain_s44]   epoch 29 step 100/363 loss=0.05983 lr=4.952e-04 grad_norm=0.199 53.7 ms/step rss=892MB mps_alloc=102MB
+[2026-12-24 01:37:40] [mh_itransformer_10f_plain_s44]   epoch 29 step 150/363 loss=0.07435 lr=4.952e-04 grad_norm=0.725 54.2 ms/step rss=893MB mps_alloc=102MB
+[2026-12-24 01:37:43] [mh_itransformer_10f_plain_s44]   epoch 29 step 200/363 loss=0.06050 lr=4.952e-04 grad_norm=0.275 53.9 ms/step rss=894MB mps_alloc=102MB
+[2026-12-24 01:37:45] [mh_itransformer_10f_plain_s44]   epoch 29 step 250/363 loss=0.07431 lr=4.952e-04 grad_norm=0.375 54.5 ms/step rss=895MB mps_alloc=102MB
+[2026-12-24 01:37:48] [mh_itransformer_10f_plain_s44]   epoch 29 step 300/363 loss=0.06823 lr=4.952e-04 grad_norm=0.472 54.4 ms/step rss=896MB mps_alloc=102MB
+[2026-12-24 01:37:51] [mh_itransformer_10f_plain_s44]   epoch 29 step 350/363 loss=0.06356 lr=4.952e-04 grad_norm=0.326 53.9 ms/step rss=896MB mps_alloc=102MB
+[2026-12-24 01:37:52] [mh_itransformer_10f_plain_s44] epoch 29/150 train_kl=0.06711 val_kl=0.07157 best=0.07063@14 epoch_sec=19.6 ms/step=54.0 rss=896.8MB mps_drv=1138.5MB
+[2026-12-24 01:37:52] [mh_itransformer_10f_plain_s44]   epoch 30 step 1/363 loss=0.06265 lr=4.952e-04 grad_norm=0.170 55.5 ms/step rss=897MB mps_alloc=101MB
+[2026-12-24 01:37:54] [mh_itransformer_10f_plain_s44]   epoch 30 step 50/363 loss=0.11602 lr=4.952e-04 grad_norm=0.589 52.5 ms/step rss=898MB mps_alloc=102MB
+[2026-12-24 01:37:57] [mh_itransformer_10f_plain_s44]   epoch 30 step 100/363 loss=0.06276 lr=4.952e-04 grad_norm=0.234 54.5 ms/step rss=898MB mps_alloc=102MB
+[2026-12-24 01:38:00] [mh_itransformer_10f_plain_s44]   epoch 30 step 150/363 loss=0.06213 lr=4.952e-04 grad_norm=0.239 53.8 ms/step rss=899MB mps_alloc=102MB
+[2026-12-24 01:38:03] [mh_itransformer_10f_plain_s44]   epoch 30 step 200/363 loss=0.07357 lr=4.952e-04 grad_norm=0.306 54.7 ms/step rss=900MB mps_alloc=102MB
+[2026-12-24 01:38:05] [mh_itransformer_10f_plain_s44]   epoch 30 step 250/363 loss=0.06057 lr=4.952e-04 grad_norm=0.207 53.9 ms/step rss=901MB mps_alloc=102MB
+[2026-12-24 01:38:08] [mh_itransformer_10f_plain_s44]   epoch 30 step 300/363 loss=0.06705 lr=4.952e-04 grad_norm=0.259 54.3 ms/step rss=902MB mps_alloc=102MB
+[2026-12-24 01:38:11] [mh_itransformer_10f_plain_s44]   epoch 30 step 350/363 loss=0.06636 lr=4.952e-04 grad_norm=0.374 54.2 ms/step rss=902MB mps_alloc=102MB
+[2026-12-24 01:38:12] [mh_itransformer_10f_plain_s44] epoch 30/150 train_kl=0.06643 val_kl=0.06976 best=0.06976@30 epoch_sec=19.7 ms/step=54.1 rss=902.8MB mps_drv=1138.5MB
+[2026-12-24 01:38:12] [mh_itransformer_10f_plain_s44]   epoch 31 step 1/363 loss=0.06537 lr=4.952e-04 grad_norm=0.215 55.0 ms/step rss=903MB mps_alloc=101MB
+[2026-12-24 01:38:14] [mh_itransformer_10f_plain_s44]   epoch 31 step 50/363 loss=0.06917 lr=4.952e-04 grad_norm=0.224 52.1 ms/step rss=904MB mps_alloc=102MB
+[2026-12-24 01:38:17] [mh_itransformer_10f_plain_s44]   epoch 31 step 100/363 loss=0.06329 lr=4.952e-04 grad_norm=0.407 54.7 ms/step rss=904MB mps_alloc=102MB
+[2026-12-24 01:38:20] [mh_itransformer_10f_plain_s44]   epoch 31 step 150/363 loss=0.06893 lr=4.952e-04 grad_norm=0.748 54.5 ms/step rss=905MB mps_alloc=102MB
+[2026-12-24 01:38:23] [mh_itransformer_10f_plain_s44]   epoch 31 step 200/363 loss=0.07214 lr=4.952e-04 grad_norm=0.382 54.2 ms/step rss=906MB mps_alloc=102MB
+[2026-12-24 01:38:25] [mh_itransformer_10f_plain_s44]   epoch 31 step 250/363 loss=0.08236 lr=4.952e-04 grad_norm=0.373 53.8 ms/step rss=907MB mps_alloc=102MB
+[2026-12-24 01:38:28] [mh_itransformer_10f_plain_s44]   epoch 31 step 300/363 loss=0.06389 lr=4.952e-04 grad_norm=0.199 54.0 ms/step rss=908MB mps_alloc=102MB
+[2026-12-24 01:38:31] [mh_itransformer_10f_plain_s44]   epoch 31 step 350/363 loss=0.07829 lr=4.952e-04 grad_norm=0.537 54.5 ms/step rss=909MB mps_alloc=102MB
+[2026-12-24 01:38:32] [mh_itransformer_10f_plain_s44] epoch 31/150 train_kl=0.06583 val_kl=0.07770 best=0.06976@30 epoch_sec=19.7 ms/step=54.2 rss=908.9MB mps_drv=1138.5MB
+[2026-12-24 01:38:32] [mh_itransformer_10f_plain_s44]   epoch 32 step 1/363 loss=0.06671 lr=4.952e-04 grad_norm=0.354 52.6 ms/step rss=909MB mps_alloc=101MB
+[2026-12-24 01:38:35] [mh_itransformer_10f_plain_s44]   epoch 32 step 50/363 loss=0.06330 lr=4.952e-04 grad_norm=0.403 52.5 ms/step rss=910MB mps_alloc=102MB
+[2026-12-24 01:38:37] [mh_itransformer_10f_plain_s44]   epoch 32 step 100/363 loss=0.05955 lr=4.952e-04 grad_norm=0.361 55.1 ms/step rss=910MB mps_alloc=102MB
+[2026-12-24 01:38:40] [mh_itransformer_10f_plain_s44]   epoch 32 step 150/363 loss=0.06607 lr=4.952e-04 grad_norm=0.321 54.7 ms/step rss=911MB mps_alloc=102MB
+[2026-12-24 01:38:43] [mh_itransformer_10f_plain_s44]   epoch 32 step 200/363 loss=0.06830 lr=4.952e-04 grad_norm=0.396 54.6 ms/step rss=912MB mps_alloc=102MB
+[2026-12-24 01:38:45] [mh_itransformer_10f_plain_s44]   epoch 32 step 250/363 loss=0.05650 lr=4.952e-04 grad_norm=0.238 54.5 ms/step rss=913MB mps_alloc=102MB
+[2026-12-24 01:38:48] [mh_itransformer_10f_plain_s44]   epoch 32 step 300/363 loss=0.06453 lr=4.952e-04 grad_norm=0.280 54.6 ms/step rss=914MB mps_alloc=102MB
+[2026-12-24 01:38:51] [mh_itransformer_10f_plain_s44]   epoch 32 step 350/363 loss=0.06822 lr=4.952e-04 grad_norm=0.335 54.2 ms/step rss=915MB mps_alloc=102MB
+[2026-12-24 01:38:52] [mh_itransformer_10f_plain_s44] epoch 32/150 train_kl=0.06599 val_kl=0.07648 best=0.06976@30 epoch_sec=19.8 ms/step=54.5 rss=914.8MB mps_drv=1138.5MB
+[2026-12-24 01:38:52] [mh_itransformer_10f_plain_s44]   epoch 33 step 1/363 loss=0.07445 lr=4.952e-04 grad_norm=0.483 54.4 ms/step rss=915MB mps_alloc=101MB
+[2026-12-24 01:38:55] [mh_itransformer_10f_plain_s44]   epoch 33 step 50/363 loss=0.07201 lr=4.952e-04 grad_norm=0.603 52.5 ms/step rss=916MB mps_alloc=102MB
+[2026-12-24 01:38:57] [mh_itransformer_10f_plain_s44]   epoch 33 step 100/363 loss=0.06861 lr=4.952e-04 grad_norm=0.246 54.3 ms/step rss=917MB mps_alloc=102MB
+[2026-12-24 01:39:00] [mh_itransformer_10f_plain_s44]   epoch 33 step 150/363 loss=0.08191 lr=4.952e-04 grad_norm=0.414 54.2 ms/step rss=918MB mps_alloc=102MB
+[2026-12-24 01:39:03] [mh_itransformer_10f_plain_s44]   epoch 33 step 200/363 loss=0.06186 lr=4.952e-04 grad_norm=0.431 54.2 ms/step rss=918MB mps_alloc=102MB
+[2026-12-24 01:39:06] [mh_itransformer_10f_plain_s44]   epoch 33 step 250/363 loss=0.07911 lr=4.952e-04 grad_norm=0.371 54.8 ms/step rss=919MB mps_alloc=102MB
+[2026-12-24 01:39:08] [mh_itransformer_10f_plain_s44]   epoch 33 step 300/363 loss=0.06618 lr=4.952e-04 grad_norm=0.232 53.9 ms/step rss=920MB mps_alloc=102MB
+[2026-12-24 01:39:11] [mh_itransformer_10f_plain_s44]   epoch 33 step 350/363 loss=0.06076 lr=4.952e-04 grad_norm=0.299 54.3 ms/step rss=921MB mps_alloc=102MB
+[2026-12-24 01:39:12] [mh_itransformer_10f_plain_s44] epoch 33/150 train_kl=0.06523 val_kl=0.07369 best=0.06976@30 epoch_sec=19.7 ms/step=54.2 rss=920.9MB mps_drv=1138.5MB
+[2026-12-24 01:39:12] [mh_itransformer_10f_plain_s44]   epoch 34 step 1/363 loss=0.06053 lr=4.952e-04 grad_norm=0.294 53.5 ms/step rss=923MB mps_alloc=101MB
+[2026-12-24 01:39:15] [mh_itransformer_10f_plain_s44]   epoch 34 step 50/363 loss=0.07133 lr=4.952e-04 grad_norm=0.349 53.0 ms/step rss=924MB mps_alloc=102MB
+[2026-12-24 01:39:18] [mh_itransformer_10f_plain_s44]   epoch 34 step 100/363 loss=0.07562 lr=4.952e-04 grad_norm=0.300 54.3 ms/step rss=925MB mps_alloc=102MB
+[2026-12-24 01:39:20] [mh_itransformer_10f_plain_s44]   epoch 34 step 150/363 loss=0.06886 lr=4.952e-04 grad_norm=0.284 54.8 ms/step rss=926MB mps_alloc=102MB
+[2026-12-24 01:39:23] [mh_itransformer_10f_plain_s44]   epoch 34 step 200/363 loss=0.07322 lr=4.952e-04 grad_norm=0.357 54.5 ms/step rss=926MB mps_alloc=102MB
+[2026-12-24 01:39:26] [mh_itransformer_10f_plain_s44]   epoch 34 step 250/363 loss=0.06028 lr=4.952e-04 grad_norm=0.175 54.6 ms/step rss=927MB mps_alloc=102MB
+[2026-12-24 01:39:28] [mh_itransformer_10f_plain_s44]   epoch 34 step 300/363 loss=0.05935 lr=4.952e-04 grad_norm=0.198 54.1 ms/step rss=928MB mps_alloc=102MB
+[2026-12-24 01:39:31] [mh_itransformer_10f_plain_s44]   epoch 34 step 350/363 loss=0.07040 lr=4.952e-04 grad_norm=0.459 53.6 ms/step rss=929MB mps_alloc=102MB
+[2026-12-24 01:39:32] [mh_itransformer_10f_plain_s44] epoch 34/150 train_kl=0.06445 val_kl=0.07878 best=0.06976@30 epoch_sec=19.7 ms/step=54.3 rss=929.2MB mps_drv=1138.5MB
+[2026-12-24 01:39:32] [mh_itransformer_10f_plain_s44]   epoch 35 step 1/363 loss=0.07331 lr=4.952e-04 grad_norm=0.302 54.5 ms/step rss=929MB mps_alloc=101MB
+[2026-12-24 01:39:35] [mh_itransformer_10f_plain_s44]   epoch 35 step 50/363 loss=0.07427 lr=4.952e-04 grad_norm=0.279 52.3 ms/step rss=930MB mps_alloc=102MB
+[2026-12-24 01:39:38] [mh_itransformer_10f_plain_s44]   epoch 35 step 100/363 loss=0.05944 lr=4.952e-04 grad_norm=0.179 54.6 ms/step rss=931MB mps_alloc=102MB
+[2026-12-24 01:39:40] [mh_itransformer_10f_plain_s44]   epoch 35 step 150/363 loss=0.06070 lr=4.952e-04 grad_norm=0.472 54.6 ms/step rss=932MB mps_alloc=102MB
+[2026-12-24 01:39:43] [mh_itransformer_10f_plain_s44]   epoch 35 step 200/363 loss=0.06047 lr=4.952e-04 grad_norm=0.193 54.8 ms/step rss=933MB mps_alloc=102MB
+[2026-12-24 01:39:46] [mh_itransformer_10f_plain_s44]   epoch 35 step 250/363 loss=0.06744 lr=4.952e-04 grad_norm=0.337 54.6 ms/step rss=933MB mps_alloc=102MB
+[2026-12-24 01:39:49] [mh_itransformer_10f_plain_s44]   epoch 35 step 300/363 loss=0.05927 lr=4.952e-04 grad_norm=0.247 54.7 ms/step rss=934MB mps_alloc=102MB
+[2026-12-24 01:39:51] [mh_itransformer_10f_plain_s44]   epoch 35 step 350/363 loss=0.06357 lr=4.952e-04 grad_norm=0.402 54.7 ms/step rss=935MB mps_alloc=102MB
+[2026-12-24 01:39:52] [mh_itransformer_10f_plain_s44] epoch 35/150 train_kl=0.06407 val_kl=0.07243 best=0.06976@30 epoch_sec=19.8 ms/step=54.5 rss=935.2MB mps_drv=1138.5MB
+[2026-12-24 01:39:52] [mh_itransformer_10f_plain_s44]   epoch 36 step 1/363 loss=0.05936 lr=4.952e-04 grad_norm=0.358 53.7 ms/step rss=935MB mps_alloc=101MB
+[2026-12-24 01:39:55] [mh_itransformer_10f_plain_s44]   epoch 36 step 50/363 loss=0.06111 lr=4.952e-04 grad_norm=0.233 52.8 ms/step rss=936MB mps_alloc=102MB
+[2026-12-24 01:39:58] [mh_itransformer_10f_plain_s44]   epoch 36 step 100/363 loss=0.05743 lr=4.952e-04 grad_norm=0.299 54.3 ms/step rss=937MB mps_alloc=102MB
+[2026-12-24 01:40:01] [mh_itransformer_10f_plain_s44]   epoch 36 step 150/363 loss=0.05613 lr=4.952e-04 grad_norm=0.307 54.8 ms/step rss=938MB mps_alloc=102MB
+[2026-12-24 01:40:03] [mh_itransformer_10f_plain_s44]   epoch 36 step 200/363 loss=0.07083 lr=4.952e-04 grad_norm=0.533 54.4 ms/step rss=939MB mps_alloc=102MB
+[2026-12-24 01:40:06] [mh_itransformer_10f_plain_s44]   epoch 36 step 250/363 loss=0.05599 lr=4.952e-04 grad_norm=0.212 54.1 ms/step rss=939MB mps_alloc=102MB
+[2026-12-24 01:40:09] [mh_itransformer_10f_plain_s44]   epoch 36 step 300/363 loss=0.07314 lr=4.952e-04 grad_norm=0.389 54.4 ms/step rss=940MB mps_alloc=102MB
+[2026-12-24 01:40:11] [mh_itransformer_10f_plain_s44]   epoch 36 step 350/363 loss=0.07228 lr=4.952e-04 grad_norm=0.292 54.6 ms/step rss=941MB mps_alloc=102MB
+[2026-12-24 01:40:12] [mh_itransformer_10f_plain_s44] epoch 36/150 train_kl=0.06276 val_kl=0.07000 best=0.06976@30 epoch_sec=19.7 ms/step=54.3 rss=941.2MB mps_drv=1138.5MB
+[2026-12-24 01:40:13] [mh_itransformer_10f_plain_s44]   epoch 37 step 1/363 loss=0.06189 lr=4.952e-04 grad_norm=0.181 56.0 ms/step rss=945MB mps_alloc=101MB
+[2026-12-24 01:40:15] [mh_itransformer_10f_plain_s44]   epoch 37 step 50/363 loss=0.05829 lr=4.952e-04 grad_norm=0.208 53.0 ms/step rss=946MB mps_alloc=102MB
+[2026-12-24 01:40:18] [mh_itransformer_10f_plain_s44]   epoch 37 step 100/363 loss=0.06008 lr=4.952e-04 grad_norm=0.278 54.5 ms/step rss=947MB mps_alloc=102MB
+[2026-12-24 01:40:21] [mh_itransformer_10f_plain_s44]   epoch 37 step 150/363 loss=0.07026 lr=4.952e-04 grad_norm=0.338 54.3 ms/step rss=948MB mps_alloc=102MB
+[2026-12-24 01:40:23] [mh_itransformer_10f_plain_s44]   epoch 37 step 200/363 loss=0.05871 lr=4.952e-04 grad_norm=0.224 53.9 ms/step rss=948MB mps_alloc=102MB
+[2026-12-24 01:40:26] [mh_itransformer_10f_plain_s44]   epoch 37 step 250/363 loss=0.07188 lr=4.952e-04 grad_norm=0.273 54.0 ms/step rss=949MB mps_alloc=102MB
+[2026-12-24 01:40:29] [mh_itransformer_10f_plain_s44]   epoch 37 step 300/363 loss=0.06534 lr=4.952e-04 grad_norm=0.255 54.6 ms/step rss=950MB mps_alloc=102MB
+[2026-12-24 01:40:31] [mh_itransformer_10f_plain_s44]   epoch 37 step 350/363 loss=0.05833 lr=4.952e-04 grad_norm=0.244 54.2 ms/step rss=951MB mps_alloc=102MB
+[2026-12-24 01:40:33] [mh_itransformer_10f_plain_s44] epoch 37/150 train_kl=0.06314 val_kl=0.06900 best=0.06900@37 epoch_sec=19.7 ms/step=54.3 rss=950.9MB mps_drv=1138.5MB
+[2026-12-24 01:40:33] [mh_itransformer_10f_plain_s44]   epoch 38 step 1/363 loss=0.06315 lr=4.952e-04 grad_norm=0.314 54.4 ms/step rss=951MB mps_alloc=101MB
+[2026-12-24 01:40:35] [mh_itransformer_10f_plain_s44]   epoch 38 step 50/363 loss=0.06300 lr=4.952e-04 grad_norm=0.235 53.0 ms/step rss=952MB mps_alloc=102MB
+[2026-12-24 01:40:38] [mh_itransformer_10f_plain_s44]   epoch 38 step 100/363 loss=0.05598 lr=4.952e-04 grad_norm=0.182 54.2 ms/step rss=953MB mps_alloc=102MB
+[2026-12-24 01:40:41] [mh_itransformer_10f_plain_s44]   epoch 38 step 150/363 loss=0.06058 lr=4.952e-04 grad_norm=0.282 54.0 ms/step rss=954MB mps_alloc=102MB
+[2026-12-24 01:40:43] [mh_itransformer_10f_plain_s44]   epoch 38 step 200/363 loss=0.06045 lr=4.952e-04 grad_norm=0.275 54.1 ms/step rss=954MB mps_alloc=102MB
+[2026-12-24 01:40:46] [mh_itransformer_10f_plain_s44]   epoch 38 step 250/363 loss=0.06159 lr=4.952e-04 grad_norm=0.230 54.2 ms/step rss=955MB mps_alloc=102MB
+[2026-12-24 01:40:49] [mh_itransformer_10f_plain_s44]   epoch 38 step 300/363 loss=0.05750 lr=4.952e-04 grad_norm=0.250 53.8 ms/step rss=956MB mps_alloc=102MB
+[2026-12-24 01:40:52] [mh_itransformer_10f_plain_s44]   epoch 38 step 350/363 loss=0.06391 lr=4.952e-04 grad_norm=0.246 54.4 ms/step rss=957MB mps_alloc=102MB
+[2026-12-24 01:40:53] [mh_itransformer_10f_plain_s44] epoch 38/150 train_kl=0.06281 val_kl=0.07159 best=0.06900@37 epoch_sec=19.6 ms/step=54.1 rss=957.1MB mps_drv=1138.5MB
+[2026-12-24 01:40:53] [mh_itransformer_10f_plain_s44]   epoch 39 step 1/363 loss=0.06306 lr=4.952e-04 grad_norm=0.248 54.3 ms/step rss=957MB mps_alloc=101MB
+[2026-12-24 01:40:55] [mh_itransformer_10f_plain_s44]   epoch 39 step 50/363 loss=0.05991 lr=4.952e-04 grad_norm=0.254 53.1 ms/step rss=958MB mps_alloc=102MB
+[2026-12-24 01:40:58] [mh_itransformer_10f_plain_s44]   epoch 39 step 100/363 loss=0.07153 lr=4.952e-04 grad_norm=0.434 54.2 ms/step rss=959MB mps_alloc=102MB
+[2026-12-24 01:41:01] [mh_itransformer_10f_plain_s44]   epoch 39 step 150/363 loss=0.07711 lr=4.952e-04 grad_norm=0.822 54.3 ms/step rss=960MB mps_alloc=102MB
+[2026-12-24 01:41:04] [mh_itransformer_10f_plain_s44]   epoch 39 step 200/363 loss=0.05744 lr=4.952e-04 grad_norm=0.190 54.4 ms/step rss=960MB mps_alloc=102MB
+[2026-12-24 01:41:06] [mh_itransformer_10f_plain_s44]   epoch 39 step 250/363 loss=0.05489 lr=4.952e-04 grad_norm=0.236 54.1 ms/step rss=961MB mps_alloc=102MB
+[2026-12-24 01:41:09] [mh_itransformer_10f_plain_s44]   epoch 39 step 300/363 loss=0.06081 lr=4.952e-04 grad_norm=0.353 53.9 ms/step rss=962MB mps_alloc=102MB
+[2026-12-24 01:41:12] [mh_itransformer_10f_plain_s44]   epoch 39 step 350/363 loss=0.06221 lr=4.952e-04 grad_norm=0.489 54.3 ms/step rss=963MB mps_alloc=102MB
+[2026-12-24 01:41:13] [mh_itransformer_10f_plain_s44] epoch 39/150 train_kl=0.06185 val_kl=0.07122 best=0.06900@37 epoch_sec=19.7 ms/step=54.2 rss=962.9MB mps_drv=1138.5MB
+[2026-12-24 01:41:13] [mh_itransformer_10f_plain_s44]   epoch 40 step 1/363 loss=0.05731 lr=4.952e-04 grad_norm=0.275 54.8 ms/step rss=963MB mps_alloc=101MB
+[2026-12-24 01:41:15] [mh_itransformer_10f_plain_s44]   epoch 40 step 50/363 loss=0.06165 lr=4.952e-04 grad_norm=0.176 53.0 ms/step rss=964MB mps_alloc=102MB
+[2026-12-24 01:41:18] [mh_itransformer_10f_plain_s44]   epoch 40 step 100/363 loss=0.06187 lr=4.952e-04 grad_norm=0.283 54.3 ms/step rss=965MB mps_alloc=102MB
+[2026-12-24 01:41:21] [mh_itransformer_10f_plain_s44]   epoch 40 step 150/363 loss=0.06537 lr=4.952e-04 grad_norm=0.431 54.7 ms/step rss=966MB mps_alloc=102MB
+[2026-12-24 01:41:24] [mh_itransformer_10f_plain_s44]   epoch 40 step 200/363 loss=0.07386 lr=4.952e-04 grad_norm=0.306 54.5 ms/step rss=967MB mps_alloc=102MB
+[2026-12-24 01:41:26] [mh_itransformer_10f_plain_s44]   epoch 40 step 250/363 loss=0.05691 lr=4.952e-04 grad_norm=0.373 54.4 ms/step rss=967MB mps_alloc=102MB
+[2026-12-24 01:41:29] [mh_itransformer_10f_plain_s44]   epoch 40 step 300/363 loss=0.06209 lr=4.952e-04 grad_norm=0.191 54.3 ms/step rss=968MB mps_alloc=102MB
+[2026-12-24 01:41:32] [mh_itransformer_10f_plain_s44]   epoch 40 step 350/363 loss=0.06655 lr=4.952e-04 grad_norm=0.438 54.3 ms/step rss=969MB mps_alloc=102MB
+[2026-12-24 01:41:33] [mh_itransformer_10f_plain_s44] epoch 40/150 train_kl=0.06122 val_kl=0.07740 best=0.06900@37 epoch_sec=19.7 ms/step=54.4 rss=969.3MB mps_drv=1138.5MB
+[2026-12-24 01:41:33] [mh_itransformer_10f_plain_s44]   epoch 41 step 1/363 loss=0.06591 lr=4.952e-04 grad_norm=0.371 57.8 ms/step rss=969MB mps_alloc=101MB
+[2026-12-24 01:41:36] [mh_itransformer_10f_plain_s44]   epoch 41 step 50/363 loss=0.06242 lr=4.952e-04 grad_norm=0.201 52.8 ms/step rss=970MB mps_alloc=102MB
+[2026-12-24 01:41:38] [mh_itransformer_10f_plain_s44]   epoch 41 step 100/363 loss=0.05914 lr=4.952e-04 grad_norm=0.293 54.0 ms/step rss=971MB mps_alloc=102MB
+[2026-12-24 01:41:41] [mh_itransformer_10f_plain_s44]   epoch 41 step 150/363 loss=0.05488 lr=4.952e-04 grad_norm=0.219 54.1 ms/step rss=972MB mps_alloc=102MB
+[2026-12-24 01:41:44] [mh_itransformer_10f_plain_s44]   epoch 41 step 200/363 loss=0.06344 lr=4.952e-04 grad_norm=0.300 54.0 ms/step rss=972MB mps_alloc=102MB
+[2026-12-24 01:41:46] [mh_itransformer_10f_plain_s44]   epoch 41 step 250/363 loss=0.06306 lr=4.952e-04 grad_norm=0.313 54.2 ms/step rss=973MB mps_alloc=102MB
+[2026-12-24 01:41:49] [mh_itransformer_10f_plain_s44]   epoch 41 step 300/363 loss=0.07182 lr=4.952e-04 grad_norm=0.282 54.7 ms/step rss=974MB mps_alloc=102MB
+[2026-12-24 01:41:52] [mh_itransformer_10f_plain_s44]   epoch 41 step 350/363 loss=0.06509 lr=4.952e-04 grad_norm=0.260 55.0 ms/step rss=975MB mps_alloc=102MB
+[2026-12-24 01:41:53] [mh_itransformer_10f_plain_s44] epoch 41/150 train_kl=0.06132 val_kl=0.07137 best=0.06900@37 epoch_sec=19.7 ms/step=54.3 rss=975.2MB mps_drv=1138.5MB
+[2026-12-24 01:41:53] [mh_itransformer_10f_plain_s44]   epoch 42 step 1/363 loss=0.06234 lr=4.952e-04 grad_norm=0.345 52.9 ms/step rss=975MB mps_alloc=101MB
+[2026-12-24 01:41:56] [mh_itransformer_10f_plain_s44]   epoch 42 step 50/363 loss=0.05652 lr=4.952e-04 grad_norm=0.334 52.9 ms/step rss=976MB mps_alloc=102MB
+[2026-12-24 01:41:58] [mh_itransformer_10f_plain_s44]   epoch 42 step 100/363 loss=0.06241 lr=4.952e-04 grad_norm=0.217 54.5 ms/step rss=977MB mps_alloc=102MB
+[2026-12-24 01:42:01] [mh_itransformer_10f_plain_s44]   epoch 42 step 150/363 loss=0.05856 lr=4.952e-04 grad_norm=0.286 54.2 ms/step rss=978MB mps_alloc=102MB
+[2026-12-24 01:42:04] [mh_itransformer_10f_plain_s44]   epoch 42 step 200/363 loss=0.06254 lr=4.952e-04 grad_norm=0.192 55.1 ms/step rss=979MB mps_alloc=102MB
+[2026-12-24 01:42:07] [mh_itransformer_10f_plain_s44]   epoch 42 step 250/363 loss=0.06039 lr=4.952e-04 grad_norm=0.217 54.5 ms/step rss=979MB mps_alloc=102MB
+[2026-12-24 01:42:09] [mh_itransformer_10f_plain_s44]   epoch 42 step 300/363 loss=0.05685 lr=4.952e-04 grad_norm=0.310 54.7 ms/step rss=980MB mps_alloc=102MB
+[2026-12-24 01:42:12] [mh_itransformer_10f_plain_s44]   epoch 42 step 350/363 loss=0.06535 lr=4.952e-04 grad_norm=0.259 54.9 ms/step rss=981MB mps_alloc=102MB
+[2026-12-24 01:42:13] [mh_itransformer_10f_plain_s44] epoch 42/150 train_kl=0.06048 val_kl=0.07147 best=0.06900@37 epoch_sec=19.8 ms/step=54.6 rss=981.1MB mps_drv=1138.5MB
+[2026-12-24 01:42:13] [mh_itransformer_10f_plain_s44]   epoch 43 step 1/363 loss=0.05879 lr=4.952e-04 grad_norm=0.244 53.3 ms/step rss=981MB mps_alloc=101MB
+[2026-12-24 01:42:16] [mh_itransformer_10f_plain_s44]   epoch 43 step 50/363 loss=0.06628 lr=4.952e-04 grad_norm=0.316 53.3 ms/step rss=982MB mps_alloc=102MB
+[2026-12-24 01:42:19] [mh_itransformer_10f_plain_s44]   epoch 43 step 100/363 loss=0.05925 lr=4.952e-04 grad_norm=0.203 54.9 ms/step rss=983MB mps_alloc=102MB
+[2026-12-24 01:42:21] [mh_itransformer_10f_plain_s44]   epoch 43 step 150/363 loss=0.06097 lr=4.952e-04 grad_norm=0.170 54.5 ms/step rss=984MB mps_alloc=102MB
+[2026-12-24 01:42:24] [mh_itransformer_10f_plain_s44]   epoch 43 step 200/363 loss=0.05904 lr=4.952e-04 grad_norm=0.202 55.5 ms/step rss=985MB mps_alloc=102MB
+[2026-12-24 01:42:27] [mh_itransformer_10f_plain_s44]   epoch 43 step 250/363 loss=0.05982 lr=4.952e-04 grad_norm=0.311 55.4 ms/step rss=986MB mps_alloc=102MB
+[2026-12-24 01:42:30] [mh_itransformer_10f_plain_s44]   epoch 43 step 300/363 loss=0.06848 lr=4.952e-04 grad_norm=0.231 54.9 ms/step rss=986MB mps_alloc=102MB
+[2026-12-24 01:42:32] [mh_itransformer_10f_plain_s44]   epoch 43 step 350/363 loss=0.06539 lr=4.952e-04 grad_norm=0.276 54.8 ms/step rss=987MB mps_alloc=102MB
+[2026-12-24 01:42:33] [mh_itransformer_10f_plain_s44] epoch 43/150 train_kl=0.05971 val_kl=0.07493 best=0.06900@37 epoch_sec=19.9 ms/step=54.9 rss=987.3MB mps_drv=1138.5MB
+[2026-12-24 01:42:34] [mh_itransformer_10f_plain_s44]   epoch 44 step 1/363 loss=0.05475 lr=4.952e-04 grad_norm=0.225 53.5 ms/step rss=987MB mps_alloc=101MB
+[2026-12-24 01:42:36] [mh_itransformer_10f_plain_s44]   epoch 44 step 50/363 loss=0.05705 lr=4.952e-04 grad_norm=0.139 53.0 ms/step rss=988MB mps_alloc=102MB
+[2026-12-24 01:42:39] [mh_itransformer_10f_plain_s44]   epoch 44 step 100/363 loss=0.06824 lr=4.952e-04 grad_norm=0.277 55.4 ms/step rss=989MB mps_alloc=102MB
+[2026-12-24 01:42:42] [mh_itransformer_10f_plain_s44]   epoch 44 step 150/363 loss=0.05172 lr=4.952e-04 grad_norm=0.241 54.2 ms/step rss=990MB mps_alloc=102MB
+[2026-12-24 01:42:44] [mh_itransformer_10f_plain_s44]   epoch 44 step 200/363 loss=0.06453 lr=4.952e-04 grad_norm=0.202 55.0 ms/step rss=991MB mps_alloc=102MB
+[2026-12-24 01:42:47] [mh_itransformer_10f_plain_s44]   epoch 44 step 250/363 loss=0.05910 lr=4.952e-04 grad_norm=0.249 54.7 ms/step rss=991MB mps_alloc=102MB
+[2026-12-24 01:42:50] [mh_itransformer_10f_plain_s44]   epoch 44 step 300/363 loss=0.06755 lr=4.952e-04 grad_norm=0.237 55.2 ms/step rss=992MB mps_alloc=102MB
+[2026-12-24 01:42:53] [mh_itransformer_10f_plain_s44]   epoch 44 step 350/363 loss=0.05724 lr=4.952e-04 grad_norm=0.280 55.6 ms/step rss=993MB mps_alloc=102MB
+[2026-12-24 01:42:54] [mh_itransformer_10f_plain_s44] epoch 44/150 train_kl=0.05923 val_kl=0.07290 best=0.06900@37 epoch_sec=19.9 ms/step=54.8 rss=993.2MB mps_drv=1138.5MB
+[2026-12-24 01:42:54] [mh_itransformer_10f_plain_s44]   epoch 45 step 1/363 loss=0.06134 lr=4.952e-04 grad_norm=0.278 54.5 ms/step rss=993MB mps_alloc=101MB
+[2026-12-24 01:42:57] [mh_itransformer_10f_plain_s44]   epoch 45 step 50/363 loss=0.05558 lr=4.952e-04 grad_norm=0.164 53.9 ms/step rss=994MB mps_alloc=102MB
+[2026-12-24 01:42:59] [mh_itransformer_10f_plain_s44]   epoch 45 step 100/363 loss=0.06117 lr=4.952e-04 grad_norm=0.341 55.9 ms/step rss=995MB mps_alloc=102MB
+[2026-12-24 01:43:02] [mh_itransformer_10f_plain_s44]   epoch 45 step 150/363 loss=0.04892 lr=4.952e-04 grad_norm=0.222 54.9 ms/step rss=996MB mps_alloc=102MB
+[2026-12-24 01:43:05] [mh_itransformer_10f_plain_s44]   epoch 45 step 200/363 loss=0.06481 lr=4.952e-04 grad_norm=0.239 54.6 ms/step rss=997MB mps_alloc=102MB
+[2026-12-24 01:43:08] [mh_itransformer_10f_plain_s44]   epoch 45 step 250/363 loss=0.05754 lr=4.952e-04 grad_norm=0.436 55.7 ms/step rss=997MB mps_alloc=102MB
+[2026-12-24 01:43:10] [mh_itransformer_10f_plain_s44]   epoch 45 step 300/363 loss=0.06319 lr=4.952e-04 grad_norm=0.226 55.8 ms/step rss=998MB mps_alloc=102MB
+[2026-12-24 01:43:13] [mh_itransformer_10f_plain_s44]   epoch 45 step 350/363 loss=0.06417 lr=4.952e-04 grad_norm=0.328 55.6 ms/step rss=999MB mps_alloc=102MB
+[2026-12-24 01:43:14] [mh_itransformer_10f_plain_s44] epoch 45/150 train_kl=0.05979 val_kl=0.07205 best=0.06900@37 epoch_sec=20.1 ms/step=55.3 rss=999.3MB mps_drv=1138.5MB
+[2026-12-24 01:43:14] [mh_itransformer_10f_plain_s44]   epoch 46 step 1/363 loss=0.06458 lr=4.952e-04 grad_norm=0.553 54.8 ms/step rss=999MB mps_alloc=101MB
+[2026-12-24 01:43:17] [mh_itransformer_10f_plain_s44]   epoch 46 step 50/363 loss=0.06011 lr=4.952e-04 grad_norm=0.284 54.2 ms/step rss=1000MB mps_alloc=102MB
+[2026-12-24 01:43:20] [mh_itransformer_10f_plain_s44]   epoch 46 step 100/363 loss=0.06742 lr=4.952e-04 grad_norm=0.254 55.7 ms/step rss=1001MB mps_alloc=102MB
+[2026-12-24 01:43:23] [mh_itransformer_10f_plain_s44]   epoch 46 step 150/363 loss=0.06795 lr=4.952e-04 grad_norm=0.203 55.8 ms/step rss=1002MB mps_alloc=102MB
+[2026-12-24 01:43:25] [mh_itransformer_10f_plain_s44]   epoch 46 step 200/363 loss=0.05565 lr=4.952e-04 grad_norm=0.184 55.7 ms/step rss=1002MB mps_alloc=102MB
+[2026-12-24 01:43:28] [mh_itransformer_10f_plain_s44]   epoch 46 step 250/363 loss=0.06193 lr=4.952e-04 grad_norm=0.352 55.5 ms/step rss=1003MB mps_alloc=102MB
+[2026-12-24 01:43:31] [mh_itransformer_10f_plain_s44]   epoch 46 step 300/363 loss=0.06199 lr=4.952e-04 grad_norm=0.207 55.8 ms/step rss=1004MB mps_alloc=102MB
+[2026-12-24 01:43:34] [mh_itransformer_10f_plain_s44]   epoch 46 step 350/363 loss=0.06518 lr=4.952e-04 grad_norm=0.355 55.7 ms/step rss=1005MB mps_alloc=102MB
+[2026-12-24 01:43:35] [mh_itransformer_10f_plain_s44] epoch 46/150 train_kl=0.06035 val_kl=0.07187 best=0.06900@37 epoch_sec=20.2 ms/step=55.6 rss=1004.8MB mps_drv=1138.5MB
+[2026-12-24 01:43:35] [mh_itransformer_10f_plain_s44]   epoch 47 step 1/363 loss=0.06186 lr=4.952e-04 grad_norm=0.234 53.2 ms/step rss=1005MB mps_alloc=101MB
+[2026-12-24 01:43:38] [mh_itransformer_10f_plain_s44]   epoch 47 step 50/363 loss=0.05723 lr=4.952e-04 grad_norm=0.255 54.1 ms/step rss=1006MB mps_alloc=102MB
+[2026-12-24 01:43:40] [mh_itransformer_10f_plain_s44]   epoch 47 step 100/363 loss=0.05581 lr=4.952e-04 grad_norm=0.202 56.2 ms/step rss=1006MB mps_alloc=102MB
+[2026-12-24 01:43:43] [mh_itransformer_10f_plain_s44]   epoch 47 step 150/363 loss=0.06200 lr=4.952e-04 grad_norm=0.246 56.5 ms/step rss=1007MB mps_alloc=102MB
+[2026-12-24 01:43:46] [mh_itransformer_10f_plain_s44]   epoch 47 step 200/363 loss=0.05971 lr=4.952e-04 grad_norm=0.225 56.0 ms/step rss=1008MB mps_alloc=102MB
+[2026-12-24 01:43:49] [mh_itransformer_10f_plain_s44]   epoch 47 step 250/363 loss=0.04711 lr=4.952e-04 grad_norm=0.203 56.5 ms/step rss=1009MB mps_alloc=102MB
+[2026-12-24 01:43:52] [mh_itransformer_10f_plain_s44]   epoch 47 step 300/363 loss=0.06314 lr=4.952e-04 grad_norm=0.222 55.7 ms/step rss=1010MB mps_alloc=102MB
+[2026-12-24 01:43:54] [mh_itransformer_10f_plain_s44]   epoch 47 step 350/363 loss=0.05771 lr=4.952e-04 grad_norm=0.282 56.0 ms/step rss=1011MB mps_alloc=102MB
+[2026-12-24 01:43:56] [mh_itransformer_10f_plain_s44] epoch 47/150 train_kl=0.05921 val_kl=0.06994 best=0.06900@37 epoch_sec=20.3 ms/step=56.0 rss=1010.8MB mps_drv=1138.5MB
+[2026-12-24 01:43:56] [mh_itransformer_10f_plain_s44]   epoch 48 step 1/363 loss=0.04454 lr=4.952e-04 grad_norm=0.166 52.6 ms/step rss=1011MB mps_alloc=101MB
+[2026-12-24 01:43:58] [mh_itransformer_10f_plain_s44]   epoch 48 step 50/363 loss=0.06068 lr=4.952e-04 grad_norm=0.195 54.3 ms/step rss=1012MB mps_alloc=102MB
+[2026-12-24 01:44:01] [mh_itransformer_10f_plain_s44]   epoch 48 step 100/363 loss=0.05190 lr=4.952e-04 grad_norm=0.193 55.7 ms/step rss=1013MB mps_alloc=102MB
+[2026-12-24 01:44:04] [mh_itransformer_10f_plain_s44]   epoch 48 step 150/363 loss=0.05612 lr=4.952e-04 grad_norm=0.214 55.7 ms/step rss=1014MB mps_alloc=102MB
+[2026-12-24 01:44:07] [mh_itransformer_10f_plain_s44]   epoch 48 step 200/363 loss=0.05776 lr=4.952e-04 grad_norm=0.379 56.5 ms/step rss=1014MB mps_alloc=102MB
+[2026-12-24 01:44:09] [mh_itransformer_10f_plain_s44]   epoch 48 step 250/363 loss=0.06580 lr=4.952e-04 grad_norm=0.346 56.0 ms/step rss=1015MB mps_alloc=102MB
+[2026-12-24 01:44:12] [mh_itransformer_10f_plain_s44]   epoch 48 step 300/363 loss=0.06158 lr=4.952e-04 grad_norm=0.264 55.9 ms/step rss=1016MB mps_alloc=102MB
+[2026-12-24 01:44:15] [mh_itransformer_10f_plain_s44]   epoch 48 step 350/363 loss=0.05293 lr=4.952e-04 grad_norm=0.200 56.3 ms/step rss=1017MB mps_alloc=102MB
+[2026-12-24 01:44:16] [mh_itransformer_10f_plain_s44] epoch 48/150 train_kl=0.05846 val_kl=0.07409 best=0.06900@37 epoch_sec=20.3 ms/step=55.9 rss=1017.1MB mps_drv=1138.5MB
+[2026-12-24 01:44:16] [mh_itransformer_10f_plain_s44]   epoch 49 step 1/363 loss=0.05821 lr=4.952e-04 grad_norm=0.225 53.8 ms/step rss=1017MB mps_alloc=101MB
+[2026-12-24 01:44:19] [mh_itransformer_10f_plain_s44]   epoch 49 step 50/363 loss=0.05639 lr=4.952e-04 grad_norm=0.233 54.5 ms/step rss=1018MB mps_alloc=102MB
+[2026-12-24 01:44:22] [mh_itransformer_10f_plain_s44]   epoch 49 step 100/363 loss=0.05980 lr=4.952e-04 grad_norm=0.235 55.6 ms/step rss=1019MB mps_alloc=102MB
+[2026-12-24 01:44:25] [mh_itransformer_10f_plain_s44]   epoch 49 step 150/363 loss=0.05714 lr=4.952e-04 grad_norm=0.245 55.9 ms/step rss=1020MB mps_alloc=102MB
+[2026-12-24 01:44:27] [mh_itransformer_10f_plain_s44]   epoch 49 step 200/363 loss=0.05743 lr=4.952e-04 grad_norm=0.190 55.5 ms/step rss=1020MB mps_alloc=102MB
+[2026-12-24 01:44:30] [mh_itransformer_10f_plain_s44]   epoch 49 step 250/363 loss=0.05453 lr=4.952e-04 grad_norm=0.191 55.5 ms/step rss=1021MB mps_alloc=102MB
+[2026-12-24 01:44:33] [mh_itransformer_10f_plain_s44]   epoch 49 step 300/363 loss=0.05446 lr=4.952e-04 grad_norm=0.246 56.0 ms/step rss=1022MB mps_alloc=102MB
+[2026-12-24 01:44:36] [mh_itransformer_10f_plain_s44]   epoch 49 step 350/363 loss=0.06866 lr=4.952e-04 grad_norm=0.281 56.0 ms/step rss=1023MB mps_alloc=102MB
+[2026-12-24 01:44:37] [mh_itransformer_10f_plain_s44] epoch 49/150 train_kl=0.05913 val_kl=0.07555 best=0.06900@37 epoch_sec=20.2 ms/step=55.7 rss=1023.3MB mps_drv=1138.5MB
+[2026-12-24 01:44:37] [mh_itransformer_10f_plain_s44]   epoch 50 step 1/363 loss=0.06618 lr=4.952e-04 grad_norm=0.413 54.4 ms/step rss=1023MB mps_alloc=101MB
+[2026-12-24 01:44:40] [mh_itransformer_10f_plain_s44]   epoch 50 step 50/363 loss=0.05591 lr=4.952e-04 grad_norm=0.361 54.5 ms/step rss=1024MB mps_alloc=102MB
+[2026-12-24 01:44:42] [mh_itransformer_10f_plain_s44]   epoch 50 step 100/363 loss=0.05865 lr=4.952e-04 grad_norm=0.280 56.0 ms/step rss=1025MB mps_alloc=102MB
+[2026-12-24 01:44:45] [mh_itransformer_10f_plain_s44]   epoch 50 step 150/363 loss=0.05496 lr=4.952e-04 grad_norm=0.229 55.9 ms/step rss=1026MB mps_alloc=102MB
+[2026-12-24 01:44:48] [mh_itransformer_10f_plain_s44]   epoch 50 step 200/363 loss=0.06675 lr=4.952e-04 grad_norm=0.446 55.6 ms/step rss=1027MB mps_alloc=102MB
+[2026-12-24 01:44:51] [mh_itransformer_10f_plain_s44]   epoch 50 step 250/363 loss=0.05453 lr=4.952e-04 grad_norm=0.220 55.7 ms/step rss=1027MB mps_alloc=102MB
+[2026-12-24 01:44:54] [mh_itransformer_10f_plain_s44]   epoch 50 step 300/363 loss=0.06050 lr=4.952e-04 grad_norm=0.304 56.2 ms/step rss=1028MB mps_alloc=102MB
+[2026-12-24 01:44:56] [mh_itransformer_10f_plain_s44]   epoch 50 step 350/363 loss=0.05805 lr=4.952e-04 grad_norm=0.348 55.8 ms/step rss=1029MB mps_alloc=102MB
+[2026-12-24 01:44:57] [mh_itransformer_10f_plain_s44] epoch 50/150 train_kl=0.05743 val_kl=0.06964 best=0.06900@37 epoch_sec=20.3 ms/step=55.8 rss=1029.3MB mps_drv=1138.5MB
+[2026-12-24 01:44:58] [mh_itransformer_10f_plain_s44]   epoch 51 step 1/363 loss=0.06227 lr=4.952e-04 grad_norm=0.244 54.8 ms/step rss=1029MB mps_alloc=101MB
+[2026-12-24 01:45:00] [mh_itransformer_10f_plain_s44]   epoch 51 step 50/363 loss=0.05448 lr=4.952e-04 grad_norm=0.163 54.4 ms/step rss=1030MB mps_alloc=102MB
+[2026-12-24 01:45:03] [mh_itransformer_10f_plain_s44]   epoch 51 step 100/363 loss=0.06051 lr=4.952e-04 grad_norm=0.316 55.7 ms/step rss=1031MB mps_alloc=102MB
+[2026-12-24 01:45:06] [mh_itransformer_10f_plain_s44]   epoch 51 step 150/363 loss=0.05545 lr=4.952e-04 grad_norm=0.232 55.8 ms/step rss=1032MB mps_alloc=102MB
+[2026-12-24 01:45:09] [mh_itransformer_10f_plain_s44]   epoch 51 step 200/363 loss=0.05800 lr=4.952e-04 grad_norm=0.283 56.0 ms/step rss=1032MB mps_alloc=102MB
+[2026-12-24 01:45:11] [mh_itransformer_10f_plain_s44]   epoch 51 step 250/363 loss=0.05682 lr=4.952e-04 grad_norm=0.211 55.7 ms/step rss=1033MB mps_alloc=102MB
+[2026-12-24 01:45:14] [mh_itransformer_10f_plain_s44]   epoch 51 step 300/363 loss=0.06685 lr=4.952e-04 grad_norm=0.194 55.6 ms/step rss=1034MB mps_alloc=102MB
+[2026-12-24 01:45:17] [mh_itransformer_10f_plain_s44]   epoch 51 step 350/363 loss=0.05169 lr=4.952e-04 grad_norm=0.194 56.0 ms/step rss=1035MB mps_alloc=102MB
+[2026-12-24 01:45:18] [mh_itransformer_10f_plain_s44] epoch 51/150 train_kl=0.05657 val_kl=0.07284 best=0.06900@37 epoch_sec=20.2 ms/step=55.8 rss=1035.2MB mps_drv=1138.5MB
+[2026-12-24 01:45:18] [mh_itransformer_10f_plain_s44]   epoch 52 step 1/363 loss=0.06484 lr=4.952e-04 grad_norm=0.345 56.1 ms/step rss=1035MB mps_alloc=101MB
+[2026-12-24 01:45:21] [mh_itransformer_10f_plain_s44]   epoch 52 step 50/363 loss=0.05723 lr=4.952e-04 grad_norm=0.178 53.4 ms/step rss=1036MB mps_alloc=102MB
+[2026-12-24 01:45:24] [mh_itransformer_10f_plain_s44]   epoch 52 step 100/363 loss=0.05486 lr=4.952e-04 grad_norm=0.218 55.6 ms/step rss=1037MB mps_alloc=102MB
+[2026-12-24 01:45:26] [mh_itransformer_10f_plain_s44]   epoch 52 step 150/363 loss=0.05737 lr=4.952e-04 grad_norm=0.307 55.2 ms/step rss=1038MB mps_alloc=102MB
+[2026-12-24 01:45:29] [mh_itransformer_10f_plain_s44]   epoch 52 step 200/363 loss=0.06001 lr=4.952e-04 grad_norm=0.210 56.2 ms/step rss=1039MB mps_alloc=102MB
+[2026-12-24 01:45:32] [mh_itransformer_10f_plain_s44]   epoch 52 step 250/363 loss=0.04612 lr=4.952e-04 grad_norm=0.170 55.7 ms/step rss=1039MB mps_alloc=102MB
+[2026-12-24 01:45:35] [mh_itransformer_10f_plain_s44]   epoch 52 step 300/363 loss=0.04927 lr=4.952e-04 grad_norm=0.209 55.6 ms/step rss=1040MB mps_alloc=102MB
+[2026-12-24 01:45:38] [mh_itransformer_10f_plain_s44]   epoch 52 step 350/363 loss=0.07093 lr=4.952e-04 grad_norm=0.537 56.3 ms/step rss=1041MB mps_alloc=102MB
+[2026-12-24 01:45:39] [mh_itransformer_10f_plain_s44] epoch 52/150 train_kl=0.05659 val_kl=0.07245 best=0.06900@37 epoch_sec=20.2 ms/step=55.6 rss=1041.3MB mps_drv=1138.5MB
+[2026-12-24 01:45:39] [mh_itransformer_10f_plain_s44]   epoch 53 step 1/363 loss=0.05084 lr=4.952e-04 grad_norm=0.189 54.5 ms/step rss=1041MB mps_alloc=101MB
+[2026-12-24 01:45:41] [mh_itransformer_10f_plain_s44]   epoch 53 step 50/363 loss=0.05128 lr=4.952e-04 grad_norm=0.263 54.3 ms/step rss=1042MB mps_alloc=102MB
+[2026-12-24 01:45:44] [mh_itransformer_10f_plain_s44]   epoch 53 step 100/363 loss=0.04827 lr=4.952e-04 grad_norm=0.203 55.9 ms/step rss=1043MB mps_alloc=102MB
+[2026-12-24 01:45:47] [mh_itransformer_10f_plain_s44]   epoch 53 step 150/363 loss=0.05730 lr=4.952e-04 grad_norm=0.291 56.0 ms/step rss=1044MB mps_alloc=102MB
+[2026-12-24 01:45:50] [mh_itransformer_10f_plain_s44]   epoch 53 step 200/363 loss=0.06435 lr=4.952e-04 grad_norm=0.336 55.5 ms/step rss=1045MB mps_alloc=102MB
+[2026-12-24 01:45:53] [mh_itransformer_10f_plain_s44]   epoch 53 step 250/363 loss=0.05082 lr=4.952e-04 grad_norm=0.206 56.2 ms/step rss=1046MB mps_alloc=102MB
+[2026-12-24 01:45:55] [mh_itransformer_10f_plain_s44]   epoch 53 step 300/363 loss=0.05391 lr=4.952e-04 grad_norm=0.148 55.4 ms/step rss=1046MB mps_alloc=102MB
+[2026-12-24 01:45:58] [mh_itransformer_10f_plain_s44]   epoch 53 step 350/363 loss=0.05896 lr=4.952e-04 grad_norm=0.291 56.3 ms/step rss=1047MB mps_alloc=102MB
+[2026-12-24 01:45:59] [mh_itransformer_10f_plain_s44] epoch 53/150 train_kl=0.05679 val_kl=0.07552 best=0.06900@37 epoch_sec=20.3 ms/step=55.8 rss=1047.3MB mps_drv=1138.5MB
+[2026-12-24 01:45:59] [mh_itransformer_10f_plain_s44]   epoch 54 step 1/363 loss=0.05687 lr=4.952e-04 grad_norm=0.339 55.3 ms/step rss=1047MB mps_alloc=101MB
+[2026-12-24 01:46:02] [mh_itransformer_10f_plain_s44]   epoch 54 step 50/363 loss=0.06127 lr=4.952e-04 grad_norm=0.215 54.3 ms/step rss=1048MB mps_alloc=102MB
+[2026-12-24 01:46:05] [mh_itransformer_10f_plain_s44]   epoch 54 step 100/363 loss=0.05920 lr=4.952e-04 grad_norm=0.250 55.8 ms/step rss=1049MB mps_alloc=102MB
+[2026-12-24 01:46:08] [mh_itransformer_10f_plain_s44]   epoch 54 step 150/363 loss=0.05152 lr=4.952e-04 grad_norm=0.269 55.6 ms/step rss=1050MB mps_alloc=102MB
+[2026-12-24 01:46:11] [mh_itransformer_10f_plain_s44]   epoch 54 step 200/363 loss=0.06911 lr=4.952e-04 grad_norm=0.387 55.6 ms/step rss=1051MB mps_alloc=102MB
+[2026-12-24 01:46:13] [mh_itransformer_10f_plain_s44]   epoch 54 step 250/363 loss=0.04649 lr=4.952e-04 grad_norm=0.183 55.6 ms/step rss=1052MB mps_alloc=102MB
+[2026-12-24 01:46:16] [mh_itransformer_10f_plain_s44]   epoch 54 step 300/363 loss=0.06063 lr=4.952e-04 grad_norm=0.237 55.5 ms/step rss=1052MB mps_alloc=102MB
+[2026-12-24 01:46:19] [mh_itransformer_10f_plain_s44]   epoch 54 step 350/363 loss=0.05824 lr=4.952e-04 grad_norm=0.185 55.2 ms/step rss=1053MB mps_alloc=102MB
+[2026-12-24 01:46:20] [mh_itransformer_10f_plain_s44] epoch 54/150 train_kl=0.05699 val_kl=0.07514 best=0.06900@37 epoch_sec=20.2 ms/step=55.6 rss=1053.5MB mps_drv=1138.5MB
+[2026-12-24 01:46:20] [mh_itransformer_10f_plain_s44]   epoch 55 step 1/363 loss=0.05639 lr=4.952e-04 grad_norm=0.255 56.0 ms/step rss=1054MB mps_alloc=101MB
+[2026-12-24 01:46:23] [mh_itransformer_10f_plain_s44]   epoch 55 step 50/363 loss=0.05439 lr=4.952e-04 grad_norm=0.243 53.9 ms/step rss=1054MB mps_alloc=102MB
+[2026-12-24 01:46:25] [mh_itransformer_10f_plain_s44]   epoch 55 step 100/363 loss=0.05602 lr=4.952e-04 grad_norm=0.209 55.1 ms/step rss=1055MB mps_alloc=102MB
+[2026-12-24 01:46:28] [mh_itransformer_10f_plain_s44]   epoch 55 step 150/363 loss=0.05928 lr=4.952e-04 grad_norm=0.250 56.0 ms/step rss=1056MB mps_alloc=102MB
+[2026-12-24 01:46:31] [mh_itransformer_10f_plain_s44]   epoch 55 step 200/363 loss=0.04765 lr=4.952e-04 grad_norm=0.186 55.0 ms/step rss=1057MB mps_alloc=102MB
+[2026-12-24 01:46:34] [mh_itransformer_10f_plain_s44]   epoch 55 step 250/363 loss=0.05210 lr=4.952e-04 grad_norm=0.204 55.5 ms/step rss=1058MB mps_alloc=102MB
+[2026-12-24 01:46:37] [mh_itransformer_10f_plain_s44]   epoch 55 step 300/363 loss=0.05568 lr=4.952e-04 grad_norm=0.163 56.1 ms/step rss=1058MB mps_alloc=102MB
+[2026-12-24 01:46:39] [mh_itransformer_10f_plain_s44]   epoch 55 step 350/363 loss=0.06403 lr=4.952e-04 grad_norm=0.233 55.2 ms/step rss=1059MB mps_alloc=102MB
+[2026-12-24 01:46:40] [mh_itransformer_10f_plain_s44] epoch 55/150 train_kl=0.05588 val_kl=0.07553 best=0.06900@37 epoch_sec=20.1 ms/step=55.4 rss=1059.4MB mps_drv=1138.5MB
+[2026-12-24 01:46:41] [mh_itransformer_10f_plain_s44]   epoch 56 step 1/363 loss=0.05797 lr=4.952e-04 grad_norm=0.202 57.5 ms/step rss=1060MB mps_alloc=101MB
+[2026-12-24 01:46:43] [mh_itransformer_10f_plain_s44]   epoch 56 step 50/363 loss=0.05732 lr=4.952e-04 grad_norm=0.275 53.8 ms/step rss=1060MB mps_alloc=102MB
+[2026-12-24 01:46:46] [mh_itransformer_10f_plain_s44]   epoch 56 step 100/363 loss=0.05625 lr=4.952e-04 grad_norm=0.151 55.8 ms/step rss=1061MB mps_alloc=102MB
+[2026-12-24 01:46:49] [mh_itransformer_10f_plain_s44]   epoch 56 step 150/363 loss=0.05688 lr=4.952e-04 grad_norm=0.202 55.7 ms/step rss=1062MB mps_alloc=102MB
+[2026-12-24 01:46:52] [mh_itransformer_10f_plain_s44]   epoch 56 step 200/363 loss=0.05682 lr=4.952e-04 grad_norm=0.218 56.0 ms/step rss=1062MB mps_alloc=102MB
+[2026-12-24 01:46:54] [mh_itransformer_10f_plain_s44]   epoch 56 step 250/363 loss=0.06612 lr=4.952e-04 grad_norm=0.285 55.6 ms/step rss=1063MB mps_alloc=102MB
+[2026-12-24 01:46:57] [mh_itransformer_10f_plain_s44]   epoch 56 step 300/363 loss=0.05498 lr=4.952e-04 grad_norm=0.250 56.4 ms/step rss=1064MB mps_alloc=102MB
+[2026-12-24 01:47:00] [mh_itransformer_10f_plain_s44]   epoch 56 step 350/363 loss=0.06312 lr=4.952e-04 grad_norm=0.272 55.1 ms/step rss=1065MB mps_alloc=102MB
+[2026-12-24 01:47:01] [mh_itransformer_10f_plain_s44] epoch 56/150 train_kl=0.05612 val_kl=0.08081 best=0.06900@37 epoch_sec=20.2 ms/step=55.6 rss=1065.0MB mps_drv=1138.5MB
+[2026-12-24 01:47:01] [mh_itransformer_10f_plain_s44]   epoch 57 step 1/363 loss=0.06164 lr=4.952e-04 grad_norm=0.235 56.5 ms/step rss=1065MB mps_alloc=101MB
+[2026-12-24 01:47:04] [mh_itransformer_10f_plain_s44]   epoch 57 step 50/363 loss=0.05170 lr=4.952e-04 grad_norm=0.254 54.3 ms/step rss=1066MB mps_alloc=102MB
+[2026-12-24 01:47:07] [mh_itransformer_10f_plain_s44]   epoch 57 step 100/363 loss=0.04947 lr=4.952e-04 grad_norm=0.245 56.1 ms/step rss=1067MB mps_alloc=102MB
+[2026-12-24 01:47:09] [mh_itransformer_10f_plain_s44]   epoch 57 step 150/363 loss=0.04995 lr=4.952e-04 grad_norm=0.193 56.8 ms/step rss=1068MB mps_alloc=102MB
+[2026-12-24 01:47:12] [mh_itransformer_10f_plain_s44]   epoch 57 step 200/363 loss=0.05467 lr=4.952e-04 grad_norm=0.238 57.3 ms/step rss=1068MB mps_alloc=102MB
+[2026-12-24 01:47:15] [mh_itransformer_10f_plain_s44]   epoch 57 step 250/363 loss=0.05101 lr=4.952e-04 grad_norm=0.221 55.9 ms/step rss=1069MB mps_alloc=102MB
+[2026-12-24 01:47:18] [mh_itransformer_10f_plain_s44]   epoch 57 step 300/363 loss=0.05271 lr=4.952e-04 grad_norm=0.144 56.5 ms/step rss=1070MB mps_alloc=102MB
+[2026-12-24 01:47:21] [mh_itransformer_10f_plain_s44]   epoch 57 step 350/363 loss=0.05480 lr=4.952e-04 grad_norm=0.356 56.9 ms/step rss=1071MB mps_alloc=102MB
+[2026-12-24 01:47:22] [mh_itransformer_10f_plain_s44] epoch 57/150 train_kl=0.05459 val_kl=0.07296 best=0.06900@37 epoch_sec=20.5 ms/step=56.5 rss=1070.9MB mps_drv=1138.5MB
+[2026-12-24 01:47:22] [mh_itransformer_10f_plain_s44]   epoch 58 step 1/363 loss=0.04950 lr=4.952e-04 grad_norm=0.189 55.8 ms/step rss=1071MB mps_alloc=101MB
+[2026-12-24 01:47:25] [mh_itransformer_10f_plain_s44]   epoch 58 step 50/363 loss=0.06256 lr=4.952e-04 grad_norm=0.192 54.3 ms/step rss=1072MB mps_alloc=102MB
+[2026-12-24 01:47:28] [mh_itransformer_10f_plain_s44]   epoch 58 step 100/363 loss=0.06404 lr=4.952e-04 grad_norm=0.466 56.8 ms/step rss=1073MB mps_alloc=102MB
+[2026-12-24 01:47:30] [mh_itransformer_10f_plain_s44]   epoch 58 step 150/363 loss=0.05801 lr=4.952e-04 grad_norm=0.181 56.8 ms/step rss=1074MB mps_alloc=102MB
+[2026-12-24 01:47:33] [mh_itransformer_10f_plain_s44]   epoch 58 step 200/363 loss=0.05775 lr=4.952e-04 grad_norm=0.217 57.0 ms/step rss=1074MB mps_alloc=102MB
+[2026-12-24 01:47:36] [mh_itransformer_10f_plain_s44]   epoch 58 step 250/363 loss=0.06060 lr=4.952e-04 grad_norm=0.218 57.7 ms/step rss=1075MB mps_alloc=102MB
+[2026-12-24 01:47:39] [mh_itransformer_10f_plain_s44]   epoch 58 step 300/363 loss=0.04824 lr=4.952e-04 grad_norm=0.189 57.5 ms/step rss=1076MB mps_alloc=102MB
+[2026-12-24 01:47:42] [mh_itransformer_10f_plain_s44]   epoch 58 step 350/363 loss=0.05590 lr=4.952e-04 grad_norm=0.270 57.2 ms/step rss=1077MB mps_alloc=102MB
+[2026-12-24 01:47:43] [mh_itransformer_10f_plain_s44] epoch 58/150 train_kl=0.05375 val_kl=0.07256 best=0.06900@37 epoch_sec=20.6 ms/step=56.9 rss=1077.0MB mps_drv=1138.5MB
+[2026-12-24 01:47:43] [mh_itransformer_10f_plain_s44]   epoch 59 step 1/363 loss=0.05341 lr=4.952e-04 grad_norm=0.231 55.1 ms/step rss=1077MB mps_alloc=101MB
+[2026-12-24 01:47:46] [mh_itransformer_10f_plain_s44]   epoch 59 step 50/363 loss=0.05197 lr=4.952e-04 grad_norm=0.218 54.2 ms/step rss=1078MB mps_alloc=102MB
+[2026-12-24 01:47:49] [mh_itransformer_10f_plain_s44]   epoch 59 step 100/363 loss=0.05359 lr=4.952e-04 grad_norm=0.195 57.3 ms/step rss=1079MB mps_alloc=102MB
+[2026-12-24 01:47:51] [mh_itransformer_10f_plain_s44]   epoch 59 step 150/363 loss=0.05239 lr=4.952e-04 grad_norm=0.219 56.5 ms/step rss=1080MB mps_alloc=102MB
+[2026-12-24 01:47:54] [mh_itransformer_10f_plain_s44]   epoch 59 step 200/363 loss=0.07126 lr=4.952e-04 grad_norm=0.439 57.9 ms/step rss=1080MB mps_alloc=102MB
+[2026-12-24 01:47:57] [mh_itransformer_10f_plain_s44]   epoch 59 step 250/363 loss=0.05853 lr=4.952e-04 grad_norm=0.308 57.3 ms/step rss=1081MB mps_alloc=102MB
+[2026-12-24 01:48:00] [mh_itransformer_10f_plain_s44]   epoch 59 step 300/363 loss=0.05057 lr=4.952e-04 grad_norm=0.190 57.4 ms/step rss=1082MB mps_alloc=102MB
+[2026-12-24 01:48:03] [mh_itransformer_10f_plain_s44]   epoch 59 step 350/363 loss=0.05732 lr=4.952e-04 grad_norm=0.386 56.4 ms/step rss=1083MB mps_alloc=102MB
+[2026-12-24 01:48:04] [mh_itransformer_10f_plain_s44] epoch 59/150 train_kl=0.05478 val_kl=0.07519 best=0.06900@37 epoch_sec=20.6 ms/step=56.9 rss=1083.1MB mps_drv=1138.5MB
+[2026-12-24 01:48:04] [mh_itransformer_10f_plain_s44]   epoch 60 step 1/363 loss=0.05588 lr=4.952e-04 grad_norm=0.225 54.6 ms/step rss=1083MB mps_alloc=101MB
+[2026-12-24 01:48:07] [mh_itransformer_10f_plain_s44]   epoch 60 step 50/363 loss=0.06458 lr=4.952e-04 grad_norm=0.244 55.4 ms/step rss=1084MB mps_alloc=102MB
+[2026-12-24 01:48:10] [mh_itransformer_10f_plain_s44]   epoch 60 step 100/363 loss=0.05347 lr=4.952e-04 grad_norm=0.261 58.3 ms/step rss=1085MB mps_alloc=102MB
+[2026-12-24 01:48:13] [mh_itransformer_10f_plain_s44]   epoch 60 step 150/363 loss=0.04798 lr=4.952e-04 grad_norm=0.154 57.7 ms/step rss=1086MB mps_alloc=102MB
+[2026-12-24 01:48:16] [mh_itransformer_10f_plain_s44]   epoch 60 step 200/363 loss=0.06052 lr=4.952e-04 grad_norm=0.235 57.3 ms/step rss=1086MB mps_alloc=102MB
+[2026-12-24 01:48:18] [mh_itransformer_10f_plain_s44]   epoch 60 step 250/363 loss=0.05179 lr=4.952e-04 grad_norm=0.192 57.6 ms/step rss=1087MB mps_alloc=102MB
+[2026-12-24 01:48:21] [mh_itransformer_10f_plain_s44]   epoch 60 step 300/363 loss=0.04863 lr=4.952e-04 grad_norm=0.254 57.5 ms/step rss=1088MB mps_alloc=102MB
+[2026-12-24 01:48:24] [mh_itransformer_10f_plain_s44]   epoch 60 step 350/363 loss=0.05446 lr=4.952e-04 grad_norm=0.257 57.5 ms/step rss=1089MB mps_alloc=102MB
+[2026-12-24 01:48:25] [mh_itransformer_10f_plain_s44] epoch 60/150 train_kl=0.05447 val_kl=0.07415 best=0.06900@37 epoch_sec=20.9 ms/step=57.5 rss=1089.0MB mps_drv=1138.5MB
+[2026-12-24 01:48:25] [mh_itransformer_10f_plain_s44]   epoch 61 step 1/363 loss=0.04707 lr=4.952e-04 grad_norm=0.153 56.2 ms/step rss=1089MB mps_alloc=101MB
+[2026-12-24 01:48:28] [mh_itransformer_10f_plain_s44]   epoch 61 step 50/363 loss=0.04577 lr=4.952e-04 grad_norm=0.223 55.7 ms/step rss=1090MB mps_alloc=102MB
+[2026-12-24 01:48:31] [mh_itransformer_10f_plain_s44]   epoch 61 step 100/363 loss=0.05247 lr=4.952e-04 grad_norm=0.172 57.0 ms/step rss=1091MB mps_alloc=102MB
+[2026-12-24 01:48:34] [mh_itransformer_10f_plain_s44]   epoch 61 step 150/363 loss=0.06253 lr=4.952e-04 grad_norm=0.258 58.3 ms/step rss=1092MB mps_alloc=102MB
+[2026-12-24 01:48:37] [mh_itransformer_10f_plain_s44]   epoch 61 step 200/363 loss=0.06334 lr=4.952e-04 grad_norm=0.286 58.0 ms/step rss=1092MB mps_alloc=102MB
+[2026-12-24 01:48:40] [mh_itransformer_10f_plain_s44]   epoch 61 step 250/363 loss=0.05337 lr=4.952e-04 grad_norm=0.206 58.2 ms/step rss=1093MB mps_alloc=102MB
+[2026-12-24 01:48:43] [mh_itransformer_10f_plain_s44]   epoch 61 step 300/363 loss=0.04566 lr=4.952e-04 grad_norm=0.210 58.2 ms/step rss=1094MB mps_alloc=102MB
+[2026-12-24 01:48:46] [mh_itransformer_10f_plain_s44]   epoch 61 step 350/363 loss=0.05307 lr=4.952e-04 grad_norm=0.214 57.8 ms/step rss=1095MB mps_alloc=102MB
+[2026-12-24 01:48:47] [mh_itransformer_10f_plain_s44] epoch 61/150 train_kl=0.05433 val_kl=0.07551 best=0.06900@37 epoch_sec=20.9 ms/step=57.7 rss=1095.0MB mps_drv=1138.5MB
+[2026-12-24 01:48:47] [mh_itransformer_10f_plain_s44]   epoch 62 step 1/363 loss=0.05458 lr=4.952e-04 grad_norm=0.326 55.9 ms/step rss=1095MB mps_alloc=101MB
+[2026-12-24 01:48:50] [mh_itransformer_10f_plain_s44]   epoch 62 step 50/363 loss=0.05341 lr=4.952e-04 grad_norm=0.150 55.8 ms/step rss=1096MB mps_alloc=102MB
+[2026-12-24 01:48:52] [mh_itransformer_10f_plain_s44]   epoch 62 step 100/363 loss=0.05057 lr=4.952e-04 grad_norm=0.298 57.8 ms/step rss=1097MB mps_alloc=102MB
+[2026-12-24 01:48:55] [mh_itransformer_10f_plain_s44]   epoch 62 step 150/363 loss=0.05184 lr=4.952e-04 grad_norm=0.160 58.0 ms/step rss=1098MB mps_alloc=102MB
+[2026-12-24 01:48:58] [mh_itransformer_10f_plain_s44]   epoch 62 step 200/363 loss=0.04525 lr=4.952e-04 grad_norm=0.295 57.9 ms/step rss=1098MB mps_alloc=102MB
+[2026-12-24 01:49:01] [mh_itransformer_10f_plain_s44]   epoch 62 step 250/363 loss=0.05067 lr=4.952e-04 grad_norm=0.241 57.7 ms/step rss=1099MB mps_alloc=102MB
+[2026-12-24 01:49:04] [mh_itransformer_10f_plain_s44]   epoch 62 step 300/363 loss=0.04685 lr=4.952e-04 grad_norm=0.179 58.2 ms/step rss=1100MB mps_alloc=102MB
+[2026-12-24 01:49:07] [mh_itransformer_10f_plain_s44]   epoch 62 step 350/363 loss=0.05457 lr=4.952e-04 grad_norm=0.277 57.8 ms/step rss=1101MB mps_alloc=102MB
+[2026-12-24 01:49:08] [mh_itransformer_10f_plain_s44] epoch 62/150 train_kl=0.05383 val_kl=0.07491 best=0.06900@37 epoch_sec=21.0 ms/step=57.7 rss=1101.1MB mps_drv=1138.5MB
+[2026-12-24 01:49:08] [mh_itransformer_10f_plain_s44] early stop at epoch 62 (no val improvement > 1e-05 for 25 epochs)
+[2026-12-24 01:49:11] [mh_itransformer_10f_plain_s44] TEST (once, best@37): KL=0.09252 Sp=0.8711 MAE=0.01546 Wass=0.6964 KS=0.3071
+
+[result] status=completed run_id=mh_itransformer_10f_plain_s44 run_dir=/Users/ozgun/ivmeX/Default Project/transofritto/runs/multiarch_hic/mh_itransformer_10f_plain_s44 exp_dir=/Users/ozgun/ivmeX/Default Project/.ivmex/experiments/mh_itransformer_10f_plain_s44
+[result] best_val_kl=0.06900 at epoch 37 epochs_run=62 duration=1273.9s
+[result] test: KL=0.09252 MAE=0.01546 MSE=0.00064 RMSE=0.02536 SpearmanR=0.87110 Wasserstein=0.69644 KSstat=0.30706 KL_batchmean_rows=0.09252
+[result] best checkpoint: /Users/ozgun/ivmeX/Default Project/transofritto/runs/multiarch_hic/mh_itransformer_10f_plain_s44/best_model.pt
+[result] record: /Users/ozgun/ivmeX/Default Project/.ivmex/experiments/mh_itransformer_10f_plain_s44/run.json

@@ -1,0 +1,11 @@
+[2026-12-28 13:23:33] [t007_teach_d64e3h2ff512_s128_dr0.268_rt0_nf0_lr2.1e-04_wd3.8e-02_b256] === START t007_teach_d64e3h2ff512_s128_dr0.268_rt0_nf0_lr2.1e-04_wd3.8e-02_b256 mode=teacher_history nf=10 seed=42 val_only=True device=mps seq_len=128 arch_config={"d_model": 64, "n_heads": 2, "num_layers": 3, "d_ff": 512, "dropout": 0.268, "rt2_concat": false, "norm_first": false} lr=0.0002145 wd=0.03794 batch=256 ===
+[2026-12-28 13:23:34] [t007_teach_d64e3h2ff512_s128_dr0.268_rt0_nf0_lr2.1e-04_wd3.8e-02_b256] windows: {"train": 44664, "val": 3214} teacher_hist_cache={"path": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10_cache/thist_trainval_10f_s128_l16_p1.npz", "status": "loaded"}
+[2026-12-28 13:23:34] [t007_teach_d64e3h2ff512_s128_dr0.268_rt0_nf0_lr2.1e-04_wd3.8e-02_b256] model: GenomicBERTWindow params_total=350368 trainable=350368 arch_config={"d_model": 64, "n_heads": 2, "num_layers": 3, "d_ff": 512, "dropout": 0.268, "rt2_concat": false, "norm_first": false} steps/epoch=174
+[2026-12-28 13:25:07] [t007_teach_d64e3h2ff512_s128_dr0.268_rt0_nf0_lr2.1e-04_wd3.8e-02_b256] epoch 001 train_kl=0.17923 val_kl=0.07823 best=0.07823@1 91.00s
+[2026-12-28 13:26:40] [t007_teach_d64e3h2ff512_s128_dr0.268_rt0_nf0_lr2.1e-04_wd3.8e-02_b256] epoch 002 train_kl=0.07388 val_kl=0.06831 best=0.06831@2 90.60s
+[2026-12-28 13:28:12] [t007_teach_d64e3h2ff512_s128_dr0.268_rt0_nf0_lr2.1e-04_wd3.8e-02_b256] epoch 003 train_kl=0.06636 val_kl=0.06540 best=0.06540@3 90.40s
+[2026-12-28 13:29:44] [t007_teach_d64e3h2ff512_s128_dr0.268_rt0_nf0_lr2.1e-04_wd3.8e-02_b256] epoch 004 train_kl=0.06381 val_kl=0.06475 best=0.06475@4 90.62s
+[2026-12-28 13:31:18] [t007_teach_d64e3h2ff512_s128_dr0.268_rt0_nf0_lr2.1e-04_wd3.8e-02_b256] epoch 005 train_kl=0.06167 val_kl=0.06316 best=0.06316@5 91.29s
+[2026-12-28 13:32:51] [t007_teach_d64e3h2ff512_s128_dr0.268_rt0_nf0_lr2.1e-04_wd3.8e-02_b256] epoch 006 train_kl=0.06039 val_kl=0.06412 best=0.06316@5 91.62s
+[2026-12-28 13:34:25] [t007_teach_d64e3h2ff512_s128_dr0.268_rt0_nf0_lr2.1e-04_wd3.8e-02_b256] epoch 007 train_kl=0.05906 val_kl=0.06490 best=0.06316@5 92.46s
+[2026-12-28 13:36:00] [t007_teach_d64e3h2ff512_s128_dr0.268_rt0_nf0_lr2.1e-04_wd3.8e-02_b256] epoch 008 train_kl=0.05840 val_kl=0.06260 best=0.06260@8 93.32s

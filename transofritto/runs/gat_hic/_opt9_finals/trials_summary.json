@@ -1,0 +1,25 @@
+{
+  "study": "opt9_finals",
+  "n_features": 9,
+  "n_trials": 6,
+  "n_complete": 6,
+  "elapsed_sec": 3972.20201420784,
+  "epochs_cap": 240,
+  "patience": 40,
+  "best": {
+    "run_id": "gat_hic_h1_10f_opt9_gh64h8L2_hop1248_lh64ll1_dr0.251_enone_e240_s42",
+    "val_kl": 0.0394074981143735,
+    "config": {
+      "gat_hidden": 64,
+      "gat_heads": 8,
+      "gat_layers": 2,
+      "hop_set": "1-2-4-8",
+      "lstm_hidden": 64,
+      "lstm_layers": 1,
+      "dropout": 0.25102237795745364,
+      "lr": 0.0030000221506422367,
+      "weight_decay": 0.0037088389398181507,
+      "edge_mode": "none"
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "final": {
+    "best_val_kl": 0.16843773994561048,
+    "best_epoch": 1,
+    "epochs_run": 1,
+    "val": {
+      "KL": 0.16843765518247875,
+      "MAE": 0.0230273376136264,
+      "MSE": 0.001096554317767828,
+      "RMSE": 0.03311426154646707,
+      "SpearmanR": 0.8010431663262136,
+      "Wasserstein": 1.1037986455608708,
+      "KSstat": 0.34425981873111783,
+      "KL_batchmean_rows": 0.16843773994561048
+    },
+    "val_reload_check_abs_delta": 0.0,
+    "test": {
+      "KL": 0.17168221299707284,
+      "MAE": 0.02310623545768012,
+      "MSE": 0.0011256064636331457,
+      "RMSE": 0.03355005907048668,
+      "SpearmanR": 0.7841301331173756,
+      "Wasserstein": 1.0945421469493108,
+      "KSstat": 0.340728591160221,
+      "KL_batchmean_rows": 0.17168229807367202
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_kl": 0.3682108044624329,
+      "val_kl": 0.16843773994561048,
+      "val_metrics": {
+        "KL": 0.16843765518247875,
+        "MAE": 0.0230273376136264,
+        "MSE": 0.001096554317767828,
+        "RMSE": 0.03311426154646707,
+        "SpearmanR": 0.8010431663262136,
+        "Wasserstein": 1.1037986455608708,
+        "KSstat": 0.34425981873111783,
+        "KL_batchmean_rows": 0.16843773994561048
+      },
+      "steps": 50,
+      "epoch_sec": 7.72429084777832,
+      "sec_per_step": 0.1544858169555664,
+      "ms_per_step": 154.4858169555664,
+      "final_lr": 0.00025,
+      "last_grad_norm": 0.36893993616104126,
+      "mem_rss_mb": 622.5,
+      "mem_peak_rss_mb": 622.5,
+      "mem_mps_allocated_mb": 31.8,
+      "mem_mps_driver_mb": 1208.5,
+      "val_sec": 2.79665207862854,
+      "improved": true,
+      "best_val_kl": 0.16843773994561048
+    }
+  ],
+  "duration_seconds": 20.09440803527832,
+  "hardware": {
+    "device": "mps",
+    "gpu_count": 1,
+    "peak_memory": "peak RSS 728 MB; mps_driver_allocated at epoch end 1208.5 MB"
+  },
+  "model": {
+    "name": "HiCHybrid(Informer+lstm-teacher)",
+    "params_total": 1804064,
+    "params_trainable": 1465616,
+    "teacher": {
+      "ckpt_path": "/Users/ozgun/ivmeX/Default Project/transofritto/data/teachers/H1_intra_cell_line_model.pth",
+      "hparams_json": "/Users/ozgun/ivmeX/Default Project/transofritto/data/teachers/H1_intra_cell_line_model_hyperparameters.json",
+      "hidden_dim": 64,
+      "num_layers": 4,
+      "input_dim": 9,
+      "num_classes": 16,
+      "n_params": 338448,
+      "hp_json_values": {
+        "hidden_size": 64,
+        "num_layers": 4
+      },
+      "inferred_from_state_dict": {
+        "hidden": 64,
+        "layers": 4,
+        "input_dim": 9,
+        "num_classes": 16
+      }
+    }
+  },
+  "teacher": {
+    "ckpt_path": "/Users/ozgun/ivmeX/Default Project/transofritto/data/teachers/H1_intra_cell_line_model.pth",
+    "hparams_json": "/Users/ozgun/ivmeX/Default Project/transofritto/data/teachers/H1_intra_cell_line_model_hyperparameters.json",
+    "hidden_dim": 64,
+    "num_layers": 4,
+    "input_dim": 9,
+    "num_classes": 16,
+    "n_params": 338448,
+    "hp_json_values": {
+      "hidden_size": 64,
+      "num_layers": 4
+    },
+    "inferred_from_state_dict": {
+      "hidden": 64,
+      "layers": 4,
+      "input_dim": 9,
+      "num_classes": 16
+    }
+  }
+}

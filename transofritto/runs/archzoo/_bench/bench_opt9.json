@@ -1,0 +1,453 @@
+{
+  "rows": [
+    {
+      "config": "default_gh8_h2_L1_hop124_lh64ll2",
+      "concurrency": 1,
+      "n_ok": 1,
+      "epoch_sec_median_worker": 4.3743,
+      "epoch_sec_median_all": [
+        4.3743
+      ],
+      "agg_epochs_per_sec": 0.22860800585236496,
+      "approx_wall_400ep_per_worker_sec": 1749.72,
+      "sum_peak_rss_mb": 1685.3,
+      "mps_driver_end_mb_max": 234.7,
+      "params_total": 143920,
+      "all_group_wall_sec": 30.2,
+      "swap_used_before_mb": 1481.94,
+      "swap_used_after_mb": 1481.94,
+      "raw": [
+        {
+          "name": "default_gh8_h2_L1_hop124_lh64ll2",
+          "epoch_sec_median": 4.3743,
+          "peak_rss_mb": 1685.3,
+          "mps_driver_end_mb": 234.7,
+          "wall_sec": 30.16
+        }
+      ]
+    },
+    {
+      "config": "default_gh8_h2_L1_hop124_lh64ll2",
+      "concurrency": 4,
+      "n_ok": 4,
+      "epoch_sec_median_worker": 7.7085,
+      "epoch_sec_median_all": [
+        7.6418,
+        7.7064,
+        7.7085,
+        7.897
+      ],
+      "agg_epochs_per_sec": 0.5189076992929883,
+      "approx_wall_400ep_per_worker_sec": 3083.4,
+      "sum_peak_rss_mb": 6722.4,
+      "mps_driver_end_mb_max": 224.3,
+      "params_total": 143920,
+      "all_group_wall_sec": 48.5,
+      "swap_used_before_mb": 1481.94,
+      "swap_used_after_mb": 1481.94,
+      "raw": [
+        {
+          "name": "default_gh8_h2_L1_hop124_lh64ll2",
+          "epoch_sec_median": 7.7085,
+          "peak_rss_mb": 1681.7,
+          "mps_driver_end_mb": 224.3,
+          "wall_sec": 48.21
+        },
+        {
+          "name": "default_gh8_h2_L1_hop124_lh64ll2",
+          "epoch_sec_median": 7.897,
+          "peak_rss_mb": 1690.1,
+          "mps_driver_end_mb": 224.3,
+          "wall_sec": 48.47
+        },
+        {
+          "name": "default_gh8_h2_L1_hop124_lh64ll2",
+          "epoch_sec_median": 7.6418,
+          "peak_rss_mb": 1675.2,
+          "mps_driver_end_mb": 224.2,
+          "wall_sec": 47.89
+        },
+        {
+          "name": "default_gh8_h2_L1_hop124_lh64ll2",
+          "epoch_sec_median": 7.7064,
+          "peak_rss_mb": 1675.4,
+          "mps_driver_end_mb": 224.3,
+          "wall_sec": 48.24
+        }
+      ]
+    },
+    {
+      "config": "default_gh8_h2_L1_hop124_lh64ll2",
+      "concurrency": 6,
+      "n_ok": 6,
+      "epoch_sec_median_worker": 11.0424,
+      "epoch_sec_median_all": [
+        10.7957,
+        10.8951,
+        10.9763,
+        11.0424,
+        11.056,
+        11.211
+      ],
+      "agg_epochs_per_sec": 0.5433601391001955,
+      "approx_wall_400ep_per_worker_sec": 4416.96,
+      "sum_peak_rss_mb": 6785.4,
+      "mps_driver_end_mb_max": 215.9,
+      "params_total": 143920,
+      "all_group_wall_sec": 66.4,
+      "swap_used_before_mb": 1481.94,
+      "swap_used_after_mb": 1481.94,
+      "raw": [
+        {
+          "name": "default_gh8_h2_L1_hop124_lh64ll2",
+          "epoch_sec_median": 10.7957,
+          "peak_rss_mb": 1157.6,
+          "mps_driver_end_mb": 215.9,
+          "wall_sec": 65.8
+        },
+        {
+          "name": "default_gh8_h2_L1_hop124_lh64ll2",
+          "epoch_sec_median": 10.9763,
+          "peak_rss_mb": 1157.3,
+          "mps_driver_end_mb": 209.5,
+          "wall_sec": 66.32
+        },
+        {
+          "name": "default_gh8_h2_L1_hop124_lh64ll2",
+          "epoch_sec_median": 11.056,
+          "peak_rss_mb": 1044.7,
+          "mps_driver_end_mb": 209.6,
+          "wall_sec": 66.41
+        },
+        {
+          "name": "default_gh8_h2_L1_hop124_lh64ll2",
+          "epoch_sec_median": 11.211,
+          "peak_rss_mb": 1138.6,
+          "mps_driver_end_mb": 215.8,
+          "wall_sec": 66.13
+        },
+        {
+          "name": "default_gh8_h2_L1_hop124_lh64ll2",
+          "epoch_sec_median": 10.8951,
+          "peak_rss_mb": 1142.3,
+          "mps_driver_end_mb": 209.6,
+          "wall_sec": 66.16
+        },
+        {
+          "name": "default_gh8_h2_L1_hop124_lh64ll2",
+          "epoch_sec_median": 11.0424,
+          "peak_rss_mb": 1144.9,
+          "mps_driver_end_mb": 209.5,
+          "wall_sec": 65.76
+        }
+      ]
+    },
+    {
+      "config": "default_gh8_h2_L1_hop124_lh64ll2",
+      "concurrency": 8,
+      "n_ok": 8,
+      "epoch_sec_median_worker": 14.6396,
+      "epoch_sec_median_all": [
+        14.3164,
+        14.3629,
+        14.3759,
+        14.4105,
+        14.6396,
+        14.6607,
+        14.6893,
+        14.727
+      ],
+      "agg_epochs_per_sec": 0.5464630181152491,
+      "approx_wall_400ep_per_worker_sec": 5855.84,
+      "sum_peak_rss_mb": 6714.599999999999,
+      "mps_driver_end_mb_max": 218.0,
+      "params_total": 143920,
+      "all_group_wall_sec": 86.5,
+      "swap_used_before_mb": 1481.94,
+      "swap_used_after_mb": 1481.94,
+      "raw": [
+        {
+          "name": "default_gh8_h2_L1_hop124_lh64ll2",
+          "epoch_sec_median": 14.727,
+          "peak_rss_mb": 817.6,
+          "mps_driver_end_mb": 218.0,
+          "wall_sec": 85.23
+        },
+        {
+          "name": "default_gh8_h2_L1_hop124_lh64ll2",
+          "epoch_sec_median": 14.3759,
+          "peak_rss_mb": 811.1,
+          "mps_driver_end_mb": 209.6,
+          "wall_sec": 84.48
+        },
+        {
+          "name": "default_gh8_h2_L1_hop124_lh64ll2",
+          "epoch_sec_median": 14.4105,
+          "peak_rss_mb": 802.5,
+          "mps_driver_end_mb": 218.0,
+          "wall_sec": 85.19
+        },
+        {
+          "name": "default_gh8_h2_L1_hop124_lh64ll2",
+          "epoch_sec_median": 14.6396,
+          "peak_rss_mb": 887.6,
+          "mps_driver_end_mb": 215.9,
+          "wall_sec": 86.23
+        },
+        {
+          "name": "default_gh8_h2_L1_hop124_lh64ll2",
+          "epoch_sec_median": 14.6607,
+          "peak_rss_mb": 966.6,
+          "mps_driver_end_mb": 213.7,
+          "wall_sec": 86.47
+        },
+        {
+          "name": "default_gh8_h2_L1_hop124_lh64ll2",
+          "epoch_sec_median": 14.6893,
+          "peak_rss_mb": 804.2,
+          "mps_driver_end_mb": 209.6,
+          "wall_sec": 85.18
+        },
+        {
+          "name": "default_gh8_h2_L1_hop124_lh64ll2",
+          "epoch_sec_median": 14.3629,
+          "peak_rss_mb": 811.2,
+          "mps_driver_end_mb": 209.6,
+          "wall_sec": 84.56
+        },
+        {
+          "name": "default_gh8_h2_L1_hop124_lh64ll2",
+          "epoch_sec_median": 14.3164,
+          "peak_rss_mb": 813.8,
+          "mps_driver_end_mb": 209.6,
+          "wall_sec": 84.49
+        }
+      ]
+    },
+    {
+      "config": "large_gh64_h4_L2_hop1248_lh64ll2",
+      "concurrency": 1,
+      "n_ok": 1,
+      "epoch_sec_median_worker": 4.935,
+      "epoch_sec_median_all": [
+        4.935
+      ],
+      "agg_epochs_per_sec": 0.2026342451874367,
+      "approx_wall_400ep_per_worker_sec": 1973.9999999999998,
+      "sum_peak_rss_mb": 1825.9,
+      "mps_driver_end_mb_max": 1403.3,
+      "params_total": 275728,
+      "all_group_wall_sec": 36.9,
+      "swap_used_before_mb": 1481.94,
+      "swap_used_after_mb": 1481.94,
+      "raw": [
+        {
+          "name": "large_gh64_h4_L2_hop1248_lh64ll2",
+          "epoch_sec_median": 4.935,
+          "peak_rss_mb": 1825.9,
+          "mps_driver_end_mb": 1403.3,
+          "wall_sec": 36.91
+        }
+      ]
+    },
+    {
+      "config": "large_gh64_h4_L2_hop1248_lh64ll2",
+      "concurrency": 4,
+      "n_ok": 4,
+      "epoch_sec_median_worker": 11.0136,
+      "epoch_sec_median_all": [
+        10.7325,
+        10.8003,
+        11.0136,
+        11.0686
+      ],
+      "agg_epochs_per_sec": 0.36318733202585896,
+      "approx_wall_400ep_per_worker_sec": 4405.4400000000005,
+      "sum_peak_rss_mb": 4345.0,
+      "mps_driver_end_mb_max": 1304.7,
+      "params_total": 275728,
+      "all_group_wall_sec": 64.8,
+      "swap_used_before_mb": 1481.94,
+      "swap_used_after_mb": 1481.94,
+      "raw": [
+        {
+          "name": "large_gh64_h4_L2_hop1248_lh64ll2",
+          "epoch_sec_median": 11.0686,
+          "peak_rss_mb": 1091.6,
+          "mps_driver_end_mb": 1302.6,
+          "wall_sec": 64.77
+        },
+        {
+          "name": "large_gh64_h4_L2_hop1248_lh64ll2",
+          "epoch_sec_median": 10.8003,
+          "peak_rss_mb": 1099.2,
+          "mps_driver_end_mb": 1304.7,
+          "wall_sec": 64.23
+        },
+        {
+          "name": "large_gh64_h4_L2_hop1248_lh64ll2",
+          "epoch_sec_median": 11.0136,
+          "peak_rss_mb": 1086.9,
+          "mps_driver_end_mb": 1300.5,
+          "wall_sec": 64.49
+        },
+        {
+          "name": "large_gh64_h4_L2_hop1248_lh64ll2",
+          "epoch_sec_median": 10.7325,
+          "peak_rss_mb": 1067.3,
+          "mps_driver_end_mb": 1302.6,
+          "wall_sec": 64.21
+        }
+      ]
+    },
+    {
+      "config": "large_gh64_h4_L2_hop1248_lh64ll2",
+      "concurrency": 6,
+      "n_ok": 6,
+      "epoch_sec_median_worker": 16.3191,
+      "epoch_sec_median_all": [
+        15.9755,
+        16.1523,
+        16.2889,
+        16.3191,
+        16.3886,
+        16.7428
+      ],
+      "agg_epochs_per_sec": 0.36766733459565787,
+      "approx_wall_400ep_per_worker_sec": 6527.639999999999,
+      "sum_peak_rss_mb": 3840.7000000000003,
+      "mps_driver_end_mb_max": 1243.9,
+      "params_total": 275728,
+      "all_group_wall_sec": 94.5,
+      "swap_used_before_mb": 1481.94,
+      "swap_used_after_mb": 2420.31,
+      "raw": [
+        {
+          "name": "large_gh64_h4_L2_hop1248_lh64ll2",
+          "epoch_sec_median": 16.2889,
+          "peak_rss_mb": 650.1,
+          "mps_driver_end_mb": 1243.9,
+          "wall_sec": 94.44
+        },
+        {
+          "name": "large_gh64_h4_L2_hop1248_lh64ll2",
+          "epoch_sec_median": 16.1523,
+          "peak_rss_mb": 640.2,
+          "mps_driver_end_mb": 1243.9,
+          "wall_sec": 94.49
+        },
+        {
+          "name": "large_gh64_h4_L2_hop1248_lh64ll2",
+          "epoch_sec_median": 15.9755,
+          "peak_rss_mb": 668.3,
+          "mps_driver_end_mb": 1237.6,
+          "wall_sec": 93.8
+        },
+        {
+          "name": "large_gh64_h4_L2_hop1248_lh64ll2",
+          "epoch_sec_median": 16.7428,
+          "peak_rss_mb": 631.0,
+          "mps_driver_end_mb": 1237.6,
+          "wall_sec": 94.23
+        },
+        {
+          "name": "large_gh64_h4_L2_hop1248_lh64ll2",
+          "epoch_sec_median": 16.3886,
+          "peak_rss_mb": 636.1,
+          "mps_driver_end_mb": 1243.9,
+          "wall_sec": 94.5
+        },
+        {
+          "name": "large_gh64_h4_L2_hop1248_lh64ll2",
+          "epoch_sec_median": 16.3191,
+          "peak_rss_mb": 615.0,
+          "mps_driver_end_mb": 1243.8,
+          "wall_sec": 94.08
+        }
+      ]
+    },
+    {
+      "config": "large_gh64_h4_L2_hop1248_lh64ll2",
+      "concurrency": 8,
+      "n_ok": 8,
+      "epoch_sec_median_worker": 24.0691,
+      "epoch_sec_median_all": [
+        23.9649,
+        24.0043,
+        24.0558,
+        24.0623,
+        24.0691,
+        24.1301,
+        24.1626,
+        24.1783
+      ],
+      "agg_epochs_per_sec": 0.3323763663784687,
+      "approx_wall_400ep_per_worker_sec": 9627.64,
+      "sum_peak_rss_mb": 1573.0,
+      "mps_driver_end_mb_max": 1237.7,
+      "params_total": 275728,
+      "all_group_wall_sec": 145.4,
+      "swap_used_before_mb": 2420.31,
+      "swap_used_after_mb": 2067.81,
+      "raw": [
+        {
+          "name": "large_gh64_h4_L2_hop1248_lh64ll2",
+          "epoch_sec_median": 23.9649,
+          "peak_rss_mb": 227.8,
+          "mps_driver_end_mb": 1237.6,
+          "wall_sec": 145.33
+        },
+        {
+          "name": "large_gh64_h4_L2_hop1248_lh64ll2",
+          "epoch_sec_median": 24.1301,
+          "peak_rss_mb": 177.3,
+          "mps_driver_end_mb": 1237.6,
+          "wall_sec": 144.92
+        },
+        {
+          "name": "large_gh64_h4_L2_hop1248_lh64ll2",
+          "epoch_sec_median": 24.0691,
+          "peak_rss_mb": 205.4,
+          "mps_driver_end_mb": 1237.7,
+          "wall_sec": 145.18
+        },
+        {
+          "name": "large_gh64_h4_L2_hop1248_lh64ll2",
+          "epoch_sec_median": 24.0043,
+          "peak_rss_mb": 256.8,
+          "mps_driver_end_mb": 1237.6,
+          "wall_sec": 145.35
+        },
+        {
+          "name": "large_gh64_h4_L2_hop1248_lh64ll2",
+          "epoch_sec_median": 24.1626,
+          "peak_rss_mb": 176.4,
+          "mps_driver_end_mb": 1237.5,
+          "wall_sec": 145.29
+        },
+        {
+          "name": "large_gh64_h4_L2_hop1248_lh64ll2",
+          "epoch_sec_median": 24.0558,
+          "peak_rss_mb": 170.0,
+          "mps_driver_end_mb": 1237.6,
+          "wall_sec": 144.94
+        },
+        {
+          "name": "large_gh64_h4_L2_hop1248_lh64ll2",
+          "epoch_sec_median": 24.0623,
+          "peak_rss_mb": 177.8,
+          "mps_driver_end_mb": 1237.6,
+          "wall_sec": 144.9
+        },
+        {
+          "name": "large_gh64_h4_L2_hop1248_lh64ll2",
+          "epoch_sec_median": 24.1783,
+          "peak_rss_mb": 181.5,
+          "mps_driver_end_mb": 1237.6,
+          "wall_sec": 144.94
+        }
+      ]
+    }
+  ],
+  "epochs_per_run": 5
+}

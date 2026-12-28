@@ -1,0 +1,14 @@
+[2026-12-27 20:25:42] [s_base_rep] === START s_base_rep soffritto_ext nf=9 seed=42 val_only=True loss={'variant': 'none', 'eps': 0.0, 'lam': 0.0, 'sinkhorn_tau': 0.1, 'sinkhorn_iters': 40} graph={'mode': 'none', 'K': 8, 'kernel': 'gauss', 'tau': 0.5, 'gate': 0.5, 'layers': 1, 'learn_gate': False, 'topo_hic_col': None} ema=None ===
+[2026-12-27 20:25:42] [s_base_rep] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {}}
+[2026-12-27 20:25:42] [s_base_rep] model: SoffrittoBiLSTM hidden=64 layers=4 params=338448 (graph 0) chunk=32 steps/epoch~1466
+[2026-12-27 20:26:17] [s_base_rep] epoch 1/3 loss=0.09480 train_kl=0.09480 aux=nan val_kl=0.06902 best=0.06902@1 ep_sec=34.6
+[2026-12-27 20:26:49] [s_base_rep] epoch 2/3 loss=0.05367 train_kl=0.05367 aux=nan val_kl=0.07539 best=0.06902@1 ep_sec=31.3
+[2026-12-27 20:27:20] [s_base_rep] epoch 3/3 loss=0.04937 train_kl=0.04937 aux=nan val_kl=0.05938 best=0.05938@3 ep_sec=31.3
+[2026-12-27 20:27:28] [s_base_rep] VAL arm raw @ep3: KL=0.05938 (reload delta 0.00e+00)
+[2026-12-27 20:35:29] [s_base_rep] === START s_base_rep soffritto_ext nf=9 seed=42 val_only=True loss={'variant': 'none', 'eps': 0.0, 'lam': 0.0, 'sinkhorn_tau': 0.1, 'sinkhorn_iters': 40} graph={'mode': 'none', 'K': 8, 'kernel': 'gauss', 'tau': 0.5, 'gate': 0.5, 'layers': 1, 'learn_gate': False, 'topo_hic_col': None} ema=None ===
+[2026-12-27 20:35:29] [s_base_rep] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {}}
+[2026-12-27 20:35:30] [s_base_rep] model: SoffrittoBiLSTM hidden=64 layers=4 params=338448 (graph 0) chunk=32 steps/epoch~1466
+[2026-12-27 20:36:16] [s_base_rep] epoch 1/3 loss=0.09480 train_kl=0.09480 aux=nan val_kl=0.06902 best=0.06902@1 ep_sec=45.9
+[2026-12-27 20:36:53] [s_base_rep] epoch 2/3 loss=0.05367 train_kl=0.05367 aux=nan val_kl=0.07539 best=0.06902@1 ep_sec=36.5
+[2026-12-27 20:37:30] [s_base_rep] epoch 3/3 loss=0.04937 train_kl=0.04937 aux=nan val_kl=0.05938 best=0.05938@3 ep_sec=36.8
+[2026-12-27 20:37:38] [s_base_rep] VAL arm raw @ep3: KL=0.05938 (reload delta 0.00e+00)

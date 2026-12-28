@@ -1,0 +1,21 @@
+[2026-12-28 14:23:28] [opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42] === PRETRAIN opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42 nf=10 seed=42 device=mps arch={"patch_len": 8, "stride": 2, "d_model": 64, "n_heads": 4, "n_layers": 2, "d_ff": 256, "dropout": 0.1, "norm_first": true, "mask_ratio": 0.6} lr=0.001 wd=0.01 batch=256 epochs=40 ===
+[2026-12-28 14:23:28] [opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42] train chroms (only) = [1, 2, 3, 4, 5, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]  (val/test chroms never loaded, no targets used)
+[2026-12-28 14:23:29] [opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42] model: PatchMaskPretrainer params=111248 N_patches=13 patch_len=8 stride=2 mask_ratio=0.6 windows=46584 steps/epoch=181
+[2026-12-28 14:23:46] [opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42] epoch 001/40 masked-MSE=0.65265 ep_sec=16.97 ms/step=93.8 masked_patches=370688
+[2026-12-28 14:24:19] [opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42] epoch 003/40 masked-MSE=0.50553 ep_sec=16.37 ms/step=90.4 masked_patches=370688
+[2026-12-28 14:25:05] [opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42] epoch 006/40 masked-MSE=0.39789 ep_sec=14.75 ms/step=81.5 masked_patches=370688
+[2026-12-28 14:25:55] [opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42] epoch 009/40 masked-MSE=0.34540 ep_sec=16.55 ms/step=91.4 masked_patches=370688
+[2026-12-28 14:26:11] [opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42] epoch 010/40 masked-MSE=0.33398 ep_sec=16.49 ms/step=91.1 masked_patches=370688
+[2026-12-28 14:26:44] [opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42] epoch 012/40 masked-MSE=0.31550 ep_sec=16.25 ms/step=89.8 masked_patches=370688
+[2026-12-28 14:27:31] [opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42] epoch 015/40 masked-MSE=0.29976 ep_sec=15.02 ms/step=83.0 masked_patches=370688
+[2026-12-28 14:28:13] [opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42] epoch 018/40 masked-MSE=0.28677 ep_sec=12.89 ms/step=71.2 masked_patches=370688
+[2026-12-28 14:28:43] [opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42] epoch 020/40 masked-MSE=0.27814 ep_sec=14.88 ms/step=82.2 masked_patches=370688
+[2026-12-28 14:28:58] [opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42] epoch 021/40 masked-MSE=0.27791 ep_sec=14.67 ms/step=81.1 masked_patches=370688
+[2026-12-28 14:29:42] [opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42] epoch 024/40 masked-MSE=0.26952 ep_sec=14.83 ms/step=82.0 masked_patches=370688
+[2026-12-28 14:30:27] [opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42] epoch 027/40 masked-MSE=0.26293 ep_sec=14.83 ms/step=81.9 masked_patches=370688
+[2026-12-28 14:31:11] [opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42] epoch 030/40 masked-MSE=0.25967 ep_sec=14.84 ms/step=82.0 masked_patches=370688
+[2026-12-28 14:31:56] [opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42] epoch 033/40 masked-MSE=0.25560 ep_sec=14.72 ms/step=81.3 masked_patches=370688
+[2026-12-28 14:32:38] [opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42] epoch 036/40 masked-MSE=0.25475 ep_sec=12.72 ms/step=70.3 masked_patches=370688
+[2026-12-28 14:33:22] [opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42] epoch 039/40 masked-MSE=0.24759 ep_sec=14.71 ms/step=81.3 masked_patches=370688
+[2026-12-28 14:33:35] [opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42] epoch 040/40 masked-MSE=0.24735 ep_sec=12.94 ms/step=71.5 masked_patches=370688
+[2026-12-28 14:33:36] [opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42] === DONE PRETRAIN opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42 duration=607.1s Option 10B masked-patch pretraining opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42: 10f p8s2N13_d64_e2_h4_ff256_dr0.1_nf1_mr0.6 seed 42, 40 epochs on train chroms only (46584 windows); masked-patch MSE 0.65265 -> 0.24735; duration 607s ===

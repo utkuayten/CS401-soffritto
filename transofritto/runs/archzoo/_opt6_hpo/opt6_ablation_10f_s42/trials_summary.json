@@ -1,0 +1,209 @@
+{
+ "study": "opt6_ablation_10f_s42",
+ "n_features": 10,
+ "mode": "teacher_history",
+ "n_trials": 5,
+ "n_completed_trial_runs": 5,
+ "states": {
+  "COMPLETE": 5,
+  "PRUNED": 0,
+  "FAIL": 0
+ },
+ "best": {
+  "run_id": "abl_rope_concat_noscale",
+  "status": "completed",
+  "best_val_kl": 0.058543459526361655,
+  "best_epoch": 9,
+  "epochs_run": 27,
+  "cap_binding": false,
+  "params_total": 670176,
+  "epoch_sec_median": 14.916571140289307,
+  "config": {
+   "arch_config": {
+    "fine_mode": "patch",
+    "d_model": 128,
+    "e_layers": 3,
+    "n_heads": 4,
+    "d_ff": 512,
+    "patch_len": 8,
+    "patch_stride": 8,
+    "seq_len": 32,
+    "dropout": 0.1,
+    "pos_enc": "rope",
+    "fusion": "concat",
+    "scales": []
+   },
+   "lr": 0.000888761547323652,
+   "weight_decay": 0.0021188670092819975
+  },
+  "val_spearman": 0.922247726717284,
+  "duration_seconds": 414.497017621994
+ },
+ "top5": [
+  {
+   "run_id": "abl_rope_concat_noscale",
+   "status": "completed",
+   "best_val_kl": 0.058543459526361655,
+   "best_epoch": 9,
+   "epochs_run": 27,
+   "cap_binding": false,
+   "params_total": 670176,
+   "epoch_sec_median": 14.916571140289307,
+   "config": {
+    "arch_config": {
+     "fine_mode": "patch",
+     "d_model": 128,
+     "e_layers": 3,
+     "n_heads": 4,
+     "d_ff": 512,
+     "patch_len": 8,
+     "patch_stride": 8,
+     "seq_len": 32,
+     "dropout": 0.1,
+     "pos_enc": "rope",
+     "fusion": "concat",
+     "scales": []
+    },
+    "lr": 0.000888761547323652,
+    "weight_decay": 0.0021188670092819975
+   },
+   "val_spearman": 0.922247726717284,
+   "duration_seconds": 414.497017621994
+  },
+  {
+   "run_id": "abl_alibi_concat_sc10x8",
+   "status": "completed",
+   "best_val_kl": 0.05854761168315691,
+   "best_epoch": 9,
+   "epochs_run": 27,
+   "cap_binding": false,
+   "params_total": 671724,
+   "epoch_sec_median": 18.535621166229248,
+   "config": {
+    "arch_config": {
+     "fine_mode": "patch",
+     "d_model": 128,
+     "e_layers": 3,
+     "n_heads": 4,
+     "d_ff": 512,
+     "patch_len": 8,
+     "patch_stride": 8,
+     "seq_len": 32,
+     "dropout": 0.1,
+     "pos_enc": "alibi",
+     "fusion": "concat",
+     "scales": [
+      [
+       10,
+       8
+      ]
+     ]
+    },
+    "lr": 0.000888761547323652,
+    "weight_decay": 0.0021188670092819975
+   },
+   "val_spearman": 0.921851513829442,
+   "duration_seconds": 501.82058000564575
+  },
+  {
+   "run_id": "abl_abs_concat_noscale",
+   "status": "completed",
+   "best_val_kl": 0.059563874622126,
+   "best_epoch": 19,
+   "epochs_run": 37,
+   "cap_binding": false,
+   "params_total": 670688,
+   "epoch_sec_median": 13.437385082244873,
+   "config": {
+    "arch_config": {
+     "fine_mode": "patch",
+     "d_model": 128,
+     "e_layers": 3,
+     "n_heads": 4,
+     "d_ff": 512,
+     "patch_len": 8,
+     "patch_stride": 8,
+     "seq_len": 32,
+     "dropout": 0.1,
+     "pos_enc": "abs",
+     "fusion": "concat",
+     "scales": []
+    },
+    "lr": 0.000888761547323652,
+    "weight_decay": 0.0021188670092819975
+   },
+   "val_spearman": 0.9247567468936277,
+   "duration_seconds": 503.4530870914459
+  },
+  {
+   "run_id": "abl_rope_concat_sc10x8",
+   "status": "completed",
+   "best_val_kl": 0.06051119634392038,
+   "best_epoch": 9,
+   "epochs_run": 27,
+   "cap_binding": false,
+   "params_total": 671712,
+   "epoch_sec_median": 18.693737983703613,
+   "config": {
+    "arch_config": {
+     "fine_mode": "patch",
+     "d_model": 128,
+     "e_layers": 3,
+     "n_heads": 4,
+     "d_ff": 512,
+     "patch_len": 8,
+     "patch_stride": 8,
+     "seq_len": 32,
+     "dropout": 0.1,
+     "pos_enc": "rope",
+     "fusion": "concat",
+     "scales": [
+      [
+       10,
+       8
+      ]
+     ]
+    },
+    "lr": 0.000888761547323652,
+    "weight_decay": 0.0021188670092819975
+   },
+   "val_spearman": 0.920691455791469,
+   "duration_seconds": 512.3565928936005
+  },
+  {
+   "run_id": "abl_abs_concat_sc10x8",
+   "status": "completed",
+   "best_val_kl": 0.060583360173550975,
+   "best_epoch": 9,
+   "epochs_run": 27,
+   "cap_binding": false,
+   "params_total": 673248,
+   "epoch_sec_median": 18.07909917831421,
+   "config": {
+    "arch_config": {
+     "fine_mode": "patch",
+     "d_model": 128,
+     "e_layers": 3,
+     "n_heads": 4,
+     "d_ff": 512,
+     "patch_len": 8,
+     "patch_stride": 8,
+     "seq_len": 32,
+     "dropout": 0.1,
+     "pos_enc": "abs",
+     "fusion": "concat",
+     "scales": [
+      [
+       10,
+       8
+      ]
+     ]
+    },
+    "lr": 0.000888761547323652,
+    "weight_decay": 0.0021188670092819975
+   },
+   "val_spearman": 0.9209358939078034,
+   "duration_seconds": 489.20706939697266
+  }
+ ]
+}

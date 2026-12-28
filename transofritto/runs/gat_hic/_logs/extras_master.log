@@ -1,0 +1,20 @@
+[launch] gat_hic_h1_10f_eig250_seed42 -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/gat_hic_h1_10f_eig250_seed42
+[launch] gat_hic_h1_10f_eig250_seed43 -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/gat_hic_h1_10f_eig250_seed43
+[launch] gat_hic_h1_10f_eig250_seed44 -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/gat_hic_h1_10f_eig250_seed44
+[done] gat_hic_h1_10f_eig250_seed44 exit=0 log=/Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/_logs/gat_hic_h1_10f_eig250_seed44.log
+[done] gat_hic_h1_10f_eig250_seed43 exit=0 log=/Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/_logs/gat_hic_h1_10f_eig250_seed43.log
+[done] gat_hic_h1_10f_eig250_seed42 exit=0 log=/Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/_logs/gat_hic_h1_10f_eig250_seed42.log
+[launch] gat_hic_h1_10f_locoe50_seed42 -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/gat_hic_h1_10f_locoe50_seed42
+[launch] gat_hic_h1_10f_locoe50_seed43 -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/gat_hic_h1_10f_locoe50_seed43
+[launch] gat_hic_h1_10f_locoe50_seed44 -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/gat_hic_h1_10f_locoe50_seed44
+[done] gat_hic_h1_10f_locoe50_seed42 exit=0 log=/Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/_logs/gat_hic_h1_10f_locoe50_seed42.log
+[done] gat_hic_h1_10f_locoe50_seed44 exit=0 log=/Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/_logs/gat_hic_h1_10f_locoe50_seed44.log
+[done] gat_hic_h1_10f_locoe50_seed43 exit=0 log=/Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/_logs/gat_hic_h1_10f_locoe50_seed43.log
+[all done] Tue Dec 22 08:50:26 +03 2026
+[launch] gat_hic_h1_10f_eig50_seed42 -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/gat_hic_h1_10f_eig50_seed42
+[launch] gat_hic_h1_10f_eig50_seed43 -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/gat_hic_h1_10f_eig50_seed43
+[launch] gat_hic_h1_10f_eig50_seed44 -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/gat_hic_h1_10f_eig50_seed44
+[done] gat_hic_h1_10f_eig50_seed44 exit=0 log=/Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/_logs/gat_hic_h1_10f_eig50_seed44.log
+[done] gat_hic_h1_10f_eig50_seed43 exit=0 log=/Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/_logs/gat_hic_h1_10f_eig50_seed43.log
+[done] gat_hic_h1_10f_eig50_seed42 exit=0 log=/Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/_logs/gat_hic_h1_10f_eig50_seed42.log
+[all done] Tue Dec 22 12:26:04 +03 2026

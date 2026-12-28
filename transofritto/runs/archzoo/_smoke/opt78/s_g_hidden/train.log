@@ -1,0 +1,14 @@
+[2026-12-27 20:25:06] [s_g_hidden] === START s_g_hidden soffritto_ext nf=9 seed=42 val_only=True loss={'variant': 'none', 'eps': 0.0, 'lam': 0.0, 'sinkhorn_tau': 0.1, 'sinkhorn_iters': 40} graph={'mode': 'hidden', 'K': 8, 'kernel': 'gauss', 'tau': 0.5, 'gate': 0.5, 'layers': 1, 'learn_gate': False, 'topo_hic_col': 'HiC'} ema=None ===
+[2026-12-27 20:25:07] [s_g_hidden] topology: {'topo_col': 'HiC', 'rows': 52770, 'masked_bins': 1109}
+[2026-12-27 20:25:07] [s_g_hidden] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {}}
+[2026-12-27 20:25:07] [s_g_hidden] model: SoffrittoHiCGraph hidden=64 layers=4 params=354960 (graph 16512) chunk=32 steps/epoch~1466
+[2026-12-27 20:25:09] [s_g_hidden] epoch 1/2 loss=0.43038 train_kl=0.43038 aux=nan val_kl=0.23490 best=0.23490@1 ep_sec=1.6
+[2026-12-27 20:25:10] [s_g_hidden] epoch 2/2 loss=0.16585 train_kl=0.16585 aux=nan val_kl=0.11368 best=0.11368@2 ep_sec=1.1
+[2026-12-27 20:25:17] [s_g_hidden] VAL arm raw @ep2: KL=0.11368 (reload delta 0.00e+00)
+[2026-12-27 20:34:32] [s_g_hidden] === START s_g_hidden soffritto_ext nf=9 seed=42 val_only=True loss={'variant': 'none', 'eps': 0.0, 'lam': 0.0, 'sinkhorn_tau': 0.1, 'sinkhorn_iters': 40} graph={'mode': 'hidden', 'K': 8, 'kernel': 'gauss', 'tau': 0.5, 'gate': 0.5, 'layers': 1, 'learn_gate': False, 'topo_hic_col': 'HiC'} ema=None ===
+[2026-12-27 20:34:33] [s_g_hidden] topology: {'topo_col': 'HiC', 'rows': 52770, 'masked_bins': 1109}
+[2026-12-27 20:34:33] [s_g_hidden] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {}}
+[2026-12-27 20:34:33] [s_g_hidden] model: SoffrittoHiCGraph hidden=64 layers=4 params=354960 (graph 16512) chunk=32 steps/epoch~1466
+[2026-12-27 20:34:37] [s_g_hidden] epoch 1/2 loss=0.43038 train_kl=0.43038 aux=nan val_kl=0.23490 best=0.23490@1 ep_sec=3.5
+[2026-12-27 20:34:41] [s_g_hidden] epoch 2/2 loss=0.16585 train_kl=0.16585 aux=nan val_kl=0.11368 best=0.11368@2 ep_sec=3.2
+[2026-12-27 20:34:54] [s_g_hidden] VAL arm raw @ep2: KL=0.11368 (reload delta 0.00e+00)

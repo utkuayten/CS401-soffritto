@@ -1,0 +1,86 @@
+{
+  "run_id": "t06_patch_abs_gate_d64_e2_pl8s8_sc10x8-100x8-1000x4_dr0",
+  "config": {
+    "arch_config": {
+      "fine_mode": "patch",
+      "d_model": 64,
+      "e_layers": 2,
+      "n_heads": 4,
+      "d_ff": 128,
+      "dropout": 0.0,
+      "scales": [
+        [
+          10,
+          8
+        ],
+        [
+          100,
+          8
+        ],
+        [
+          1000,
+          4
+        ]
+      ],
+      "seq_len": 32,
+      "pos_enc": "abs",
+      "fusion": "gate",
+      "patch_len": 8,
+      "patch_stride": 8
+    },
+    "lr": 0.001182812735616855,
+    "weight_decay": 0.005604065962686602,
+    "tag_params": {
+      "pos_enc": "abs",
+      "fusion": "gate",
+      "patch_cfg": "8x8",
+      "scales_key": "10x8,100x8,1000x4",
+      "d_ff_factor": 2.0
+    }
+  },
+  "mode": "teacher_history",
+  "n_features": 10,
+  "seed": 42,
+  "epochs_cap": 70,
+  "patience": 18,
+  "returncode": 0,
+  "wall_sec": 630.0211598873138,
+  "command": "/opt/anaconda3/envs/sago/bin/python repo/transofritto/archzoo_hic/train_ms_window.py --arch_config {\"fine_mode\": \"patch\", \"d_model\": 64, \"e_layers\": 2, \"n_heads\": 4, \"d_ff\": 128, \"dropout\": 0.0, \"scales\": [[10, 8], [100, 8], [1000, 4]], \"seq_len\": 32, \"pos_enc\": \"abs\", \"fusion\": \"gate\", \"patch_len\": 8, \"patch_stride\": 8} --mode teacher_history --n_features 10 --lr 0.001182812735616855 --weight_decay 0.005604065962686602 --epochs 70 --patience 18 --seed 42 --val_only --no_record --device mps --batch_size 128 --run_id t06_patch_abs_gate_d64_e2_pl8s8_sc10x8-100x8-1000x4_dr0 --runs_root /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ms_10f_teacher",
+  "status": "completed",
+  "best_val_kl": 0.06205422539725405,
+  "best_epoch": 5,
+  "epochs_run": 23,
+  "cap_binding": false,
+  "val_spearman": 0.9203643308517009,
+  "val_reload_delta": 0.0,
+  "epoch_sec_median": 27.31442904472351,
+  "peak_memory": "peak RSS 1215 MB; peak mps_driver_allocated 117 MB",
+  "duration_seconds": 627.624871969223,
+  "params_total": 230368,
+  "params_trainable": 230368,
+  "val_trajectory": [
+    0.072565,
+    0.072766,
+    0.067143,
+    0.062728,
+    0.062054,
+    0.064774,
+    0.064049,
+    0.065595,
+    0.06402,
+    0.072949,
+    0.07306,
+    0.07369,
+    0.074637,
+    0.07075,
+    0.075621,
+    0.075602,
+    0.075312,
+    0.077235,
+    0.073083,
+    0.077024,
+    0.081583,
+    0.078947,
+    0.082162
+  ]
+}

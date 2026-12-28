@@ -1,0 +1,6 @@
+[2026-12-28 04:05:04] [t12_d96_L3_h2_ffn2_bi0_ck256_dr0.1] === START t12_d96_L3_h2_ffn2_bi0_ck256_dr0.1 arch=xlstm nf=9 seed=42 val_only=True device=cpu threads=1 arch_config={"d_model": 96, "num_blocks": 3, "num_heads": 2, "ffn_factor": 2.0, "dropout": 0.1, "chunk_len": 256} lr=0.002654298894547075 wd=0.01585931772844802 ===
+[2026-12-28 04:05:04] [t12_d96_L3_h2_ffn2_bi0_ck256_dr0.1] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {}}
+[2026-12-28 04:05:05] [t12_d96_L3_h2_ffn2_bi0_ck256_dr0.1] model: XLSTMHiCModel params=352828 arch_config={"d_model": 96, "num_blocks": 3, "num_heads": 2, "ffn_factor": 2.0, "dropout": 0.1, "chunk_len": 256} steps/epoch~175 batch_size=8
+[2026-12-28 04:11:12] [t12_d96_L3_h2_ffn2_bi0_ck256_dr0.1] early stop at epoch 32 (val no improvement for 12 epochs)
+[2026-12-28 04:11:22] [t12_d96_L3_h2_ffn2_bi0_ck256_dr0.1] VAL @ep20: KL=0.04830 Sp=0.9312 (reload delta 0.00e+00)
+[2026-12-28 04:11:23] [t12_d96_L3_h2_ffn2_bi0_ck256_dr0.1] === DONE t12_d96_L3_h2_ffn2_bi0_ck256_dr0.1 duration=378.4s xlstm[d96_L3_h2_ffn2_bi0_ck256_dr0.1] 9f seed 42: best val 0.04830@ep20 (run 32/40 epochs, cap_binding=False) ===

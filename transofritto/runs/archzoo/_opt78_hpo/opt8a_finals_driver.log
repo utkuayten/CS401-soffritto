@@ -1,0 +1,6 @@
+[1/6] az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s44: completed val=0.04009835794568062 test=0.04185393145954473 ep=12/42 wall=2035s elapsed=2035s
+[2/6] az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43: completed val=0.041055478155612946 test=0.03963491960268692 ep=15/45 wall=2159s elapsed=2159s
+[3/6] az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_10f_s42: completed val=0.03994589298963547 test=0.04423099690717618 ep=15/45 wall=2165s elapsed=2165s
+[4/6] az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_10f_s43: completed val=0.03901548311114311 test=0.03929639001755087 ep=15/45 wall=2165s elapsed=2165s
+[5/6] az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_10f_s44: completed val=0.040145497769117355 test=0.03962685070229441 ep=16/46 wall=2193s elapsed=2193s
+[6/6] az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s42: completed val=0.03877600282430649 test=0.04112505799942827 ep=17/47 wall=2228s elapsed=2228s

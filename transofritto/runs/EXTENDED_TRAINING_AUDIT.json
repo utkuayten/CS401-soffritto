@@ -1,0 +1,3073 @@
+{
+ "audit": "EXTENDED_TRAINING_AUDIT",
+ "generated": "2026-12-28",
+ "mode": "read-only diagnostic audit; no training, no repo/ledger edits",
+ "sources": {
+  "master_report": "transofritto/runs/MASTER_EXPERIMENTS_REPORT.md",
+  "ledger": ".ivmex/progress.md (M11-M15)",
+  "run_metrics": "transofritto/runs/archzoo/az_*/metrics.json, transofritto/runs/multiarch_hic/mh_soffritto_*_plain_s*/metrics.json",
+  "hpo": "transofritto/runs/archzoo/_hpo_stack, _ema_tune, _opt34_hpo, _opt5_hpo/timemixer_ema_tune",
+  "ensemble": "transofritto/runs/archzoo/_ensemble/summary.json",
+  "teacher_refs": "transofritto/runs/teacher_validation/teacher_ref_kl_by_cell_chr6_chr9.json",
+  "recompute_scripts": [
+   "/private/tmp/ivmex/audit_extract.py",
+   "/private/tmp/ivmex/convergence.py",
+   "/private/tmp/ivmex/data_inventory.py",
+   "/private/tmp/ivmex/build_json.py"
+  ]
+ },
+ "protocol": {
+  "train_chroms": "1-22 minus {6,9} (H1)",
+  "scalers": "fit on train chroms only",
+  "val": "chr6 (early-stop/select)",
+  "test": "chr9 (scored once per final run)",
+  "seeds": [
+   42,
+   43,
+   44
+  ],
+  "metric": "KL(q||p), F.kl_div(logp, q, batchmean), lower better",
+  "features_9f": [
+   "H3K27ac",
+   "H3K27me3",
+   "H3K36me3",
+   "H3K4me1",
+   "H3K4me3",
+   "H3K9me3",
+   "GC_content",
+   "gene_density",
+   "2-stage"
+  ],
+  "features_10f": "9f + HiC (hic_eig100)"
+ },
+ "references": {
+  "frozen_teacher_H1_intra": {
+   "val_chr6": 0.03687,
+   "test_chr9": 0.03883,
+   "ckpt": "transofritto/data/teachers/H1_intra_cell_line_model.pth (hidden 64 / layers 4)",
+   "ckpt_sha256_prefix": "8cb05dd731dbf15f"
+  },
+  "raw_soffritto_retrain": {
+   "9f": {
+    "val_mean": 0.03932,
+    "val_sd": 0.00102,
+    "test_mean": 0.04096,
+    "test_sd": 0.00219
+   },
+   "10f": {
+    "val_mean": 0.03887,
+    "val_sd": 0.00098,
+    "test_mean": 0.04073,
+    "test_sd": 0.00171
+   }
+  },
+  "raw_control_in_ema_runs_identical_to_baseline": true
+ },
+ "A_beating_configs": {
+  "criterion": "3-seed mean lower than raw Soffritto retrain baseline of the same nf (9f 0.03932/0.04096; 10f 0.03887/0.04073). paired counts = seeds where the variant < baseline (paired by seed) or < teacher (0.03687/0.03883).",
+  "core_distinct_families": {
+   "stack 9f conv (Opt1)": {
+    "name": "stack 9f conv (Opt1)",
+    "n": 3,
+    "val_mean": 0.036101,
+    "val_sd": 7.5e-05,
+    "test_mean": 0.037832,
+    "test_sd": 0.000177,
+    "val_beats_base": 3,
+    "test_beats_base": 3,
+    "val_beats_teacher": 3,
+    "test_beats_teacher": 3,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.036028,
+     0.036177,
+     0.036099
+    ],
+    "test_per_seed": [
+     0.037629,
+     0.037907,
+     0.037958
+    ]
+   },
+   "stack 10f mlp (Opt1)": {
+    "name": "stack 10f mlp (Opt1)",
+    "n": 3,
+    "val_mean": 0.035747,
+    "val_sd": 0.000225,
+    "test_mean": 0.037265,
+    "test_sd": 0.000306,
+    "val_beats_base": 3,
+    "test_beats_base": 3,
+    "val_beats_teacher": 3,
+    "test_beats_teacher": 3,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.035492,
+     0.035919,
+     0.03583
+    ],
+    "test_per_seed": [
+     0.037483,
+     0.037397,
+     0.036915
+    ]
+   },
+   "Soffritto+EMA0.9999 9f (Opt2)": {
+    "name": "Soffritto+EMA0.9999 9f (Opt2)",
+    "n": 3,
+    "val_mean": 0.037396,
+    "val_sd": 0.000598,
+    "test_mean": 0.035852,
+    "test_sd": 0.000309,
+    "val_beats_base": 3,
+    "test_beats_base": 3,
+    "val_beats_teacher": 1,
+    "test_beats_teacher": 3,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.036824,
+     0.037347,
+     0.038017
+    ],
+    "test_per_seed": [
+     0.0359,
+     0.036134,
+     0.035522
+    ]
+   },
+   "Soffritto+EMA0.9999 10f (Opt2)": {
+    "name": "Soffritto+EMA0.9999 10f (Opt2)",
+    "n": 3,
+    "val_mean": 0.03698,
+    "val_sd": 0.000303,
+    "test_mean": 0.035362,
+    "test_sd": 0.000582,
+    "val_beats_base": 3,
+    "test_beats_base": 3,
+    "val_beats_teacher": 1,
+    "test_beats_teacher": 3,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.037317,
+     0.03673,
+     0.036893
+    ],
+    "test_per_seed": [
+     0.036027,
+     0.034942,
+     0.035118
+    ]
+   },
+   "TimeMixer raw 9f (Opt4)": {
+    "name": "TimeMixer raw 9f (Opt4)",
+    "n": 3,
+    "val_mean": 0.037664,
+    "val_sd": 0.00106,
+    "test_mean": 0.038479,
+    "test_sd": 0.000913,
+    "val_beats_base": 3,
+    "test_beats_base": 3,
+    "val_beats_teacher": 1,
+    "test_beats_teacher": 2,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.036584,
+     0.037706,
+     0.038703
+    ],
+    "test_per_seed": [
+     0.03947,
+     0.037673,
+     0.038293
+    ]
+   },
+   "TimeMixer raw 10f (Opt4)": {
+    "name": "TimeMixer raw 10f (Opt4)",
+    "n": 3,
+    "val_mean": 0.037338,
+    "val_sd": 0.000657,
+    "test_mean": 0.038293,
+    "test_sd": 0.00056,
+    "val_beats_base": 3,
+    "test_beats_base": 3,
+    "val_beats_teacher": 1,
+    "test_beats_teacher": 2,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.037914,
+     0.036622,
+     0.037477
+    ],
+    "test_per_seed": [
+     0.038199,
+     0.037787,
+     0.038895
+    ]
+   },
+   "TimeMixer+EMA0.99 9f (Opt4b)": {
+    "name": "TimeMixer+EMA0.99 9f (Opt4b)",
+    "n": 3,
+    "val_mean": 0.037265,
+    "val_sd": 0.000738,
+    "test_mean": 0.037178,
+    "test_sd": 0.000394,
+    "val_beats_base": 3,
+    "test_beats_base": 3,
+    "val_beats_teacher": 1,
+    "test_beats_teacher": 3,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.036527,
+     0.037267,
+     0.038002
+    ],
+    "test_per_seed": [
+     0.036801,
+     0.037586,
+     0.037147
+    ]
+   },
+   "TimeMixer+EMA0.99 10f (Opt4b)": {
+    "name": "TimeMixer+EMA0.99 10f (Opt4b)",
+    "n": 3,
+    "val_mean": 0.036486,
+    "val_sd": 0.00097,
+    "test_mean": 0.036654,
+    "test_sd": 0.000672,
+    "val_beats_base": 3,
+    "test_beats_base": 3,
+    "val_beats_teacher": 1,
+    "test_beats_teacher": 3,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.037049,
+     0.035367,
+     0.037044
+    ],
+    "test_per_seed": [
+     0.036011,
+     0.037352,
+     0.036597
+    ]
+   }
+  },
+  "ema_family_derivatives_tie_or_worse_than_ema": {
+   "Soffritto+SWA5 9f": {
+    "name": "Soffritto+SWA5 9f",
+    "n": 3,
+    "val_mean": 0.038546,
+    "val_sd": 0.001044,
+    "test_mean": 0.038528,
+    "test_sd": 0.000889,
+    "val_beats_base": 2,
+    "test_beats_base": 2,
+    "val_beats_teacher": 0,
+    "test_beats_teacher": 2,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.037587,
+     0.039657,
+     0.038393
+    ],
+    "test_per_seed": [
+     0.038634,
+     0.03936,
+     0.037592
+    ]
+   },
+   "Soffritto+SWA5 10f": {
+    "name": "Soffritto+SWA5 10f",
+    "n": 3,
+    "val_mean": 0.037423,
+    "val_sd": 0.000203,
+    "test_mean": 0.037914,
+    "test_sd": 0.002566,
+    "val_beats_base": 3,
+    "test_beats_base": 3,
+    "val_beats_teacher": 0,
+    "test_beats_teacher": 2,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.037611,
+     0.037208,
+     0.037451
+    ],
+    "test_per_seed": [
+     0.040578,
+     0.037705,
+     0.035459
+    ]
+   },
+   "Opt7 entropy 9f EMA": {
+    "name": "Opt7 entropy 9f EMA",
+    "n": 3,
+    "val_mean": 0.03742,
+    "val_sd": 0.001217,
+    "test_mean": 0.035609,
+    "test_sd": 9.2e-05,
+    "val_beats_base": 3,
+    "test_beats_base": 3,
+    "val_beats_teacher": 1,
+    "test_beats_teacher": 3,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.036019,
+     0.038217,
+     0.038024
+    ],
+    "test_per_seed": [
+     0.035565,
+     0.035547,
+     0.035715
+    ]
+   },
+   "Opt7 entropy 10f EMA": {
+    "name": "Opt7 entropy 10f EMA",
+    "n": 3,
+    "val_mean": 0.036849,
+    "val_sd": 0.000165,
+    "test_mean": 0.035322,
+    "test_sd": 0.000647,
+    "val_beats_base": 3,
+    "test_beats_base": 3,
+    "val_beats_teacher": 1,
+    "test_beats_teacher": 3,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.036891,
+     0.036667,
+     0.036989
+    ],
+    "test_per_seed": [
+     0.035928,
+     0.035398,
+     0.03464
+    ]
+   },
+   "Opt7 w1 9f EMA": {
+    "name": "Opt7 w1 9f EMA",
+    "n": 3,
+    "val_mean": 0.037641,
+    "val_sd": 0.001094,
+    "test_mean": 0.035651,
+    "test_sd": 0.000154,
+    "val_beats_base": 3,
+    "test_beats_base": 3,
+    "val_beats_teacher": 1,
+    "test_beats_teacher": 3,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.036411,
+     0.038007,
+     0.038505
+    ],
+    "test_per_seed": [
+     0.035499,
+     0.035646,
+     0.035808
+    ]
+   },
+   "Opt7 label_ordinal 10f EMA": {
+    "name": "Opt7 label_ordinal 10f EMA",
+    "n": 3,
+    "val_mean": 0.036849,
+    "val_sd": 0.000249,
+    "test_mean": 0.035733,
+    "test_sd": 0.001597,
+    "val_beats_base": 3,
+    "test_beats_base": 3,
+    "val_beats_teacher": 2,
+    "test_beats_teacher": 3,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.036626,
+     0.036802,
+     0.037119
+    ],
+    "test_per_seed": [
+     0.037566,
+     0.034637,
+     0.034995
+    ]
+   },
+   "Opt8A graph 9f EMA": {
+    "name": "Opt8A graph 9f EMA",
+    "n": 3,
+    "val_mean": 0.038011,
+    "val_sd": 0.000608,
+    "test_mean": 0.036431,
+    "test_sd": 0.000546,
+    "val_beats_base": 3,
+    "test_beats_base": 3,
+    "val_beats_teacher": 0,
+    "test_beats_teacher": 3,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.03731,
+     0.038336,
+     0.038388
+    ],
+    "test_per_seed": [
+     0.037059,
+     0.036165,
+     0.036068
+    ]
+   },
+   "Opt8A graph 10f EMA": {
+    "name": "Opt8A graph 10f EMA",
+    "n": 3,
+    "val_mean": 0.037603,
+    "val_sd": 0.000245,
+    "test_mean": 0.035599,
+    "test_sd": 0.000552,
+    "val_beats_base": 2,
+    "test_beats_base": 3,
+    "val_beats_teacher": 0,
+    "test_beats_teacher": 3,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.037644,
+     0.037826,
+     0.03734
+    ],
+    "test_per_seed": [
+     0.036208,
+     0.035456,
+     0.035132
+    ]
+   }
+  },
+  "ensembles": {
+   "note": "offline ensembles from _ensemble/summary.json; logp_avg is val-selected protocol, prob_avg also shown; point estimates only (no per-seed distribution)",
+   "cv5_soffritto_9f_s42_ens_5fold": {
+    "n_members": 5,
+    "logp_val": 0.03621,
+    "logp_test": 0.03656,
+    "prob_val": 0.03641,
+    "prob_test": 0.03631
+   },
+   "cv5_fold_single_models_mean": {
+    "val": 0.04174,
+    "test": 0.04211,
+    "note": "folds alone are worse than raw baseline"
+   },
+   "seeds_soffritto9f_raw_3": {
+    "n_members": 3,
+    "logp_val": 0.03544,
+    "logp_test": 0.0369,
+    "prob_val": 0.03557,
+    "prob_test": 0.03643
+   },
+   "seeds_soffritto10f_raw_3": {
+    "n_members": 3,
+    "logp_val": 0.03613,
+    "logp_test": 0.03756,
+    "prob_val": 0.03602,
+    "prob_test": 0.03714
+   },
+   "seeds_soffritto_9f10f_raw_6": {
+    "n_members": 6,
+    "logp_val": 0.03497,
+    "logp_test": 0.03631,
+    "prob_val": 0.03495,
+    "prob_test": 0.03577
+   },
+   "seeds_ema_9f_3": {
+    "n_members": 3,
+    "logp_val": 0.03625,
+    "logp_test": 0.03474,
+    "prob_val": 0.03626,
+    "prob_test": 0.03459
+   },
+   "seeds_ema_10f_3": {
+    "n_members": 3,
+    "logp_val": 0.03613,
+    "logp_test": 0.03444,
+    "prob_val": 0.03615,
+    "prob_test": 0.03439
+   },
+   "seeds_ema_9f10f_6": {
+    "n_members": 6,
+    "logp_val": 0.03586,
+    "logp_test": 0.03429,
+    "prob_val": 0.03589,
+    "prob_test": 0.03416
+   },
+   "teacher_plus_ema_9f_4": {
+    "n_members": 4,
+    "logp_val": 0.03534,
+    "logp_test": 0.03461,
+    "prob_val": 0.0354,
+    "prob_test": 0.03456
+   },
+   "teacher_plus_soffritto_9f10f_7": {
+    "n_members": 7,
+    "logp_val": 0.03466,
+    "logp_test": 0.03608,
+    "prob_val": 0.03467,
+    "prob_test": 0.03562
+   },
+   "teacher_plus_soffritto_plus_stack_13": {
+    "n_members": 13,
+    "logp_val": 0.03428,
+    "logp_test": 0.03574,
+    "prob_val": 0.03436,
+    "prob_test": 0.03553
+   },
+   "stack9f_seeds_3": {
+    "n_members": 3,
+    "logp_val": 0.03603,
+    "logp_test": 0.03775,
+    "prob_val": 0.03603,
+    "prob_test": 0.03775
+   },
+   "stack10f_seeds_3": {
+    "n_members": 3,
+    "logp_val": 0.03557,
+    "logp_test": 0.03714,
+    "prob_val": 0.03559,
+    "prob_test": 0.03713
+   },
+   "POSTHOC_teacher_soffritto_stack_ema_cv5_20": {
+    "n_members": 20,
+    "logp_val": 0.03427,
+    "logp_test": 0.03474,
+    "prob_val": 0.03435,
+    "prob_test": 0.03457,
+    "flag": "POST-HOC, val-selected member pool, optimistic by construction"
+   },
+   "other_ensembles": "full::soffritto9f_raw_vs_ema9 (6): 0.03517/0.03514 logp; teacher+cv5_ens (2): 0.03520/0.03636; teacher+soffritto10f+cv5_ens (4): 0.03543/0.03648; teacher+stack10f+cv5_ens (5, POSTHOC): 0.03501/0.03640; teacher+soffritto10f+stack10f (7, POSTHOC): 0.03446/0.03583"
+  },
+  "tie_or_worse_vs_raw_or_ablations": {
+   "Opt7 entropy 9f raw": {
+    "name": "Opt7 entropy 9f raw",
+    "n": 3,
+    "val_mean": 0.039082,
+    "val_sd": 0.001387,
+    "test_mean": 0.040715,
+    "test_sd": 0.002644,
+    "val_beats_base": 2,
+    "test_beats_base": 2,
+    "val_beats_teacher": 0,
+    "test_beats_teacher": 1,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.037537,
+     0.039487,
+     0.040222
+    ],
+    "test_per_seed": [
+     0.041054,
+     0.037919,
+     0.043174
+    ]
+   },
+   "Opt7 entropy 10f raw": {
+    "name": "Opt7 entropy 10f raw",
+    "n": 3,
+    "val_mean": 0.03931,
+    "val_sd": 0.001143,
+    "test_mean": 0.042086,
+    "test_sd": 0.002521,
+    "val_beats_base": 1,
+    "test_beats_base": 1,
+    "val_beats_teacher": 0,
+    "test_beats_teacher": 0,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.038637,
+     0.038663,
+     0.04063
+    ],
+    "test_per_seed": [
+     0.044791,
+     0.041666,
+     0.039801
+    ]
+   },
+   "Opt7 w1 9f raw": {
+    "name": "Opt7 w1 9f raw",
+    "n": 3,
+    "val_mean": 0.039309,
+    "val_sd": 0.001634,
+    "test_mean": 0.041372,
+    "test_sd": 0.002647,
+    "val_beats_base": 1,
+    "test_beats_base": 1,
+    "val_beats_teacher": 0,
+    "test_beats_teacher": 1,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.037542,
+     0.039624,
+     0.040763
+    ],
+    "test_per_seed": [
+     0.041239,
+     0.038794,
+     0.044082
+    ]
+   },
+   "Opt7 label_ordinal 10f raw": {
+    "name": "Opt7 label_ordinal 10f raw",
+    "n": 3,
+    "val_mean": 0.039151,
+    "val_sd": 0.001083,
+    "test_mean": 0.041858,
+    "test_sd": 0.002394,
+    "val_beats_base": 2,
+    "test_beats_base": 1,
+    "val_beats_teacher": 0,
+    "test_beats_teacher": 0,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.038079,
+     0.040245,
+     0.039128
+    ],
+    "test_per_seed": [
+     0.043721,
+     0.039158,
+     0.042695
+    ]
+   },
+   "Opt8A graph 9f raw": {
+    "name": "Opt8A graph 9f raw",
+    "n": 3,
+    "val_mean": 0.039977,
+    "val_sd": 0.001145,
+    "test_mean": 0.040871,
+    "test_sd": 0.001131,
+    "val_beats_base": 1,
+    "test_beats_base": 2,
+    "val_beats_teacher": 0,
+    "test_beats_teacher": 0,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.038776,
+     0.041055,
+     0.040098
+    ],
+    "test_per_seed": [
+     0.041125,
+     0.039635,
+     0.041854
+    ]
+   },
+   "Opt8A graph 10f raw": {
+    "name": "Opt8A graph 10f raw",
+    "n": 3,
+    "val_mean": 0.039702,
+    "val_sd": 0.000603,
+    "test_mean": 0.041051,
+    "test_sd": 0.002759,
+    "val_beats_base": 0,
+    "test_beats_base": 2,
+    "val_beats_teacher": 0,
+    "test_beats_teacher": 0,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.039946,
+     0.039015,
+     0.040146
+    ],
+    "test_per_seed": [
+     0.044231,
+     0.039296,
+     0.039627
+    ]
+   },
+   "TimeMixer EMA literal 0.9999 9f (control)": {
+    "name": "TimeMixer EMA literal 0.9999 9f (control)",
+    "n": 3,
+    "val_mean": 0.131536,
+    "val_sd": 0.002877,
+    "test_mean": 0.125162,
+    "test_sd": 0.00454,
+    "val_beats_base": 0,
+    "test_beats_base": 0,
+    "val_beats_teacher": 0,
+    "test_beats_teacher": 0,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.132939,
+     0.133442,
+     0.128226
+    ],
+    "test_per_seed": [
+     0.127034,
+     0.128468,
+     0.119985
+    ]
+   },
+   "raw in ema-run 9f (control)": {
+    "name": "raw in ema-run 9f (control)",
+    "n": 3,
+    "val_mean": 0.039318,
+    "val_sd": 0.001021,
+    "test_mean": 0.040956,
+    "test_sd": 0.002189,
+    "val_beats_base": 0,
+    "test_beats_base": 0,
+    "val_beats_teacher": 0,
+    "test_beats_teacher": 1,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.038209,
+     0.039524,
+     0.040219
+    ],
+    "test_per_seed": [
+     0.042297,
+     0.03843,
+     0.042141
+    ]
+   },
+   "raw in ema-run 10f (control)": {
+    "name": "raw in ema-run 10f (control)",
+    "n": 3,
+    "val_mean": 0.038872,
+    "val_sd": 0.000978,
+    "test_mean": 0.040734,
+    "test_sd": 0.001712,
+    "val_beats_base": 0,
+    "test_beats_base": 0,
+    "val_beats_teacher": 0,
+    "test_beats_teacher": 0,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "val_per_seed": [
+     0.039357,
+     0.037746,
+     0.039514
+    ],
+    "test_per_seed": [
+     0.0427,
+     0.039575,
+     0.039928
+    ]
+   },
+   "stack teacher_only s42": {
+    "name": "stack teacher_only s42",
+    "n": 1,
+    "val_mean": 0.036258,
+    "val_sd": 0.0,
+    "test_mean": 0.037933,
+    "test_sd": 0.0,
+    "val_beats_base": null,
+    "test_beats_base": null,
+    "val_beats_teacher": 1,
+    "test_beats_teacher": 1,
+    "seeds": [
+     42
+    ],
+    "val_per_seed": [
+     0.036258
+    ],
+    "test_per_seed": [
+     0.037933
+    ]
+   },
+   "stack features_only s42": {
+    "name": "stack features_only s42",
+    "n": 1,
+    "val_mean": 0.044557,
+    "val_sd": 0.0,
+    "test_mean": 0.042938,
+    "test_sd": 0.0,
+    "val_beats_base": null,
+    "test_beats_base": null,
+    "val_beats_teacher": 0,
+    "test_beats_teacher": 0,
+    "seeds": [
+     42
+    ],
+    "val_per_seed": [
+     0.044557
+    ],
+    "test_per_seed": [
+     0.042938
+    ]
+   }
+  },
+  "answer": "Core families that beat the raw Soffritto retrain on BOTH val and test (3/3 seeds both splits): stack 9f conv, stack 10f mlp, Soffritto+EMA0.9999 9f/10f, TimeMixer raw 9f/10f, TimeMixer+EMA0.99 9f/10f. Against the frozen teacher: stack 9f/10f beat it 3/3 on val AND test; EMA 9f/10f and TM+EMA0.99 9f/10f beat it on test 3/3 but on val only 1/3 seeds (mean-only); TimeMixer raw beats teacher on test 2/3 (mean-only), val 1/3. Ensembles: 15 of the 18 listed full-chromosome combinations beat raw baseline; the post-hoc 20-member 0.03427/0.03474 is optimistic by construction (val-selected pool)."
+ },
+ "B_convergence": {
+  "training_setup": {
+   "stack_9f_conv": {
+    "optimizer": "AdamW",
+    "lr": 0.0024490963,
+    "wd": 0.00027263,
+    "lambda_l2_on_delta": 0.0283691,
+    "model": "conv context8 h64 l3 do0.0",
+    "seg_len": 256,
+    "seg_batch": 16,
+    "steps_per_epoch": 13,
+    "rows_per_epoch": 47224,
+    "epochs_cap": 200,
+    "patience": 30,
+    "min_delta": 1e-05,
+    "params": 50192,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "device": "mps",
+    "wall_s": [
+     13.2,
+     13.7,
+     14.4
+    ],
+    "concurrency": "sequential driver (~18 s/run wall)"
+   },
+   "stack_10f_mlp": {
+    "optimizer": "AdamW",
+    "lr": 0.0006254571,
+    "wd": 0.00212861,
+    "lambda_l2_on_delta": 0.00621919,
+    "model": "mlp context4 h256 l1 do0.1",
+    "seg_len": 256,
+    "seg_batch": 16,
+    "steps_per_epoch": 13,
+    "rows_per_epoch": 47224,
+    "epochs_cap": 200,
+    "patience": 30,
+    "min_delta": 1e-05,
+    "params": 64272,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "device": "mps",
+    "wall_s": [
+     20.7,
+     15.0,
+     17.6
+    ],
+    "concurrency": "sequential driver"
+   },
+   "stack_ablations_s42": {
+    "teacher_only": {
+     "params": 47312,
+     "val": 0.03626,
+     "test": 0.03793
+    },
+    "features_only": {
+     "params": 45072,
+     "val": 0.04456,
+     "test": 0.04294
+    },
+    "config": "same conv 9f config, seed 42 only"
+   },
+   "soffritto_ema_9f": {
+    "optimizer": "AdamW + per-step EMA shadow",
+    "lr": 0.001,
+    "wd": 0.01,
+    "batch_chunk": 32,
+    "steps_per_epoch": 1484,
+    "model": "BiLSTM hidden 64 / layers 4 (Soffritto faithful)",
+    "ema_decays": [
+     0.9999
+    ],
+    "ema_warmup_epochs": 1.0,
+    "swa_windows": [
+     5
+    ],
+    "epochs_cap": 200,
+    "patience": 30,
+    "min_delta": 1e-05,
+    "params": 338448,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "device": "mps",
+    "wall_s": [
+     1633.5,
+     1572.1,
+     1472.3
+    ],
+    "epoch_s_median": 33.3,
+    "peak_rss_mb": 1794,
+    "concurrency": "sequential loop"
+   },
+   "soffritto_ema_10f": {
+    "optimizer": "AdamW + EMA",
+    "lr": 0.001,
+    "wd": 0.01,
+    "batch_chunk": 32,
+    "steps_per_epoch": 1484,
+    "ema_decays": [
+     0.9999
+    ],
+    "swa_windows": [
+     5
+    ],
+    "epochs_cap": 200,
+    "patience": 30,
+    "min_delta": 1e-05,
+    "params": 338960,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "device": "mps",
+    "wall_s": [
+     1579.1,
+     1540.1,
+     1611.9
+    ],
+    "epoch_s_median": 32.4,
+    "peak_rss_mb": 1813,
+    "note": "decay/SWA transferred from 9f tuning run"
+   },
+   "soffritto_raw_baseline": {
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "wd": 0.01,
+    "batch_chunk": 32,
+    "steps_per_epoch": 1484,
+    "epochs_cap": 200,
+    "patience": 30,
+    "params": 338448,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "device": "mps",
+    "wall_s": [
+     1254.8,
+     1441.5,
+     1345.1
+    ],
+    "epoch_s_median": "26.1-31.6",
+    "peak_rss_mb": "1678-1802"
+   },
+   "timemixer_raw_9f": {
+    "optimizer": "AdamW constant lr",
+    "lr": 0.0017994285,
+    "wd": 0.093902,
+    "batch": 8,
+    "seg_len": 512,
+    "steps_per_epoch": 12,
+    "rows_per_epoch": 46080,
+    "arch": "d64 e4 sc3 ma7 S512 ff4 head finest residual drop0.1",
+    "params": 3224720,
+    "epochs_cap": 600,
+    "patience": 60,
+    "min_delta": 1e-05,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "device": "mps",
+    "cpu_threads": 1,
+    "wall_s": [
+     630.1,
+     413.3,
+     394.7
+    ],
+    "epoch_s_median": "1.33-1.41",
+    "peak_rss_mb": "894-975",
+    "concurrency": "3 MPS procs (finals) = 1019 s wall for 6 TM runs"
+   },
+   "timemixer_raw_10f": {
+    "optimizer": "AdamW constant lr",
+    "lr": 0.0017994285,
+    "wd": 0.093902,
+    "batch": 8,
+    "seg_len": 512,
+    "steps_per_epoch": 12,
+    "rows_per_epoch": 46080,
+    "params": 3224784,
+    "epochs_cap": 600,
+    "patience": 60,
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "device": "mps",
+    "wall_s": [
+     495.0,
+     495.1,
+     381.6
+    ],
+    "epoch_s_median": "1.58-1.96"
+   },
+   "timemixer_ema099": {
+    "optimizer": "AdamW + EMA shadow",
+    "ema_decay": 0.99,
+    "ema_warmup_epochs": 1.0,
+    "same_config_as_raw": true,
+    "params_9f": 3224720,
+    "params_10f": 3224784,
+    "epochs_cap": 600,
+    "patience": 60,
+    "wall_s_9f": [
+     557.5,
+     402.6,
+     391.7
+    ],
+    "wall_s_10f": [
+     372.3,
+     375.9,
+     309.3
+    ],
+    "note": "early stopping is governed by the RAW arm; the EMA arm keeps its own best-val checkpoint"
+   }
+  },
+  "per_seed": [
+   {
+    "fam": "stack_9f_conv",
+    "run": "az_stack_conv_9f_s42",
+    "seed": 42,
+    "epochs_run": 57,
+    "best_epoch": 27,
+    "cap": 200,
+    "cap_bind": false,
+    "best_val": 0.03602767046533092,
+    "val": 0.03602767048386368,
+    "test": 0.03762947102727569,
+    "reload": 0.0,
+    "h_min": 0.03602767046533092,
+    "h_min_ep": 27,
+    "h_last": 0.03659814446423803,
+    "sl10": 8.285539936037384e-06,
+    "sl20": 3.8076062078992567e-06,
+    "n_hist": 57,
+    "first_ep": 1,
+    "last_ep": 57,
+    "gap_stop": 30
+   },
+   {
+    "fam": "stack_9f_conv",
+    "run": "az_stack_conv_9f_s43",
+    "seed": 43,
+    "epochs_run": 61,
+    "best_epoch": 31,
+    "cap": 200,
+    "cap_bind": false,
+    "best_val": 0.0361767001321448,
+    "val": 0.036176700151164275,
+    "test": 0.037907221292478165,
+    "reload": 0.0,
+    "h_min": 0.0361767001321448,
+    "h_min_ep": 31,
+    "h_last": 0.03647468519437553,
+    "sl10": 5.679321851061812e-08,
+    "sl20": 2.52269215907405e-07,
+    "n_hist": 61,
+    "first_ep": 1,
+    "last_ep": 61,
+    "gap_stop": 30
+   },
+   {
+    "fam": "stack_9f_conv",
+    "run": "az_stack_conv_9f_s44",
+    "seed": 44,
+    "epochs_run": 66,
+    "best_epoch": 36,
+    "cap": 200,
+    "cap_bind": false,
+    "best_val": 0.03609891513896054,
+    "val": 0.03609891515690613,
+    "test": 0.037958126902671835,
+    "reload": 0.0,
+    "h_min": 0.03609891513896054,
+    "h_min_ep": 36,
+    "h_last": 0.03652833641105958,
+    "sl10": 6.969473720448158e-06,
+    "sl20": 1.9232744870259343e-05,
+    "n_hist": 66,
+    "first_ep": 1,
+    "last_ep": 66,
+    "gap_stop": 30
+   },
+   {
+    "fam": "stack_10f_mlp",
+    "run": "az_stack_mlp_10f_s42",
+    "seed": 42,
+    "epochs_run": 110,
+    "best_epoch": 80,
+    "cap": 200,
+    "cap_bind": false,
+    "best_val": 0.03549181724742093,
+    "val": 0.03549181726292256,
+    "test": 0.037483284002068476,
+    "reload": 0.0,
+    "h_min": 0.03549181724742093,
+    "h_min_ep": 80,
+    "h_last": 0.036312778362965696,
+    "sl10": 1.173000930713708e-05,
+    "sl20": 1.892822513095503e-05,
+    "n_hist": 110,
+    "first_ep": 1,
+    "last_ep": 110,
+    "gap_stop": 30
+   },
+   {
+    "fam": "stack_10f_mlp",
+    "run": "az_stack_mlp_10f_s43",
+    "seed": 43,
+    "epochs_run": 66,
+    "best_epoch": 36,
+    "cap": 200,
+    "cap_bind": false,
+    "best_val": 0.03591868723247276,
+    "val": 0.03591868724917494,
+    "test": 0.03739681944142853,
+    "reload": 0.0,
+    "h_min": 0.03591868723247276,
+    "h_min_ep": 36,
+    "h_last": 0.03597972163349426,
+    "sl10": 4.3203582821886785e-06,
+    "sl20": -3.0541694425276315e-06,
+    "n_hist": 66,
+    "first_ep": 1,
+    "last_ep": 66,
+    "gap_stop": 30
+   },
+   {
+    "fam": "stack_10f_mlp",
+    "run": "az_stack_mlp_10f_s44",
+    "seed": 44,
+    "epochs_run": 85,
+    "best_epoch": 55,
+    "cap": 200,
+    "cap_bind": false,
+    "best_val": 0.03582983663914147,
+    "val": 0.03582983665487105,
+    "test": 0.03691496517177164,
+    "reload": 0.0,
+    "h_min": 0.03582983663914147,
+    "h_min_ep": 55,
+    "h_last": 0.036458364338537566,
+    "sl10": 3.152337036823777e-05,
+    "sl20": 4.841140148379961e-06,
+    "n_hist": 85,
+    "first_ep": 1,
+    "last_ep": 85,
+    "gap_stop": 30
+   },
+   {
+    "fam": "stack_teacher_only_s42",
+    "run": "az_stack_teacher_only_s42",
+    "seed": 42,
+    "epochs_run": 67,
+    "best_epoch": 37,
+    "cap": 200,
+    "cap_bind": false,
+    "best_val": 0.036257534442799486,
+    "val": 0.03625753446116232,
+    "test": 0.03793266701086978,
+    "reload": 0.0,
+    "h_min": 0.036257534442799486,
+    "h_min_ep": 37,
+    "h_last": 0.03643072793505379,
+    "sl10": -2.0589051092568036e-06,
+    "sl20": 3.1142280479187215e-06,
+    "n_hist": 67,
+    "first_ep": 1,
+    "last_ep": 67,
+    "gap_stop": 30
+   },
+   {
+    "fam": "stack_features_only_s42",
+    "run": "az_stack_features_only_s42",
+    "seed": 42,
+    "epochs_run": 96,
+    "best_epoch": 66,
+    "cap": 200,
+    "cap_bind": false,
+    "best_val": 0.044557277010932955,
+    "val": 0.044557277004834604,
+    "test": 0.04293840715623785,
+    "reload": 0.0,
+    "h_min": 0.044557277010932955,
+    "h_min_ep": 66,
+    "h_last": 0.05130823758581565,
+    "sl10": 0.000365539675353239,
+    "sl20": -3.558238401388578e-05,
+    "n_hist": 96,
+    "first_ep": 1,
+    "last_ep": 96,
+    "gap_stop": 30
+   },
+   {
+    "fam": "soffritto_ema_9f",
+    "run": "az_soffritto_ema_9f_s42",
+    "seed": 42,
+    "epochs_run": 47,
+    "best_epoch": 23,
+    "cap": 200,
+    "cap_bind": false,
+    "best_val": 0.03682386597958007,
+    "val": 0.03682386597958007,
+    "test": 0.03589967944069986,
+    "reload": 0.0,
+    "h_min": 0.03682386502623558,
+    "h_min_ep": 23,
+    "h_last": 0.039677269756793976,
+    "sl10": 3.3661136121460886e-05,
+    "sl20": 0.00011117549375035709,
+    "n_hist": 47,
+    "first_ep": 1,
+    "last_ep": 47,
+    "gap_stop": 24
+   },
+   {
+    "fam": "soffritto_ema_9f",
+    "run": "az_soffritto_ema_9f_s43",
+    "seed": 43,
+    "epochs_run": 45,
+    "best_epoch": 22,
+    "cap": 200,
+    "cap_bind": false,
+    "best_val": 0.03734736110174712,
+    "val": 0.03734736110174712,
+    "test": 0.03613423598767211,
+    "reload": 0.0,
+    "h_min": 0.03734736144542694,
+    "h_min_ep": 22,
+    "h_last": 0.04320790618658066,
+    "sl10": 0.00023437959678245313,
+    "sl20": 0.0002885614150672927,
+    "n_hist": 45,
+    "first_ep": 1,
+    "last_ep": 45,
+    "gap_stop": 23
+   },
+   {
+    "fam": "soffritto_ema_9f",
+    "run": "az_soffritto_ema_9f_s44",
+    "seed": 44,
+    "epochs_run": 42,
+    "best_epoch": 20,
+    "cap": 200,
+    "cap_bind": false,
+    "best_val": 0.03801745848987258,
+    "val": 0.03801745848987258,
+    "test": 0.03552201370889824,
+    "reload": 0.0,
+    "h_min": 0.03801745921373367,
+    "h_min_ep": 20,
+    "h_last": 0.04393652454018593,
+    "sl10": 0.0002096148377115076,
+    "sl20": 0.0002925984337365717,
+    "n_hist": 42,
+    "first_ep": 1,
+    "last_ep": 42,
+    "gap_stop": 22
+   },
+   {
+    "fam": "soffritto_ema_10f",
+    "run": "az_soffritto_ema_10f_s42",
+    "seed": 42,
+    "epochs_run": 47,
+    "best_epoch": 21,
+    "cap": 200,
+    "cap_bind": false,
+    "best_val": 0.03731746538468392,
+    "val": 0.03731746538468392,
+    "test": 0.03602702129497599,
+    "reload": 0.0,
+    "h_min": 0.03731746971607208,
+    "h_min_ep": 21,
+    "h_last": 0.042710091918706894,
+    "sl10": 0.00019260685552250256,
+    "sl20": 0.00022417700716427394,
+    "n_hist": 47,
+    "first_ep": 1,
+    "last_ep": 47,
+    "gap_stop": 26
+   },
+   {
+    "fam": "soffritto_ema_10f",
+    "run": "az_soffritto_ema_10f_s43",
+    "seed": 43,
+    "epochs_run": 45,
+    "best_epoch": 20,
+    "cap": 200,
+    "cap_bind": false,
+    "best_val": 0.03672971569290001,
+    "val": 0.03672971569290001,
+    "test": 0.03494212704567889,
+    "reload": 0.0,
+    "h_min": 0.03672509267926216,
+    "h_min_ep": 21,
+    "h_last": 0.04240298643708229,
+    "sl10": 0.000129304284399206,
+    "sl20": 0.0002485663398988265,
+    "n_hist": 45,
+    "first_ep": 1,
+    "last_ep": 45,
+    "gap_stop": 25
+   },
+   {
+    "fam": "soffritto_ema_10f",
+    "run": "az_soffritto_ema_10f_s44",
+    "seed": 44,
+    "epochs_run": 46,
+    "best_epoch": 21,
+    "cap": 200,
+    "cap_bind": false,
+    "best_val": 0.03689276468622487,
+    "val": 0.03689276468622487,
+    "test": 0.03511767366242369,
+    "reload": 0.0,
+    "h_min": 0.036892760545015335,
+    "h_min_ep": 21,
+    "h_last": 0.041546646505594254,
+    "sl10": 0.00013292813391396494,
+    "sl20": 0.00020190580727014326,
+    "n_hist": 46,
+    "first_ep": 1,
+    "last_ep": 46,
+    "gap_stop": 25
+   },
+   {
+    "fam": "soffritto_raw_9f",
+    "run": "mh_soffritto_9f_plain_s42",
+    "seed": 42,
+    "epochs_run": 47,
+    "best_epoch": 17,
+    "cap": 200,
+    "cap_bind": false,
+    "best_val": 0.038209229707717896,
+    "val": 0.038209233974986795,
+    "test": 0.04229726656184243,
+    "reload": 0.0,
+    "h_min": 0.038209229707717896,
+    "h_min_ep": 17,
+    "h_last": 0.0430772490799427,
+    "sl10": -0.00026851928595340613,
+    "sl20": -0.0002105433633901123,
+    "n_hist": 47,
+    "first_ep": 1,
+    "last_ep": 47,
+    "gap_stop": 30
+   },
+   {
+    "fam": "soffritto_raw_9f",
+    "run": "mh_soffritto_9f_plain_s43",
+    "seed": 43,
+    "epochs_run": 45,
+    "best_epoch": 15,
+    "cap": 200,
+    "cap_bind": false,
+    "best_val": 0.0395238995552063,
+    "val": 0.03952389774521462,
+    "test": 0.038430460831227295,
+    "reload": 0.0,
+    "h_min": 0.0395238995552063,
+    "h_min_ep": 15,
+    "h_last": 0.05191078409552574,
+    "sl10": 0.0002594334383805593,
+    "sl20": 0.0002040724865251914,
+    "n_hist": 45,
+    "first_ep": 1,
+    "last_ep": 45,
+    "gap_stop": 30
+   },
+   {
+    "fam": "soffritto_raw_9f",
+    "run": "mh_soffritto_9f_plain_s44",
+    "seed": 44,
+    "epochs_run": 42,
+    "best_epoch": 12,
+    "cap": 200,
+    "cap_bind": false,
+    "best_val": 0.040219493210315704,
+    "val": 0.040219497708983455,
+    "test": 0.042140983405897746,
+    "reload": 0.0,
+    "h_min": 0.040219493210315704,
+    "h_min_ep": 12,
+    "h_last": 0.04824383556842804,
+    "sl10": -0.00035710544748739765,
+    "sl20": -0.0001771537657070877,
+    "n_hist": 42,
+    "first_ep": 1,
+    "last_ep": 42,
+    "gap_stop": 30
+   },
+   {
+    "fam": "soffritto_raw_10f",
+    "run": "mh_soffritto_10f_plain_s42",
+    "seed": 42,
+    "epochs_run": 47,
+    "best_epoch": 17,
+    "cap": 200,
+    "cap_bind": false,
+    "best_val": 0.03935740143060684,
+    "val": 0.0393574061560707,
+    "test": 0.0427000255237617,
+    "reload": 0.0,
+    "h_min": 0.03935740143060684,
+    "h_min_ep": 17,
+    "h_last": 0.044680263847112656,
+    "sl10": -8.717743736324888e-06,
+    "sl20": -7.527865805572137e-05,
+    "n_hist": 47,
+    "first_ep": 1,
+    "last_ep": 47,
+    "gap_stop": 30
+   },
+   {
+    "fam": "soffritto_raw_10f",
+    "run": "mh_soffritto_10f_plain_s43",
+    "seed": 43,
+    "epochs_run": 45,
+    "best_epoch": 15,
+    "cap": 200,
+    "cap_bind": false,
+    "best_val": 0.03774629533290863,
+    "val": 0.037746296340159836,
+    "test": 0.03957494986029378,
+    "reload": 0.0,
+    "h_min": 0.03774629533290863,
+    "h_min_ep": 15,
+    "h_last": 0.047601450234651566,
+    "sl10": 0.000253982480728265,
+    "sl20": 4.9109168742832384e-05,
+    "n_hist": 45,
+    "first_ep": 1,
+    "last_ep": 45,
+    "gap_stop": 30
+   },
+   {
+    "fam": "soffritto_raw_10f",
+    "run": "mh_soffritto_10f_plain_s44",
+    "seed": 44,
+    "epochs_run": 46,
+    "best_epoch": 16,
+    "cap": 200,
+    "cap_bind": false,
+    "best_val": 0.03951377049088478,
+    "val": 0.03951376924610187,
+    "test": 0.03992767319577963,
+    "reload": 0.0,
+    "h_min": 0.03951377049088478,
+    "h_min_ep": 16,
+    "h_last": 0.05312832444906235,
+    "sl10": 0.00011703629385341298,
+    "sl20": 0.0002517844893430409,
+    "n_hist": 46,
+    "first_ep": 1,
+    "last_ep": 46,
+    "gap_stop": 30
+   },
+   {
+    "fam": "timemixer_raw_9f",
+    "run": "az_timemixer_d64_e4_sc3_ma7_S512_ff4_res1_hdfinest_dr0.1_9f_s42",
+    "seed": 42,
+    "epochs_run": 373,
+    "best_epoch": 313,
+    "cap": 600,
+    "cap_bind": false,
+    "best_val": 0.03658376817489656,
+    "val": 0.03658376817489656,
+    "test": 0.03947009818326044,
+    "reload": 0.0,
+    "h_min": 0.03658377006649971,
+    "h_min_ep": 313,
+    "h_last": 0.040415629744529724,
+    "sl10": 0.00020890477480310383,
+    "sl20": 1.221208980208949e-05,
+    "n_hist": 373,
+    "first_ep": 1,
+    "last_ep": 373,
+    "gap_stop": 60
+   },
+   {
+    "fam": "timemixer_raw_9f",
+    "run": "az_timemixer_d64_e4_sc3_ma7_S512_ff4_res1_hdfinest_dr0.1_9f_s43",
+    "seed": 43,
+    "epochs_run": 266,
+    "best_epoch": 206,
+    "cap": 600,
+    "cap_bind": false,
+    "best_val": 0.03770621047333321,
+    "val": 0.03770621047333321,
+    "test": 0.03767273904000861,
+    "reload": 0.0,
+    "h_min": 0.03770621120929718,
+    "h_min_ep": 206,
+    "h_last": 0.04309596121311188,
+    "sl10": 0.0002987605604258451,
+    "sl20": 4.9002510600520255e-05,
+    "n_hist": 266,
+    "first_ep": 1,
+    "last_ep": 266,
+    "gap_stop": 60
+   },
+   {
+    "fam": "timemixer_raw_9f",
+    "run": "az_timemixer_d64_e4_sc3_ma7_S512_ff4_res1_hdfinest_dr0.1_9f_s44",
+    "seed": 44,
+    "epochs_run": 256,
+    "best_epoch": 196,
+    "cap": 600,
+    "cap_bind": false,
+    "best_val": 0.038703118485329466,
+    "val": 0.038703118485329466,
+    "test": 0.03829330522593557,
+    "reload": 0.0,
+    "h_min": 0.03870312124490738,
+    "h_min_ep": 196,
+    "h_last": 0.03951577842235565,
+    "sl10": -0.000207109275189313,
+    "sl20": -7.775618057501943e-05,
+    "n_hist": 256,
+    "first_ep": 1,
+    "last_ep": 256,
+    "gap_stop": 60
+   },
+   {
+    "fam": "timemixer_raw_10f",
+    "run": "az_timemixer_d64_e4_sc3_ma7_S512_ff4_res1_hdfinest_dr0.1_10f_s42",
+    "seed": 42,
+    "epochs_run": 246,
+    "best_epoch": 186,
+    "cap": 600,
+    "cap_bind": false,
+    "best_val": 0.037913714596806244,
+    "val": 0.037913714596806244,
+    "test": 0.03819874186101319,
+    "reload": 0.0,
+    "h_min": 0.03791371360421181,
+    "h_min_ep": 186,
+    "h_last": 0.04004618152976036,
+    "sl10": -4.126558249646967e-05,
+    "sl20": 5.558416583484277e-05,
+    "n_hist": 246,
+    "first_ep": 1,
+    "last_ep": 246,
+    "gap_stop": 60
+   },
+   {
+    "fam": "timemixer_raw_10f",
+    "run": "az_timemixer_d64_e4_sc3_ma7_S512_ff4_res1_hdfinest_dr0.1_10f_s43",
+    "seed": 43,
+    "epochs_run": 251,
+    "best_epoch": 191,
+    "cap": 600,
+    "cap_bind": false,
+    "best_val": 0.0366224869930666,
+    "val": 0.0366224869930666,
+    "test": 0.037786633950702274,
+    "reload": 0.0,
+    "h_min": 0.036622487008571625,
+    "h_min_ep": 191,
+    "h_last": 0.039572469890117645,
+    "sl10": -0.00015253481088262617,
+    "sl20": 1.4541320558777429e-05,
+    "n_hist": 251,
+    "first_ep": 1,
+    "last_ep": 251,
+    "gap_stop": 60
+   },
+   {
+    "fam": "timemixer_raw_10f",
+    "run": "az_timemixer_d64_e4_sc3_ma7_S512_ff4_res1_hdfinest_dr0.1_10f_s44",
+    "seed": 44,
+    "epochs_run": 252,
+    "best_epoch": 192,
+    "cap": 600,
+    "cap_bind": false,
+    "best_val": 0.03747740851576113,
+    "val": 0.03747740851576113,
+    "test": 0.03889465278529001,
+    "reload": 0.0,
+    "h_min": 0.037477411329746246,
+    "h_min_ep": 192,
+    "h_last": 0.038011882454156876,
+    "sl10": -0.00010277633414123998,
+    "sl20": 1.3991663778634902e-05,
+    "n_hist": 252,
+    "first_ep": 1,
+    "last_ep": 252,
+    "gap_stop": 60
+   },
+   {
+    "fam": "timemixer_ema099_9f",
+    "run": "az_timemixer_ema0.99_9f_s42",
+    "seed": 42,
+    "epochs_run": 373,
+    "best_epoch": 336,
+    "cap": 600,
+    "cap_bind": false,
+    "best_val": 0.03652655718038525,
+    "val": 0.03652655718038525,
+    "test": 0.03680059372974434,
+    "reload": 0.0,
+    "h_min": 0.03652655705809593,
+    "h_min_ep": 336,
+    "h_last": 0.03698873519897461,
+    "sl10": 2.058974721214988e-05,
+    "sl20": -8.137300050348268e-06,
+    "n_hist": 373,
+    "first_ep": 1,
+    "last_ep": 373,
+    "gap_stop": 37
+   },
+   {
+    "fam": "timemixer_ema099_9f",
+    "run": "az_timemixer_ema0.99_9f_s43",
+    "seed": 43,
+    "epochs_run": 266,
+    "best_epoch": 209,
+    "cap": 600,
+    "cap_bind": false,
+    "best_val": 0.03726717466236632,
+    "val": 0.03726717466236632,
+    "test": 0.03758600534712364,
+    "reload": 0.0,
+    "h_min": 0.03726717084646225,
+    "h_min_ep": 209,
+    "h_last": 0.038276225328445435,
+    "sl10": 5.4117630828510634e-05,
+    "sl20": -2.543854814274867e-05,
+    "n_hist": 266,
+    "first_ep": 1,
+    "last_ep": 266,
+    "gap_stop": 57
+   },
+   {
+    "fam": "timemixer_ema099_9f",
+    "run": "az_timemixer_ema0.99_9f_s44",
+    "seed": 44,
+    "epochs_run": 256,
+    "best_epoch": 225,
+    "cap": 600,
+    "cap_bind": false,
+    "best_val": 0.038002118559459556,
+    "val": 0.038002118559459556,
+    "test": 0.03714701819068826,
+    "reload": 0.0,
+    "h_min": 0.03800211846828461,
+    "h_min_ep": 225,
+    "h_last": 0.03824480623006821,
+    "sl10": -3.953813151879744e-05,
+    "sl20": -1.469656432929792e-05,
+    "n_hist": 256,
+    "first_ep": 1,
+    "last_ep": 256,
+    "gap_stop": 31
+   },
+   {
+    "fam": "timemixer_ema099_10f",
+    "run": "az_timemixer_ema0.99_10f_s42",
+    "seed": 42,
+    "epochs_run": 246,
+    "best_epoch": 228,
+    "cap": 600,
+    "cap_bind": false,
+    "best_val": 0.03704870513230752,
+    "val": 0.03704870513230752,
+    "test": 0.03601134298003057,
+    "reload": 0.0,
+    "h_min": 0.03704870119690895,
+    "h_min_ep": 228,
+    "h_last": 0.037331514060497284,
+    "sl10": 2.5247218030871766e-05,
+    "sl20": 1.0503464399423814e-05,
+    "n_hist": 246,
+    "first_ep": 1,
+    "last_ep": 246,
+    "gap_stop": 18
+   },
+   {
+    "fam": "timemixer_ema099_10f",
+    "run": "az_timemixer_ema0.99_10f_s43",
+    "seed": 43,
+    "epochs_run": 251,
+    "best_epoch": 225,
+    "cap": 600,
+    "cap_bind": false,
+    "best_val": 0.03536667533054053,
+    "val": 0.03536667533054053,
+    "test": 0.037352268803064026,
+    "reload": 0.0,
+    "h_min": 0.03536667674779892,
+    "h_min_ep": 225,
+    "h_last": 0.036165352910757065,
+    "sl10": 9.622989278851133e-07,
+    "sl20": 3.2127948295801204e-05,
+    "n_hist": 251,
+    "first_ep": 1,
+    "last_ep": 251,
+    "gap_stop": 26
+   },
+   {
+    "fam": "timemixer_ema099_10f",
+    "run": "az_timemixer_ema0.99_10f_s44",
+    "seed": 44,
+    "epochs_run": 252,
+    "best_epoch": 228,
+    "cap": 600,
+    "cap_bind": false,
+    "best_val": 0.037043928979034385,
+    "val": 0.037043928979034385,
+    "test": 0.036597426164327575,
+    "reload": 0.0,
+    "h_min": 0.03704392910003662,
+    "h_min_ep": 228,
+    "h_last": 0.03706132248044014,
+    "sl10": -5.0345379294771135e-05,
+    "sl20": -1.3194479664465539e-05,
+    "n_hist": 252,
+    "first_ep": 1,
+    "last_ep": 252,
+    "gap_stop": 24
+   }
+  ],
+  "slope_units": "KL per epoch x 1e5 (OLS on the arm's val-KL series over the last 10 / 20 epochs); positive = val worsening at stop",
+  "optimality_verdict": {
+   "stack": "CONVERGED/LOCAL MINIMUM. All 6 finals early-stopped by patience at epochs_run-best_epoch=30 exactly; cap 200 not binding (cap binding 0/8); last-10 slopes ~0 (+0.0..+3.2e-5/epoch, i.e. flat-to-slightly-worsening); last-epoch val 1e-4..7e-4 above the best. Caveat: the HPO winning 10f trial (trial 38) hit the 120-epoch HPO cap (best ep 85, run 120), and 9f/10f finals differ in architecture (conv vs mlp) -> matched pair missing.",
+   "soffritto_ema": "MINIMUM REACHED BUT EARLY STOP IS MISMATCHED: early stopping is driven by the RAW arm val (epochs_run - best_epoch_raw = 30 exactly); the EMA arm reached its own minimum at epoch 20-23 of 42-47 and degrading afterwards (last-10 slope +1e-4..+2.3e-4/epoch; last val 0.0027-0.0059 above its min). Best EMA checkpoint was saved at the EMA min; no truncation of the EMA min. No cap binding (0/6). Decay 0.9999 was the grid maximum (not bracketed), single seed/run.",
+   "timemixer_raw": "NOT CLEARLY OPTIMAL AT THE HPO STAGE; finals early-stopped by patience (epochs_run-best=60) with cap 600 not binding. Val at stop flat/noisy (slopes -2.1e-4..+3.0e-4). But HPO trial cap 120 was binding for 13/18 completed trials including the HPO winner (best ep 115/120); confirm at 300 ep was cap-binding for the top-2 configs and re-ranked them (HPO rank-3 f02 beat rank-1 t03: 0.03762 vs 0.03814); final 9f s42 kept improving 0.03762@278 -> 0.03658@313 (run 373) -> suggests slower convergence than the trial budget allowed.",
+   "timemixer_ema099": "FLAT AT STOP; same cap/patience structure; EMA arm slopes ~0 to +5e-5; early stopping again driven by the raw arm (EMA min at ep 209-336 occurs 18-57 epochs before run end, under patience 60). Decay chosen on a single seed-42 9f sweep (0.98 was better by 1.2e-4 val; 0.99 chosen as data-normalized equivalent of 0.9999); literal 0.9999 control is mis-scaled (val 0.1315)."
+  }
+ },
+ "B_hpo": {
+  "stack": {
+   "studies": {
+    "9f": "runs/archzoo/_hpo_stack/stack_9f_s42 (study stack_resid_9f_s42)",
+    "10f": "runs/archzoo/_hpo_stack/stack_10f_s42 (study stack_resid_10f_s42)"
+   },
+   "launched_completed_pruned_failed": {
+    "9f": [
+     45,
+     19,
+     26,
+     0
+    ],
+    "10f": [
+     45,
+     22,
+     23,
+     0
+    ]
+   },
+   "elapsed_s": {
+    "9f": 1151.5,
+    "10f": 1248.2
+   },
+   "trial_budget": "epochs cap 120, patience 40, min_delta 1e-5; MedianPruner n_startup=8, n_warmup_epochs=40, interval=10",
+   "cap_binding_complete": {
+    "9f": "1/19",
+    "10f": "3/22"
+   },
+   "search_space": {
+    "model_type": [
+     "conv",
+     "mlp",
+     "bilstm"
+    ],
+    "context": [
+     0,
+     4,
+     8,
+     16,
+     32,
+     64
+    ],
+    "hidden": [
+     32,
+     64,
+     128,
+     256
+    ],
+    "layers": [
+     1,
+     2,
+     3
+    ],
+    "dropout": [
+     0.0,
+     0.1
+    ],
+    "lr": "log-uniform 1e-4..5e-3",
+    "weight_decay": "log-uniform 1e-4..1e-1",
+    "lam": "log-uniform 1e-3..3.0"
+   },
+   "sampled": {
+    "9f": {
+     "complete_by_type": {
+      "bilstm": 7,
+      "mlp": 6,
+      "conv": 6
+     },
+     "lr": [
+      0.000154,
+      0.00404
+     ],
+     "wd": [
+      0.000104,
+      0.015
+     ],
+     "lam": [
+      0.00125,
+      1.43
+     ]
+    },
+    "10f": {
+     "complete_by_type": {
+      "mlp": 10,
+      "bilstm": 9,
+      "conv": 3
+     },
+     "lr": [
+      0.000154,
+      0.00344
+     ],
+     "wd": [
+      0.000104,
+      0.0613
+     ],
+     "lam": [
+      0.00138,
+      1.43
+     ]
+    }
+   },
+   "best_trial": {
+    "9f": {
+     "trial": 29,
+     "val": 0.03588,
+     "best_epoch": 57,
+     "epochs_run": 97,
+     "cap_binding": false,
+     "params": {
+      "model_type": "conv",
+      "context": 8,
+      "hidden": 64,
+      "layers": 3,
+      "dropout": 0.0,
+      "lr": 0.0024491,
+      "weight_decay": 0.00027263,
+      "lam": 0.0283691
+     }
+    },
+    "10f": {
+     "trial": 38,
+     "val": 0.03545,
+     "best_epoch": 85,
+     "epochs_run": 120,
+     "cap_binding": true,
+     "params": {
+      "model_type": "mlp",
+      "context": 4,
+      "hidden": 256,
+      "layers": 1,
+      "dropout": 0.1,
+      "lr": 0.00062546,
+      "weight_decay": 0.0021286,
+      "lam": 0.0062192
+     }
+    }
+   },
+   "best_per_type_val": {
+    "9f": {
+     "conv": 0.03588,
+     "mlp": 0.03595,
+     "bilstm": 0.03598
+    },
+    "10f": {
+     "mlp": 0.03545,
+     "conv": 0.0356,
+     "bilstm": 0.03561
+    }
+   },
+   "tuned_separately_9f_10f": true,
+   "test_split_built_during_hpo": false,
+   "final_equals_hpo_best": true,
+   "final_budget": "200 ep / patience 30, 3 seeds",
+   "confounds": [
+    "9f final is conv (ctx 8, h64, l3, do 0) vs 10f final is mlp (ctx 4, h256, l1, do 0.1): HPO picked different families -> 10f-9f delta is architecture-confounded; like-for-like HPO bests are 10f better in all 3 types by 2e-4..5e-4 (single-seed val)",
+    "19/22 of the complete trials beat the teacher val (0.03687) -> HPO candidate pool nearly all at the same level; top-10 span 0.03588-0.03605 (single-seed val noise)",
+    "10f winning trial ate its 120-epoch cap (epochs_run 120, best_epoch 85) -> could still be improving",
+    "residual loss has an extra L2-on-delta penalty lam (not in the baselines); lam searched"
+   ],
+   "verdict": "Adequate-but-small: proper Optuna study per nf with pruning, 45 trials each, val-only, 3-seed finals. Weak points: single seed (42) val-only selection, 120-ep trial cap binding for the 10f winner, HPO designed per nf separately so the 9f-vs-10f difference is confounded by architecture, no retuning of the selected config at a longer HPO budget (finals were longer but selection was at 120 ep)."
+  },
+  "ema": {
+   "study": "no Optuna study; runs/archzoo/_ema_tune/az_ema_tune_9f_s42 (val_only=True, seed 42, 9f, epochs 200/patience 30, ran 47 ep; duration 1993 s)",
+   "grid": {
+    "ema_decays": [
+     0.99,
+     0.999,
+     0.9995,
+     0.9999
+    ],
+    "swa_windows": [
+     5,
+     10,
+     20
+    ]
+   },
+   "val_results_single_run": {
+    "raw": 0.03821,
+    "ema0.99": 0.03724,
+    "ema0.999": 0.03726,
+    "ema0.9995": 0.03729,
+    "ema0.9999": 0.03682,
+    "swa5": 0.03759,
+    "swa10": 0.0379,
+    "swa20": 0.03825
+   },
+   "chosen": {
+    "ema_decay": 0.9999,
+    "swa_window": 5
+   },
+   "9f_10f_reuse": "10f reuses the 9f choice (not re-tuned)",
+   "single_seed_single_run_small_grid": true,
+   "boundary": "0.9999 is the largest decay tested and the best -> grid not bracketed; SWA5 best of 5/10/20 (interior)",
+   "soffritto_backbone_hparams": "fixed everywhere: hidden 64 / layers 4 / lr 1e-3 / wd 0.01 / batch 32 (ARCH_DEFAULTS, copied from the frozen H1 teacher); never searched for the retrained baseline nor for the EMA/SWA arms",
+   "num_trials_pruned_failed": "n/a (no HPO)",
+   "test_split_built_during_tuning": false,
+   "confounds": [
+    "decay and SWA-arm comparisons share ONE training trajectory -> paired by construction but zero seed-level replication",
+    "the raw arm (not the EMA arm) drives early stopping: epochs_run - best_epoch_raw = 30 in every EMA run, so the EMA arm can stop up to ~30 epochs after its own min (observed 18-37 epochs before run end)",
+    "raw arm reproduces the multiarch baseline exactly per seed (identical val/test: s42 0.03821/0.04230 etc.)"
+   ],
+   "verdict": "Not a proper HPO: a small one-run grid on a fixed backbone/recipe. Adequate to establish 'EMA 0.9999 beats raw on the same trajectory', not to establish it is optimal; no backbone/lr/wd search, no second seed, no bracketing of the decay grid."
+  },
+  "timemixer": {
+   "studies": {
+    "hpo_9f": "runs/archzoo/_opt34_hpo/timemixer_9f (study timemixer_9f)",
+    "confirm_9f": "runs/archzoo/_opt34_hpo/timemixer_9f_confirm",
+    "ema_decay_sweep": "runs/archzoo/_opt5_hpo/timemixer_ema_tune"
+   },
+   "launched_completed_pruned_failed": {
+    "hpo_9f": [
+     21,
+     18,
+     0,
+     0
+    ],
+    "note": "3 in-flight trials killed to bound wall time; trials.json holds 18 completed"
+   },
+   "workers": {
+    "hpo_9f": 2,
+    "confirm_9f": 3,
+    "ema_sweep": 3
+   },
+   "trial_budget": "hpo: epochs cap 120, patience 30, no pruning; confirm: fixed 4 configs, 300 ep / patience 60; ema sweep: 320 ep / patience 45",
+   "cap_binding": {
+    "hpo_9f": "13/18 complete trials",
+    "confirm_9f": "2/4",
+    "ema_sweep": "0/3 (early stop at 232)"
+   },
+   "search_space": {
+    "d_model": [
+     32,
+     64,
+     96,
+     128
+    ],
+    "e_layers": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "n_scales": [
+     2,
+     3,
+     4
+    ],
+    "moving_avg": [
+     7,
+     15,
+     25,
+     51
+    ],
+    "seg_len": [
+     256,
+     512
+    ],
+    "d_ff_factor": [
+     1.0,
+     2.0,
+     4.0
+    ],
+    "head_mode": [
+     "sum",
+     "finest"
+    ],
+    "residual": [
+     false,
+     true
+    ],
+    "dropout": [
+     0.0,
+     0.1
+    ],
+    "lr": "log-uniform 3e-4..6e-3",
+    "weight_decay": "log-uniform 1e-4..1e-1",
+    "fixed": {
+     "downsample_window": 2,
+     "batch_size": 8,
+     "layer_norm": false
+    }
+   },
+   "sampled_counts": {
+    "d_model": {
+     "64": 10,
+     "96": 4,
+     "128": 2,
+     "32": 2
+    },
+    "e_layers": {
+     "3": 7,
+     "4": 7,
+     "1": 2,
+     "2": 2
+    },
+    "n_scales": {
+     "4": 8,
+     "3": 4,
+     "2": 6
+    },
+    "seg_len": {
+     "512": 12,
+     "256": 6
+    },
+    "head_mode": {
+     "finest": 9,
+     "sum": 9
+    },
+    "residual": {
+     "True": 9,
+     "False": 9
+    },
+    "lr": [
+     0.000433,
+     0.00506
+    ],
+    "wd": [
+     0.00033,
+     0.0939
+    ]
+   },
+   "hpo_best": {
+    "run_id": "t03_d64_e4_sc2_ma7_S512_ff4_res1_hdfinest_dr0.1",
+    "val": 0.04003,
+    "best_epoch": 115,
+    "epochs_run": 120,
+    "cap_binding": true,
+    "params": 2631824
+   },
+   "confirm": {
+    "f02_d64_e4_sc3_ma7_S512_ff4_res1_hdfinest_dr0.1": {
+     "val": 0.03762,
+     "best_epoch": 278,
+     "cap_binding": true
+    },
+    "f00_d64_e4_sc2_...": {
+     "val": 0.03814,
+     "best_epoch": 263,
+     "cap_binding": true
+    },
+    "f01_d64_e4_sc3_..._S256_ff1": {
+     "val": 0.03897,
+     "best_epoch": 157,
+     "cap_binding": false
+    },
+    "f03_d64_e3_sc4_..._hdsum": {
+     "val": 0.04198,
+     "best_epoch": 95,
+     "cap_binding": false
+    }
+   },
+   "chosen_final_config": "f02 = d64 e4 sc3 ma7 S512 ff4 head finest residual drop0.1, lr 1.799e-3, wd 0.0939 (HPO rank 3, confirm rank 1); final budget 600 ep / patience 60",
+   "tuned_separately_9f_10f": false,
+   "note_10f": "10f reuses the 9f HyperParams/config unchanged (only input embedding width 9->10 changes)",
+   "test_split_built_during_hpo": false,
+   "ema_sweep": {
+    "decays": {
+     "0.98": 0.03774,
+     "0.99": 0.03786,
+     "0.995": 0.03808
+    },
+    "raw": 0.03822,
+    "chosen": 0.99,
+    "chosen_not_sweep_winner": true,
+    "single_seed_42_9f_only": true,
+    "literal_0.9999_control": {
+     "val": 0.13154,
+     "test": 0.12516,
+     "per_seed_val": [
+      0.13294,
+      0.13344,
+      0.12823
+     ]
+    }
+   },
+   "confounds": [
+    "HPO trial cap 120 was binding for 13/18 completed trials including the HPO winner -> HPO ranking at 120 ep is a truncated-budget ranking",
+    "confirm at 300 ep RE-RANKED the top configs (rank-3 f02 became best 0.03762; rank-1 t03 0.03814) and both are still cap-binding",
+    "final seed-42 9f kept improving after the confirm point (0.03762@278 of 300 -> 0.03658@313 of 373) -> budget-limited convergence in the HPO/confirm stage",
+    "10f config reused from 9f HPO (no 10f search)",
+    "EMA decay 0.99 chosen although 0.98 scored 1.2e-4 better on the single-seed val sweep",
+    "EMA early stopping governed by the raw arm (epochs run - raw best = 60 in every TM-EMA run)",
+    "TimeMixer architecture re-implementation: fixed seg_len 512 tiling, head_mode/residual flags are documented deviations from the official ci=0 forward"
+   ],
+   "verdict": "Directionally adequate (18 completed trials, wide space, top configs confirmed at a longer 300-ep budget), but the trial budget bound the search and the chosen config is still improving at the cap; a much longer-budget HPO (or LR schedule / trial-time pruning by time cost) is missing. Not 'proper' for optimality claims."
+  },
+  "missing_searches_to_fix_hpo": [
+   "matched-family stack pair: conv 9f vs conv 10f and mlp 9f vs mlp 10f (3 seeds), to de-confound the 9f->10f delta",
+   "stack: longer trial cap (>=250 ep) or resubmit the top ~8 trials at 300 ep/patience 60; 2nd seed for HPO ranking",
+   "stack/TimeMixer: multi-seed HPO (seeds 42+43) or repeated evaluation of top-k; report top-k paired deltas",
+   "EMA: decay grid bracketing 0.9999 (0.9999, 0.99995, 0.99999) and SWA windows 3/5/8/12; 2-3 seeds of the tuning run; tune decay for 10f too",
+   "Soffritto backbone HPO for the baseline: hidden {32,64,128} x layers {2,3,4} x lr {3e-4..3e-3} x wd {1e-6..1e-2}; otherwise 'beats raw Soffritto' is vs an untuned baseline",
+   "TimeMixer: HPO at >=300-400 ep per trial (cap non-binding), and a targeted search around the confirm winner (n_scales 3-4, seg_len 512, d_model 64-96, lr 1-3e-3, wd 1e-2..1e-1); 10f re-tune or at least confirm the 10f config at the same budget",
+   "TimeMixer EMA: decay grid on >=2 seeds; early-stop criterion based on the primary (EMA) arm",
+   "loss/regularisation: weight decay / lr schedule / warmup are untested for the EMA-family and TimeMixer families (constant LR everywhere)"
+  ]
+ },
+ "B_controls": {
+  "raw_soffritto_9f": {
+   "val": [
+    0.03821,
+    0.03952,
+    0.04022
+   ],
+   "test": [
+    0.0423,
+    0.03843,
+    0.04214
+   ],
+   "best_epoch": [
+    17,
+    15,
+    12
+   ],
+   "epochs_run": [
+    47,
+    45,
+    42
+   ],
+   "epoch_cap": 200,
+   "cap_binding": [
+    false,
+    false,
+    false
+   ]
+  },
+  "raw_soffritto_10f": {
+   "val": [
+    0.03936,
+    0.03775,
+    0.03951
+   ],
+   "test": [
+    0.0427,
+    0.03957,
+    0.03993
+   ],
+   "best_epoch": [
+    17,
+    15,
+    16
+   ],
+   "epochs_run": [
+    47,
+    45,
+    46
+   ],
+   "epoch_cap": 200,
+   "cap_binding": [
+    false,
+    false,
+    false
+   ]
+  },
+  "frozen_teacher": {
+   "val": 0.03687,
+   "test": 0.03883
+  },
+  "gat_tuned_opt9": {
+   "9f": {
+    "val": 0.04219,
+    "val_sd": 0.00104,
+    "test": 0.04384,
+    "test_sd": 0.00103
+   },
+   "10f": {
+    "val": 0.04022,
+    "val_sd": 0.00099,
+    "test": 0.04295,
+    "test_sd": 0.00171
+   },
+   "note": "240 ep cap binding 4/6; still behind all 8 core configs"
+  },
+  "timeMixer_literal_ema09999_9f_control": {
+   "val": 0.13154,
+   "test": 0.12516
+  }
+ },
+ "C_data": {
+  "csv_dir": "transofritto/data/{cell}_genomic_hic.csv",
+  "cells": {
+   "H1": {
+    "rows": 52770,
+    "n_cols": 32,
+    "n_chroms": 22,
+    "chroms": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19",
+     "20",
+     "21",
+     "22"
+    ],
+    "per_chrom": {
+     "1": 4509,
+     "2": 4631,
+     "3": 3794,
+     "4": 3716,
+     "5": 3451,
+     "6": 3342,
+     "7": 3074,
+     "8": 2803,
+     "9": 2204,
+     "10": 2615,
+     "11": 2607,
+     "12": 2588,
+     "13": 1921,
+     "14": 1715,
+     "15": 1531,
+     "16": 1569,
+     "17": 1552,
+     "18": 1478,
+     "19": 1082,
+     "20": 1219,
+     "21": 687,
+     "22": 682
+    },
+    "nan_numeric": 0,
+    "inf_numeric": 0,
+    "target_cols": "target_1..target_16 (16 columns)",
+    "row_sum_all_rows": "1.0 exactly (min=max=mean=1.0); target min 0.0",
+    "features_9f_present": true,
+    "hic_cols": [
+     "HiC",
+     "HiC_locoe50",
+     "HiC_eig250",
+     "HiC_insul50",
+     "HiC_eig50"
+    ],
+    "date_step": 50000.0,
+    "date_min": 50000,
+    "date_max": 248850000
+   },
+   "H9": {
+    "rows": 52773,
+    "n_cols": 31,
+    "n_chroms": 22,
+    "chroms": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19",
+     "20",
+     "21",
+     "22"
+    ],
+    "per_chrom": {
+     "1": 4511,
+     "2": 4631,
+     "3": 3794,
+     "4": 3716,
+     "5": 3451,
+     "6": 3342,
+     "7": 3074,
+     "8": 2803,
+     "9": 2204,
+     "10": 2615,
+     "11": 2607,
+     "12": 2588,
+     "13": 1921,
+     "14": 1715,
+     "15": 1531,
+     "16": 1569,
+     "17": 1552,
+     "18": 1478,
+     "19": 1082,
+     "20": 1219,
+     "21": 687,
+     "22": 683
+    },
+    "nan_numeric": 0,
+    "inf_numeric": 0,
+    "target_cols": "target_1..target_16 (16 columns)",
+    "row_sum_all_rows": "1.0 exactly (min=max=mean=1.0); target min 0.0",
+    "features_9f_present": true,
+    "hic_cols": [
+     "HiC",
+     "HiC_locoe50",
+     "HiC_eig250",
+     "HiC_eig50"
+    ],
+    "date_step": 50000.0,
+    "date_min": 50000,
+    "date_max": 248850000
+   },
+   "HCT116": {
+    "rows": 52591,
+    "n_cols": 31,
+    "n_chroms": 22,
+    "chroms": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19",
+     "20",
+     "21",
+     "22"
+    ],
+    "per_chrom": {
+     "1": 4493,
+     "2": 4631,
+     "3": 3793,
+     "4": 3714,
+     "5": 3448,
+     "6": 3282,
+     "7": 3071,
+     "8": 2797,
+     "9": 2202,
+     "10": 2615,
+     "11": 2605,
+     "12": 2582,
+     "13": 1917,
+     "14": 1671,
+     "15": 1531,
+     "16": 1557,
+     "17": 1542,
+     "18": 1477,
+     "19": 1074,
+     "20": 1219,
+     "21": 687,
+     "22": 683
+    },
+    "nan_numeric": 0,
+    "inf_numeric": 0,
+    "target_cols": "target_1..target_16 (16 columns)",
+    "row_sum_all_rows": "1.0 exactly (min=max=mean=1.0); target min 0.0",
+    "features_9f_present": true,
+    "hic_cols": [
+     "HiC",
+     "HiC_locoe50",
+     "HiC_eig250",
+     "HiC_eig50"
+    ],
+    "date_step": 50000.0,
+    "date_min": 50000,
+    "date_max": 248850000
+   },
+   "mESC": {
+    "rows": 43121,
+    "n_cols": 33,
+    "n_chroms": 19,
+    "chroms": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19"
+    ],
+    "per_chrom": {
+     "1": 3753,
+     "2": 2961,
+     "3": 2645,
+     "4": 2969,
+     "5": 2936,
+     "6": 2655,
+     "7": 2484,
+     "8": 2471,
+     "9": 2070,
+     "10": 2149,
+     "11": 2163,
+     "12": 2032,
+     "13": 2204,
+     "14": 2035,
+     "15": 1664,
+     "16": 1692,
+     "17": 1759,
+     "18": 1472,
+     "19": 1007
+    },
+    "nan_numeric": 0,
+    "inf_numeric": 0,
+    "target_cols": "target_1..target_16 (16 columns)",
+    "row_sum_all_rows": "1.0 exactly (min=max=mean=1.0); target min 0.0",
+    "features_9f_present": true,
+    "hic_cols": [
+     "HiC",
+     "HiC_locoe50",
+     "HiC_eig250",
+     "HiC_eig250m",
+     "HiC_insul50",
+     "HiC_eig50"
+    ],
+    "date_step": 50000.0,
+    "date_min": 2950000,
+    "date_max": 195150000
+   },
+   "mNPC": {
+    "rows": 43123,
+    "n_cols": 33,
+    "n_chroms": 19,
+    "chroms": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19"
+    ],
+    "per_chrom": {
+     "1": 3753,
+     "2": 2961,
+     "3": 2645,
+     "4": 2970,
+     "5": 2936,
+     "6": 2655,
+     "7": 2484,
+     "8": 2471,
+     "9": 2070,
+     "10": 2149,
+     "11": 2163,
+     "12": 2032,
+     "13": 2204,
+     "14": 2036,
+     "15": 1664,
+     "16": 1692,
+     "17": 1759,
+     "18": 1472,
+     "19": 1007
+    },
+    "nan_numeric": 0,
+    "inf_numeric": 0,
+    "target_cols": "target_1..target_16 (16 columns)",
+    "row_sum_all_rows": "1.0 exactly (min=max=mean=1.0); target min 0.0",
+    "features_9f_present": true,
+    "hic_cols": [
+     "HiC",
+     "HiC_locoe50",
+     "HiC_eig250",
+     "HiC_eig250m",
+     "HiC_insul50",
+     "HiC_eig50"
+    ],
+    "date_step": 50000.0,
+    "date_min": 2950000,
+    "date_max": 195150000
+   }
+  },
+  "species_chrom_counts": {
+   "human_H1_H9_HCT116": "22 chromosomes (1-22)",
+   "mouse_mESC_mNPC": "19 chromosomes (1-19)"
+  },
+  "chr6_chr9_present_all_cells": true,
+  "oddities": [
+   "H9 has no HiC_insul50 column (31 cols vs 32 H1 / 33 mESC,mNPC); no insulation bigWig for the H9 dataset",
+   "mESC/mNPC carry an extra HiC_eig250m column",
+   "H9 Hi-C (eig100) on chr21 is unreliable: r(2-stage)=0.055, anti-correlated with eig250 (-0.27); flagged in data/hic/STATUS.json -> treat HiC on H9 chr21 as masked (or use HiC_eig250); H9 chr9/chr19 eig100 weaker (r 0.33/0.55); H9 normalization is KR, not 4DN ICE",
+   "H9 chr1 has 4511 rows vs 4509 (H1); H9 chr22 683 vs 682; HCT116 has slightly shorter chromosomes 1/3/4/5/7/8/13/14/16/17/19",
+   "mESC/mNPC date starts at 2,950,000 (mouse bin coordinates scaled differently from human) - coordinate origin differs; not used as a feature",
+   "HiC column is present for all cells (H1 HiC, H9 HiC, HCT116 HiC, mESC HiC, mNPC HiC), and the CSV 9 teacher cols + 16 targets are identical to the official npz arrays (max abs diff ~4e-15 on H1/mESC spot check)"
+  ],
+  "npz_equivalence": {
+   "repo/GAT/data/*_features|labels.npz == Downloads Soffritto-main 2/data/* (sha256 equal, arrays element-equal) for all 5 cells": true,
+   "keys": "chrom string '1'..'22' (human) / '1'..'19' (mouse); features [L,9]; labels [L,16]",
+   "shapes_match_csv_per_chrom": true
+  },
+  "rows_for_protocols": {
+   "H1_train_1_22_minus_6_9": 47224,
+   "H9_train": 47227,
+   "HCT116_train": 47107,
+   "mESC_train": 38396,
+   "mNPC_train": 38398,
+   "LOCLO_pooled_train_rows": {
+    "leave_out_H1": 171128,
+    "leave_out_H9": 171125,
+    "leave_out_HCT116": 171245,
+    "leave_out_mESC": 179956,
+    "leave_out_mNPC": 179954
+   },
+   "LOCLO_val_rows_4cells_chr6": {
+    "leave_out_H1": 11934,
+    "leave_out_H9": 11934,
+    "leave_out_HCT116": 11994,
+    "leave_out_mESC": 12621,
+    "leave_out_mNPC": 12621
+   },
+   "note": "official LOCLO rule filters mouse chroms 20-22 out of the pool, but mouse cells have only 1-19 so it is a no-op"
+  }
+ },
+ "C_weights": {
+  "dir": "/Users/ozgun/Downloads/Soffritto-main 2/trained_models",
+  "all_torch_load_cpu_ok": true,
+  "files": [
+   {
+    "file": "H9_intra_cell_line_model.pth",
+    "bytes": 5339555,
+    "sha256_16": "710bf59bfef56acf",
+    "in": 9,
+    "hidden": 128,
+    "num_layers": 4,
+    "out": 16,
+    "params": 1332240
+   },
+   {
+    "file": "HCT116_intra_cell_line_model.pth",
+    "bytes": 1364287,
+    "sha256_16": "a904382e4429609c",
+    "in": 9,
+    "hidden": 64,
+    "num_layers": 4,
+    "out": 16,
+    "params": 338448
+   },
+   {
+    "file": "mESC_intra_cell_line_model.pth",
+    "bytes": 359707,
+    "sha256_16": "50d194f6e75dcc12",
+    "in": 9,
+    "hidden": 32,
+    "num_layers": 4,
+    "out": 16,
+    "params": 87312
+   },
+   {
+    "file": "mNPC_intra_cell_line_model.pth",
+    "bytes": 103231,
+    "sha256_16": "afecd94e98e16bb1",
+    "in": 9,
+    "hidden": 16,
+    "num_layers": 4,
+    "out": 16,
+    "params": 23184
+   },
+   {
+    "file": "H1_left_out_model.pth",
+    "bytes": 257039,
+    "sha256_16": "81e100a254ca9311",
+    "in": 9,
+    "hidden": 32,
+    "num_layers": 3,
+    "out": 16,
+    "params": 62224
+   },
+   {
+    "file": "H9_left_out_model.pth",
+    "bytes": 1364323,
+    "sha256_16": "194edd4051f668d5",
+    "in": 9,
+    "hidden": 64,
+    "num_layers": 4,
+    "out": 16,
+    "params": 338448
+   },
+   {
+    "file": "HCT116_left_out_model.pth",
+    "bytes": 257039,
+    "sha256_16": "1e0546e01a32d46c",
+    "in": 9,
+    "hidden": 32,
+    "num_layers": 3,
+    "out": 16,
+    "params": 62224
+   },
+   {
+    "file": "mESC_left_out_model.pth",
+    "bytes": 256955,
+    "sha256_16": "8dfa6b3154b3db3f",
+    "in": 9,
+    "hidden": 32,
+    "num_layers": 3,
+    "out": 16,
+    "params": 62224
+   },
+   {
+    "file": "mNPC_left_out_model.pth",
+    "bytes": 964687,
+    "sha256_16": "47f0b20dd0c09ee7",
+    "in": 9,
+    "hidden": 64,
+    "num_layers": 3,
+    "out": 16,
+    "params": 239120
+   }
+  ],
+  "H1_intra": {
+   "official_downloads_has_no_H1_intra_pth": true,
+   "project_copy": "transofritto/data/teachers/H1_intra_cell_line_model.pth",
+   "bytes": 1364323,
+   "sha256_16": "8cb05dd731dbf15f",
+   "hidden": 64,
+   "num_layers": 4,
+   "params": 338448,
+   "matches_runs/teacher_validation_H1_intra_copy": true
+  },
+  "H1_left_out_project_copy": "transofritto/runs/teacher_validation/H1_left_out_model.pth (sha256_16 81e100a254ca9311 = official)",
+  "hyperparameter_jsons": "one *_hyperparameters.json per checkpoint in trained_models (hidden_size/num_layers); H1 intra hp json in data/teachers/ and runs/teacher_validation/",
+  "note": "hidden_size x num_layers inferred from state_dict: weight_ih_l0 [4*h,9], weight_hh_l0 [4*h,h], fc.weight [16,2h]; #weight_hh_l* = 2*num_layers (bidirectional); all files load with torch.load(map_location='cpu'); strict load verified earlier in teacher_validation (strict_load true)"
+ },
+ "C_official_baseline": {
+  "predictions_dir": "transofritto/repo/soffritto/predictions",
+  "files": "{cell}_chr9_pred_intra_cell_line.npy (+ _true.npy) for H1, H9, HCT116, mESC, mNPC (10 files)",
+  "intra_chr9_kl_recomputed": {
+   "H1": 0.03883,
+   "H9": 0.06082,
+   "HCT116": 0.05044,
+   "mESC": 0.03875,
+   "mNPC": 0.05115
+  },
+  "kl_variants_agree": "KL(raw log(p), q) == KL(clip(p,1e-8)) == KL(renormalised p) == mean per-row KL: identical to 5 decimals for all 5 cells",
+  "matches_teacher_refs": true,
+  "teacher_refs_intra_chr6_chr9": {
+   "H1": [
+    0.03687,
+    0.03883
+   ],
+   "H9": [
+    0.04379,
+    0.06082
+   ],
+   "HCT116": [
+    0.06374,
+    0.05044
+   ],
+   "mESC": [
+    0.04706,
+    0.03875
+   ],
+   "mNPC": [
+    0.05116,
+    0.05115
+   ]
+  },
+  "loclo_predictions_exist": false,
+  "loclo_refs_existing": {
+   "H1_left_out_ref": {
+    "chr9_kl_standard_per_cell_scaler": 0.1915,
+    "hidden": 32,
+    "layers": 3
+   },
+   "H9_left_out_ref": {
+    "chr9_kl_standard_per_cell_scaler": 0.1339,
+    "hidden": 64,
+    "layers": 4
+   },
+   "flag": "computed with per-cell train-chrom scaler, NOT the official pooled 4-cell LOCLO scaler -> not the official LOCLO number; HCT116/mESC/mNPC left-out not validated at all; official predict_LOCLO_all_iterations.py was never run here"
+  },
+  "missing_that_would_need_inference": [
+   "chr9 LOCLO predictions for all 5 left-out checkpoints (with global pooled 4-cell scaler, train chroms 1..22 minus {6,9})",
+   "optionally chr6 validation predictions from the left-out checkpoints"
+  ],
+  "eps_note": "official LOCO_soffritto.py computes per-sample sum p log(p/q) with eps 1e-8 added; project metric = F.kl_div(logp,q,batchmean). Difference negligible here (<1e-4), but for new LOCLO metric use the project definition and note the official script's eps variant"
+ },
+ "C_teachers": {
+  "intra_teachers_for_stack": {
+   "H1": {
+    "ckpt": "transofritto/data/teachers/H1_intra_cell_line_model.pth",
+    "hidden": 64,
+    "layers": 4,
+    "chr6_kl": 0.03687,
+    "chr9_kl": 0.03883
+   },
+   "H9": {
+    "hidden": 128,
+    "layers": 4,
+    "chr6_kl": 0.04379,
+    "chr9_kl": 0.06082
+   },
+   "HCT116": {
+    "hidden": 64,
+    "layers": 4,
+    "chr6_kl": 0.06374,
+    "chr9_kl": 0.05044
+   },
+   "mESC": {
+    "hidden": 32,
+    "layers": 4,
+    "chr6_kl": 0.04706,
+    "chr9_kl": 0.03875
+   },
+   "mNPC": {
+    "hidden": 16,
+    "layers": 4,
+    "chr6_kl": 0.05116,
+    "chr9_kl": 0.05115
+   }
+  },
+  "loclo_teachers_for_stack": {
+   "H1": {
+    "ckpt": "transofritto/runs/teacher_validation/H1_left_out_model.pth",
+    "hidden": 32,
+    "layers": 3
+   },
+   "H9": {
+    "ckpt": "Downloads/.../H9_left_out_model.pth",
+    "hidden": 64,
+    "layers": 4
+   },
+   "HCT116": {
+    "ckpt": "Downloads/.../HCT116_left_out_model.pth",
+    "hidden": 32,
+    "layers": 3
+   },
+   "mESC": {
+    "ckpt": "Downloads/.../mESC_left_out_model.pth",
+    "hidden": 32,
+    "layers": 3
+   },
+   "mNPC": {
+    "ckpt": "Downloads/.../mNPC_left_out_model.pth",
+    "hidden": 64,
+    "layers": 3
+   }
+  },
+  "registry_state": "TEACHER_REGISTRY in hic_hybrid/paths.py has only the 5 intra teachers; left-out checkpoints are not registered (they are only referenced as LOCLO reference jobs in validate_teachers.build_jobs for H1 and H9)",
+  "scaling_used_in_teacher_validation": "teacher_scaling='standard' = z-score fit on that cell's train chroms (DEFAULT_TRAIN_CHROMS=1..22 minus {6,9}); 'raw' also reported. For LOCLO the official protocol is a GLOBAL pooled scaler fit on the 4 training cells x train chroms -> the existing left-out refs use the wrong scaler",
+  "validate_teachers_capability": "can evaluate any (cell, test_chrom) with per-cell train-chrom standard or raw scaling (CSV template via --data_csv_template); cannot do pooled multi-cell scaling, cannot choose custom train-chrom sets (uses DEFAULT_TRAIN_CHROMS), job list hardcoded to 5 intra + H1/H9 left-out",
+  "LOCO_caveat": "The intra teacher was trained on all 21 non-6/9 chroms, i.e. it has seen every candidate LOCO outer-test chromosome -> a frozen intra teacher cannot be used for teacher-stack under leave-one-chrom-out without leakage. Each LOCO fold would need its own teacher retrained on the fold's training chroms (and validated on the fold val chrom)."
+ },
+ "C_runtime": {
+  "measured_H1_per_epoch_and_memory": {
+   "stack": {
+    "epoch_s": "0.12-0.15 (plus val eval 0.03-0.08 s)",
+    "run_wall_s": "13-21",
+    "peak_rss_mb": "656-668",
+    "mps_driver_mb": 1246,
+    "concurrency": "sequential (~18-25 s per run incl. start-up)"
+   },
+   "soffritto_ema_or_raw": {
+    "epoch_s": "26-33",
+    "run_wall_s": "1255-1634 (at 42-47 epochs)",
+    "peak_rss_mb": "1515-1813",
+    "mps_driver_mb": 171,
+    "concurrency": "sequential loops in the finals; no multi-proc bench recorded"
+   },
+   "timemixer": {
+    "epoch_s": "1.25-1.96",
+    "run_wall_s": "309-630",
+    "peak_rss_mb": "894-1036",
+    "mps_driver_mb": "443-467",
+    "concurrency": "3 MPS procs -> 6 runs in 1019 s wall (0.28 h); bench MPS x1 0.43 s/ep -> x3 0.34 s/ep aggregate (1.3x) for the chosen config; other TM configs up to 1.8x"
+   },
+   "bench_files": "runs/archzoo/_bench/BENCH_STACK.md, BENCH_OPT34.md, BENCH_OPT5.md (synthetic steady-state, lower bound)"
+  },
+  "concurrency_guidance": "MPS: 3 concurrent TimeMixer procs is the measured sweet spot (1.3-1.8x aggregate; memory ~1.3-1.5 GB RSS + ~0.45 GB driver each); 4+ MPS procs give little for TM and risk unified-memory pressure when mixed with Soffritto (1.8 GB RSS each). Soffritto BiLSTM full-chrom is the heavy case (26-33 s/epoch, RSS 1.7-1.9 GB) - run sequentially or at most 2 concurrent (unverified). Stack runs are negligible but each process reserves ~1.25 GB MPS driver baseline - do not run dozens in parallel. CPU dispatch recommended for xLSTM only (not in the core families).",
+  "scaling_estimates": {
+   "basis": "H1 47,224 train rows is the unit; rows are the main scaling axis, epochs similar or slightly more for larger pools. All numbers are ESTIMATES (not measured for new protocols).",
+   "a_5cell_intra": {
+    "rows_ratio_vs_H1": "0.81-1.00",
+    "stack": "30 runs (5 cells x 2 nf x 3 seeds) x ~20 s = 10 min",
+    "timemixer": "30 runs x ~5-10 min = 2.5-5 h compute; at concurrency 3 -> 1-2 h wall",
+    "soffritto_ema": "30 runs x ~25 min = 12-13 h sequential; at 2 concurrent ~7-9 h wall"
+   },
+   "b_LOCLO_pooled_4cell": {
+    "rows_ratio_vs_H1": "3.62-3.81x (171k-180k rows)",
+    "stack": "5 folds x 2 nf x 3 seeds = 30 runs x ~1.5-2.5 min = 45-75 min",
+    "timemixer": "per epoch ~4.5-7.5 s -> ~20-50 min/run; 30 runs = 10-25 h compute; concurrency 3 -> 4-8 h wall",
+    "soffritto_ema": "per epoch ~95-125 s -> ~70-100 min/run (45-60 ep); 30 runs = 35-50 h sequential; 2 concurrent ~20-30 h wall",
+    "baseline_soffritto_retrain_same_protocol": "another 30 runs x ~70-100 min = 35-50 h sequential (or use official left-out checkpoints after inference only)"
+   },
+   "c_LOCO_per_fold": {
+    "rows_ratio_vs_H1": "0.89-0.96 (train = all chroms minus outer-test minus val chrom)",
+    "per_run_approx": {
+     "stack": "15-25 s",
+     "timemixer": "5-10 min",
+     "soffritto_ema": "20-30 min",
+     "per_fold_teacher_for_stack": "20-30 min per retrained teacher"
+    },
+    "full_sweep_human_22folds_x_3seeds_x_2nf": {
+     "stack": "~132 runs = 1 h",
+     "timemixer": "~132 runs = 11-22 h compute -> 4-8 h wall @3 procs",
+     "soffritto_ema": "~132 runs = 44-66 h sequential",
+     "per_fold_teacher_22_folds_x3_seeds": "66 teachers = 22-33 h"
+    },
+    "feasibility_flag": "Full 5-cell x 22-fold x 3-seed x 2-nf x 3-family + per-fold teacher is NOT feasible in reasonable wall time (~250-450 h sequential-equivalent for Soffritto family alone). Scope it: H1 first, 1 seed for LOCO, subset of folds, transfer HPO."
+   }
+  },
+  "feasible_scoped_protocols": [
+   "5-cell intra: 3 families x 5 cells x 2 nf x 3 seeds (stack 10 min; TM 1-2 h wall; EMA 7-9 h wall) - feasible in < 1 day; no HPO per cell (transfer H1 configs) + a small val-only per-cell re-tune of the 2-3 top candidates only where cheap",
+   "LOCLO: 5 folds x 3 seeds x 2 nf x (stack, TM, EMA) - stack ~1 h, TM 4-8 h wall, EMA 20-30 h wall (or 1-2 seeds only, plus official baseline inference) -> ~1.5 days",
+   "LOCO: H1 only, 1 seed, 2 nf, 8 pre-registered outer folds (e.g. 1,2,5,8,13,16,19,22) -> stack 0.3 h, TM 1.5-3 h wall, EMA 6-10 h; per-fold teacher 8 folds x 25 min = 3.4 h. Extend to 22 folds only for stack and TM"
+  ]
+ },
+ "C_code_readiness": {
+  "hardcoded_H1_or_human_split": [
+   "transofritto/hic_hybrid/data.py: DEFAULT_TRAIN_CHROMS=[1..22 except 6,9], DEFAULT_VAL_CHROMS=[6], DEFAULT_TEST_CHROMS=[9] are module-level human defaults; every archzoo trainer defaults to them -> mouse cells (1-19) need per-cell chrom lists passed explicitly (e.g. 1-19 except 6,9). multiarch_hic.data.build_full_chrom_arrays raises if a chrom is absent, so mouse runs with defaults fail fast",
+   "transofritto/hic_hybrid/paths.py: TEACHER_REGISTRY has the 5 intra teachers only; no left-out (LOCLO) teachers registered; DOWNLOADS_TEACHERS_DIR is an absolute path; H1 intra is a project-local copy",
+   "transofritto/archzoo_hic/stack_data.py load_stack_teacher(cell='H1') default; stack_train --cell default H1; teacher_scaling='standard' fits on the cell CSV's train chroms only -> no pooled LOCLO scaling",
+   "transofritto/archzoo_hic/ensemble_offline.py: hardcoded load_stack_teacher('H1') and --csv default H1 ICU; ensemble member globbing is H1 run-dir based",
+   "transofritto/archzoo_hic/cv5_soffritto.py: tags hardcoded 'H1'; folds built from DEFAULT_TRAIN_CHROMS",
+   "transofritto/archzoo_hic/tune_stack.py / tune_opt34.py: val_chroms=[6] hardcoded; tune_opt34 data dict says 'train_chroms 1..22 except 6,9'; --cell not a tune param",
+   "record_*.py (record_hpo, record_opt34_hpo, record_opt56_hpo, record_opt78_hpo): dataset/split strings hardcode H1_genomic_hic.csv and chr1..22",
+   "bench_*.py / smoke_*.py: hardcoded 'H1' (not needed for production)"
+  ],
+  "single_cell_single_val_assumptions": [
+   "multiarch_hic.data.build_full_chrom_arrays / hic_hybrid.data: single csv_path -> NO LOCLO multi-cell pooling builder. Need: per-(cell,chrom) arrays from 4 CSVs, one global scaler fit on concatenated train rows of all 4 cells (official LOCLO rule), train chroms 1..22 minus {6,9} for human / 1..19 minus {6,9} for mouse (no-op filter in official code)",
+   "train_ema_soffritto.py, train_fullchrom_seq.py, stack_train.py, cv5_soffritto.py: val_chrom = int(cfg['val_chroms'][0]) -> only FIRST val chrom is evaluated/used for early stopping. LOCLO needs val = chr6 of all 4 training cells (multi-cell, multi-chrom eval) -> generalization required in the eval/early-stop loop (aggregate val KL across cells)",
+   "all trainers: early stopping & model selection on a single val chrom; a per-cell metric breakdown exists in metrics.json only for the single val chrom",
+   "test evaluation assumes a single test chrom (chr9) per cell; LOCLO test = left-out cell chr9 -> fine if cell is passed but the CSV must be the held-out cell's, and scaler must be the pooled one (scaler fit inside build_full_chrom_arrays from that CSV's train chroms -> wrong for LOCLO unless a pooled scaler override is added)",
+   "train_ema_soffritto.py line ~219: test_chroms fallback [6] when empty (val-only) - harmless (val chrom) but should be cleaned",
+   "stack_train/stack_data: teacher forward computed per chrom from T (train-chrom z-scored by that CSV's scaler). For LOCO the teacher ckpt and teacher input chrom set must change per fold; for LOCLO the teacher is the left-out ckpt and T must be scaled with the pooled scaler"
+  ],
+  "needed_but_absent": [
+   "pooled multi-cell data builder (CSV list, global scaler, (cell,chrom) keys) for LOCLO - new function in multiarch_hic.data or a new module",
+   "multi-cell / multi-chrom validation evaluator and early-stop aggregator",
+   "left-out teacher registry entries (5 checkpoint paths + hidden/layers from the json files) for LOCLO teacher-stack",
+   "per-fold teacher training driver + registry for LOCO teacher-stack (retrain Soffritto without the outer-test chrom; teacher checkpoint per (cell, fold))",
+   "LOCO protocol driver (outer fold loop, val-chrom rule, chrom list per species)",
+   "HiC column handling: HIC_COL_CHOICES = (HiC, HiC_eig50, HiC_eig250, HiC_locoe50) - HiC_insul50 / HiC_eig250m not selectable; H9 lacks HiC_insul50; H9 chr21 hi-c flagged unreliable needs a mask rule; human vs mouse chrom defaults per cell",
+   "ensemble_offline / summarizers assume H1 paths and human chroms",
+   "official LOCLO baseline inference (predict_leave_one_cell_line_out.py is in repo/soffritto but was never run; needs correct global scaling by its utils; the current utils.load_data_leave_one_cell_line_out_prediction fits a scaler on the concatenated 4-cell train chroms - matches the official protocol)"
+  ],
+  "verified_ok": [
+   "all 5 CSVs have the same 9f feature columns in the same order as SOFFRITTO_TEACHER_COLS; 16 targets target_1..16; HiC column present in all 5 cells",
+   "SoffrittoBiLSTM parameter names match the official state dict (strict load verified in teacher_validation)",
+   "teacher forward helper hic_hybrid.model.load_teacher / validate_teachers can load arbitrary (ckpt, hidden, layers) into SoffrittoTeacher",
+   "build_full_chrom_arrays accepts explicit train_chroms/val_chroms/test_chroms lists -> works for human + mouse once the lists are passed"
+  ]
+ },
+ "D_recommendations": {
+  "extended_H1": {
+   "budget": "~4-6 h wall, 0 new Soffritto runs required for the existing claims",
+   "items": [
+    "HPO v2 for stack (matched families): re-run the top-8 configs per nf (both conv and mlp for both 9f and 10f) at 300 ep / patience 60, seed 42, then 3-seed finals of 9f conv vs 10f conv and 9f mlp vs 10f mlp (2 x 18 run-min, ~2 min total) -> de-confounds the 9f->10f delta",
+    "HPO v2 for TimeMixer: 20-30 trials around the confirm winner at 300-400 ep trial cap (non-binding: cap >= 2x observed best epoch), include d_model 64-128, n_scales 3-4, seg_len 512, lr 1-3e-3, wd 1e-2..1e-1, 2 seeds for the top-3 confirm; then 3-seed finals for 9f and 10f (re-tune 10f separately or confirm HPO rank on 10f) ~3-5 h compute @3 procs -> ~1.5-2 h wall",
+    "EMA decay search on TimeMixer: decays {0.985, 0.99, 0.995, 0.997} x seeds {42,43} 9f, early-stop on the EMA arm (or patience on both) -> ~2 h; pick decay by mean val",
+    "Soffritto+EMA: 3-seed tuning run (or 2 seeds) for the decay grid and bracket 0.9999: {0.9995, 0.9999, 0.99999}; SWA 3/5/8; early-stop on max(best raw, best EMA) -> ~2-3 h (4 runs x 33 min)",
+    "Soffritto backbone HPO (baseline fairness): 12-20 trials over hidden {32,64,128} x layers {2,3,4} x lr {3e-4,1e-3,3e-3} x wd {1e-6,1e-2} at ~60 ep, val-only -> ~1-2 h (each trial ~15-30 min; use 2 concurrent) - then 3-seed finals of the best baseline and re-evaluate the EMA/stack comparison against it",
+    "optional cheap win: loss reporting of paired per-seed deltas with 95% bootstrap CI for all core claims (no training)"
+   ]
+  },
+  "five_cell_intra": {
+   "comparison": "against the published official intra checkpoints on chr9 (already validated chr9 KL: H1 0.03883, H9 0.06082, HCT116 0.05044, mESC 0.03875, mNPC 0.05115) AND against same-protocol retrained Soffritto (raw arm inside each EMA run gives it for free)",
+   "retrain_baseline": "yes - use the raw arm of the EMA runs (free); do not rely only on official checkpoints (they were trained with unknown schedule/hparams)",
+   "hpo_per_cell": "transfer H1 configs (no per-cell HPO); optional val-only re-tune per cell for the top-2 stack configs and one TM trial sweep only if budget allows; per-cell val chr6 only",
+   "estimate": "stack 10 min; TimeMixer 1-2 h wall; Soffritto raw+EMA 7-9 h wall at 2 concurrent; total ~1 day",
+   "notes": "mouse cells: pass train_chroms = 1..19 minus {6,9}, val [6], test [9]; H9 HiC: mask chr21 or use HiC_eig250 for that chrom; the HiC column is absent as chars only for insul50 (not needed); note 5-cell intra is host-cell specific (no leave-out) so the official baseline is already the strongest available"
+  },
+  "LOCLO": {
+   "protocol": "train on 4 cells: train chroms 1..22 minus {6,9} (human) and 1..19 minus {6,9} (mouse) = pooled ~171k-180k rows; ONE global StandardScaler fit on pooled train rows (official rule); val = chr6 of the 4 training cells (~11.9k-12.6k rows, early stop on the aggregate); test = left-out cell chr9 once; 2 nf (9f/10f); seeds 42/43/44",
+   "baseline": "official left-out checkpoints (H1 32/3, H9 64/4, HCT116 32/3, mESC 32/3, mNPC 64/3) need chr9 inference under the pooled 4-cell scaler first (inference only, ~5 min per cell on CPU/MPS); existing H1 0.1915 / H9 0.1339 refs use the wrong per-cell scaler -> do not quote them as LOCLO",
+   "hpo": "no per-fold HPO: transfer H1 configs. Optionally one val-only re-tune per architecture on the pooled training set (subsample one fold) if budget",
+   "teachers": "stack uses the official left-out checkpoint of the held-out cell (frozen) - needs registry + pooled-scaler validation",
+   "estimate": "stack 1 h; TimeMixer 4-8 h wall; Soffritto raw+EMA 20-30 h wall at 2 concurrent; official baseline inference ~0.5 h; total ~1.5-2 days",
+   "scope_tradeoff": "if time-boxed: 1 seed (42) for all 5 folds + 3 seeds for the held-out H1 fold only (the fold with a released left-out H1 reference)"
+  },
+  "LOCO": {
+   "protocol": "per cell and per outer fold t (all chromosomes: 22 human / 19 mouse; or a pre-registered subset): training = all chroms minus {t, val_chrom(t)}; val_chrom(t) = 6 if t != 6 else 5; outer test = t scored once with the best-val checkpoint; scaler fit on the fold's training chroms only. For the frozen-teacher-stack: the teacher MUST be retrained per fold without t (retrain Soffritto BiLSTM on the same train chroms, 1 seed or per seed) and validated on val_chrom(t); the intra teacher is not usable (it saw t)",
+   "cells/seeds": "start H1 (human); add one mouse cell (mESC) if budget; seeds 42 for all folds + 42/43/44 for the pre-registered subset",
+   "fold_count": "22 outer folds (human), 19 (mouse); HPO: none per fold - inherit the H1 intra configs; the only tuning is the teacher retrain hyperparams (fixed 64/4, lr 1e-3, wd 0.01, 200 ep, patience 30)",
+   "estimate_full_H1_22folds_x3seeds_x2nf": {
+    "stack": "~132 runs, ~1 h + 66 fold-teachers ~22-33 h",
+    "timemixer": "~132 runs = 11-22 h compute, 4-8 h wall at 3 procs",
+    "soffritto_ema": "~132 runs = 44-66 h sequential (~25-35 h at 2 concurrent)"
+   },
+   "scoped_feasible": "H1, 1 seed (42), 2 nf, 8 pre-registered outer folds {1,2,5,8,13,16,19,22}: stack 0.3 h (16 runs) + TM 1.5-3 h wall (16 runs) + Soffritto EMA 6-10 h (16 runs) + fold teachers 8 x 25 min = 3.4 h -> ~12-15 h; then extend to 22 folds for stack+TM only (~1 h + 3-5 h)",
+   "feasibility_flag": "full 5-cell x 22-fold x 3-seed x 2-nf x 3-family + per-fold teachers is infeasible (~hundreds of h)"
+  }
+ },
+ "blockers_and_flags": [
+  "No LOCLO predictions / official LOCLO numbers exist anywhere in the project or Downloads; the official predict_LOCLO_all_iterations.py was never run; HCT116/mESC/mNPC left-out refs are missing and the H1/H9 left-out refs (0.1915/0.1339) used the wrong (per-cell) scaler -> LOCLO baseline must be produced by inference with the pooled 4-cell scaler",
+  "LOCO teacher-stack requires a per-fold teacher retrained without the held-out chromosome (the frozen intra teacher has seen every chromosome) - this multiplies the LOCO cost",
+  "Official LOCO scripts in repo/soffritto have chrom-list quirks: LOChromOut_CV_train.get_available_chroms returns range(1,22)=1..21 for human (chr22 excluded) and range(1,20)=1..19 for mouse; LOCO_soffritto.py uses range(1,23) for human and range(1,21)=1..20 for mouse (chr20 does not exist in mouse npz -> KeyError) and the default paths are hardcoded to /Users/ozgun/DataspellProjects/...; data file names in LOChromOut_CV_train use ./transofritto/data/raw/{cell}_features.npz (does not exist in repo). Do not reuse without fixing",
+  "HPO asymmetry: the raw Soffritto baseline was never hyperparameter-tuned (fixed 64/4, lr 1e-3, wd 0.01, batch 32); stack (45x2 trials) and TimeMixer (18+4) were tuned on val -> 'beats raw Soffritto' is not a tuned-vs-tuned comparison",
+  "HPO optimism: all HPO / EMA sweeps / ablations are val chr6-only, seed 42 (stack 45-trial HPO, TimeMixer 18+4, EMA 1 run, TM-EMA 3-run/1-seed); stack top-10 HPO trials within 0.03588-0.03605 (single-seed val noise)",
+  "stack 9f (conv) vs 10f (mlp) is architecture-confounded; matched-family pair never run",
+  "TimeMixer HPO trial cap 120 was binding (13/18, incl. the winner); confirm at 300 re-ranked; final s42 9f still improving at 300-313 (0.03762 -> 0.03658) -> TM numbers are a lower bound at the chosen budget",
+  "EMA-run early stopping is governed by the raw arm; the EMA checkpoint is its own best-val one (min reached) but could be off if the EMA minimum occurs near the raw stop (observed EMA min 18-57 epochs before run end)",
+  "Soffritto EMA decay 0.9999 is the grid maximum (unbracketed); TM EMA decay 0.99 chosen although 0.98 scored better on the single-seed val sweep",
+  "H9 Hi-C eig100 unreliable on chr21 (r=0.055) - H9 10f results need a chr21 mask/robustness check; H9 has no HiC_insul50 column; mESC/mNPC have an extra HiC_eig250m column",
+  "macro caveat: all test numbers are chr9 only (2,204 rows H1; 2,070-2,202 other cells), n=3 seeds; paired counts are descriptive, not formal tests"
+ ]
+}

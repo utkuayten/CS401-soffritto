@@ -1,0 +1,44 @@
+{
+  "run_id": "t15_wasserstein_l0.1",
+  "arch": "soffritto_ext",
+  "seed": 42,
+  "n_features": 9,
+  "hic_col": null,
+  "epochs_run": 29,
+  "best_epoch_raw": 17,
+  "best_val_kl_raw": 0.03754156082868576,
+  "cap_binding": false,
+  "arms": {
+    "raw": {
+      "val": 0.03754156082868576,
+      "epoch": 17
+    }
+  },
+  "duration_seconds": 1050.037591934204,
+  "params": {
+    "params_total": 338448,
+    "params_trainable": 338448,
+    "params_graph": 0
+  },
+  "device": "mps",
+  "command": "repo/transofritto/archzoo_hic/train_soffritto_ext.py --n_features 9 --variant wasserstein --eps 0.0 --lam 0.1 --sinkhorn_tau 0.1 --seed 42 --epochs 60 --patience 12 --val_only --no_record --device mps --run_id t15_wasserstein_l0.1 --runs_root '/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt78_hpo/opt7_9f'",
+  "tag": "wasserstein_l0.1",
+  "loss": {
+    "variant": "wasserstein",
+    "eps": 0.0,
+    "lam": 0.1,
+    "sinkhorn_tau": 0.1,
+    "sinkhorn_iters": 40
+  },
+  "graph": {
+    "mode": "none",
+    "K": 8,
+    "kernel": "gauss",
+    "tau": 0.5,
+    "gate": 0.5,
+    "layers": 1,
+    "learn_gate": false,
+    "topo_hic_col": null
+  },
+  "val_only": true
+}

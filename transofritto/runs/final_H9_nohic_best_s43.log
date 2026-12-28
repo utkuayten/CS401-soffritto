@@ -1,0 +1,99 @@
+[2026-12-22 03:45:30] [final_H9_nohic_best_s43] === START run_id=final_H9_nohic_best_s43 cell=H9 device=mps ===
+[2026-12-22 03:45:30] [final_H9_nohic_best_s43] data_csv=/Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/data/H9_genomic.csv teacher_ckpt=/Users/ozgun/Downloads/Soffritto-main 2/trained_models/H9_intra_cell_line_model.pth decoding_mode=lstm-teacher
+[2026-12-22 03:45:30] [final_H9_nohic_best_s43] config: seq_len=32 label_len=16 pred_len=1 enc_in=9 d_model=256 n_heads=2 e_layers=1 d_layers=1 d_ff=2048 dropout=0.027276656148897557 attn=full lr=5.353079234673615e-05 wd=0.0004399859474086945 batch=128 epochs=15 patience=3 seed=43 sched=constant
+[2026-12-22 03:45:30] [final_H9_nohic_best_s43] system memory: {'total_gb': 16.0, 'available_gb': 8.08, 'used_gb': 6.36, 'percent': 49.5}
+[2026-12-22 03:45:30] [final_H9_nohic_best_s43] data: {"train": {"rows": 47227, "windows": 46587}, "val": {"rows": 3342, "windows": 3310}, "test": {"rows": 2204, "windows": 2172}}
+[2026-12-22 03:45:30] [final_H9_nohic_best_s43] data: selected_cols=['H3K27ac', 'H3K27me3', 'H3K36me3', 'H3K4me1', 'H3K4me3', 'H3K9me3', 'GC_content', 'gene_density', '2-stage'] rt2_idx=8 teacher_scaling=standard
+[2026-12-22 03:45:30] [final_H9_nohic_best_s43] teacher loaded: hidden=128 layers=4 params=1332240 ckpt=/Users/ozgun/Downloads/Soffritto-main 2/trained_models/H9_intra_cell_line_model.pth
+[2026-12-22 03:45:30] [final_H9_nohic_best_s43] model: HiCHybrid(Informer+lstm-teacher) total_params=4252448 trainable=2920208 enc_in=9 dec_in=16 c_out=16
+[2026-12-22 03:45:31] [final_H9_nohic_best_s43]   epoch 1 step 1/363 loss=0.94066 lr=5.353e-05 grad_norm=3.446 479.8 ms/step rss=602MB mps_alloc=72.4MB mps_drv=1304.6MB
+[2026-12-22 03:45:35] [final_H9_nohic_best_s43]   epoch 1 step 50/363 loss=0.33074 lr=5.353e-05 grad_norm=0.580 85.1 ms/step rss=617MB mps_alloc=65.5MB mps_drv=1312.6MB
+[2026-12-22 03:45:40] [final_H9_nohic_best_s43]   epoch 1 step 100/363 loss=0.16097 lr=5.353e-05 grad_norm=0.576 85.7 ms/step rss=619MB mps_alloc=65.5MB mps_drv=1312.6MB
+[2026-12-22 03:45:44] [final_H9_nohic_best_s43]   epoch 1 step 150/363 loss=0.14182 lr=5.353e-05 grad_norm=0.836 85.8 ms/step rss=620MB mps_alloc=65.5MB mps_drv=1312.6MB
+[2026-12-22 03:45:48] [final_H9_nohic_best_s43]   epoch 1 step 200/363 loss=0.13842 lr=5.353e-05 grad_norm=0.465 86.0 ms/step rss=622MB mps_alloc=65.5MB mps_drv=1312.6MB
+[2026-12-22 03:45:53] [final_H9_nohic_best_s43]   epoch 1 step 250/363 loss=0.11524 lr=5.353e-05 grad_norm=0.675 86.4 ms/step rss=624MB mps_alloc=65.5MB mps_drv=1312.6MB
+[2026-12-22 03:45:57] [final_H9_nohic_best_s43]   epoch 1 step 300/363 loss=0.12374 lr=5.353e-05 grad_norm=0.502 86.4 ms/step rss=625MB mps_alloc=65.5MB mps_drv=1312.6MB
+[2026-12-22 03:46:01] [final_H9_nohic_best_s43]   epoch 1 step 350/363 loss=0.11199 lr=5.353e-05 grad_norm=0.391 86.7 ms/step rss=627MB mps_alloc=65.5MB mps_drv=1312.6MB
+[2026-12-22 03:46:05] [final_H9_nohic_best_s43] [epoch 1/15] train_kl=0.19013 val_kl=0.09815 val_spearman=0.9077 best=0.09815@1 time=31.7s (87.4 ms/step, 363 steps) lr=5.35e-05 mem={'rss_mb': 684.8, 'peak_rss_mb': 684.8, 'mps_allocated_mb': 64.0, 'mps_driver_mb': 1312.9} improved=True
+[2026-12-22 03:46:05] [final_H9_nohic_best_s43]   epoch 2 step 1/363 loss=0.11252 lr=5.353e-05 grad_norm=0.417 100.8 ms/step rss=687MB mps_alloc=65.5MB mps_drv=1312.9MB
+[2026-12-22 03:46:09] [final_H9_nohic_best_s43]   epoch 2 step 50/363 loss=0.10059 lr=5.353e-05 grad_norm=0.324 84.8 ms/step rss=691MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:46:14] [final_H9_nohic_best_s43]   epoch 2 step 100/363 loss=0.10075 lr=5.353e-05 grad_norm=0.428 86.4 ms/step rss=693MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:46:18] [final_H9_nohic_best_s43]   epoch 2 step 150/363 loss=0.08063 lr=5.353e-05 grad_norm=0.330 86.5 ms/step rss=694MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:46:22] [final_H9_nohic_best_s43]   epoch 2 step 200/363 loss=0.09500 lr=5.353e-05 grad_norm=0.557 86.5 ms/step rss=696MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:46:27] [final_H9_nohic_best_s43]   epoch 2 step 250/363 loss=0.08393 lr=5.353e-05 grad_norm=0.360 86.7 ms/step rss=697MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:46:31] [final_H9_nohic_best_s43]   epoch 2 step 300/363 loss=0.09284 lr=5.353e-05 grad_norm=0.355 86.6 ms/step rss=699MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:46:35] [final_H9_nohic_best_s43]   epoch 2 step 350/363 loss=0.10446 lr=5.353e-05 grad_norm=0.597 86.7 ms/step rss=700MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:46:39] [final_H9_nohic_best_s43] [epoch 2/15] train_kl=0.09947 val_kl=0.09554 val_spearman=0.9115 best=0.09554@2 time=31.4s (86.6 ms/step, 363 steps) lr=5.35e-05 mem={'rss_mb': 719.5, 'peak_rss_mb': 719.5, 'mps_allocated_mb': 64.0, 'mps_driver_mb': 1312.9} improved=True
+[2026-12-22 03:46:39] [final_H9_nohic_best_s43]   epoch 3 step 1/363 loss=0.09690 lr=5.353e-05 grad_norm=0.836 103.0 ms/step rss=720MB mps_alloc=65.5MB mps_drv=1312.9MB
+[2026-12-22 03:46:43] [final_H9_nohic_best_s43]   epoch 3 step 50/363 loss=0.09413 lr=5.353e-05 grad_norm=0.330 84.8 ms/step rss=723MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:46:48] [final_H9_nohic_best_s43]   epoch 3 step 100/363 loss=0.07876 lr=5.353e-05 grad_norm=0.342 86.6 ms/step rss=724MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:46:52] [final_H9_nohic_best_s43]   epoch 3 step 150/363 loss=0.09449 lr=5.353e-05 grad_norm=0.345 86.6 ms/step rss=725MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:46:56] [final_H9_nohic_best_s43]   epoch 3 step 200/363 loss=0.08871 lr=5.353e-05 grad_norm=0.577 86.6 ms/step rss=727MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:47:01] [final_H9_nohic_best_s43]   epoch 3 step 250/363 loss=0.09219 lr=5.353e-05 grad_norm=0.396 86.7 ms/step rss=728MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:47:05] [final_H9_nohic_best_s43]   epoch 3 step 300/363 loss=0.08801 lr=5.353e-05 grad_norm=0.321 86.7 ms/step rss=730MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:47:09] [final_H9_nohic_best_s43]   epoch 3 step 350/363 loss=0.09717 lr=5.353e-05 grad_norm=0.404 86.6 ms/step rss=732MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:47:13] [final_H9_nohic_best_s43] [epoch 3/15] train_kl=0.09015 val_kl=0.08799 val_spearman=0.9149 best=0.08799@3 time=31.5s (86.7 ms/step, 363 steps) lr=5.35e-05 mem={'rss_mb': 732.5, 'peak_rss_mb': 732.5, 'mps_allocated_mb': 64.0, 'mps_driver_mb': 1312.9} improved=True
+[2026-12-22 03:47:13] [final_H9_nohic_best_s43]   epoch 4 step 1/363 loss=0.09116 lr=5.353e-05 grad_norm=0.586 104.2 ms/step rss=733MB mps_alloc=65.5MB mps_drv=1312.9MB
+[2026-12-22 03:47:17] [final_H9_nohic_best_s43]   epoch 4 step 50/363 loss=0.10059 lr=5.353e-05 grad_norm=0.326 85.1 ms/step rss=734MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:47:22] [final_H9_nohic_best_s43]   epoch 4 step 100/363 loss=0.08008 lr=5.353e-05 grad_norm=0.441 86.9 ms/step rss=736MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:47:26] [final_H9_nohic_best_s43]   epoch 4 step 150/363 loss=0.10243 lr=5.353e-05 grad_norm=0.416 86.7 ms/step rss=737MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:47:30] [final_H9_nohic_best_s43]   epoch 4 step 200/363 loss=0.09887 lr=5.353e-05 grad_norm=0.515 86.8 ms/step rss=738MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:47:35] [final_H9_nohic_best_s43]   epoch 4 step 250/363 loss=0.07236 lr=5.353e-05 grad_norm=0.264 86.9 ms/step rss=740MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:47:39] [final_H9_nohic_best_s43]   epoch 4 step 300/363 loss=0.07630 lr=5.353e-05 grad_norm=0.268 86.7 ms/step rss=741MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:47:43] [final_H9_nohic_best_s43]   epoch 4 step 350/363 loss=0.07366 lr=5.353e-05 grad_norm=0.426 86.8 ms/step rss=742MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:47:47] [final_H9_nohic_best_s43] [epoch 4/15] train_kl=0.08612 val_kl=0.07810 val_spearman=0.9212 best=0.07810@4 time=31.5s (86.8 ms/step, 363 steps) lr=5.35e-05 mem={'rss_mb': 763.6, 'peak_rss_mb': 763.6, 'mps_allocated_mb': 64.0, 'mps_driver_mb': 1312.9} improved=True
+[2026-12-22 03:47:47] [final_H9_nohic_best_s43]   epoch 5 step 1/363 loss=0.08189 lr=5.353e-05 grad_norm=0.532 102.7 ms/step rss=764MB mps_alloc=65.5MB mps_drv=1312.9MB
+[2026-12-22 03:47:51] [final_H9_nohic_best_s43]   epoch 5 step 50/363 loss=0.08580 lr=5.353e-05 grad_norm=0.406 85.3 ms/step rss=766MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:47:56] [final_H9_nohic_best_s43]   epoch 5 step 100/363 loss=0.07711 lr=5.353e-05 grad_norm=0.275 87.1 ms/step rss=768MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:48:00] [final_H9_nohic_best_s43]   epoch 5 step 150/363 loss=0.08973 lr=5.353e-05 grad_norm=0.435 86.9 ms/step rss=769MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:48:04] [final_H9_nohic_best_s43]   epoch 5 step 200/363 loss=0.07982 lr=5.353e-05 grad_norm=0.344 86.7 ms/step rss=771MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:48:09] [final_H9_nohic_best_s43]   epoch 5 step 250/363 loss=0.09865 lr=5.353e-05 grad_norm=0.302 86.6 ms/step rss=772MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:48:13] [final_H9_nohic_best_s43]   epoch 5 step 300/363 loss=0.08197 lr=5.353e-05 grad_norm=0.397 86.7 ms/step rss=774MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:48:17] [final_H9_nohic_best_s43]   epoch 5 step 350/363 loss=0.08029 lr=5.353e-05 grad_norm=0.628 86.8 ms/step rss=775MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:48:21] [final_H9_nohic_best_s43] [epoch 5/15] train_kl=0.08315 val_kl=0.07887 val_spearman=0.9217 best=0.07810@4 time=31.5s (86.9 ms/step, 363 steps) lr=5.35e-05 mem={'rss_mb': 775.9, 'peak_rss_mb': 775.9, 'mps_allocated_mb': 64.0, 'mps_driver_mb': 1312.9} improved=False
+[2026-12-22 03:48:21] [final_H9_nohic_best_s43]   epoch 6 step 1/363 loss=0.07745 lr=5.353e-05 grad_norm=0.448 106.9 ms/step rss=776MB mps_alloc=65.5MB mps_drv=1312.9MB
+[2026-12-22 03:48:25] [final_H9_nohic_best_s43]   epoch 6 step 50/363 loss=0.08594 lr=5.353e-05 grad_norm=0.279 85.4 ms/step rss=778MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:48:30] [final_H9_nohic_best_s43]   epoch 6 step 100/363 loss=0.08061 lr=5.353e-05 grad_norm=0.376 86.9 ms/step rss=779MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:48:34] [final_H9_nohic_best_s43]   epoch 6 step 150/363 loss=0.07160 lr=5.353e-05 grad_norm=0.552 86.9 ms/step rss=780MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:48:38] [final_H9_nohic_best_s43]   epoch 6 step 200/363 loss=0.07492 lr=5.353e-05 grad_norm=0.246 86.7 ms/step rss=782MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:48:43] [final_H9_nohic_best_s43]   epoch 6 step 250/363 loss=0.08545 lr=5.353e-05 grad_norm=0.375 86.7 ms/step rss=783MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:48:47] [final_H9_nohic_best_s43]   epoch 6 step 300/363 loss=0.08196 lr=5.353e-05 grad_norm=0.691 86.9 ms/step rss=785MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:48:51] [final_H9_nohic_best_s43]   epoch 6 step 350/363 loss=0.07925 lr=5.353e-05 grad_norm=0.270 86.8 ms/step rss=786MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:48:55] [final_H9_nohic_best_s43] [epoch 6/15] train_kl=0.08107 val_kl=0.07337 val_spearman=0.9241 best=0.07337@6 time=31.6s (86.9 ms/step, 363 steps) lr=5.35e-05 mem={'rss_mb': 786.6, 'peak_rss_mb': 786.7, 'mps_allocated_mb': 64.0, 'mps_driver_mb': 1312.9} improved=True
+[2026-12-22 03:48:55] [final_H9_nohic_best_s43]   epoch 7 step 1/363 loss=0.07353 lr=5.353e-05 grad_norm=0.377 102.6 ms/step rss=787MB mps_alloc=65.5MB mps_drv=1312.9MB
+[2026-12-22 03:48:59] [final_H9_nohic_best_s43]   epoch 7 step 50/363 loss=0.05939 lr=5.353e-05 grad_norm=0.317 85.3 ms/step rss=789MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:49:04] [final_H9_nohic_best_s43]   epoch 7 step 100/363 loss=0.08487 lr=5.353e-05 grad_norm=0.431 87.1 ms/step rss=790MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:49:08] [final_H9_nohic_best_s43]   epoch 7 step 150/363 loss=0.07121 lr=5.353e-05 grad_norm=0.329 86.9 ms/step rss=791MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:49:12] [final_H9_nohic_best_s43]   epoch 7 step 200/363 loss=0.06896 lr=5.353e-05 grad_norm=0.354 86.8 ms/step rss=793MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:49:17] [final_H9_nohic_best_s43]   epoch 7 step 250/363 loss=0.07445 lr=5.353e-05 grad_norm=0.288 87.0 ms/step rss=794MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:49:21] [final_H9_nohic_best_s43]   epoch 7 step 300/363 loss=0.08003 lr=5.353e-05 grad_norm=0.531 87.0 ms/step rss=796MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:49:25] [final_H9_nohic_best_s43]   epoch 7 step 350/363 loss=0.10180 lr=5.353e-05 grad_norm=0.418 87.2 ms/step rss=798MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:49:29] [final_H9_nohic_best_s43] [epoch 7/15] train_kl=0.07978 val_kl=0.08067 val_spearman=0.9212 best=0.07337@6 time=31.6s (87.0 ms/step, 363 steps) lr=5.35e-05 mem={'rss_mb': 798.0, 'peak_rss_mb': 798.0, 'mps_allocated_mb': 64.0, 'mps_driver_mb': 1312.9} improved=False
+[2026-12-22 03:49:29] [final_H9_nohic_best_s43]   epoch 8 step 1/363 loss=0.09212 lr=5.353e-05 grad_norm=0.473 103.6 ms/step rss=798MB mps_alloc=65.5MB mps_drv=1312.9MB
+[2026-12-22 03:49:33] [final_H9_nohic_best_s43]   epoch 8 step 50/363 loss=0.06453 lr=5.353e-05 grad_norm=0.296 85.5 ms/step rss=800MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:49:38] [final_H9_nohic_best_s43]   epoch 8 step 100/363 loss=0.06714 lr=5.353e-05 grad_norm=0.422 87.0 ms/step rss=801MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:49:42] [final_H9_nohic_best_s43]   epoch 8 step 150/363 loss=0.08574 lr=5.353e-05 grad_norm=0.357 87.4 ms/step rss=803MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:49:46] [final_H9_nohic_best_s43]   epoch 8 step 200/363 loss=0.07139 lr=5.353e-05 grad_norm=0.359 87.1 ms/step rss=804MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:49:51] [final_H9_nohic_best_s43]   epoch 8 step 250/363 loss=0.09482 lr=5.353e-05 grad_norm=0.645 87.3 ms/step rss=806MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:49:55] [final_H9_nohic_best_s43]   epoch 8 step 300/363 loss=0.07363 lr=5.353e-05 grad_norm=0.532 87.0 ms/step rss=807MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:49:59] [final_H9_nohic_best_s43]   epoch 8 step 350/363 loss=0.06919 lr=5.353e-05 grad_norm=0.420 86.9 ms/step rss=808MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:50:03] [final_H9_nohic_best_s43] [epoch 8/15] train_kl=0.07787 val_kl=0.07446 val_spearman=0.9239 best=0.07337@6 time=31.6s (87.2 ms/step, 363 steps) lr=5.35e-05 mem={'rss_mb': 809.0, 'peak_rss_mb': 809.0, 'mps_allocated_mb': 64.0, 'mps_driver_mb': 1312.9} improved=False
+[2026-12-22 03:50:03] [final_H9_nohic_best_s43]   epoch 9 step 1/363 loss=0.06882 lr=5.353e-05 grad_norm=0.523 111.2 ms/step rss=809MB mps_alloc=65.5MB mps_drv=1312.9MB
+[2026-12-22 03:50:07] [final_H9_nohic_best_s43]   epoch 9 step 50/363 loss=0.06910 lr=5.353e-05 grad_norm=0.364 85.4 ms/step rss=811MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:50:12] [final_H9_nohic_best_s43]   epoch 9 step 100/363 loss=0.07738 lr=5.353e-05 grad_norm=0.286 87.5 ms/step rss=812MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:50:16] [final_H9_nohic_best_s43]   epoch 9 step 150/363 loss=0.09372 lr=5.353e-05 grad_norm=1.012 87.2 ms/step rss=814MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:50:20] [final_H9_nohic_best_s43]   epoch 9 step 200/363 loss=0.07138 lr=5.353e-05 grad_norm=0.480 87.0 ms/step rss=815MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:50:25] [final_H9_nohic_best_s43]   epoch 9 step 250/363 loss=0.08647 lr=5.353e-05 grad_norm=0.516 86.9 ms/step rss=817MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:50:29] [final_H9_nohic_best_s43]   epoch 9 step 300/363 loss=0.08290 lr=5.353e-05 grad_norm=0.242 87.0 ms/step rss=818MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:50:34] [final_H9_nohic_best_s43]   epoch 9 step 350/363 loss=0.06259 lr=5.353e-05 grad_norm=0.432 86.9 ms/step rss=820MB mps_alloc=65.7MB mps_drv=1312.9MB
+[2026-12-22 03:50:37] [final_H9_nohic_best_s43] [epoch 9/15] train_kl=0.07626 val_kl=0.07551 val_spearman=0.9235 best=0.07337@6 time=31.6s (87.1 ms/step, 363 steps) lr=5.35e-05 mem={'rss_mb': 820.2, 'peak_rss_mb': 820.2, 'mps_allocated_mb': 64.0, 'mps_driver_mb': 1312.9} improved=False
+[2026-12-22 03:50:37] [final_H9_nohic_best_s43] early stopping: no val improvement for 3 epochs (patience=3)
+[2026-12-22 03:50:37] [final_H9_nohic_best_s43] loading best checkpoint /Users/ozgun/ivmeX/Default Project/transofritto/runs/final_H9_nohic_best_s43/best_model.pth (epoch 6, val_kl=0.07337) for final eval
+[2026-12-22 03:50:41] [final_H9_nohic_best_s43] FINAL best_val_kl=0.07337@epoch6 val_spearman=0.9241 | TEST KL=0.09287 MAE=0.01578 Spearman=0.9016 Wasserstein=0.6469 KS=0.3648
+[2026-12-22 03:50:41] [final_H9_nohic_best_s43] === DONE run_id=final_H9_nohic_best_s43 status=completed duration=311.3s ===
+
+[result] status=completed run_id=final_H9_nohic_best_s43 run_dir=/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_H9_nohic_best_s43 exp_dir=/Users/ozgun/ivmeX/Default Project/.ivmex/experiments/final_H9_nohic_best_s43
+[result] best_val_kl=0.07337 at epoch 6 duration=311.3s
+[result] test: KL=0.09287 MAE=0.01578 MSE=0.00070 RMSE=0.02643 SpearmanR=0.90164 Wasserstein=0.64691 KSstat=0.36478 KL_batchmean_rows=0.09287
+[result] best checkpoint: /Users/ozgun/ivmeX/Default Project/transofritto/runs/final_H9_nohic_best_s43/best_model.pth
+[result] record: /Users/ozgun/ivmeX/Default Project/.ivmex/experiments/final_H9_nohic_best_s43/run.json

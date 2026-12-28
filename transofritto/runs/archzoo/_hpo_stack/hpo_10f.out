@@ -1,0 +1,174 @@
+[2026-12-27 15:08:36] [tune_stack_10f] === tune_stack start nf=10 trials=45 timeout=1500.0s epochs=120 patience=40 device=mps seed=42 study=stack_resid_10f_s42 ===
+[2026-12-27 15:08:39] [tune_stack_10f] val chr6 rows=3342 teacher-only KL=0.03687 train rows=47224
+/opt/anaconda3/envs/sago/lib/python3.11/site-packages/optuna/_experimental.py:31: ExperimentalWarning: Argument ``multivariate`` is an experimental feature. The interface can change in the future.
+  warnings.warn(
+[2026-12-27 15:08:40] [t0] model: input=stack type=mlp in_ch=26 ctx=32 hidden=128 layers=1 dropout=0.1 params=218512 lr=0.0005418282319533242 wd=0.0007476312062252305 lam=0.13411788774467906 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:09:10] [t0] early stop at epoch 118 (no val improvement > 1e-05 for 40 epochs)
+[2026-12-27 15:09:10] [t0] TRIAL 0 done: val_kl=0.03666 @ep78 (118 ep, 30.5s) model=mlp ctx=32 h=128 l=1 drop=0.1 lr=5.42e-04 wd=7.48e-04 lam=0.134
+[2026-12-27 15:09:10] [t1] model: input=stack type=bilstm in_ch=26 ctx=4 hidden=256 layers=1 dropout=0.1 params=589840 lr=0.0005595074635794797 wd=0.00023233503515390126 lam=0.05269751777340593 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:10:05] [t1] early stop at epoch 93 (no val improvement > 1e-05 for 40 epochs)
+[2026-12-27 15:10:05] [t1] TRIAL 1 done: val_kl=0.03588 @ep53 (93 ep, 55.0s) model=bilstm ctx=4 h=256 l=1 drop=0.1 lr=5.60e-04 wd=2.32e-04 lam=0.0527
+[2026-12-27 15:10:05] [t2] model: input=stack type=mlp in_ch=26 ctx=64 hidden=64 layers=1 dropout=0.1 params=215760 lr=0.00045745782054754043 wd=0.0006516990611177178 lam=0.7614139119869378 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:10:17] [t2] early stop at epoch 43 (no val improvement > 1e-05 for 40 epochs)
+[2026-12-27 15:10:17] [t2] TRIAL 2 done: val_kl=0.03687 @ep3 (43 ep, 11.7s) model=mlp ctx=64 h=64 l=1 drop=0.1 lr=4.57e-04 wd=6.52e-04 lam=0.761
+[2026-12-27 15:10:17] [t3] model: input=stack type=bilstm in_ch=26 ctx=16 hidden=64 layers=1 dropout=0.1 params=49168 lr=0.0011454201562599393 wd=0.0009833181933644897 lam=0.0016634129977434798 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:11:02] [t3] early stop at epoch 81 (no val improvement > 1e-05 for 40 epochs)
+[2026-12-27 15:11:02] [t3] TRIAL 3 done: val_kl=0.03582 @ep41 (81 ep, 44.9s) model=bilstm ctx=16 h=64 l=1 drop=0.1 lr=1.15e-03 wd=9.83e-04 lam=0.00166
+[2026-12-27 15:11:02] [t4] model: input=stack type=bilstm in_ch=26 ctx=4 hidden=64 layers=1 dropout=0.1 params=49168 lr=0.00034204353211648276 wd=0.003355151022721484 lam=1.4312604696692757 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:12:00] [t4] early stop at epoch 109 (no val improvement > 1e-05 for 40 epochs)
+[2026-12-27 15:12:00] [t4] TRIAL 4 done: val_kl=0.03678 @ep69 (109 ep, 58.3s) model=bilstm ctx=4 h=64 l=1 drop=0.1 lr=3.42e-04 wd=3.36e-03 lam=1.43
+[2026-12-27 15:12:00] [t5] model: input=stack type=bilstm in_ch=26 ctx=32 hidden=64 layers=1 dropout=0.0 params=49168 lr=0.0001538065811598203 wd=0.00048284249748183273 lam=0.03055663804860475 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:13:09] [t5] TRIAL 5 done: val_kl=0.03615 @ep93 (120 ep, 68.6s) model=bilstm ctx=32 h=64 l=1 drop=0.0 lr=1.54e-04 wd=4.83e-04 lam=0.0306
+[2026-12-27 15:13:09] [t6] model: input=stack type=mlp in_ch=26 ctx=64 hidden=128 layers=1 dropout=0.0 params=431504 lr=0.00030474420508418105 wd=0.0001290211302456716 lam=0.13168281495926917 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:13:34] [t6] early stop at epoch 77 (no val improvement > 1e-05 for 40 epochs)
+[2026-12-27 15:13:34] [t6] TRIAL 6 done: val_kl=0.03657 @ep37 (77 ep, 25.2s) model=mlp ctx=64 h=128 l=1 drop=0.0 lr=3.05e-04 wd=1.29e-04 lam=0.132
+[2026-12-27 15:13:34] [t7] model: input=stack type=conv in_ch=26 ctx=30 hidden=64 layers=3 dropout=0.0 params=208208 lr=0.0026251485534756944 wd=0.0009169384722192332 lam=0.004451921284966376 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:13:49] [t7] early stop at epoch 74 (no val improvement > 1e-05 for 40 epochs)
+[2026-12-27 15:13:49] [t7] TRIAL 7 done: val_kl=0.03638 @ep34 (74 ep, 14.5s) model=conv ctx=32 h=64 l=3 drop=0.0 lr=2.63e-03 wd=9.17e-04 lam=0.00445
+[2026-12-27 15:13:49] [t8] model: input=stack type=bilstm in_ch=26 ctx=64 hidden=64 layers=2 dropout=0.1 params=148496 lr=0.002445884838854265 wd=0.004630228617122104 lam=0.06944792649955496 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:14:24] [t9] model: input=stack type=bilstm in_ch=26 ctx=0 hidden=32 layers=2 dropout=0.1 params=41488 lr=0.0013405085969289577 wd=0.00010355826161899185 lam=0.0036236737796861416 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:15:43] [t9] early stop at epoch 68 (no val improvement > 1e-05 for 40 epochs)
+[2026-12-27 15:15:43] [t9] TRIAL 9 done: val_kl=0.03618 @ep28 (68 ep, 79.3s) model=bilstm ctx=0 h=32 l=2 drop=0.1 lr=1.34e-03 wd=1.04e-04 lam=0.00362
+[2026-12-27 15:15:43] [t10] model: input=stack type=bilstm in_ch=26 ctx=16 hidden=64 layers=1 dropout=0.1 params=49168 lr=0.0018438327811534977 wd=0.0033476091278678696 lam=0.001861210824796412 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:16:23] [t10] early stop at epoch 67 (no val improvement > 1e-05 for 40 epochs)
+[2026-12-27 15:16:23] [t10] TRIAL 10 done: val_kl=0.03561 @ep27 (67 ep, 39.9s) model=bilstm ctx=16 h=64 l=1 drop=0.1 lr=1.84e-03 wd=3.35e-03 lam=0.00186
+[2026-12-27 15:16:23] [t11] model: input=stack type=bilstm in_ch=26 ctx=16 hidden=64 layers=1 dropout=0.1 params=49168 lr=0.0022994547096211394 wd=0.0009487134271139623 lam=0.0029604856962754706 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:17:09] [t11] early stop at epoch 83 (no val improvement > 1e-05 for 40 epochs)
+[2026-12-27 15:17:09] [t11] TRIAL 11 done: val_kl=0.03602 @ep43 (83 ep, 45.9s) model=bilstm ctx=16 h=64 l=1 drop=0.1 lr=2.30e-03 wd=9.49e-04 lam=0.00296
+[2026-12-27 15:17:09] [t12] model: input=stack type=mlp in_ch=26 ctx=0 hidden=64 layers=1 dropout=0.1 params=2768 lr=0.0006004933500204326 wd=0.005449208437232501 lam=0.001199850427893282 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:17:13] [t13] model: input=stack type=bilstm in_ch=26 ctx=16 hidden=64 layers=1 dropout=0.1 params=49168 lr=0.00036651139284865164 wd=0.004042071052667052 lam=0.0011092288024549645 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:17:35] [t14] model: input=stack type=bilstm in_ch=26 ctx=8 hidden=128 layers=3 dropout=0.1 params=954384 lr=0.0013260622901318869 wd=0.017147112698444683 lam=0.001259636807292628 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:18:14] [t15] model: input=stack type=mlp in_ch=26 ctx=64 hidden=128 layers=2 dropout=0.1 params=448016 lr=0.0019787618919353215 wd=0.0015947748436898784 lam=0.0014823257777000008 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:18:46] [t15] early stop at epoch 93 (no val improvement > 1e-05 for 40 epochs)
+[2026-12-27 15:18:46] [t15] TRIAL 15 done: val_kl=0.03594 @ep53 (93 ep, 31.9s) model=mlp ctx=64 h=128 l=2 drop=0.1 lr=1.98e-03 wd=1.59e-03 lam=0.00148
+[2026-12-27 15:18:46] [t16] model: input=stack type=bilstm in_ch=26 ctx=32 hidden=256 layers=1 dropout=0.1 params=589840 lr=0.0031624287859420954 wd=0.00678486329945871 lam=0.011415963059867806 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:19:20] [t17] model: input=stack type=bilstm in_ch=26 ctx=16 hidden=64 layers=1 dropout=0.0 params=49168 lr=0.0034415165133765114 wd=0.061282550549588984 lam=0.01199969592027163 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:20:16] [t17] early stop at epoch 100 (no val improvement > 1e-05 for 40 epochs)
+[2026-12-27 15:20:16] [t17] TRIAL 17 done: val_kl=0.03598 @ep60 (100 ep, 55.7s) model=bilstm ctx=16 h=64 l=1 drop=0.0 lr=3.44e-03 wd=6.13e-02 lam=0.012
+[2026-12-27 15:20:16] [t18] model: input=stack type=conv in_ch=26 ctx=15 hidden=128 layers=3 dropout=0.1 params=399504 lr=0.001555002355283863 wd=0.0004017391750446799 lam=0.0025204367651764136 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:20:36] [t19] model: input=stack type=bilstm in_ch=26 ctx=16 hidden=64 layers=3 dropout=0.1 params=247824 lr=0.0006265295503173361 wd=0.001649371349373816 lam=0.026145139446812272 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:21:07] [t20] model: input=stack type=conv in_ch=26 ctx=16 hidden=32 layers=1 dropout=0.0 params=28016 lr=0.0008887948935068469 wd=0.00023550069404314547 lam=0.0013757922612577889 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:21:16] [t20] early stop at epoch 67 (no val improvement > 1e-05 for 40 epochs)
+[2026-12-27 15:21:16] [t20] TRIAL 20 done: val_kl=0.03606 @ep27 (67 ep, 9.2s) model=conv ctx=16 h=32 l=1 drop=0.0 lr=8.89e-04 wd=2.36e-04 lam=0.00138
+[2026-12-27 15:21:16] [t21] model: input=stack type=bilstm in_ch=26 ctx=4 hidden=256 layers=1 dropout=0.1 params=589840 lr=0.0007752400018487427 wd=0.00019345157620061313 lam=0.16242512755160757 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:21:40] [t22] model: input=stack type=bilstm in_ch=26 ctx=16 hidden=256 layers=2 dropout=0.1 params=2166800 lr=0.00018146753300621234 wd=0.00015723971243339487 lam=0.05668353756023646 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:22:51] [t23] model: input=stack type=bilstm in_ch=26 ctx=4 hidden=32 layers=1 dropout=0.1 params=16400 lr=0.0002686730321184498 wd=0.0009301594672075714 lam=0.012617099508955586 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:23:10] [t24] model: input=stack type=bilstm in_ch=26 ctx=64 hidden=256 layers=1 dropout=0.1 params=589840 lr=0.0008362929118623409 wd=0.0004246012616753371 lam=0.0011945153566303365 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:23:42] [t25] model: input=stack type=bilstm in_ch=26 ctx=0 hidden=128 layers=1 dropout=0.0 params=163856 lr=0.0027778256241726925 wd=0.00773149708838625 lam=0.0014928592171246017 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:24:07] [t26] model: input=stack type=bilstm in_ch=26 ctx=16 hidden=32 layers=2 dropout=0.1 params=41488 lr=0.0007599000212438356 wd=0.02042691099901358 lam=0.0030550859659691627 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:24:59] [t27] model: input=stack type=mlp in_ch=26 ctx=4 hidden=256 layers=1 dropout=0.0 params=64272 lr=0.0008183361090193191 wd=0.0005513029386122976 lam=0.005140347936771718 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:25:08] [t27] early stop at epoch 100 (no val improvement > 1e-05 for 40 epochs)
+[2026-12-27 15:25:08] [t27] TRIAL 27 done: val_kl=0.03563 @ep60 (100 ep, 9.7s) model=mlp ctx=4 h=256 l=1 drop=0.0 lr=8.18e-04 wd=5.51e-04 lam=0.00514
+[2026-12-27 15:25:08] [t28] model: input=stack type=mlp in_ch=26 ctx=0 hidden=256 layers=1 dropout=0.0 params=11024 lr=0.00027785450827261265 wd=0.0012622600519211573 lam=0.02617165581394312 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:25:12] [t29] model: input=stack type=mlp in_ch=26 ctx=4 hidden=256 layers=2 dropout=0.0 params=130064 lr=0.001089612873132326 wd=0.008078524363379693 lam=0.014183913055288589 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:25:22] [t30] model: input=stack type=mlp in_ch=26 ctx=4 hidden=256 layers=3 dropout=0.0 params=195856 lr=0.001153633299103136 wd=0.0001637676707939325 lam=0.005245407441946316 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:25:36] [t30] early stop at epoch 72 (no val improvement > 1e-05 for 40 epochs)
+[2026-12-27 15:25:36] [t30] TRIAL 30 done: val_kl=0.03591 @ep32 (72 ep, 13.9s) model=mlp ctx=4 h=256 l=3 drop=0.0 lr=1.15e-03 wd=1.64e-04 lam=0.00525
+[2026-12-27 15:25:36] [t31] model: input=stack type=bilstm in_ch=26 ctx=16 hidden=256 layers=1 dropout=0.0 params=589840 lr=0.0008455367849169147 wd=0.00018219713164141873 lam=0.015056372169688081 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:26:13] [t32] model: input=stack type=mlp in_ch=26 ctx=4 hidden=256 layers=1 dropout=0.0 params=64272 lr=0.0007933295348597315 wd=0.002059318726254014 lam=0.003926853811180151 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:26:22] [t32] early stop at epoch 79 (no val improvement > 1e-05 for 40 epochs)
+[2026-12-27 15:26:22] [t32] TRIAL 32 done: val_kl=0.03566 @ep39 (79 ep, 8.9s) model=mlp ctx=4 h=256 l=1 drop=0.0 lr=7.93e-04 wd=2.06e-03 lam=0.00393
+[2026-12-27 15:26:22] [t33] model: input=stack type=bilstm in_ch=26 ctx=4 hidden=256 layers=1 dropout=0.0 params=589840 lr=0.0006167845915702963 wd=0.0025742675165814073 lam=0.001477424027352682 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:27:03] [t33] early stop at epoch 67 (no val improvement > 1e-05 for 40 epochs)
+[2026-12-27 15:27:03] [t33] TRIAL 33 done: val_kl=0.03595 @ep27 (67 ep, 40.3s) model=bilstm ctx=4 h=256 l=1 drop=0.0 lr=6.17e-04 wd=2.57e-03 lam=0.00148
+[2026-12-27 15:27:03] [t34] model: input=stack type=mlp in_ch=26 ctx=64 hidden=256 layers=1 dropout=0.0 params=862992 lr=0.0005053571867476729 wd=0.006085387690341215 lam=0.00199690883457822 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:27:20] [t35] model: input=stack type=mlp in_ch=26 ctx=4 hidden=64 layers=1 dropout=0.0 params=16080 lr=0.0005262651692901579 wd=0.00015665572935742023 lam=0.0016955794075592487 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:27:36] [t35] early stop at epoch 118 (no val improvement > 1e-05 for 40 epochs)
+[2026-12-27 15:27:36] [t35] TRIAL 35 done: val_kl=0.03561 @ep78 (118 ep, 16.0s) model=mlp ctx=4 h=64 l=1 drop=0.0 lr=5.26e-04 wd=1.57e-04 lam=0.0017
+[2026-12-27 15:27:36] [t36] model: input=stack type=mlp in_ch=26 ctx=4 hidden=128 layers=1 dropout=0.0 params=32144 lr=0.002304201025020288 wd=0.00064325096972787 lam=0.0094689504394802 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:27:41] [t37] model: input=stack type=mlp in_ch=26 ctx=4 hidden=64 layers=1 dropout=0.0 params=16080 lr=0.0005700280340901181 wd=0.0008434903910207077 lam=0.01286661425593644 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:27:58] [t37] TRIAL 37 done: val_kl=0.03570 @ep99 (120 ep, 16.3s) model=mlp ctx=4 h=64 l=1 drop=0.0 lr=5.70e-04 wd=8.43e-04 lam=0.0129
+[2026-12-27 15:27:58] [t38] model: input=stack type=mlp in_ch=26 ctx=4 hidden=256 layers=1 dropout=0.1 params=64272 lr=0.0006254570938720956 wd=0.002128610880058942 lam=0.006219189854745831 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:28:14] [t38] TRIAL 38 done: val_kl=0.03545 @ep85 (120 ep, 16.6s) model=mlp ctx=4 h=256 l=1 drop=0.1 lr=6.25e-04 wd=2.13e-03 lam=0.00622
+[2026-12-27 15:28:14] [t39] model: input=stack type=conv in_ch=26 ctx=4 hidden=256 layers=1 dropout=0.1 params=64272 lr=0.00052238022758744 wd=0.0038850872808006754 lam=0.00975984498926461 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:28:35] [t39] early stop at epoch 118 (no val improvement > 1e-05 for 40 epochs)
+[2026-12-27 15:28:35] [t39] TRIAL 39 done: val_kl=0.03560 @ep78 (118 ep, 20.2s) model=conv ctx=4 h=256 l=1 drop=0.1 lr=5.22e-04 wd=3.89e-03 lam=0.00976
+[2026-12-27 15:28:35] [t40] model: input=stack type=mlp in_ch=26 ctx=4 hidden=64 layers=2 dropout=0.0 params=20240 lr=0.00039738804846681166 wd=0.00018653037941209697 lam=0.0011269833721523916 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:28:50] [t41] model: input=stack type=mlp in_ch=26 ctx=4 hidden=256 layers=1 dropout=0.1 params=64272 lr=0.0015567578620702147 wd=0.01262963392519852 lam=0.0790505259365103 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:28:55] [t42] model: input=stack type=mlp in_ch=26 ctx=8 hidden=256 layers=1 dropout=0.1 params=117520 lr=0.000857195728257867 wd=0.004326128363310948 lam=0.0074633534767841745 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:29:01] [t43] model: input=stack type=conv in_ch=26 ctx=4 hidden=256 layers=1 dropout=0.1 params=64272 lr=0.0007850519993638622 wd=0.006235240229093454 lam=0.0025006912963967537 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:29:20] [t44] model: input=stack type=mlp in_ch=26 ctx=32 hidden=64 layers=1 dropout=0.0 params=109264 lr=0.0014713050408419143 wd=0.000408655105157183 lam=0.0014819578498998427 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:29:28] [tune_stack_10f] optimize finished in 1248.2s; trials=45 states={'COMPLETE': 22, 'PRUNED': 23, 'FAIL': 0}
+[2026-12-27 15:29:28] [tune_stack_10f] best trial: {"number": 38, "params": {"model_type": "mlp", "context": 4, "hidden": 256, "layers": 1, "dropout": 0.1, "lr": 0.0006254570938720956, "weight_decay": 0.002128610880058942, "lam": 0.006219189854745831}, "value_best_val_kl": 0.03545272075142142, "best_epoch": 85, "epochs_run": 120, "params_count": 64272}
+{
+  "created_at": "2026-12-27T15:29:28+03:00",
+  "n_features": 10,
+  "study_name": "stack_resid_10f_s42",
+  "n_trials": 45,
+  "n_complete": 22,
+  "n_pruned": 23,
+  "n_fail": 0,
+  "elapsed_sec": 1248.2209012508392,
+  "teacher_val_kl_chr6": 0.03686950441705372,
+  "epochs_cap": 120,
+  "patience": 40,
+  "seed": 42,
+  "note": "val chr6 only; test chr9 never built or evaluated during HPO",
+  "best": {
+    "number": 38,
+    "params": {
+      "model_type": "mlp",
+      "context": 4,
+      "hidden": 256,
+      "layers": 1,
+      "dropout": 0.1,
+      "lr": 0.0006254570938720956,
+      "weight_decay": 0.002128610880058942,
+      "lam": 0.006219189854745831
+    },
+    "value_best_val_kl": 0.03545272075142142,
+    "best_epoch": 85,
+    "epochs_run": 120,
+    "params_count": 64272
+  },
+  "best_per_model_type": {
+    "conv": {
+      "number": 39,
+      "params": {
+        "model_type": "conv",
+        "context": 4,
+        "hidden": 256,
+        "layers": 1,
+        "dropout": 0.1,
+        "lr": 0.00052238022758744,
+        "weight_decay": 0.0038850872808006754,
+        "lam": 0.00975984498926461
+      },
+      "value_best_val_kl": 0.035595482301502605,
+      "best_epoch": 78,
+      "epochs_run": 118
+    },
+    "mlp": {
+      "number": 38,
+      "params": {
+        "model_type": "mlp",
+        "context": 4,
+        "hidden": 256,
+        "layers": 1,
+        "dropout": 0.1,
+        "lr": 0.0006254570938720956,
+        "weight_decay": 0.002128610880058942,
+        "lam": 0.006219189854745831
+      },
+      "value_best_val_kl": 0.03545272075142142,
+      "best_epoch": 85,
+      "epochs_run": 120
+    },
+    "bilstm": {
+      "number": 10,
+      "params": {
+        "model_type": "bilstm",
+        "context": 16,
+        "hidden": 64,
+        "layers": 1,
+        "dropout": 0.1,
+        "lr": 0.0018438327811534977,
+        "weight_decay": 0.0033476091278678696,
+        "lam": 0.001861210824796412
+      },
+      "value_best_val_kl": 0.03561101521897286,
+      "best_epoch": 27,
+      "epochs_run": 67
+    }
+  }
+}

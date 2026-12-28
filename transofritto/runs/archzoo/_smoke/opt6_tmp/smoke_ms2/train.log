@@ -1,0 +1,6 @@
+[2026-12-28 05:57:08] [smoke_ms2] === START smoke_ms2 mode=teacher_history nf=10 seed=42 val_only=True device=cpu arch_config={"fine_mode": "patch", "pos_enc": "rope", "fusion": "concat", "d_model": 16, "n_heads": 2, "e_layers": 1, "d_ff": 32, "scales": [[10, 4], [100, 2]], "dropout": 0.0} lr=0.001 wd=0.01 ===
+[2026-12-28 05:57:08] [smoke_ms2] windows: {"train": 46584, "val": 3310} teacher_hist_cache={"path": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_cache/thist_trainval_10f_s32_l16_p1.npz", "status": "loaded"}
+[2026-12-28 05:57:09] [smoke_ms2] model: MSWindowTransformer params_total=59424 trainable=59424 arch_config={"fine_mode": "patch", "pos_enc": "rope", "fusion": "concat", "d_model": 16, "n_heads": 2, "e_layers": 1, "d_ff": 32, "scales": [[10, 4], [100, 2]], "dropout": 0.0} steps/epoch=363
+[2026-12-28 05:57:10] [smoke_ms2] epoch 1/1 train_kl=0.69401 val_kl=0.61567 best=0.61567@1 ep_sec=0.07 ms/step=34.7 rss=586.5MB
+[2026-12-28 05:57:12] [smoke_ms2] VAL @ep1: KL=0.61567 Sp=0.1459 (reload delta 0.00e+00)
+[2026-12-28 05:57:13] [smoke_ms2] === DONE smoke_ms2 duration=4.0s MSWindowTransformer[patch_rope_concat_d16_e1_h2_pl8s4_sc10x4-100x2_dr0][teacher_history] 10f seed 42: best val(chr6) KL 0.61567 @ep1 (run 1/1, cap_binding=True); no test split; reload_delta=0.00e+00 ===

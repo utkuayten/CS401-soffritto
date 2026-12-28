@@ -1,0 +1,19 @@
+{
+  "run_id": "mh_patchtst_10f_plain_s43",
+  "arch": "patchtst",
+  "mode": "plain",
+  "seed": 43,
+  "n_features": 10,
+  "hic_col": "HiC",
+  "epochs_run": 38,
+  "best_epoch": 18,
+  "best_val_kl": 0.08297280127188231,
+  "cap_binding": false,
+  "duration_seconds": 2731.031399011612,
+  "params": {
+    "params_total": 601062,
+    "params_trainable": 601058
+  },
+  "device": "mps",
+  "command": "'/Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/multiarch_hic/train_multiarch.py' --arch patchtst --cell H1 --n_features 10 --hic_col HiC --mode plain --seed 43 --device mps --run_id mh_patchtst_10f_plain_s43 --runs_root '/Users/ozgun/ivmeX/Default Project/transofritto/runs/multiarch_hic' --exp_root '/Users/ozgun/ivmeX/Default Project/.ivmex/experiments' --tags multiarch suite seed43"
+}

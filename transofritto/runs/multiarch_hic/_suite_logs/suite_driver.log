@@ -1,0 +1,125 @@
+2026-12-23 08:58:58 === multiarch_hic suite driver start: archs=[soffritto autoformer itransformer patchtst] seeds=[42] cell=H1 hic_col=HiC device=mps epochs='default' patience='default' dry_run=0 ===
+2026-12-23 08:58:58 START mh_soffritto_9f_plain_s42
+2026-12-23 09:19:55 END mh_soffritto_9f_plain_s42 rc=0 wall=1257s val_kl=0.03821@ep17/47 test_kl=0.04230 test_wm_kl=0.04238
+2026-12-23 09:19:55 START mh_soffritto_10f_plain_s42
+2026-12-23 09:41:24 END mh_soffritto_10f_plain_s42 rc=0 wall=1289s val_kl=0.03936@ep17/47 test_kl=0.04270 test_wm_kl=0.04270
+2026-12-23 09:41:24 START mh_autoformer_9f_plain_s42
+2026-12-23 09:56:23 END mh_autoformer_9f_plain_s42 rc=0 wall=899s val_kl=0.95896@ep10/35 test_kl=1.18301
+2026-12-23 09:56:23 START mh_autoformer_9f_teacher_s42
+2026-12-23 10:20:01 END mh_autoformer_9f_teacher_s42 rc=0 wall=1418s val_kl=0.76169@ep26/51 test_kl=0.95832
+2026-12-23 10:20:01 START mh_autoformer_10f_plain_s42
+2026-12-23 10:40:05 END mh_autoformer_10f_plain_s42 rc=0 wall=1204s val_kl=0.37698@ep21/46 test_kl=0.41426
+2026-12-23 10:40:05 START mh_autoformer_10f_teacher_s42
+2026-12-23 11:01:23 END mh_autoformer_10f_teacher_s42 rc=0 wall=1278s val_kl=0.38202@ep21/46 test_kl=0.41028
+2026-12-23 11:01:23 START mh_itransformer_9f_plain_s42
+2026-12-23 11:17:45 END mh_itransformer_9f_plain_s42 rc=0 wall=982s val_kl=0.06625@ep26/51 test_kl=0.08205
+2026-12-23 11:17:45 START mh_itransformer_9f_teacher_s42
+2026-12-23 11:38:59 END mh_itransformer_9f_teacher_s42 rc=0 wall=1274s val_kl=0.06225@ep29/54 test_kl=0.06504
+2026-12-23 11:38:59 START mh_itransformer_10f_plain_s42
+2026-12-23 11:56:28 END mh_itransformer_10f_plain_s42 rc=0 wall=1049s val_kl=0.06877@ep29/54 test_kl=0.08843
+2026-12-23 11:56:28 START mh_itransformer_10f_teacher_s42
+2026-12-23 12:17:34 END mh_itransformer_10f_teacher_s42 rc=0 wall=1266s val_kl=0.06114@ep29/54 test_kl=0.06595
+2026-12-23 12:17:34 START mh_patchtst_9f_plain_s42
+2026-12-23 12:53:19 END mh_patchtst_9f_plain_s42 rc=0 wall=2145s val_kl=0.08349@ep15/35 test_kl=0.08641
+2026-12-23 12:53:19 START mh_patchtst_9f_teacher_s42
+2026-12-23 14:01:08 END mh_patchtst_9f_teacher_s42 rc=0 wall=4069s val_kl=0.06002@ep41/61 test_kl=0.06391
+2026-12-23 14:01:08 START mh_patchtst_10f_plain_s42
+2026-12-23 15:16:02 END mh_patchtst_10f_plain_s42 rc=0 wall=4494s val_kl=0.08126@ep47/67 test_kl=0.08421
+2026-12-23 15:16:02 START mh_patchtst_10f_teacher_s42
+2026-12-23 16:00:33 END mh_patchtst_10f_teacher_s42 rc=0 wall=2671s val_kl=0.05850@ep16/36 test_kl=0.06416
+2026-12-23 16:00:33 === driver done: planned=14 completed=14 skipped=0 failed=0 ===
+[summarize] 14 runs -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/multiarch_hic/summary.json + SUMMARY.md
+2026-12-23 20:29:05 === multiarch_hic suite driver start: archs=[autoformer] seeds=[42] cell=H1 hic_col=HiC device=mps epochs='default' patience='default' dry_run=0 ===
+2026-12-23 20:29:05 START mh_autoformer_9f_plain_s42
+2026-12-23 20:40:38 END mh_autoformer_9f_plain_s42 rc=0 wall=693s val_kl=0.16421@ep8/33 test_kl=0.16838
+2026-12-23 20:40:38 START mh_autoformer_9f_teacher_s42
+2026-12-23 20:51:31 END mh_autoformer_9f_teacher_s42 rc=0 wall=653s val_kl=0.15666@ep3/28 test_kl=0.16762
+2026-12-23 20:51:31 START mh_autoformer_10f_plain_s42
+2026-12-23 21:01:42 END mh_autoformer_10f_plain_s42 rc=0 wall=611s val_kl=0.17810@ep4/29 test_kl=0.18063
+2026-12-23 21:01:42 START mh_autoformer_10f_teacher_s42
+2026-12-23 21:16:12 END mh_autoformer_10f_teacher_s42 rc=0 wall=870s val_kl=0.13134@ep13/38 test_kl=0.13837
+2026-12-23 21:16:12 === driver done: planned=4 completed=4 skipped=0 failed=0 ===
+[summarize] 14 runs -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/multiarch_hic/summary.json + SUMMARY.md
+2026-12-23 21:19:09 === multiarch_hic suite driver start: archs=[soffritto autoformer itransformer patchtst] seeds=[42 43 44] cell=H1 hic_col=HiC device=mps epochs='default' patience='default' dry_run=1 ===
+2026-12-23 21:19:09 SKIP mh_soffritto_9f_plain_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_soffritto_10f_plain_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_autoformer_9f_plain_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_autoformer_9f_teacher_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_autoformer_10f_plain_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_autoformer_10f_teacher_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_itransformer_9f_plain_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_itransformer_9f_teacher_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_itransformer_10f_plain_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_itransformer_10f_teacher_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_patchtst_9f_plain_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_patchtst_9f_teacher_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_patchtst_10f_plain_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_patchtst_10f_teacher_s42 (metrics.json exists)
+2026-12-23 21:19:09 === driver done: planned=42 completed=0 skipped=14 failed=0 ===
+2026-12-23 21:19:09 === multiarch_hic suite driver start: archs=[soffritto autoformer itransformer patchtst] seeds=[43 44] cell=H1 hic_col=HiC device=mps epochs='default' patience='default' dry_run=1 ===
+2026-12-23 21:19:09 === driver done: planned=22 completed=0 skipped=0 failed=0 ===
+2026-12-23 21:19:09 === multiarch_hic suite driver start: archs=[soffritto autoformer itransformer patchtst] seeds=[43 44] cell=H1 hic_col=HiC device=mps epochs='default' patience='default' dry_run=1 ===
+2026-12-23 21:19:09 === driver done: planned=22 completed=0 skipped=0 failed=0 ===
+2026-12-23 21:19:09 === multiarch_hic suite driver start: archs=[soffritto autoformer itransformer patchtst] seeds=[42 43 44] cell=H1 hic_col=HiC device=mps epochs='default' patience='default' dry_run=1 ===
+2026-12-23 21:19:09 SKIP mh_soffritto_9f_plain_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_soffritto_10f_plain_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_autoformer_9f_plain_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_autoformer_9f_teacher_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_autoformer_10f_plain_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_autoformer_10f_teacher_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_itransformer_9f_plain_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_itransformer_9f_teacher_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_itransformer_10f_plain_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_itransformer_10f_teacher_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_patchtst_9f_plain_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_patchtst_9f_teacher_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_patchtst_10f_plain_s42 (metrics.json exists)
+2026-12-23 21:19:09 SKIP mh_patchtst_10f_teacher_s42 (metrics.json exists)
+2026-12-23 21:19:09 === driver done: planned=42 completed=0 skipped=14 failed=0 ===
+2026-12-23 21:19:13 === multiarch_hic suite driver start: archs=[soffritto autoformer itransformer patchtst] seeds=[43 44] cell=H1 hic_col=HiC device=mps epochs='default' patience='default' dry_run=0 ===
+2026-12-23 21:19:13 START mh_soffritto_9f_plain_s43
+2026-12-23 21:43:17 END mh_soffritto_9f_plain_s43 rc=0 wall=1444s val_kl=0.03952@ep15/45 test_kl=0.03843 test_wm_kl=0.03837
+2026-12-23 21:43:17 START mh_soffritto_9f_plain_s44
+2026-12-23 22:05:45 END mh_soffritto_9f_plain_s44 rc=0 wall=1348s val_kl=0.04022@ep12/42 test_kl=0.04214 test_wm_kl=0.04224
+2026-12-23 22:05:45 START mh_soffritto_10f_plain_s43
+2026-12-23 22:29:43 END mh_soffritto_10f_plain_s43 rc=0 wall=1438s val_kl=0.03775@ep15/45 test_kl=0.03957 test_wm_kl=0.03963
+2026-12-23 22:29:43 START mh_soffritto_10f_plain_s44
+2026-12-23 22:54:15 END mh_soffritto_10f_plain_s44 rc=0 wall=1472s val_kl=0.03951@ep16/46 test_kl=0.03993 test_wm_kl=0.03999
+2026-12-23 22:54:15 START mh_autoformer_9f_plain_s43
+2026-12-23 23:07:32 END mh_autoformer_9f_plain_s43 rc=0 wall=797s val_kl=0.19305@ep13/38 test_kl=0.24179
+2026-12-23 23:07:32 START mh_autoformer_9f_plain_s44
+2026-12-23 23:19:22 END mh_autoformer_9f_plain_s44 rc=0 wall=710s val_kl=0.16803@ep9/34 test_kl=0.19754
+2026-12-23 23:19:22 START mh_autoformer_10f_plain_s43
+2026-12-23 23:33:31 END mh_autoformer_10f_plain_s43 rc=0 wall=848s val_kl=0.16236@ep12/37 test_kl=0.17204
+2026-12-23 23:33:31 START mh_autoformer_10f_plain_s44
+2026-12-23 23:47:45 END mh_autoformer_10f_plain_s44 rc=0 wall=854s val_kl=0.15607@ep9/34 test_kl=0.17872
+2026-12-23 23:47:45 START mh_autoformer_10f_teacher_s43
+2026-12-24 00:00:42 END mh_autoformer_10f_teacher_s43 rc=0 wall=777s val_kl=0.19460@ep2/27 test_kl=0.19169
+2026-12-24 00:00:42 START mh_autoformer_10f_teacher_s44
+2026-12-24 00:14:31 END mh_autoformer_10f_teacher_s44 rc=0 wall=829s val_kl=0.15323@ep6/31 test_kl=0.15044
+2026-12-24 00:14:31 START mh_itransformer_9f_plain_s43
+2026-12-24 00:45:07 END mh_itransformer_9f_plain_s43 rc=0 wall=1836s val_kl=0.06650@ep60/85 test_kl=0.08409
+2026-12-24 00:45:07 START mh_itransformer_9f_plain_s44
+2026-12-24 01:08:23 END mh_itransformer_9f_plain_s44 rc=0 wall=1396s val_kl=0.06772@ep44/69 test_kl=0.07855
+2026-12-24 01:08:23 START mh_itransformer_10f_plain_s43
+2026-12-24 01:27:56 END mh_itransformer_10f_plain_s43 rc=0 wall=1173s val_kl=0.07277@ep31/56 test_kl=0.09371
+2026-12-24 01:27:56 START mh_itransformer_10f_plain_s44
+2026-12-24 01:49:12 END mh_itransformer_10f_plain_s44 rc=0 wall=1276s val_kl=0.06900@ep37/62 test_kl=0.09252
+2026-12-24 01:49:12 START mh_itransformer_10f_teacher_s43
+2026-12-24 02:23:13 END mh_itransformer_10f_teacher_s43 rc=0 wall=2041s val_kl=0.05939@ep57/82 test_kl=0.06387
+2026-12-24 02:23:13 START mh_itransformer_10f_teacher_s44
+2026-12-24 02:51:06 END mh_itransformer_10f_teacher_s44 rc=0 wall=1673s val_kl=0.05963@ep41/66 test_kl=0.06379
+2026-12-24 02:51:06 START mh_patchtst_9f_plain_s43
+2026-12-24 03:41:12 END mh_patchtst_9f_plain_s43 rc=0 wall=3006s val_kl=0.08416@ep25/45 test_kl=0.08816
+2026-12-24 03:41:12 START mh_patchtst_9f_plain_s44
+2026-12-24 04:42:56 END mh_patchtst_9f_plain_s44 rc=0 wall=3704s val_kl=0.08309@ep37/57 test_kl=0.08628
+2026-12-24 04:42:56 START mh_patchtst_10f_plain_s43
+2026-12-24 05:28:29 END mh_patchtst_10f_plain_s43 rc=0 wall=2733s val_kl=0.08297@ep18/38 test_kl=0.08503
+2026-12-24 05:28:29 START mh_patchtst_10f_plain_s44
+2026-12-24 06:01:47 END mh_patchtst_10f_plain_s44 rc=0 wall=1998s val_kl=0.08369@ep7/27 test_kl=0.08658
+2026-12-24 06:01:47 START mh_patchtst_10f_teacher_s43
+2026-12-24 07:23:26 END mh_patchtst_10f_teacher_s43 rc=0 wall=4899s val_kl=0.05835@ep42/62 test_kl=0.06524
+2026-12-24 07:23:26 START mh_patchtst_10f_teacher_s44
+2026-12-24 08:57:18 END mh_patchtst_10f_teacher_s44 rc=0 wall=5632s val_kl=0.05867@ep52/72 test_kl=0.06346
+2026-12-24 08:57:18 === driver done: planned=22 completed=22 skipped=0 failed=0 ===
+[summarize] 36 runs -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/multiarch_hic/summary.json + SUMMARY.md

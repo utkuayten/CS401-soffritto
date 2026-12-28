@@ -1,0 +1,275 @@
+{
+  "created_at": "2026-12-28T03:41:07",
+  "n_checks": 26,
+  "n_pass": 26,
+  "all_pass": true,
+  "results": [
+    {
+      "check": "X1_mlstm_chunkwise_vs_recurrent_fp64",
+      "ok": true,
+      "detail": {
+        "chunk1_diff": 4.618527782440651e-14,
+        "chunk2_diff": 6.465938895416912e-13
+      }
+    },
+    {
+      "check": "X1b_mlstm_extreme_gate_finite",
+      "ok": true,
+      "detail": {
+        "absmax": 5.375300969189143e-24
+      }
+    },
+    {
+      "check": "X2_mlstm_layer_official_parity",
+      "ok": true,
+      "detail": {
+        "max_abs_diff": 1.7881393432617188e-07
+      }
+    },
+    {
+      "check": "X3_chunk_consistency_64_vs_32",
+      "ok": true,
+      "detail": {
+        "max_abs_diff": 9.5367431640625e-07
+      }
+    },
+    {
+      "check": "X3b_bidi_deterministic",
+      "ok": true,
+      "detail": {
+        "shape": [
+          1,
+          200,
+          16
+        ]
+      }
+    },
+    {
+      "check": "X4_state_carry_two_chunks_eq_full",
+      "ok": true,
+      "detail": {
+        "max_abs_diff": 9.5367431640625e-07
+      }
+    },
+    {
+      "check": "X5_determinism",
+      "ok": true,
+      "detail": {
+        "diff": 0.0
+      }
+    },
+    {
+      "check": "X5b_per_chrom_independent",
+      "ok": true,
+      "detail": {
+        "note": "evaluate_split calls the model per chromosome (state reset to zero), so predictions for chrom B never depend on chrom A"
+      }
+    },
+    {
+      "check": "X6_grad_flow_finite",
+      "ok": true,
+      "detail": {
+        "params_with_grad": 39,
+        "params": 39,
+        "grad_norm": 0.6891180872917175
+      }
+    },
+    {
+      "check": "X7_ckpt_reload_delta_zero",
+      "ok": true,
+      "detail": {
+        "max_abs_diff": 0.0
+      }
+    },
+    {
+      "check": "X8_no_target_in_forward_signature",
+      "ok": true,
+      "detail": {
+        "forward": "(self, x: 'torch.Tensor', state: 'Optional[Dict[str, Any]]' = None) -> 'Tuple[torch.Tensor, Dict[str, Any]]'",
+        "forward_chunk": "(self, x: 'torch.Tensor', state: 'Optional[Dict[str, Any]]' = None) -> 'Tuple[torch.Tensor, Dict[str, Any]]'"
+      }
+    },
+    {
+      "check": "X9_10f_equals_9f_plus_zscored_HiC",
+      "ok": true,
+      "detail": {
+        "max_abs_diff_first9": 0.0,
+        "hic_col_zscore_maxdiff": 5.945632208792517e-08,
+        "cols10": [
+          "H3K27ac",
+          "H3K27me3",
+          "H3K36me3",
+          "H3K4me1",
+          "H3K4me3",
+          "H3K9me3",
+          "GC_content",
+          "gene_density",
+          "2-stage",
+          "HiC"
+        ],
+        "cols9": [
+          "H3K27ac",
+          "H3K27me3",
+          "H3K36me3",
+          "H3K4me1",
+          "H3K4me3",
+          "H3K9me3",
+          "GC_content",
+          "gene_density",
+          "2-stage"
+        ],
+        "hic_col_mean_on_train": 0.021420459273337588,
+        "hic_col_std_on_train": 1.1007829330001333
+      }
+    },
+    {
+      "check": "X9b_10th_channel_used_by_10f_model",
+      "ok": true,
+      "detail": {
+        "max_abs_diff_when_HiC_zeroed": 1.4626259803771973,
+        "params9": 94048,
+        "params10": 94112
+      }
+    },
+    {
+      "check": "X10_param_counts",
+      "ok": true,
+      "detail": {
+        "xlstm_d64_L2": 94048,
+        "soffritto_bilstm_h64_l4": 338448,
+        "xlstm_d128_L4_h4_ffn1.3": 696752
+      }
+    },
+    {
+      "check": "T1_output_shape_logprob",
+      "ok": true,
+      "detail": {
+        "shape": [
+          3,
+          128,
+          16
+        ],
+        "prob_sum_maxdev": 2.384185791015625e-07
+      }
+    },
+    {
+      "check": "T1b_determinism",
+      "ok": true,
+      "detail": {
+        "diff": 0.0
+      }
+    },
+    {
+      "check": "T2_pdm_official_parity",
+      "ok": true,
+      "detail": {
+        "max_abs_diff": 0.0,
+        "lengths": [
+          128,
+          64,
+          32
+        ]
+      }
+    },
+    {
+      "check": "T3_scale_lengths",
+      "ok": true,
+      "detail": {
+        "avgpool_lengths": [
+          128,
+          64,
+          32
+        ],
+        "model_lengths": [
+          128,
+          64,
+          32
+        ]
+      }
+    },
+    {
+      "check": "T4_tiling_covers_every_bin_once",
+      "ok": true,
+      "detail": {
+        "L": 3342,
+        "seg_len": 128,
+        "n_tiles": 27,
+        "starts": [
+          0,
+          128,
+          256,
+          "...",
+          3200,
+          3214
+        ],
+        "max_abs_diff": 0.0
+      }
+    },
+    {
+      "check": "T5_short_chrom_pad",
+      "ok": true,
+      "detail": {
+        "shape": [
+          40,
+          16
+        ]
+      }
+    },
+    {
+      "check": "T5b_masked_train_epoch_short_chrom",
+      "ok": true,
+      "detail": {
+        "train_kl": 0.6781699061393738,
+        "rows": 687,
+        "steps": 1
+      }
+    },
+    {
+      "check": "T6_grad_flow_finite",
+      "ok": true,
+      "detail": {
+        "params_with_grad": 48,
+        "params": 48,
+        "loss": 0.4383489191532135
+      }
+    },
+    {
+      "check": "T6b_reload_delta_zero",
+      "ok": true,
+      "detail": {
+        "max_abs_diff": 0.0
+      }
+    },
+    {
+      "check": "T6c_head_mode_sum",
+      "ok": true,
+      "detail": {
+        "shape": [
+          3,
+          128,
+          16
+        ]
+      }
+    },
+    {
+      "check": "T6d_flags_build",
+      "ok": true,
+      "detail": {
+        "shape": [
+          3,
+          128,
+          16
+        ]
+      }
+    },
+    {
+      "check": "T7_timemixer_param_counts",
+      "ok": true,
+      "detail": {
+        "tm_d64_e2_sc3_S512": 1516080,
+        "tm_d128_e3_sc4_S512": 2537792,
+        "soffritto_bilstm_h64_l4": 338448
+      }
+    }
+  ]
+}

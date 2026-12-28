@@ -1,0 +1,4 @@
+[1/4] az_opt7_entropy_0.002_10f_s44: completed val=0.0406295545399189 test=0.03980102804103839 ep=12/42 wall=1985s elapsed=1985s
+[2/4] az_opt7_entropy_0.002_10f_s43: completed val=0.0386631041765213 test=0.04166628835580378 ep=15/45 wall=2072s elapsed=2072s
+[3/4] az_opt7_label_ordinal_0.03_10f_s43: completed val=0.04024529084563255 test=0.03915763195547921 ep=15/45 wall=2074s elapsed=2074s
+[4/4] az_opt7_label_ordinal_0.03_10f_s44: completed val=0.03912835568189621 test=0.04269527757410389 ep=23/53 wall=2291s elapsed=2291s

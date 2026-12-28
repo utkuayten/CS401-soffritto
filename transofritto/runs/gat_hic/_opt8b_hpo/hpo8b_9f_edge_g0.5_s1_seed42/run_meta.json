@@ -1,0 +1,130 @@
+{
+  "run_id": "hpo8b_9f_edge_g0.5_s1_seed42",
+  "created_at": "2026-12-28T02:02:22+0300",
+  "cell": "H1",
+  "protocol": "honest",
+  "features_file": "/Users/ozgun/ivmeX/Default Project/transofritto/repo/GAT/data/H1_features.npz",
+  "features_sha256": "d371476519af8f9b334a517e277ba65024eea362d7e2f58163b395e502310e15",
+  "labels_file": "/Users/ozgun/ivmeX/Default Project/transofritto/repo/GAT/data/H1_labels.npz",
+  "labels_sha256": "7c55246def45a3bc4acbe99f20cb33345d9d9786f20dac2128f73ad485a60272",
+  "selected_cols": [
+    "H3K27ac",
+    "H3K27me3",
+    "H3K36me3",
+    "H3K4me1",
+    "H3K4me3",
+    "H3K9me3",
+    "GC_content",
+    "gene_density",
+    "2-stage"
+  ],
+  "split": {
+    "train": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "7",
+      "8",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22"
+    ],
+    "val": [
+      "6"
+    ],
+    "test": []
+  },
+  "rows_total": 52770,
+  "rows_per_split": {
+    "train": 47224,
+    "val": 3342,
+    "test": 0
+  },
+  "seed": 42,
+  "device": "mps",
+  "gat_impl": "pyg:GATv2Conv+edgebias",
+  "params_total": 143920,
+  "hyperparameters": {
+    "n_features": 9,
+    "hop_list": [
+      1,
+      2,
+      4
+    ],
+    "gat_hidden": 8,
+    "gat_heads": 2,
+    "lstm_hidden": 64,
+    "lstm_layers": 2,
+    "dropout": 0.1,
+    "lr": 0.001,
+    "weight_decay": 1e-06,
+    "epochs": 100,
+    "grad_clip": 1.0,
+    "patience": 20,
+    "min_delta": 1e-05,
+    "optimizer": "AdamW",
+    "grad_accum": "sum over all train chroms, one step/epoch",
+    "loss": "KLDivLoss(batchmean)",
+    "seed": 42,
+    "protocol": "honest",
+    "hic_edge_mode": "similarity",
+    "hic_edge_kernel": "gauss",
+    "hic_edge_temp": 0.5,
+    "hic_edge_scale": 1.0,
+    "hic_edge_features_file": "/Users/ozgun/ivmeX/Default Project/transofritto/data/gat_hic/H1_features_hic.npz",
+    "hic_edge_col": 9,
+    "val_only": true
+  },
+  "eval_protocol": "HONEST: scaler StandardScaler fit on concatenated train chroms only ['1', '2', '3', '4', '5', '7', '8', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22']; val chrom 6 drives checkpoint selection & early stopping; test chrom 9 evaluated after training with best checkpoint (reload-verified). Model input = standardized node features (labels never scaled); output LogSoftmax over 16 classes; loss KLDivLoss(batchmean) per full chromosome, one AdamW step per epoch over all train chroms. Metrics on prob space: KL, MAE, MSE, RMSE, mean per-bin Spearman, Wasserstein, KS (same formulas as hic_hybrid/exp.py).",
+  "code": {
+    "git_commit": "9b0dbd5c17ccc92bdf2971f1a505744d9b79b5a8",
+    "dirty": true,
+    "branch": "hic-integration"
+  },
+  "environment": {
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.11.12",
+    "torch": "2.6.0",
+    "gpu": "mps",
+    "device_name": "Apple MPS (unified memory)",
+    "mps_available": true,
+    "cuda_available": false,
+    "cpu_count": 8,
+    "total_ram_gb": 17.2,
+    "key_packages": {
+      "torch_geometric": "2.8.1",
+      "numpy": "1.26.4",
+      "scipy": "1.13.1",
+      "sklearn": "1.6.1",
+      "optuna": "4.3.0"
+    }
+  },
+  "duration_seconds": 942.1144304275513,
+  "train_duration_seconds": 937.6238551139832,
+  "peak_memory_note": "peak RSS 1092.6 MB; mps driver allocated at end 236.8 MB",
+  "outputs": {
+    "out_dir": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/_opt8b_hpo/hpo8b_9f_edge_g0.5_s1_seed42",
+    "model_out": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/_opt8b_hpo/hpo8b_9f_edge_g0.5_s1_seed42/best_model.pt",
+    "pred_out": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/_opt8b_hpo/hpo8b_9f_edge_g0.5_s1_seed42/preds_test.npy",
+    "preds_val_out": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/_opt8b_hpo/hpo8b_9f_edge_g0.5_s1_seed42/preds_val.npy",
+    "preds_logp_npz": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/_opt8b_hpo/hpo8b_9f_edge_g0.5_s1_seed42/preds_logp.npz",
+    "metrics_out": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/_opt8b_hpo/hpo8b_9f_edge_g0.5_s1_seed42/metrics.json",
+    "run_meta_out": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/_opt8b_hpo/hpo8b_9f_edge_g0.5_s1_seed42/run_meta.json"
+  },
+  "command": "/opt/anaconda3/envs/sago/bin/python /Users/ozgun/ivmeX/Default Project/transofritto/repo/GAT/hic_gat/train_gat_hic.py --cell H1 --n_features 9 --seed 42 --device mps --epochs 100 --patience 20 --out_dir /Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/_opt8b_hpo/hpo8b_9f_edge_g0.5_s1_seed42 --run_id hpo8b_9f_edge_g0.5_s1_seed42 --tags opt8b --hic_edge_mode similarity --hic_edge_kernel gauss --hic_edge_temp 0.5 --hic_edge_scale 1.0 --hic_edge_features_file /Users/ozgun/ivmeX/Default Project/transofritto/data/gat_hic/H1_features_hic.npz --hic_edge_col 9 --val_only --no_record --objective Option 8B val-only HPO trial (edge_g0.5_s1)",
+  "tags": [
+    "opt8b"
+  ]
+}

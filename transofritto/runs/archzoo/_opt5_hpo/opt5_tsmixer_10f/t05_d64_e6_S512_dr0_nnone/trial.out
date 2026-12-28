@@ -1,0 +1,5 @@
+[2026-12-28 05:17:51] [t05_d64_e6_S512_dr0_nnone] === START t05_d64_e6_S512_dr0_nnone arch=tsmixer nf=10 seed=42 val_only=True device=mps threads=4 arch_config={"seg_len": 512, "d_model": 64, "e_layers": 6, "dropout": 0.0, "norm": "none"} lr=0.0040318017867348715 wd=0.00015336371201995203 ===
+[2026-12-28 05:17:52] [t05_d64_e6_S512_dr0_nnone] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {}}
+[2026-12-28 05:17:53] [t05_d64_e6_S512_dr0_nnone] model: TSMixerHiCModel params=404972 arch_config={"seg_len": 512, "d_model": 64, "e_layers": 6, "dropout": 0.0, "norm": "none"} steps/epoch~12 batch_size=8 ema_decay=0.0
+[2026-12-28 05:19:16] [t05_d64_e6_S512_dr0_nnone] VAL [raw] @ep108: KL=0.05108 Sp=0.9277 (reload delta 0.00e+00)
+[2026-12-28 05:19:17] [t05_d64_e6_S512_dr0_nnone] === DONE t05_d64_e6_S512_dr0_nnone duration=85.1s tsmixer[d64_e6_S512_dr0_nnone] 10f seed 42: raw best val 0.05108@ep108 (run 120/120 epochs, cap_binding=True) ===

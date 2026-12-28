@@ -1,0 +1,7 @@
+[1/6] az_timemixer_ema0.99_9f_s44: completed val=0.03800211846828461 test=0.03714701819068826 ep=225/256 wall=394s elapsed=394s
+[2/6] az_timemixer_ema0.99_9f_s43: completed val=0.03726717084646225 test=0.03758600534712364 ep=209/266 wall=406s elapsed=406s
+[3/6] az_timemixer_ema0.99_9f_s42: completed val=0.03652655705809593 test=0.03680059372974434 ep=336/373 wall=561s elapsed=561s
+[4/6] az_timemixer_ema0.99_10f_s42: completed val=0.03704870119690895 test=0.03601134298003057 ep=228/246 wall=375s elapsed=770s
+[5/6] az_timemixer_ema0.99_10f_s43: completed val=0.03536667674779892 test=0.037352268803064026 ep=225/251 wall=379s elapsed=785s
+[6/6] az_timemixer_ema0.99_10f_s44: completed val=0.03704392910003662 test=0.036597426164327575 ep=228/252 wall=312s elapsed=873s
+wrote /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt5_hpo/finals_results_finals_timemixer_ema099_jobs.json

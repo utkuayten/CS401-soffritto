@@ -1,0 +1,23 @@
+{
+ "created_at": "2026-12-28T07:35:00",
+ "arch": "ms_window",
+ "study": "opt6_ablation_10f_s42",
+ "n_features": 10,
+ "mode": "teacher_history",
+ "epochs_cap": 70,
+ "patience": 18,
+ "seed": 42,
+ "device": "mps",
+ "workers": 3,
+ "trials_per_worker": null,
+ "search_space": "matched val-only ablation around the HPO-best patch config: pos_enc {abs,rope,alibi}, coarse scales {[[10,8]], none}, fusion concat (gate = HPO trials t04/t06/t07); one factor per run, identical lr/wd/seed",
+ "note": "ablation runs are val-only (test never built); 5/6 variants completed, the 6th (abs_gate) was killed at the shell timeout and is not reported",
+ "objective": "factor attribution on val chr6 (identical config, one factor changed)",
+ "data": {
+  "val_chroms": [
+   6
+  ],
+  "test_chroms": []
+ },
+ "workers_note": "concurrency 3 on MPS"
+}

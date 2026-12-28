@@ -1,0 +1,2 @@
+[parent] all workers done in 590s
+[summary] {"study": "opt5_dlinear_10f", "n_trials": 16, "states": {"COMPLETE": 16, "PRUNED": 0, "FAIL": 0}, "best_val_kl": 0.08053963631391525, "best_config": {"arch_config": {"seg_len": 128, "moving_avg": 51, "individual": false}, "lr": 0.000563703939073907, "weight_decay": 4.544704141904794e-05}}

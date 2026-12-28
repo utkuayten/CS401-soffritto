@@ -1,0 +1,90 @@
+{
+  "run_id": "az_soffritto_ema_10f_s44",
+  "cell": "H1",
+  "data_csv": "/Users/ozgun/ivmeX/Default Project/transofritto/data/H1_genomic_hic.csv",
+  "n_features": 10,
+  "hic_col": "HiC",
+  "selected_cols": [
+    "H3K27ac",
+    "H3K27me3",
+    "H3K36me3",
+    "H3K4me1",
+    "H3K4me3",
+    "H3K9me3",
+    "GC_content",
+    "gene_density",
+    "2-stage",
+    "HiC"
+  ],
+  "arch": "soffritto",
+  "mode": "plain",
+  "train_chroms": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "val_chroms": [
+    6
+  ],
+  "test_chroms": [
+    9
+  ],
+  "val_only": false,
+  "arch_hparams": {
+    "hidden_dim": 64,
+    "num_layers": 4
+  },
+  "batch_size": 32,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "grad_clip": 1.0,
+  "lr_schedule": "constant",
+  "epochs": 200,
+  "patience": 30,
+  "min_delta": 1e-05,
+  "ema_decays": [
+    0.9999
+  ],
+  "ema_warmup_epochs": 1.0,
+  "swa_windows": [
+    5
+  ],
+  "seed": 44,
+  "device": "mps",
+  "log_every": 0,
+  "max_chunks_per_epoch": null,
+  "run_dir": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/az_soffritto_ema_10f_s44",
+  "exp_dir": "/Users/ozgun/ivmeX/Default Project/.ivmex/experiments/az_soffritto_ema_10f_s44",
+  "runs_root": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo",
+  "exp_root": "/Users/ozgun/ivmeX/Default Project/.ivmex/experiments",
+  "write_record": true,
+  "objective": "Soffritto full-chrom BiLSTM + EMA(0.9999)/SWA(W=5) weight averaging (10f incl. HiC, seed 44)",
+  "notes": "EMA decay 0.9999 and SWA window 5 transferred from the val-chr6-only 9f tuning run (not re-tuned on 10f). Raw arm reproduces the multiarch Soffritto 10f baseline for the same seed.",
+  "tags": [
+    "h1",
+    "soffritto",
+    "ema",
+    "swa",
+    "option2",
+    "final"
+  ],
+  "ema_tag": "ema0.9999",
+  "protocol": "honest Soffritto protocol: train chroms excl. val/test; scaler fit on train only; per-arm select/early-stop on val chr6 full-chrom KL; test chr9 built+evaluated once at the end (final mode only) with each arm's best-val checkpoint"
+}

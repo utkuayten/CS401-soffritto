@@ -1,0 +1,1 @@
+[worker] ok=True batch=64 d_model=128 e=2 d=2 ms/step=101.75 peak_alloc_mb=82.7 driver_mb=1262.6 peak_rss_mb=587.5 

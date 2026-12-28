@@ -1,0 +1,16 @@
+[2026-12-23 08:43:23] [multiarch_smoke_soffritto_9f_plain_s42] === START run_id=multiarch_smoke_soffritto_9f_plain_s42 arch=soffritto mode=plain n_features=9 hic_col=None cell=H1 device=mps seed=42 ===
+[2026-12-23 08:43:23] [multiarch_smoke_soffritto_9f_plain_s42] config: {"epochs": 2, "patience": 35, "batch_size": 32, "lr": 0.001, "weight_decay": 0.01, "grad_clip": 1.0, "lr_schedule": "constant", "seq_len": 32, "label_len": 16, "pred_len": 1}
+[2026-12-23 08:43:23] [multiarch_smoke_soffritto_9f_plain_s42] arch_hparams={'hidden_dim': 64, 'num_layers': 4} cond_hparams=None
+[2026-12-23 08:43:23] [multiarch_smoke_soffritto_9f_plain_s42] data (full-chromosome): {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {"9": 2204}}
+[2026-12-23 08:43:23] [multiarch_smoke_soffritto_9f_plain_s42] model: arch=soffritto enc_in=9 hidden=64 layers=4 params_total=338448 trainable=338448 chunk=32
+[2026-12-23 08:43:24] [multiarch_smoke_soffritto_9f_plain_s42]   epoch 1 chunk 2 chrom 10 loss=0.52365 grad_norm=0.278 113.7 ms/step rss=492MB
+[2026-12-23 08:43:24] [multiarch_smoke_soffritto_9f_plain_s42]   epoch 1 chunk 4 chrom 10 loss=0.55179 grad_norm=0.159 22.3 ms/step rss=493MB
+[2026-12-23 08:43:24] [multiarch_smoke_soffritto_9f_plain_s42]   epoch 1 chunk 6 chrom 10 loss=0.72866 grad_norm=0.293 16.4 ms/step rss=494MB
+[2026-12-23 08:43:24] [multiarch_smoke_soffritto_9f_plain_s42]   epoch 1 chunk 8 chrom 10 loss=0.60753 grad_norm=0.296 17.0 ms/step rss=494MB
+[2026-12-23 08:43:24] [multiarch_smoke_soffritto_9f_plain_s42] epoch 1/2 train_kl=0.62226 val_kl=0.59224 val_wm_kl=0.59465 best=0.59224@1 epoch_sec=0.3 ms/step=42.4
+[2026-12-23 08:43:24] [multiarch_smoke_soffritto_9f_plain_s42]   epoch 2 chunk 2 chrom 15 loss=0.30688 grad_norm=0.067 15.8 ms/step rss=558MB
+[2026-12-23 08:43:24] [multiarch_smoke_soffritto_9f_plain_s42]   epoch 2 chunk 4 chrom 15 loss=0.44955 grad_norm=0.149 15.3 ms/step rss=558MB
+[2026-12-23 08:43:24] [multiarch_smoke_soffritto_9f_plain_s42]   epoch 2 chunk 6 chrom 15 loss=0.40751 grad_norm=0.211 15.0 ms/step rss=559MB
+[2026-12-23 08:43:24] [multiarch_smoke_soffritto_9f_plain_s42]   epoch 2 chunk 8 chrom 15 loss=0.47808 grad_norm=0.155 15.2 ms/step rss=559MB
+[2026-12-23 08:43:24] [multiarch_smoke_soffritto_9f_plain_s42] epoch 2/2 train_kl=0.50328 val_kl=0.55356 val_wm_kl=0.55574 best=0.55356@2 epoch_sec=0.1 ms/step=15.4
+[2026-12-23 08:43:35] [multiarch_smoke_soffritto_9f_plain_s42] TEST (once, best@2): full-chrom KL=0.53788 Sp=0.3594 | window-matched KL=0.53893

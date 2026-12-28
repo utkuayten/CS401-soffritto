@@ -1,0 +1,31 @@
+[2026-12-28 14:27:21] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] === START az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43 mode=plain nf=10 seed=43 val_only=False device=mps seq_len=32 arch_config={"d_model": 64, "n_heads": 4, "num_layers": 2, "d_ff": 256, "dropout": 0.1, "rt2_concat": false, "norm_first": false} lr=0.001 wd=0.01 batch=256 ===
+[2026-12-28 14:27:21] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] windows: {"train": 46584, "val": 3310, "test": 2172} teacher_hist_cache=null
+[2026-12-28 14:27:22] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] model: GenomicBERTWindow params_total=143824 trainable=143824 arch_config={"d_model": 64, "n_heads": 4, "num_layers": 2, "d_ff": 256, "dropout": 0.1, "rt2_concat": false, "norm_first": false} steps/epoch=181
+[2026-12-28 14:27:39] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] epoch 001 train_kl=0.11627 val_kl=0.07382 best=0.07382@1 17.25s
+[2026-12-28 14:27:54] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] epoch 002 train_kl=0.06693 val_kl=0.06746 best=0.06746@2 14.73s
+[2026-12-28 14:28:09] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] epoch 003 train_kl=0.06272 val_kl=0.06589 best=0.06589@3 13.95s
+[2026-12-28 14:28:23] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] epoch 004 train_kl=0.05959 val_kl=0.06319 best=0.06319@4 13.47s
+[2026-12-28 14:28:38] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] epoch 005 train_kl=0.05761 val_kl=0.06417 best=0.06319@4 14.92s
+[2026-12-28 14:28:53] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] epoch 006 train_kl=0.05625 val_kl=0.06217 best=0.06217@6 14.88s
+[2026-12-28 14:29:09] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] epoch 007 train_kl=0.05508 val_kl=0.06417 best=0.06217@6 15.12s
+[2026-12-28 14:29:24] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] epoch 008 train_kl=0.05392 val_kl=0.06157 best=0.06157@8 14.92s
+[2026-12-28 14:29:39] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] epoch 009 train_kl=0.05309 val_kl=0.06320 best=0.06157@8 15.01s
+[2026-12-28 14:29:55] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] epoch 010 train_kl=0.05198 val_kl=0.06594 best=0.06157@8 15.11s
+[2026-12-28 14:30:10] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] epoch 011 train_kl=0.05114 val_kl=0.06436 best=0.06157@8 15.25s
+[2026-12-28 14:30:26] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] epoch 012 train_kl=0.05107 val_kl=0.06341 best=0.06157@8 15.14s
+[2026-12-28 14:30:41] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] epoch 013 train_kl=0.05023 val_kl=0.06162 best=0.06157@8 15.09s
+[2026-12-28 14:30:57] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] epoch 014 train_kl=0.04971 val_kl=0.06425 best=0.06157@8 15.04s
+[2026-12-28 14:31:12] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] epoch 015 train_kl=0.04892 val_kl=0.06357 best=0.06157@8 15.14s
+[2026-12-28 14:31:27] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] epoch 016 train_kl=0.04853 val_kl=0.06553 best=0.06157@8 14.94s
+[2026-12-28 14:31:43] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] epoch 017 train_kl=0.04785 val_kl=0.06498 best=0.06157@8 15.07s
+[2026-12-28 14:31:58] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] epoch 018 train_kl=0.04710 val_kl=0.06437 best=0.06157@8 15.18s
+[2026-12-28 14:32:14] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] epoch 019 train_kl=0.04708 val_kl=0.06416 best=0.06157@8 15.10s
+[2026-12-28 14:32:29] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] epoch 020 train_kl=0.04636 val_kl=0.06439 best=0.06157@8 14.79s
+[2026-12-28 14:32:42] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] epoch 021 train_kl=0.04548 val_kl=0.06475 best=0.06157@8 13.24s
+[2026-12-28 14:32:57] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] epoch 022 train_kl=0.04564 val_kl=0.06537 best=0.06157@8 14.87s
+[2026-12-28 14:33:13] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] epoch 023 train_kl=0.04443 val_kl=0.06360 best=0.06157@8 14.98s
+[2026-12-28 14:33:28] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] epoch 024 train_kl=0.04431 val_kl=0.06580 best=0.06157@8 14.68s
+[2026-12-28 14:33:28] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] early stop at epoch 24 (val no improvement for 16 epochs)
+[2026-12-28 14:33:30] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] VAL @ep8: KL=0.06157 Sp=0.9224 (reload delta 0.00e+00)
+[2026-12-28 14:33:32] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] TEST (once) @ep8: KL=0.06162 Sp=0.9028 MAE=0.01277 Wass=0.5721 KS=0.2899
+[2026-12-28 14:33:32] [az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43] === DONE az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43 duration=370.9s GenomicBERT[d64_e2_h4_ff256_dr0.1_rt0_nf0][s32][plain] 10f seed 43: best val(chr6) KL 0.06157 @ep8 (run 24/100, cap_binding=False); test(chr9) KL 0.06162, Sp 0.9028; reload_delta=0.00e+00 ===

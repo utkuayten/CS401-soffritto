@@ -1,0 +1,26 @@
+[2026-12-28 12:59:50] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] === START t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256 mode=teacher_history nf=10 seed=42 val_only=True device=mps seq_len=128 arch_config={"d_model": 64, "n_heads": 4, "num_layers": 3, "d_ff": 256, "dropout": 0.15, "rt2_concat": true, "norm_first": false} lr=0.0003 wd=0.01 batch=256 ===
+[2026-12-28 12:59:50] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] windows: {"train": 44664, "val": 3214} teacher_hist_cache={"path": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10_cache/thist_trainval_10f_s128_l16_p1.npz", "status": "loaded"}
+[2026-12-28 12:59:50] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] model: GenomicBERTWindow params_total=251424 trainable=251424 arch_config={"d_model": 64, "n_heads": 4, "num_layers": 3, "d_ff": 256, "dropout": 0.15, "rt2_concat": true, "norm_first": false} steps/epoch=174
+[2026-12-28 13:01:11] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] epoch 001 train_kl=0.16111 val_kl=0.07999 best=0.07999@1 78.70s
+[2026-12-28 13:02:31] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] epoch 002 train_kl=0.07012 val_kl=0.06866 best=0.06866@2 78.80s
+[2026-12-28 13:03:51] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] epoch 003 train_kl=0.06289 val_kl=0.06543 best=0.06543@3 78.66s
+[2026-12-28 13:05:11] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] epoch 004 train_kl=0.06045 val_kl=0.06545 best=0.06543@3 78.70s
+[2026-12-28 13:06:30] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] epoch 005 train_kl=0.05872 val_kl=0.06535 best=0.06535@5 77.56s
+[2026-12-28 13:07:50] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] epoch 006 train_kl=0.05757 val_kl=0.06490 best=0.06490@6 78.07s
+[2026-12-28 13:09:08] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] epoch 007 train_kl=0.05635 val_kl=0.06461 best=0.06461@7 76.73s
+[2026-12-28 13:10:25] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] epoch 008 train_kl=0.05597 val_kl=0.06357 best=0.06357@8 75.48s
+[2026-12-28 13:11:56] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] epoch 009 train_kl=0.05475 val_kl=0.06267 best=0.06267@9 89.34s
+[2026-12-28 13:13:27] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] epoch 010 train_kl=0.05412 val_kl=0.06735 best=0.06267@9 89.38s
+[2026-12-28 13:14:59] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] epoch 011 train_kl=0.05352 val_kl=0.06496 best=0.06267@9 90.91s
+[2026-12-28 13:16:34] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] epoch 012 train_kl=0.05293 val_kl=0.06221 best=0.06221@12 92.51s
+[2026-12-28 13:18:08] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] epoch 013 train_kl=0.05229 val_kl=0.06408 best=0.06221@12 93.00s
+[2026-12-28 13:19:46] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] epoch 014 train_kl=0.05181 val_kl=0.06594 best=0.06221@12 95.63s
+[2026-12-28 13:21:25] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] epoch 015 train_kl=0.05143 val_kl=0.06368 best=0.06221@12 97.56s
+[2026-12-28 13:23:06] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] epoch 016 train_kl=0.05111 val_kl=0.06459 best=0.06221@12 99.01s
+[2026-12-28 13:24:39] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] epoch 017 train_kl=0.05048 val_kl=0.06313 best=0.06221@12 91.98s
+[2026-12-28 13:26:20] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] epoch 018 train_kl=0.05021 val_kl=0.06417 best=0.06221@12 99.12s
+[2026-12-28 13:28:02] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] epoch 019 train_kl=0.04973 val_kl=0.06219 best=0.06219@19 99.91s
+[2026-12-28 13:29:44] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] epoch 020 train_kl=0.04919 val_kl=0.06604 best=0.06219@19 100.17s
+[2026-12-28 13:31:26] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] epoch 021 train_kl=0.04897 val_kl=0.06544 best=0.06219@19 100.02s
+[2026-12-28 13:33:09] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] epoch 022 train_kl=0.04860 val_kl=0.06511 best=0.06219@19 101.00s
+[2026-12-28 13:34:53] [t001_teach_d64e3h4ff256_s128_dr0.15_rt1_nf0_lr3.0e-04_wd1.0e-02_b256] epoch 023 train_kl=0.04822 val_kl=0.06125 best=0.06125@23 102.18s

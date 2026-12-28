@@ -1,0 +1,48 @@
+{
+  "run_id": "s_ema",
+  "arch": "soffritto_ext",
+  "seed": 42,
+  "n_features": 9,
+  "hic_col": null,
+  "epochs_run": 2,
+  "best_epoch_raw": 2,
+  "best_val_kl_raw": 0.12045919895172119,
+  "cap_binding": true,
+  "arms": {
+    "raw": {
+      "val": 0.12045919895172119,
+      "epoch": 2
+    },
+    "ema0.9999": {
+      "val": 0.12045919895172119,
+      "epoch": 2
+    }
+  },
+  "duration_seconds": 27.664165258407593,
+  "params": {
+    "params_total": 338448,
+    "params_trainable": 338448,
+    "params_graph": 0
+  },
+  "device": "mps",
+  "command": "'/Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/archzoo_hic/train_soffritto_ext.py' --n_features 9 --seed 42 --val_only --variant cdf_bce --lam 0.01 --ema_decay 0.9999 --epochs 2 --max_chunks_per_epoch 60 --device mps --no_record --runs_root '/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_smoke/opt78' --run_id s_ema",
+  "tag": "cdf_bce_l0.01",
+  "loss": {
+    "variant": "cdf_bce",
+    "eps": 0.0,
+    "lam": 0.01,
+    "sinkhorn_tau": 0.1,
+    "sinkhorn_iters": 40
+  },
+  "graph": {
+    "mode": "none",
+    "K": 8,
+    "kernel": "gauss",
+    "tau": 0.5,
+    "gate": 0.5,
+    "layers": 1,
+    "learn_gate": false,
+    "topo_hic_col": null
+  },
+  "val_only": true
+}

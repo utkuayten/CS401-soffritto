@@ -1,0 +1,530 @@
+[
+ {
+  "run_id": "az_ms_inv_d128_e2_noscale_dr0_10f_teacher_s42",
+  "arch_config": {
+   "fine_mode": "inv",
+   "d_model": 128,
+   "e_layers": 2,
+   "n_heads": 4,
+   "d_ff": 512,
+   "dropout": 0.0,
+   "scales": [],
+   "seq_len": 32,
+   "pos_enc": "abs",
+   "fusion": "concat"
+  },
+  "mode": "teacher_history",
+  "n_features": 10,
+  "seed": 42,
+  "epochs": 100,
+  "patience": 20,
+  "lr": 0.0024036888356863883,
+  "weight_decay": 0.0004236814527087084,
+  "device": "mps",
+  "tags": [
+   "opt6",
+   "ms_window",
+   "inv_noscale",
+   "10f"
+  ],
+  "notes": "Option 6 final: inv_noscale, 10f teacher_history",
+  "objective": "Option 6 multi-scale windowed transformer final: inv_noscale (10f, teacher_history)"
+ },
+ {
+  "run_id": "az_ms_inv_d128_e2_noscale_dr0_9f_teacher_s42",
+  "arch_config": {
+   "fine_mode": "inv",
+   "d_model": 128,
+   "e_layers": 2,
+   "n_heads": 4,
+   "d_ff": 512,
+   "dropout": 0.0,
+   "scales": [],
+   "seq_len": 32,
+   "pos_enc": "abs",
+   "fusion": "concat"
+  },
+  "mode": "teacher_history",
+  "n_features": 9,
+  "seed": 42,
+  "epochs": 100,
+  "patience": 20,
+  "lr": 0.0024036888356863883,
+  "weight_decay": 0.0004236814527087084,
+  "device": "mps",
+  "tags": [
+   "opt6",
+   "ms_window",
+   "inv_noscale",
+   "9f"
+  ],
+  "notes": "Option 6 final: inv_noscale, 10f teacher_history",
+  "objective": "Option 6 multi-scale windowed transformer final: inv_noscale (9f, teacher_history)"
+ },
+ {
+  "run_id": "az_ms_patch_abs_concat_d128_e3_pl8s8_sc10x8_dr0.1_10f_teacher_s42",
+  "arch_config": {
+   "fine_mode": "patch",
+   "pos_enc": "abs",
+   "fusion": "concat",
+   "d_model": 128,
+   "e_layers": 3,
+   "n_heads": 4,
+   "d_ff": 512,
+   "patch_len": 8,
+   "patch_stride": 8,
+   "scales": [
+    [
+     10,
+     8
+    ]
+   ],
+   "seq_len": 32,
+   "dropout": 0.1
+  },
+  "mode": "teacher_history",
+  "n_features": 10,
+  "seed": 42,
+  "epochs": 100,
+  "patience": 20,
+  "lr": 0.000888761547323652,
+  "weight_decay": 0.0021188670092819975,
+  "device": "mps",
+  "tags": [
+   "opt6",
+   "ms_window",
+   "patch_abs_sc10x8",
+   "10f"
+  ],
+  "notes": "Option 6 final: patch_abs_sc10x8, 10f teacher_history",
+  "objective": "Option 6 multi-scale windowed transformer final: patch_abs_sc10x8 (10f, teacher_history)"
+ },
+ {
+  "run_id": "az_ms_patch_alibi_concat_d128_e3_pl8s8_sc10x8_dr0.1_10f_teacher_s42",
+  "arch_config": {
+   "fine_mode": "patch",
+   "pos_enc": "alibi",
+   "fusion": "concat",
+   "d_model": 128,
+   "e_layers": 3,
+   "n_heads": 4,
+   "d_ff": 512,
+   "patch_len": 8,
+   "patch_stride": 8,
+   "scales": [
+    [
+     10,
+     8
+    ]
+   ],
+   "seq_len": 32,
+   "dropout": 0.1
+  },
+  "mode": "teacher_history",
+  "n_features": 10,
+  "seed": 42,
+  "epochs": 100,
+  "patience": 20,
+  "lr": 0.000888761547323652,
+  "weight_decay": 0.0021188670092819975,
+  "device": "mps",
+  "tags": [
+   "opt6",
+   "ms_window",
+   "patch_alibi_sc10x8",
+   "10f"
+  ],
+  "notes": "Option 6 final: patch family with ALiBi relative position bias + coarse tokens (val matched-ablation best RPE), teacher_history",
+  "objective": "Option 6 multi-scale windowed transformer final: patch_alibi_sc10x8 (10f, teacher_history)"
+ },
+ {
+  "run_id": "az_ms_patch_alibi_concat_d128_e3_pl8s8_sc10x8_dr0.1_9f_teacher_s42",
+  "arch_config": {
+   "fine_mode": "patch",
+   "pos_enc": "alibi",
+   "fusion": "concat",
+   "d_model": 128,
+   "e_layers": 3,
+   "n_heads": 4,
+   "d_ff": 512,
+   "patch_len": 8,
+   "patch_stride": 8,
+   "scales": [
+    [
+     10,
+     8
+    ]
+   ],
+   "seq_len": 32,
+   "dropout": 0.1
+  },
+  "mode": "teacher_history",
+  "n_features": 9,
+  "seed": 42,
+  "epochs": 100,
+  "patience": 20,
+  "lr": 0.000888761547323652,
+  "weight_decay": 0.0021188670092819975,
+  "device": "mps",
+  "tags": [
+   "opt6",
+   "ms_window",
+   "patch_alibi_sc10x8",
+   "9f"
+  ],
+  "notes": "Option 6 final: patch family with ALiBi relative position bias + coarse tokens (val matched-ablation best RPE), teacher_history",
+  "objective": "Option 6 multi-scale windowed transformer final: patch_alibi_sc10x8 (9f, teacher_history)"
+ },
+ {
+  "run_id": "az_ms_inv_d128_e2_noscale_dr0_10f_teacher_s43",
+  "arch_config": {
+   "fine_mode": "inv",
+   "d_model": 128,
+   "e_layers": 2,
+   "n_heads": 4,
+   "d_ff": 512,
+   "dropout": 0.0,
+   "scales": [],
+   "seq_len": 32,
+   "pos_enc": "abs",
+   "fusion": "concat"
+  },
+  "mode": "teacher_history",
+  "n_features": 10,
+  "seed": 43,
+  "epochs": 100,
+  "patience": 20,
+  "lr": 0.0024036888356863883,
+  "weight_decay": 0.0004236814527087084,
+  "device": "mps",
+  "tags": [
+   "opt6",
+   "ms_window",
+   "inv_noscale",
+   "10f"
+  ],
+  "notes": "Option 6 final: inv_noscale, 10f teacher_history",
+  "objective": "Option 6 multi-scale windowed transformer final: inv_noscale (10f, teacher_history)"
+ },
+ {
+  "run_id": "az_ms_inv_d128_e2_noscale_dr0_9f_teacher_s43",
+  "arch_config": {
+   "fine_mode": "inv",
+   "d_model": 128,
+   "e_layers": 2,
+   "n_heads": 4,
+   "d_ff": 512,
+   "dropout": 0.0,
+   "scales": [],
+   "seq_len": 32,
+   "pos_enc": "abs",
+   "fusion": "concat"
+  },
+  "mode": "teacher_history",
+  "n_features": 9,
+  "seed": 43,
+  "epochs": 100,
+  "patience": 20,
+  "lr": 0.0024036888356863883,
+  "weight_decay": 0.0004236814527087084,
+  "device": "mps",
+  "tags": [
+   "opt6",
+   "ms_window",
+   "inv_noscale",
+   "9f"
+  ],
+  "notes": "Option 6 final: inv_noscale, 10f teacher_history",
+  "objective": "Option 6 multi-scale windowed transformer final: inv_noscale (9f, teacher_history)"
+ },
+ {
+  "run_id": "az_ms_patch_abs_concat_d128_e3_pl8s8_sc10x8_dr0.1_10f_teacher_s43",
+  "arch_config": {
+   "fine_mode": "patch",
+   "pos_enc": "abs",
+   "fusion": "concat",
+   "d_model": 128,
+   "e_layers": 3,
+   "n_heads": 4,
+   "d_ff": 512,
+   "patch_len": 8,
+   "patch_stride": 8,
+   "scales": [
+    [
+     10,
+     8
+    ]
+   ],
+   "seq_len": 32,
+   "dropout": 0.1
+  },
+  "mode": "teacher_history",
+  "n_features": 10,
+  "seed": 43,
+  "epochs": 100,
+  "patience": 20,
+  "lr": 0.000888761547323652,
+  "weight_decay": 0.0021188670092819975,
+  "device": "mps",
+  "tags": [
+   "opt6",
+   "ms_window",
+   "patch_abs_sc10x8",
+   "10f"
+  ],
+  "notes": "Option 6 final: patch_abs_sc10x8, 10f teacher_history",
+  "objective": "Option 6 multi-scale windowed transformer final: patch_abs_sc10x8 (10f, teacher_history)"
+ },
+ {
+  "run_id": "az_ms_patch_alibi_concat_d128_e3_pl8s8_sc10x8_dr0.1_10f_teacher_s43",
+  "arch_config": {
+   "fine_mode": "patch",
+   "pos_enc": "alibi",
+   "fusion": "concat",
+   "d_model": 128,
+   "e_layers": 3,
+   "n_heads": 4,
+   "d_ff": 512,
+   "patch_len": 8,
+   "patch_stride": 8,
+   "scales": [
+    [
+     10,
+     8
+    ]
+   ],
+   "seq_len": 32,
+   "dropout": 0.1
+  },
+  "mode": "teacher_history",
+  "n_features": 10,
+  "seed": 43,
+  "epochs": 100,
+  "patience": 20,
+  "lr": 0.000888761547323652,
+  "weight_decay": 0.0021188670092819975,
+  "device": "mps",
+  "tags": [
+   "opt6",
+   "ms_window",
+   "patch_alibi_sc10x8",
+   "10f"
+  ],
+  "notes": "Option 6 final: patch family with ALiBi relative position bias + coarse tokens (val matched-ablation best RPE), teacher_history",
+  "objective": "Option 6 multi-scale windowed transformer final: patch_alibi_sc10x8 (10f, teacher_history)"
+ },
+ {
+  "run_id": "az_ms_patch_alibi_concat_d128_e3_pl8s8_sc10x8_dr0.1_9f_teacher_s43",
+  "arch_config": {
+   "fine_mode": "patch",
+   "pos_enc": "alibi",
+   "fusion": "concat",
+   "d_model": 128,
+   "e_layers": 3,
+   "n_heads": 4,
+   "d_ff": 512,
+   "patch_len": 8,
+   "patch_stride": 8,
+   "scales": [
+    [
+     10,
+     8
+    ]
+   ],
+   "seq_len": 32,
+   "dropout": 0.1
+  },
+  "mode": "teacher_history",
+  "n_features": 9,
+  "seed": 43,
+  "epochs": 100,
+  "patience": 20,
+  "lr": 0.000888761547323652,
+  "weight_decay": 0.0021188670092819975,
+  "device": "mps",
+  "tags": [
+   "opt6",
+   "ms_window",
+   "patch_alibi_sc10x8",
+   "9f"
+  ],
+  "notes": "Option 6 final: patch family with ALiBi relative position bias + coarse tokens (val matched-ablation best RPE), teacher_history",
+  "objective": "Option 6 multi-scale windowed transformer final: patch_alibi_sc10x8 (9f, teacher_history)"
+ },
+ {
+  "run_id": "az_ms_inv_d128_e2_noscale_dr0_10f_teacher_s44",
+  "arch_config": {
+   "fine_mode": "inv",
+   "d_model": 128,
+   "e_layers": 2,
+   "n_heads": 4,
+   "d_ff": 512,
+   "dropout": 0.0,
+   "scales": [],
+   "seq_len": 32,
+   "pos_enc": "abs",
+   "fusion": "concat"
+  },
+  "mode": "teacher_history",
+  "n_features": 10,
+  "seed": 44,
+  "epochs": 100,
+  "patience": 20,
+  "lr": 0.0024036888356863883,
+  "weight_decay": 0.0004236814527087084,
+  "device": "mps",
+  "tags": [
+   "opt6",
+   "ms_window",
+   "inv_noscale",
+   "10f"
+  ],
+  "notes": "Option 6 final: inv_noscale, 10f teacher_history",
+  "objective": "Option 6 multi-scale windowed transformer final: inv_noscale (10f, teacher_history)"
+ },
+ {
+  "run_id": "az_ms_inv_d128_e2_noscale_dr0_9f_teacher_s44",
+  "arch_config": {
+   "fine_mode": "inv",
+   "d_model": 128,
+   "e_layers": 2,
+   "n_heads": 4,
+   "d_ff": 512,
+   "dropout": 0.0,
+   "scales": [],
+   "seq_len": 32,
+   "pos_enc": "abs",
+   "fusion": "concat"
+  },
+  "mode": "teacher_history",
+  "n_features": 9,
+  "seed": 44,
+  "epochs": 100,
+  "patience": 20,
+  "lr": 0.0024036888356863883,
+  "weight_decay": 0.0004236814527087084,
+  "device": "mps",
+  "tags": [
+   "opt6",
+   "ms_window",
+   "inv_noscale",
+   "9f"
+  ],
+  "notes": "Option 6 final: inv_noscale, 10f teacher_history",
+  "objective": "Option 6 multi-scale windowed transformer final: inv_noscale (9f, teacher_history)"
+ },
+ {
+  "run_id": "az_ms_patch_abs_concat_d128_e3_pl8s8_sc10x8_dr0.1_10f_teacher_s44",
+  "arch_config": {
+   "fine_mode": "patch",
+   "pos_enc": "abs",
+   "fusion": "concat",
+   "d_model": 128,
+   "e_layers": 3,
+   "n_heads": 4,
+   "d_ff": 512,
+   "patch_len": 8,
+   "patch_stride": 8,
+   "scales": [
+    [
+     10,
+     8
+    ]
+   ],
+   "seq_len": 32,
+   "dropout": 0.1
+  },
+  "mode": "teacher_history",
+  "n_features": 10,
+  "seed": 44,
+  "epochs": 100,
+  "patience": 20,
+  "lr": 0.000888761547323652,
+  "weight_decay": 0.0021188670092819975,
+  "device": "mps",
+  "tags": [
+   "opt6",
+   "ms_window",
+   "patch_abs_sc10x8",
+   "10f"
+  ],
+  "notes": "Option 6 final: patch_abs_sc10x8, 10f teacher_history",
+  "objective": "Option 6 multi-scale windowed transformer final: patch_abs_sc10x8 (10f, teacher_history)"
+ },
+ {
+  "run_id": "az_ms_patch_alibi_concat_d128_e3_pl8s8_sc10x8_dr0.1_10f_teacher_s44",
+  "arch_config": {
+   "fine_mode": "patch",
+   "pos_enc": "alibi",
+   "fusion": "concat",
+   "d_model": 128,
+   "e_layers": 3,
+   "n_heads": 4,
+   "d_ff": 512,
+   "patch_len": 8,
+   "patch_stride": 8,
+   "scales": [
+    [
+     10,
+     8
+    ]
+   ],
+   "seq_len": 32,
+   "dropout": 0.1
+  },
+  "mode": "teacher_history",
+  "n_features": 10,
+  "seed": 44,
+  "epochs": 100,
+  "patience": 20,
+  "lr": 0.000888761547323652,
+  "weight_decay": 0.0021188670092819975,
+  "device": "mps",
+  "tags": [
+   "opt6",
+   "ms_window",
+   "patch_alibi_sc10x8",
+   "10f"
+  ],
+  "notes": "Option 6 final: patch family with ALiBi relative position bias + coarse tokens (val matched-ablation best RPE), teacher_history",
+  "objective": "Option 6 multi-scale windowed transformer final: patch_alibi_sc10x8 (10f, teacher_history)"
+ },
+ {
+  "run_id": "az_ms_patch_alibi_concat_d128_e3_pl8s8_sc10x8_dr0.1_9f_teacher_s44",
+  "arch_config": {
+   "fine_mode": "patch",
+   "pos_enc": "alibi",
+   "fusion": "concat",
+   "d_model": 128,
+   "e_layers": 3,
+   "n_heads": 4,
+   "d_ff": 512,
+   "patch_len": 8,
+   "patch_stride": 8,
+   "scales": [
+    [
+     10,
+     8
+    ]
+   ],
+   "seq_len": 32,
+   "dropout": 0.1
+  },
+  "mode": "teacher_history",
+  "n_features": 9,
+  "seed": 44,
+  "epochs": 100,
+  "patience": 20,
+  "lr": 0.000888761547323652,
+  "weight_decay": 0.0021188670092819975,
+  "device": "mps",
+  "tags": [
+   "opt6",
+   "ms_window",
+   "patch_alibi_sc10x8",
+   "9f"
+  ],
+  "notes": "Option 6 final: patch family with ALiBi relative position bias + coarse tokens (val matched-ablation best RPE), teacher_history",
+  "objective": "Option 6 multi-scale windowed transformer final: patch_alibi_sc10x8 (9f, teacher_history)"
+ }
+]

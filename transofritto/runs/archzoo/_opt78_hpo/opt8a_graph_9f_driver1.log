@@ -1,0 +1,2 @@
+[parent] all workers done in 1430s
+[summary] {"study": "opt8a_graph_9f", "n_trials": 8, "n_complete": 8, "n_pruned": 0, "wall_sec_total": 10783.79835152626, "best": {"number": 7, "val_kl": 0.03877600282430649, "params": {"graph_mode": "input", "K": 8, "kernel": "cosine3", "log10_tau": -0.09289090710855341, "gate": 0.13662933196819402, "graph_layers": 2, "learn_gate": false}, "run_id": "t07_gi_cosine3_K8_t0.807_g0.137_L1"}}

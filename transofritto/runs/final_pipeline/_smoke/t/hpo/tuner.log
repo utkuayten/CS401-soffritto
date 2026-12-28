@@ -1,0 +1,4 @@
+[2026-12-28 21:30:20] [hpo:smoke_stack_hpo] === HPO smoke_stack_hpo model=stack protocol=intra cell=mESC nf=9 n_trials=2 epochs=2 patience=2 pruner=none seed=42 ===
+[2026-12-28 21:30:26] [hpo:smoke_stack_hpo] trial 0 DONE val=0.04681 best_ep=2 run=2 stop=cap dur=6s params={"model_config": {"model_type": "mlp", "context": 32, "hidden": 128, "layers": 1, "dropout": 0.1}, "lr": 0.0005418282319533242, "weight_decay": 0.0007476312062252305, "lam": 0.13411788774467906}
+[2026-12-28 21:30:30] [hpo:smoke_stack_hpo] trial 1 DONE val=0.04662 best_ep=1 run=2 stop=cap dur=4s params={"model_config": {"model_type": "bilstm", "context": 4, "hidden": 256, "layers": 1, "dropout": 0.1}, "lr": 0.0005595074635794797, "weight_decay": 0.00023233503515390126, "lam": 0.05269751777340593}
+[2026-12-28 21:30:30] [hpo:smoke_stack_hpo] summary: 2 trials, 2 complete, pruned 0, fail 0, elapsed 10s; best=0.04662 t1

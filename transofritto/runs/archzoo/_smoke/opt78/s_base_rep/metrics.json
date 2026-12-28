@@ -1,0 +1,159 @@
+{
+  "final": {
+    "best_epoch": 3,
+    "epochs_run": 3,
+    "epochs_cap": 3,
+    "cap_binding": true,
+    "arms": {
+      "raw": {
+        "best_val_kl": 0.059383902698755264,
+        "best_epoch": 3,
+        "val": {
+          "KL": 0.05938390432552157,
+          "MAE": 0.013587445862152422,
+          "MSE": 0.00042755313081220775,
+          "RMSE": 0.02067735792629725,
+          "SpearmanR": 0.9194562633209094,
+          "Wasserstein": 0.5581423030549256,
+          "KSstat": 0.3086475164572112,
+          "KL_batchmean_rows": 0.059383902698755264
+        },
+        "val_per_chrom": {
+          "6": {
+            "rows": 3342,
+            "metrics": {
+              "KL": 0.05938390432552157,
+              "MAE": 0.013587445862152422,
+              "MSE": 0.00042755313081220775,
+              "RMSE": 0.02067735792629725,
+              "SpearmanR": 0.9194562633209094,
+              "Wasserstein": 0.5581423030549256,
+              "KSstat": 0.3086475164572112,
+              "KL_batchmean_rows": 0.059383902698755264
+            },
+            "window_matched_kl": 0.059528399258852005
+          }
+        },
+        "val_reload_check_abs_delta": 0.0
+      }
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_kl": 0.09479555487632751,
+      "train_loss": 0.0947956386260948,
+      "train_aux": NaN,
+      "val_kl": 0.06901534646749496,
+      "best_val_kl": 0.06901534646749496,
+      "best_epoch": 1,
+      "epoch_sec": 45.86028504371643,
+      "ms_per_step": 30.903157037544766,
+      "steps": 1484,
+      "mem_rss_mb": 752.7,
+      "mem_peak_rss_mb": 752.7,
+      "mem_mps_driver_mb": 163.3
+    },
+    {
+      "epoch": 2,
+      "train_kl": 0.05367279797792435,
+      "train_loss": 0.05367281291882581,
+      "train_aux": NaN,
+      "val_kl": 0.07539303600788116,
+      "best_val_kl": 0.06901534646749496,
+      "best_epoch": 1,
+      "epoch_sec": 36.54986810684204,
+      "ms_per_step": 24.629291177117278,
+      "steps": 1484,
+      "mem_rss_mb": 779.1,
+      "mem_peak_rss_mb": 779.1,
+      "mem_mps_driver_mb": 163.3
+    },
+    {
+      "epoch": 3,
+      "train_kl": 0.04936772957444191,
+      "train_loss": 0.04936774469842472,
+      "train_aux": NaN,
+      "val_kl": 0.059383902698755264,
+      "best_val_kl": 0.059383902698755264,
+      "best_epoch": 3,
+      "epoch_sec": 36.78493595123291,
+      "ms_per_step": 24.78769268951005,
+      "steps": 1484,
+      "mem_rss_mb": 803.2,
+      "mem_peak_rss_mb": 803.2,
+      "mem_mps_driver_mb": 163.3
+    }
+  ],
+  "duration_seconds": 129.49356126785278,
+  "hardware": {
+    "device": "mps",
+    "gpu_count": 1,
+    "peak_memory": "peak RSS 803 MB; peak mps_driver_allocated 163 MB",
+    "system_memory": {
+      "total_gb": 16.0,
+      "available_gb": 5.8,
+      "used_gb": 5.53,
+      "percent": 63.8
+    },
+    "epoch_sec_median": 36.78493595123291,
+    "steps_per_epoch": 1484
+  },
+  "model": {
+    "name": "SoffrittoBiLSTM(enc_in=9)",
+    "params_total": 338448,
+    "params_trainable": 338448,
+    "params_graph": 0,
+    "arch_hparams": {
+      "hidden_dim": 64,
+      "num_layers": 4
+    },
+    "loss": {
+      "variant": "none",
+      "eps": 0.0,
+      "lam": 0.0,
+      "sinkhorn_tau": 0.1,
+      "sinkhorn_iters": 40
+    },
+    "graph": {
+      "mode": "none",
+      "K": 8,
+      "kernel": "gauss",
+      "tau": 0.5,
+      "gate": 0.5,
+      "layers": 1,
+      "learn_gate": false,
+      "topo_hic_col": null
+    },
+    "ema": null,
+    "topology_stats": null
+  },
+  "run_id": "s_base_rep",
+  "arch": "soffritto_ext",
+  "n_features": 9,
+  "hic_col": null,
+  "seed": 42,
+  "cell": "H1",
+  "data_csv": "/Users/ozgun/ivmeX/Default Project/transofritto/data/H1_genomic_hic.csv",
+  "csv_sha256": "5caffa8f691bb129b04ca7b7a821901e25c4fcf3ffdd1ac4fb3a332f8fdcf4ab",
+  "tag": "kl",
+  "loss": {
+    "variant": "none",
+    "eps": 0.0,
+    "lam": 0.0,
+    "sinkhorn_tau": 0.1,
+    "sinkhorn_iters": 40
+  },
+  "graph": {
+    "mode": "none",
+    "K": 8,
+    "kernel": "gauss",
+    "tau": 0.5,
+    "gate": 0.5,
+    "layers": 1,
+    "learn_gate": false,
+    "topo_hic_col": null
+  },
+  "primary_arm": "raw",
+  "val_only": true
+}

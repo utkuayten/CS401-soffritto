@@ -1,0 +1,320 @@
+[2026-12-23 23:07:34] [mh_autoformer_9f_plain_s44] === START run_id=mh_autoformer_9f_plain_s44 arch=autoformer mode=plain n_features=9 hic_col=None cell=H1 device=mps seed=44 ===
+[2026-12-23 23:07:34] [mh_autoformer_9f_plain_s44] config: {"epochs": 150, "patience": 25, "batch_size": 128, "lr": 0.0004894470598, "weight_decay": 0.00555477304, "grad_clip": 1.0, "lr_schedule": "constant", "seq_len": 32, "label_len": 16, "pred_len": 1}
+[2026-12-23 23:07:34] [mh_autoformer_9f_plain_s44] arch_hparams={'d_model': 64, 'n_heads': 8, 'e_layers': 2, 'd_layers': 1, 'd_ff': 1024, 'moving_avg': 25, 'factor': 5, 'dropout': 0.0, 'embed_type': 1, 'embed': 'timeF', 'freq': 'w', 'activation': 'gelu'} cond_hparams=None
+[data] H1_genomic_hic.csv rows=52770 windows: train=46584, val=3310, test=2172
+[2026-12-23 23:07:34] [mh_autoformer_9f_plain_s44] data: {"train": {"rows": 47224, "windows": 46584}, "val": {"rows": 3342, "windows": 3310}, "test": {"rows": 2204, "windows": 2172}}
+[2026-12-23 23:07:34] [mh_autoformer_9f_plain_s44] model: arch=autoformer mode=plain enc_in=9 params_total=469344 trainable=469344 arch_hparams={'d_model': 64, 'n_heads': 8, 'e_layers': 2, 'd_layers': 1, 'd_ff': 1024, 'moving_avg': 25, 'factor': 5, 'dropout': 0.0, 'embed_type': 1, 'embed': 'timeF', 'freq': 'w', 'activation': 'gelu'}
+[2026-12-23 23:07:35] [mh_autoformer_9f_plain_s44]   epoch 1 step 1/363 loss=1.14806 lr=4.894e-04 grad_norm=10.691 620.3 ms/step rss=693MB mps_alloc=39MB
+[2026-12-23 23:07:38] [mh_autoformer_9f_plain_s44]   epoch 1 step 50/363 loss=0.34294 lr=4.894e-04 grad_norm=1.773 55.9 ms/step rss=714MB mps_alloc=32MB
+[2026-12-23 23:07:41] [mh_autoformer_9f_plain_s44]   epoch 1 step 100/363 loss=0.29305 lr=4.894e-04 grad_norm=2.120 57.0 ms/step rss=718MB mps_alloc=32MB
+[2026-12-23 23:07:44] [mh_autoformer_9f_plain_s44]   epoch 1 step 150/363 loss=0.24157 lr=4.894e-04 grad_norm=2.473 56.8 ms/step rss=721MB mps_alloc=32MB
+[2026-12-23 23:07:47] [mh_autoformer_9f_plain_s44]   epoch 1 step 200/363 loss=0.22505 lr=4.894e-04 grad_norm=2.343 56.9 ms/step rss=725MB mps_alloc=32MB
+[2026-12-23 23:07:49] [mh_autoformer_9f_plain_s44]   epoch 1 step 250/363 loss=0.22979 lr=4.894e-04 grad_norm=1.779 56.7 ms/step rss=728MB mps_alloc=32MB
+[2026-12-23 23:07:52] [mh_autoformer_9f_plain_s44]   epoch 1 step 300/363 loss=0.20875 lr=4.894e-04 grad_norm=1.634 56.4 ms/step rss=731MB mps_alloc=32MB
+[2026-12-23 23:07:55] [mh_autoformer_9f_plain_s44]   epoch 1 step 350/363 loss=0.18770 lr=4.894e-04 grad_norm=1.529 56.4 ms/step rss=734MB mps_alloc=32MB
+[2026-12-23 23:07:57] [mh_autoformer_9f_plain_s44] epoch 1/150 train_kl=0.27516 val_kl=0.21897 best=0.21897@1 epoch_sec=21.2 ms/step=58.3 rss=735.4MB mps_drv=1178.8MB
+[2026-12-23 23:07:57] [mh_autoformer_9f_plain_s44]   epoch 2 step 1/363 loss=0.16285 lr=4.894e-04 grad_norm=2.246 61.7 ms/step rss=808MB mps_alloc=32MB
+[2026-12-23 23:07:59] [mh_autoformer_9f_plain_s44]   epoch 2 step 50/363 loss=0.20994 lr=4.894e-04 grad_norm=1.675 55.2 ms/step rss=815MB mps_alloc=32MB
+[2026-12-23 23:08:02] [mh_autoformer_9f_plain_s44]   epoch 2 step 100/363 loss=0.18181 lr=4.894e-04 grad_norm=1.445 56.2 ms/step rss=818MB mps_alloc=32MB
+[2026-12-23 23:08:05] [mh_autoformer_9f_plain_s44]   epoch 2 step 150/363 loss=0.17191 lr=4.894e-04 grad_norm=1.093 56.3 ms/step rss=822MB mps_alloc=32MB
+[2026-12-23 23:08:08] [mh_autoformer_9f_plain_s44]   epoch 2 step 200/363 loss=0.16693 lr=4.894e-04 grad_norm=1.072 57.0 ms/step rss=825MB mps_alloc=32MB
+[2026-12-23 23:08:11] [mh_autoformer_9f_plain_s44]   epoch 2 step 250/363 loss=0.17912 lr=4.894e-04 grad_norm=1.446 56.7 ms/step rss=828MB mps_alloc=32MB
+[2026-12-23 23:08:14] [mh_autoformer_9f_plain_s44]   epoch 2 step 300/363 loss=0.17856 lr=4.894e-04 grad_norm=1.402 56.5 ms/step rss=832MB mps_alloc=32MB
+[2026-12-23 23:08:16] [mh_autoformer_9f_plain_s44]   epoch 2 step 350/363 loss=0.18497 lr=4.894e-04 grad_norm=1.578 56.5 ms/step rss=835MB mps_alloc=32MB
+[2026-12-23 23:08:18] [mh_autoformer_9f_plain_s44] epoch 2/150 train_kl=0.17725 val_kl=0.19831 best=0.19831@2 epoch_sec=20.5 ms/step=56.5 rss=835.8MB mps_drv=1179.2MB
+[2026-12-23 23:08:18] [mh_autoformer_9f_plain_s44]   epoch 3 step 1/363 loss=0.16020 lr=4.894e-04 grad_norm=2.149 56.6 ms/step rss=842MB mps_alloc=32MB
+[2026-12-23 23:08:21] [mh_autoformer_9f_plain_s44]   epoch 3 step 50/363 loss=0.15463 lr=4.894e-04 grad_norm=1.790 55.3 ms/step rss=846MB mps_alloc=32MB
+[2026-12-23 23:08:23] [mh_autoformer_9f_plain_s44]   epoch 3 step 100/363 loss=0.17041 lr=4.894e-04 grad_norm=2.186 56.2 ms/step rss=849MB mps_alloc=32MB
+[2026-12-23 23:08:26] [mh_autoformer_9f_plain_s44]   epoch 3 step 150/363 loss=0.13723 lr=4.894e-04 grad_norm=1.571 60.9 ms/step rss=854MB mps_alloc=32MB
+[2026-12-23 23:08:29] [mh_autoformer_9f_plain_s44]   epoch 3 step 200/363 loss=0.15441 lr=4.894e-04 grad_norm=1.470 55.2 ms/step rss=857MB mps_alloc=32MB
+[2026-12-23 23:08:32] [mh_autoformer_9f_plain_s44]   epoch 3 step 250/363 loss=0.18375 lr=4.894e-04 grad_norm=2.670 54.8 ms/step rss=860MB mps_alloc=32MB
+[2026-12-23 23:08:35] [mh_autoformer_9f_plain_s44]   epoch 3 step 300/363 loss=0.15434 lr=4.894e-04 grad_norm=1.778 54.7 ms/step rss=863MB mps_alloc=32MB
+[2026-12-23 23:08:37] [mh_autoformer_9f_plain_s44]   epoch 3 step 350/363 loss=0.15219 lr=4.894e-04 grad_norm=2.080 54.8 ms/step rss=867MB mps_alloc=32MB
+[2026-12-23 23:08:39] [mh_autoformer_9f_plain_s44] epoch 3/150 train_kl=0.15856 val_kl=0.18947 best=0.18947@3 epoch_sec=20.4 ms/step=56.1 rss=867.5MB mps_drv=1179.2MB
+[2026-12-23 23:08:39] [mh_autoformer_9f_plain_s44]   epoch 4 step 1/363 loss=0.14081 lr=4.894e-04 grad_norm=1.372 55.0 ms/step rss=876MB mps_alloc=32MB
+[2026-12-23 23:08:42] [mh_autoformer_9f_plain_s44]   epoch 4 step 50/363 loss=0.16089 lr=4.894e-04 grad_norm=1.418 53.6 ms/step rss=879MB mps_alloc=32MB
+[2026-12-23 23:08:44] [mh_autoformer_9f_plain_s44]   epoch 4 step 100/363 loss=0.13828 lr=4.894e-04 grad_norm=1.525 54.5 ms/step rss=883MB mps_alloc=32MB
+[2026-12-23 23:08:47] [mh_autoformer_9f_plain_s44]   epoch 4 step 150/363 loss=0.17119 lr=4.894e-04 grad_norm=1.743 54.7 ms/step rss=886MB mps_alloc=32MB
+[2026-12-23 23:08:50] [mh_autoformer_9f_plain_s44]   epoch 4 step 200/363 loss=0.14031 lr=4.894e-04 grad_norm=1.947 54.8 ms/step rss=889MB mps_alloc=32MB
+[2026-12-23 23:08:52] [mh_autoformer_9f_plain_s44]   epoch 4 step 250/363 loss=0.16532 lr=4.894e-04 grad_norm=1.849 54.6 ms/step rss=892MB mps_alloc=32MB
+[2026-12-23 23:08:55] [mh_autoformer_9f_plain_s44]   epoch 4 step 300/363 loss=0.14370 lr=4.894e-04 grad_norm=1.994 54.7 ms/step rss=896MB mps_alloc=32MB
+[2026-12-23 23:08:58] [mh_autoformer_9f_plain_s44]   epoch 4 step 350/363 loss=0.15822 lr=4.894e-04 grad_norm=1.725 54.9 ms/step rss=899MB mps_alloc=32MB
+[2026-12-23 23:08:59] [mh_autoformer_9f_plain_s44] epoch 4/150 train_kl=0.14480 val_kl=0.18819 best=0.18819@4 epoch_sec=19.9 ms/step=54.7 rss=899.8MB mps_drv=1179.2MB
+[2026-12-23 23:08:59] [mh_autoformer_9f_plain_s44]   epoch 5 step 1/363 loss=0.18053 lr=4.894e-04 grad_norm=2.404 55.5 ms/step rss=911MB mps_alloc=32MB
+[2026-12-23 23:09:02] [mh_autoformer_9f_plain_s44]   epoch 5 step 50/363 loss=0.10436 lr=4.894e-04 grad_norm=1.474 53.6 ms/step rss=914MB mps_alloc=32MB
+[2026-12-23 23:09:05] [mh_autoformer_9f_plain_s44]   epoch 5 step 100/363 loss=0.15225 lr=4.894e-04 grad_norm=2.308 54.6 ms/step rss=918MB mps_alloc=32MB
+[2026-12-23 23:09:08] [mh_autoformer_9f_plain_s44]   epoch 5 step 150/363 loss=0.12276 lr=4.894e-04 grad_norm=1.810 54.8 ms/step rss=921MB mps_alloc=32MB
+[2026-12-23 23:09:10] [mh_autoformer_9f_plain_s44]   epoch 5 step 200/363 loss=0.12834 lr=4.894e-04 grad_norm=1.841 56.5 ms/step rss=924MB mps_alloc=32MB
+[2026-12-23 23:09:13] [mh_autoformer_9f_plain_s44]   epoch 5 step 250/363 loss=0.11078 lr=4.894e-04 grad_norm=1.799 57.6 ms/step rss=928MB mps_alloc=32MB
+[2026-12-23 23:09:16] [mh_autoformer_9f_plain_s44]   epoch 5 step 300/363 loss=0.16486 lr=4.894e-04 grad_norm=3.711 56.1 ms/step rss=931MB mps_alloc=32MB
+[2026-12-23 23:09:19] [mh_autoformer_9f_plain_s44]   epoch 5 step 350/363 loss=0.13342 lr=4.894e-04 grad_norm=1.748 55.0 ms/step rss=934MB mps_alloc=32MB
+[2026-12-23 23:09:20] [mh_autoformer_9f_plain_s44] epoch 5/150 train_kl=0.13658 val_kl=0.17542 best=0.17542@5 epoch_sec=20.2 ms/step=55.6 rss=934.8MB mps_drv=1179.2MB
+[2026-12-23 23:09:20] [mh_autoformer_9f_plain_s44]   epoch 6 step 1/363 loss=0.12622 lr=4.894e-04 grad_norm=2.227 55.3 ms/step rss=935MB mps_alloc=32MB
+[2026-12-23 23:09:23] [mh_autoformer_9f_plain_s44]   epoch 6 step 50/363 loss=0.13727 lr=4.894e-04 grad_norm=2.544 53.8 ms/step rss=938MB mps_alloc=32MB
+[2026-12-23 23:09:26] [mh_autoformer_9f_plain_s44]   epoch 6 step 100/363 loss=0.14032 lr=4.894e-04 grad_norm=3.871 54.7 ms/step rss=941MB mps_alloc=32MB
+[2026-12-23 23:09:28] [mh_autoformer_9f_plain_s44]   epoch 6 step 150/363 loss=0.13360 lr=4.894e-04 grad_norm=2.161 54.9 ms/step rss=944MB mps_alloc=32MB
+[2026-12-23 23:09:31] [mh_autoformer_9f_plain_s44]   epoch 6 step 200/363 loss=0.09925 lr=4.894e-04 grad_norm=2.024 54.7 ms/step rss=947MB mps_alloc=32MB
+[2026-12-23 23:09:34] [mh_autoformer_9f_plain_s44]   epoch 6 step 250/363 loss=0.15091 lr=4.894e-04 grad_norm=3.169 54.6 ms/step rss=950MB mps_alloc=32MB
+[2026-12-23 23:09:37] [mh_autoformer_9f_plain_s44]   epoch 6 step 300/363 loss=0.15046 lr=4.894e-04 grad_norm=3.240 54.9 ms/step rss=954MB mps_alloc=32MB
+[2026-12-23 23:09:39] [mh_autoformer_9f_plain_s44]   epoch 6 step 350/363 loss=0.11400 lr=4.894e-04 grad_norm=1.812 55.0 ms/step rss=957MB mps_alloc=32MB
+[2026-12-23 23:09:41] [mh_autoformer_9f_plain_s44] epoch 6/150 train_kl=0.12921 val_kl=0.17875 best=0.17542@5 epoch_sec=19.9 ms/step=54.8 rss=957.5MB mps_drv=1179.2MB
+[2026-12-23 23:09:41] [mh_autoformer_9f_plain_s44]   epoch 7 step 1/363 loss=0.11370 lr=4.894e-04 grad_norm=2.572 55.3 ms/step rss=958MB mps_alloc=32MB
+[2026-12-23 23:09:43] [mh_autoformer_9f_plain_s44]   epoch 7 step 50/363 loss=0.12817 lr=4.894e-04 grad_norm=2.341 53.5 ms/step rss=962MB mps_alloc=32MB
+[2026-12-23 23:09:46] [mh_autoformer_9f_plain_s44]   epoch 7 step 100/363 loss=0.11400 lr=4.894e-04 grad_norm=2.337 54.7 ms/step rss=965MB mps_alloc=32MB
+[2026-12-23 23:09:49] [mh_autoformer_9f_plain_s44]   epoch 7 step 150/363 loss=0.12265 lr=4.894e-04 grad_norm=2.350 54.7 ms/step rss=968MB mps_alloc=32MB
+[2026-12-23 23:09:52] [mh_autoformer_9f_plain_s44]   epoch 7 step 200/363 loss=0.17089 lr=4.894e-04 grad_norm=2.507 54.6 ms/step rss=972MB mps_alloc=32MB
+[2026-12-23 23:09:54] [mh_autoformer_9f_plain_s44]   epoch 7 step 250/363 loss=0.12348 lr=4.894e-04 grad_norm=2.443 54.5 ms/step rss=975MB mps_alloc=32MB
+[2026-12-23 23:09:57] [mh_autoformer_9f_plain_s44]   epoch 7 step 300/363 loss=0.11364 lr=4.894e-04 grad_norm=2.274 54.8 ms/step rss=978MB mps_alloc=32MB
+[2026-12-23 23:10:00] [mh_autoformer_9f_plain_s44]   epoch 7 step 350/363 loss=0.10145 lr=4.894e-04 grad_norm=2.904 54.9 ms/step rss=981MB mps_alloc=32MB
+[2026-12-23 23:10:01] [mh_autoformer_9f_plain_s44] epoch 7/150 train_kl=0.12396 val_kl=0.17327 best=0.17327@7 epoch_sec=19.9 ms/step=54.7 rss=982.2MB mps_drv=1179.2MB
+[2026-12-23 23:10:01] [mh_autoformer_9f_plain_s44]   epoch 8 step 1/363 loss=0.13742 lr=4.894e-04 grad_norm=3.119 55.0 ms/step rss=983MB mps_alloc=32MB
+[2026-12-23 23:10:04] [mh_autoformer_9f_plain_s44]   epoch 8 step 50/363 loss=0.11466 lr=4.894e-04 grad_norm=2.543 53.6 ms/step rss=986MB mps_alloc=32MB
+[2026-12-23 23:10:07] [mh_autoformer_9f_plain_s44]   epoch 8 step 100/363 loss=0.11073 lr=4.894e-04 grad_norm=3.979 54.7 ms/step rss=990MB mps_alloc=32MB
+[2026-12-23 23:10:09] [mh_autoformer_9f_plain_s44]   epoch 8 step 150/363 loss=0.13264 lr=4.894e-04 grad_norm=2.818 54.8 ms/step rss=993MB mps_alloc=32MB
+[2026-12-23 23:10:12] [mh_autoformer_9f_plain_s44]   epoch 8 step 200/363 loss=0.13541 lr=4.894e-04 grad_norm=4.646 54.5 ms/step rss=996MB mps_alloc=32MB
+[2026-12-23 23:10:15] [mh_autoformer_9f_plain_s44]   epoch 8 step 250/363 loss=0.11618 lr=4.894e-04 grad_norm=2.332 54.6 ms/step rss=999MB mps_alloc=32MB
+[2026-12-23 23:10:18] [mh_autoformer_9f_plain_s44]   epoch 8 step 300/363 loss=0.13206 lr=4.894e-04 grad_norm=3.878 54.7 ms/step rss=1002MB mps_alloc=32MB
+[2026-12-23 23:10:20] [mh_autoformer_9f_plain_s44]   epoch 8 step 350/363 loss=0.10731 lr=4.894e-04 grad_norm=3.205 54.6 ms/step rss=1006MB mps_alloc=32MB
+[2026-12-23 23:10:22] [mh_autoformer_9f_plain_s44] epoch 8/150 train_kl=0.11998 val_kl=0.18327 best=0.17327@7 epoch_sec=19.8 ms/step=54.7 rss=1006.5MB mps_drv=1179.2MB
+[2026-12-23 23:10:22] [mh_autoformer_9f_plain_s44]   epoch 9 step 1/363 loss=0.12590 lr=4.894e-04 grad_norm=4.349 55.4 ms/step rss=1007MB mps_alloc=32MB
+[2026-12-23 23:10:24] [mh_autoformer_9f_plain_s44]   epoch 9 step 50/363 loss=0.10559 lr=4.894e-04 grad_norm=3.182 53.3 ms/step rss=1010MB mps_alloc=32MB
+[2026-12-23 23:10:27] [mh_autoformer_9f_plain_s44]   epoch 9 step 100/363 loss=0.10465 lr=4.894e-04 grad_norm=4.079 54.6 ms/step rss=1014MB mps_alloc=32MB
+[2026-12-23 23:10:30] [mh_autoformer_9f_plain_s44]   epoch 9 step 150/363 loss=0.12590 lr=4.894e-04 grad_norm=3.738 54.6 ms/step rss=1017MB mps_alloc=32MB
+[2026-12-23 23:10:33] [mh_autoformer_9f_plain_s44]   epoch 9 step 200/363 loss=0.12871 lr=4.894e-04 grad_norm=4.014 54.4 ms/step rss=1020MB mps_alloc=32MB
+[2026-12-23 23:10:35] [mh_autoformer_9f_plain_s44]   epoch 9 step 250/363 loss=0.10306 lr=4.894e-04 grad_norm=4.282 54.5 ms/step rss=1023MB mps_alloc=32MB
+[2026-12-23 23:10:38] [mh_autoformer_9f_plain_s44]   epoch 9 step 300/363 loss=0.11685 lr=4.894e-04 grad_norm=5.869 54.7 ms/step rss=1026MB mps_alloc=32MB
+[2026-12-23 23:10:41] [mh_autoformer_9f_plain_s44]   epoch 9 step 350/363 loss=0.12167 lr=4.894e-04 grad_norm=3.846 54.6 ms/step rss=1030MB mps_alloc=32MB
+[2026-12-23 23:10:42] [mh_autoformer_9f_plain_s44] epoch 9/150 train_kl=0.11757 val_kl=0.16803 best=0.16803@9 epoch_sec=19.8 ms/step=54.6 rss=1030.5MB mps_drv=1179.2MB
+[2026-12-23 23:10:42] [mh_autoformer_9f_plain_s44]   epoch 10 step 1/363 loss=0.10283 lr=4.894e-04 grad_norm=4.466 55.1 ms/step rss=1031MB mps_alloc=32MB
+[2026-12-23 23:10:45] [mh_autoformer_9f_plain_s44]   epoch 10 step 50/363 loss=0.12138 lr=4.894e-04 grad_norm=3.649 53.4 ms/step rss=1035MB mps_alloc=32MB
+[2026-12-23 23:10:48] [mh_autoformer_9f_plain_s44]   epoch 10 step 100/363 loss=0.10399 lr=4.894e-04 grad_norm=4.121 54.6 ms/step rss=1038MB mps_alloc=32MB
+[2026-12-23 23:10:50] [mh_autoformer_9f_plain_s44]   epoch 10 step 150/363 loss=0.13138 lr=4.894e-04 grad_norm=5.965 54.6 ms/step rss=1041MB mps_alloc=32MB
+[2026-12-23 23:10:53] [mh_autoformer_9f_plain_s44]   epoch 10 step 200/363 loss=0.11184 lr=4.894e-04 grad_norm=4.863 54.4 ms/step rss=1044MB mps_alloc=32MB
+[2026-12-23 23:10:56] [mh_autoformer_9f_plain_s44]   epoch 10 step 250/363 loss=0.10247 lr=4.894e-04 grad_norm=6.001 54.5 ms/step rss=1048MB mps_alloc=32MB
+[2026-12-23 23:10:59] [mh_autoformer_9f_plain_s44]   epoch 10 step 300/363 loss=0.10786 lr=4.894e-04 grad_norm=4.337 54.8 ms/step rss=1051MB mps_alloc=32MB
+[2026-12-23 23:11:01] [mh_autoformer_9f_plain_s44]   epoch 10 step 350/363 loss=0.09700 lr=4.894e-04 grad_norm=4.651 54.7 ms/step rss=1054MB mps_alloc=32MB
+[2026-12-23 23:11:03] [mh_autoformer_9f_plain_s44] epoch 10/150 train_kl=0.11544 val_kl=0.16986 best=0.16803@9 epoch_sec=19.8 ms/step=54.6 rss=1054.8MB mps_drv=1179.2MB
+[2026-12-23 23:11:03] [mh_autoformer_9f_plain_s44]   epoch 11 step 1/363 loss=0.09738 lr=4.894e-04 grad_norm=3.698 55.2 ms/step rss=1061MB mps_alloc=32MB
+[2026-12-23 23:11:05] [mh_autoformer_9f_plain_s44]   epoch 11 step 50/363 loss=0.11727 lr=4.894e-04 grad_norm=4.194 53.5 ms/step rss=1064MB mps_alloc=32MB
+[2026-12-23 23:11:08] [mh_autoformer_9f_plain_s44]   epoch 11 step 100/363 loss=0.12941 lr=4.894e-04 grad_norm=5.832 54.6 ms/step rss=1067MB mps_alloc=32MB
+[2026-12-23 23:11:11] [mh_autoformer_9f_plain_s44]   epoch 11 step 150/363 loss=0.10005 lr=4.894e-04 grad_norm=4.968 54.6 ms/step rss=1070MB mps_alloc=32MB
+[2026-12-23 23:11:14] [mh_autoformer_9f_plain_s44]   epoch 11 step 200/363 loss=0.13336 lr=4.894e-04 grad_norm=4.751 54.5 ms/step rss=1073MB mps_alloc=32MB
+[2026-12-23 23:11:16] [mh_autoformer_9f_plain_s44]   epoch 11 step 250/363 loss=0.09625 lr=4.894e-04 grad_norm=6.098 54.6 ms/step rss=1076MB mps_alloc=32MB
+[2026-12-23 23:11:19] [mh_autoformer_9f_plain_s44]   epoch 11 step 300/363 loss=0.09943 lr=4.894e-04 grad_norm=4.138 54.8 ms/step rss=1079MB mps_alloc=32MB
+[2026-12-23 23:11:22] [mh_autoformer_9f_plain_s44]   epoch 11 step 350/363 loss=0.11350 lr=4.894e-04 grad_norm=5.372 54.6 ms/step rss=1082MB mps_alloc=32MB
+[2026-12-23 23:11:23] [mh_autoformer_9f_plain_s44] epoch 11/150 train_kl=0.11238 val_kl=0.17636 best=0.16803@9 epoch_sec=19.8 ms/step=54.6 rss=1083.3MB mps_drv=1179.2MB
+[2026-12-23 23:11:23] [mh_autoformer_9f_plain_s44]   epoch 12 step 1/363 loss=0.11305 lr=4.894e-04 grad_norm=6.744 55.1 ms/step rss=1084MB mps_alloc=32MB
+[2026-12-23 23:11:26] [mh_autoformer_9f_plain_s44]   epoch 12 step 50/363 loss=0.10331 lr=4.894e-04 grad_norm=6.153 53.5 ms/step rss=1087MB mps_alloc=32MB
+[2026-12-23 23:11:29] [mh_autoformer_9f_plain_s44]   epoch 12 step 100/363 loss=0.11792 lr=4.894e-04 grad_norm=5.775 54.7 ms/step rss=1090MB mps_alloc=32MB
+[2026-12-23 23:11:31] [mh_autoformer_9f_plain_s44]   epoch 12 step 150/363 loss=0.11851 lr=4.894e-04 grad_norm=6.783 54.5 ms/step rss=1094MB mps_alloc=32MB
+[2026-12-23 23:11:34] [mh_autoformer_9f_plain_s44]   epoch 12 step 200/363 loss=0.11045 lr=4.894e-04 grad_norm=5.640 54.5 ms/step rss=1097MB mps_alloc=32MB
+[2026-12-23 23:11:37] [mh_autoformer_9f_plain_s44]   epoch 12 step 250/363 loss=0.10908 lr=4.894e-04 grad_norm=5.712 54.8 ms/step rss=1100MB mps_alloc=32MB
+[2026-12-23 23:11:40] [mh_autoformer_9f_plain_s44]   epoch 12 step 300/363 loss=0.12751 lr=4.894e-04 grad_norm=10.085 54.8 ms/step rss=1103MB mps_alloc=32MB
+[2026-12-23 23:11:42] [mh_autoformer_9f_plain_s44]   epoch 12 step 350/363 loss=0.11207 lr=4.894e-04 grad_norm=4.262 54.6 ms/step rss=1106MB mps_alloc=32MB
+[2026-12-23 23:11:44] [mh_autoformer_9f_plain_s44] epoch 12/150 train_kl=0.11182 val_kl=0.18115 best=0.16803@9 epoch_sec=19.8 ms/step=54.6 rss=1107.3MB mps_drv=1179.2MB
+[2026-12-23 23:11:44] [mh_autoformer_9f_plain_s44]   epoch 13 step 1/363 loss=0.13425 lr=4.894e-04 grad_norm=6.809 54.9 ms/step rss=1108MB mps_alloc=32MB
+[2026-12-23 23:11:46] [mh_autoformer_9f_plain_s44]   epoch 13 step 50/363 loss=0.09844 lr=4.894e-04 grad_norm=4.838 53.6 ms/step rss=1111MB mps_alloc=32MB
+[2026-12-23 23:11:49] [mh_autoformer_9f_plain_s44]   epoch 13 step 100/363 loss=0.10612 lr=4.894e-04 grad_norm=6.493 54.7 ms/step rss=1114MB mps_alloc=32MB
+[2026-12-23 23:11:52] [mh_autoformer_9f_plain_s44]   epoch 13 step 150/363 loss=0.10187 lr=4.894e-04 grad_norm=6.890 54.5 ms/step rss=1118MB mps_alloc=32MB
+[2026-12-23 23:11:55] [mh_autoformer_9f_plain_s44]   epoch 13 step 200/363 loss=0.10810 lr=4.894e-04 grad_norm=4.765 54.5 ms/step rss=1121MB mps_alloc=32MB
+[2026-12-23 23:11:57] [mh_autoformer_9f_plain_s44]   epoch 13 step 250/363 loss=0.12777 lr=4.894e-04 grad_norm=7.359 54.7 ms/step rss=1124MB mps_alloc=32MB
+[2026-12-23 23:12:00] [mh_autoformer_9f_plain_s44]   epoch 13 step 300/363 loss=0.10681 lr=4.894e-04 grad_norm=6.226 54.8 ms/step rss=1127MB mps_alloc=32MB
+[2026-12-23 23:12:03] [mh_autoformer_9f_plain_s44]   epoch 13 step 350/363 loss=0.11792 lr=4.894e-04 grad_norm=7.902 54.4 ms/step rss=1130MB mps_alloc=32MB
+[2026-12-23 23:12:04] [mh_autoformer_9f_plain_s44] epoch 13/150 train_kl=0.11171 val_kl=0.17529 best=0.16803@9 epoch_sec=19.8 ms/step=54.6 rss=1131.3MB mps_drv=1179.2MB
+[2026-12-23 23:12:04] [mh_autoformer_9f_plain_s44]   epoch 14 step 1/363 loss=0.11350 lr=4.894e-04 grad_norm=7.183 54.7 ms/step rss=1132MB mps_alloc=32MB
+[2026-12-23 23:12:07] [mh_autoformer_9f_plain_s44]   epoch 14 step 50/363 loss=0.11919 lr=4.894e-04 grad_norm=8.038 53.7 ms/step rss=1135MB mps_alloc=32MB
+[2026-12-23 23:12:10] [mh_autoformer_9f_plain_s44]   epoch 14 step 100/363 loss=0.09374 lr=4.894e-04 grad_norm=6.082 54.7 ms/step rss=1138MB mps_alloc=32MB
+[2026-12-23 23:12:12] [mh_autoformer_9f_plain_s44]   epoch 14 step 150/363 loss=0.10897 lr=4.894e-04 grad_norm=9.160 54.5 ms/step rss=1142MB mps_alloc=32MB
+[2026-12-23 23:12:15] [mh_autoformer_9f_plain_s44]   epoch 14 step 200/363 loss=0.12850 lr=4.894e-04 grad_norm=9.384 54.4 ms/step rss=1145MB mps_alloc=32MB
+[2026-12-23 23:12:18] [mh_autoformer_9f_plain_s44]   epoch 14 step 250/363 loss=0.11218 lr=4.894e-04 grad_norm=7.866 54.7 ms/step rss=1148MB mps_alloc=32MB
+[2026-12-23 23:12:21] [mh_autoformer_9f_plain_s44]   epoch 14 step 300/363 loss=0.10658 lr=4.894e-04 grad_norm=7.303 54.7 ms/step rss=1151MB mps_alloc=32MB
+[2026-12-23 23:12:23] [mh_autoformer_9f_plain_s44]   epoch 14 step 350/363 loss=0.13393 lr=4.894e-04 grad_norm=17.170 54.4 ms/step rss=1154MB mps_alloc=32MB
+[2026-12-23 23:12:25] [mh_autoformer_9f_plain_s44] epoch 14/150 train_kl=0.11397 val_kl=0.17528 best=0.16803@9 epoch_sec=19.8 ms/step=54.6 rss=1155.5MB mps_drv=1179.2MB
+[2026-12-23 23:12:25] [mh_autoformer_9f_plain_s44]   epoch 15 step 1/363 loss=0.10687 lr=4.894e-04 grad_norm=5.843 55.0 ms/step rss=1156MB mps_alloc=32MB
+[2026-12-23 23:12:27] [mh_autoformer_9f_plain_s44]   epoch 15 step 50/363 loss=0.09543 lr=4.894e-04 grad_norm=8.995 53.7 ms/step rss=1160MB mps_alloc=32MB
+[2026-12-23 23:12:30] [mh_autoformer_9f_plain_s44]   epoch 15 step 100/363 loss=0.11658 lr=4.894e-04 grad_norm=10.533 54.6 ms/step rss=1163MB mps_alloc=32MB
+[2026-12-23 23:12:33] [mh_autoformer_9f_plain_s44]   epoch 15 step 150/363 loss=0.10598 lr=4.894e-04 grad_norm=7.111 54.4 ms/step rss=1166MB mps_alloc=32MB
+[2026-12-23 23:12:35] [mh_autoformer_9f_plain_s44]   epoch 15 step 200/363 loss=0.09780 lr=4.894e-04 grad_norm=6.025 54.4 ms/step rss=1169MB mps_alloc=32MB
+[2026-12-23 23:12:38] [mh_autoformer_9f_plain_s44]   epoch 15 step 250/363 loss=0.12139 lr=4.894e-04 grad_norm=10.506 54.7 ms/step rss=1172MB mps_alloc=32MB
+[2026-12-23 23:12:41] [mh_autoformer_9f_plain_s44]   epoch 15 step 300/363 loss=0.11695 lr=4.894e-04 grad_norm=15.346 54.7 ms/step rss=1175MB mps_alloc=32MB
+[2026-12-23 23:12:44] [mh_autoformer_9f_plain_s44]   epoch 15 step 350/363 loss=0.11600 lr=4.894e-04 grad_norm=9.442 54.5 ms/step rss=1179MB mps_alloc=32MB
+[2026-12-23 23:12:45] [mh_autoformer_9f_plain_s44] epoch 15/150 train_kl=0.11684 val_kl=0.17297 best=0.16803@9 epoch_sec=19.8 ms/step=54.6 rss=1179.5MB mps_drv=1179.2MB
+[2026-12-23 23:12:45] [mh_autoformer_9f_plain_s44]   epoch 16 step 1/363 loss=0.11626 lr=4.894e-04 grad_norm=6.569 55.2 ms/step rss=1180MB mps_alloc=32MB
+[2026-12-23 23:12:48] [mh_autoformer_9f_plain_s44]   epoch 16 step 50/363 loss=0.11586 lr=4.894e-04 grad_norm=15.855 53.7 ms/step rss=1184MB mps_alloc=32MB
+[2026-12-23 23:12:51] [mh_autoformer_9f_plain_s44]   epoch 16 step 100/363 loss=0.10114 lr=4.894e-04 grad_norm=11.175 54.7 ms/step rss=1187MB mps_alloc=32MB
+[2026-12-23 23:12:53] [mh_autoformer_9f_plain_s44]   epoch 16 step 150/363 loss=0.12895 lr=4.894e-04 grad_norm=17.768 54.6 ms/step rss=1190MB mps_alloc=32MB
+[2026-12-23 23:12:56] [mh_autoformer_9f_plain_s44]   epoch 16 step 200/363 loss=0.12493 lr=4.894e-04 grad_norm=15.518 54.6 ms/step rss=1193MB mps_alloc=32MB
+[2026-12-23 23:12:59] [mh_autoformer_9f_plain_s44]   epoch 16 step 250/363 loss=0.11123 lr=4.894e-04 grad_norm=10.761 55.0 ms/step rss=1196MB mps_alloc=32MB
+[2026-12-23 23:13:01] [mh_autoformer_9f_plain_s44]   epoch 16 step 300/363 loss=0.12698 lr=4.894e-04 grad_norm=14.192 55.1 ms/step rss=1200MB mps_alloc=32MB
+[2026-12-23 23:13:04] [mh_autoformer_9f_plain_s44]   epoch 16 step 350/363 loss=0.11344 lr=4.894e-04 grad_norm=10.403 54.9 ms/step rss=1203MB mps_alloc=32MB
+[2026-12-23 23:13:06] [mh_autoformer_9f_plain_s44] epoch 16/150 train_kl=0.12130 val_kl=0.19575 best=0.16803@9 epoch_sec=19.9 ms/step=54.8 rss=1203.6MB mps_drv=1179.2MB
+[2026-12-23 23:13:06] [mh_autoformer_9f_plain_s44]   epoch 17 step 1/363 loss=0.11408 lr=4.894e-04 grad_norm=17.269 56.4 ms/step rss=1206MB mps_alloc=32MB
+[2026-12-23 23:13:08] [mh_autoformer_9f_plain_s44]   epoch 17 step 50/363 loss=0.12547 lr=4.894e-04 grad_norm=11.644 54.1 ms/step rss=1210MB mps_alloc=32MB
+[2026-12-23 23:13:11] [mh_autoformer_9f_plain_s44]   epoch 17 step 100/363 loss=0.14707 lr=4.894e-04 grad_norm=17.078 54.7 ms/step rss=1213MB mps_alloc=32MB
+[2026-12-23 23:13:14] [mh_autoformer_9f_plain_s44]   epoch 17 step 150/363 loss=0.12017 lr=4.894e-04 grad_norm=13.786 54.4 ms/step rss=1216MB mps_alloc=32MB
+[2026-12-23 23:13:17] [mh_autoformer_9f_plain_s44]   epoch 17 step 200/363 loss=0.12370 lr=4.894e-04 grad_norm=11.652 54.7 ms/step rss=1219MB mps_alloc=32MB
+[2026-12-23 23:13:19] [mh_autoformer_9f_plain_s44]   epoch 17 step 250/363 loss=0.13652 lr=4.894e-04 grad_norm=19.004 54.7 ms/step rss=1222MB mps_alloc=32MB
+[2026-12-23 23:13:22] [mh_autoformer_9f_plain_s44]   epoch 17 step 300/363 loss=0.15852 lr=4.894e-04 grad_norm=27.291 54.6 ms/step rss=1226MB mps_alloc=32MB
+[2026-12-23 23:13:25] [mh_autoformer_9f_plain_s44]   epoch 17 step 350/363 loss=0.13184 lr=4.894e-04 grad_norm=17.786 54.4 ms/step rss=1229MB mps_alloc=32MB
+[2026-12-23 23:13:26] [mh_autoformer_9f_plain_s44] epoch 17/150 train_kl=0.12773 val_kl=0.20122 best=0.16803@9 epoch_sec=19.8 ms/step=54.7 rss=1229.8MB mps_drv=1179.2MB
+[2026-12-23 23:13:26] [mh_autoformer_9f_plain_s44]   epoch 18 step 1/363 loss=0.13659 lr=4.894e-04 grad_norm=19.395 55.6 ms/step rss=1234MB mps_alloc=32MB
+[2026-12-23 23:13:29] [mh_autoformer_9f_plain_s44]   epoch 18 step 50/363 loss=0.12316 lr=4.894e-04 grad_norm=15.392 53.7 ms/step rss=1238MB mps_alloc=32MB
+[2026-12-23 23:13:32] [mh_autoformer_9f_plain_s44]   epoch 18 step 100/363 loss=0.13008 lr=4.894e-04 grad_norm=13.412 54.4 ms/step rss=1241MB mps_alloc=32MB
+[2026-12-23 23:13:34] [mh_autoformer_9f_plain_s44]   epoch 18 step 150/363 loss=0.12134 lr=4.894e-04 grad_norm=18.847 54.3 ms/step rss=1244MB mps_alloc=32MB
+[2026-12-23 23:13:37] [mh_autoformer_9f_plain_s44]   epoch 18 step 200/363 loss=0.12835 lr=4.894e-04 grad_norm=14.783 54.6 ms/step rss=1247MB mps_alloc=32MB
+[2026-12-23 23:13:40] [mh_autoformer_9f_plain_s44]   epoch 18 step 250/363 loss=0.13121 lr=4.894e-04 grad_norm=23.749 54.7 ms/step rss=1251MB mps_alloc=32MB
+[2026-12-23 23:13:42] [mh_autoformer_9f_plain_s44]   epoch 18 step 300/363 loss=0.13361 lr=4.894e-04 grad_norm=16.187 54.6 ms/step rss=1254MB mps_alloc=32MB
+[2026-12-23 23:13:45] [mh_autoformer_9f_plain_s44]   epoch 18 step 350/363 loss=0.14639 lr=4.894e-04 grad_norm=19.288 54.5 ms/step rss=1257MB mps_alloc=32MB
+[2026-12-23 23:13:47] [mh_autoformer_9f_plain_s44] epoch 18/150 train_kl=0.13340 val_kl=0.22758 best=0.16803@9 epoch_sec=19.8 ms/step=54.5 rss=1257.9MB mps_drv=1179.2MB
+[2026-12-23 23:13:47] [mh_autoformer_9f_plain_s44]   epoch 19 step 1/363 loss=0.13655 lr=4.894e-04 grad_norm=29.911 55.8 ms/step rss=1258MB mps_alloc=32MB
+[2026-12-23 23:13:49] [mh_autoformer_9f_plain_s44]   epoch 19 step 50/363 loss=0.15575 lr=4.894e-04 grad_norm=24.424 53.7 ms/step rss=1261MB mps_alloc=32MB
+[2026-12-23 23:13:52] [mh_autoformer_9f_plain_s44]   epoch 19 step 100/363 loss=0.14544 lr=4.894e-04 grad_norm=21.294 54.6 ms/step rss=1264MB mps_alloc=32MB
+[2026-12-23 23:13:55] [mh_autoformer_9f_plain_s44]   epoch 19 step 150/363 loss=0.15015 lr=4.894e-04 grad_norm=29.192 54.4 ms/step rss=1267MB mps_alloc=32MB
+[2026-12-23 23:13:57] [mh_autoformer_9f_plain_s44]   epoch 19 step 200/363 loss=0.14665 lr=4.894e-04 grad_norm=25.849 54.8 ms/step rss=1270MB mps_alloc=32MB
+[2026-12-23 23:14:00] [mh_autoformer_9f_plain_s44]   epoch 19 step 250/363 loss=0.16292 lr=4.894e-04 grad_norm=31.266 54.8 ms/step rss=1273MB mps_alloc=32MB
+[2026-12-23 23:14:03] [mh_autoformer_9f_plain_s44]   epoch 19 step 300/363 loss=0.15004 lr=4.894e-04 grad_norm=25.333 54.6 ms/step rss=1276MB mps_alloc=32MB
+[2026-12-23 23:14:06] [mh_autoformer_9f_plain_s44]   epoch 19 step 350/363 loss=0.14379 lr=4.894e-04 grad_norm=18.720 54.7 ms/step rss=1280MB mps_alloc=32MB
+[2026-12-23 23:14:07] [mh_autoformer_9f_plain_s44] epoch 19/150 train_kl=0.14441 val_kl=0.18540 best=0.16803@9 epoch_sec=19.8 ms/step=54.7 rss=1280.4MB mps_drv=1179.2MB
+[2026-12-23 23:14:07] [mh_autoformer_9f_plain_s44]   epoch 20 step 1/363 loss=0.11834 lr=4.894e-04 grad_norm=18.566 55.8 ms/step rss=1281MB mps_alloc=32MB
+[2026-12-23 23:14:10] [mh_autoformer_9f_plain_s44]   epoch 20 step 50/363 loss=0.18214 lr=4.894e-04 grad_norm=39.070 53.7 ms/step rss=1284MB mps_alloc=32MB
+[2026-12-23 23:14:13] [mh_autoformer_9f_plain_s44]   epoch 20 step 100/363 loss=0.15803 lr=4.894e-04 grad_norm=30.900 54.5 ms/step rss=1288MB mps_alloc=32MB
+[2026-12-23 23:14:15] [mh_autoformer_9f_plain_s44]   epoch 20 step 150/363 loss=0.15598 lr=4.894e-04 grad_norm=27.573 54.4 ms/step rss=1291MB mps_alloc=32MB
+[2026-12-23 23:14:18] [mh_autoformer_9f_plain_s44]   epoch 20 step 200/363 loss=0.19035 lr=4.894e-04 grad_norm=39.567 54.8 ms/step rss=1294MB mps_alloc=32MB
+[2026-12-23 23:14:21] [mh_autoformer_9f_plain_s44]   epoch 20 step 250/363 loss=0.16238 lr=4.894e-04 grad_norm=40.287 54.7 ms/step rss=1297MB mps_alloc=32MB
+[2026-12-23 23:14:23] [mh_autoformer_9f_plain_s44]   epoch 20 step 300/363 loss=0.14602 lr=4.894e-04 grad_norm=27.041 54.6 ms/step rss=1300MB mps_alloc=32MB
+[2026-12-23 23:14:26] [mh_autoformer_9f_plain_s44]   epoch 20 step 350/363 loss=0.14341 lr=4.894e-04 grad_norm=29.989 54.8 ms/step rss=1304MB mps_alloc=32MB
+[2026-12-23 23:14:28] [mh_autoformer_9f_plain_s44] epoch 20/150 train_kl=0.15806 val_kl=0.21067 best=0.16803@9 epoch_sec=19.8 ms/step=54.7 rss=1304.5MB mps_drv=1179.2MB
+[2026-12-23 23:14:28] [mh_autoformer_9f_plain_s44]   epoch 21 step 1/363 loss=0.16364 lr=4.894e-04 grad_norm=38.588 55.2 ms/step rss=1305MB mps_alloc=32MB
+[2026-12-23 23:14:30] [mh_autoformer_9f_plain_s44]   epoch 21 step 50/363 loss=0.16513 lr=4.894e-04 grad_norm=39.946 53.7 ms/step rss=1308MB mps_alloc=32MB
+[2026-12-23 23:14:33] [mh_autoformer_9f_plain_s44]   epoch 21 step 100/363 loss=0.14968 lr=4.894e-04 grad_norm=30.109 54.4 ms/step rss=1312MB mps_alloc=32MB
+[2026-12-23 23:14:36] [mh_autoformer_9f_plain_s44]   epoch 21 step 150/363 loss=0.14792 lr=4.894e-04 grad_norm=31.230 54.5 ms/step rss=1315MB mps_alloc=32MB
+[2026-12-23 23:14:38] [mh_autoformer_9f_plain_s44]   epoch 21 step 200/363 loss=0.19843 lr=4.894e-04 grad_norm=60.615 54.8 ms/step rss=1318MB mps_alloc=32MB
+[2026-12-23 23:14:41] [mh_autoformer_9f_plain_s44]   epoch 21 step 250/363 loss=0.14962 lr=4.894e-04 grad_norm=36.523 54.9 ms/step rss=1321MB mps_alloc=32MB
+[2026-12-23 23:14:44] [mh_autoformer_9f_plain_s44]   epoch 21 step 300/363 loss=0.17677 lr=4.894e-04 grad_norm=53.006 54.6 ms/step rss=1324MB mps_alloc=32MB
+[2026-12-23 23:14:47] [mh_autoformer_9f_plain_s44]   epoch 21 step 350/363 loss=0.18044 lr=4.894e-04 grad_norm=48.829 54.7 ms/step rss=1328MB mps_alloc=32MB
+[2026-12-23 23:14:48] [mh_autoformer_9f_plain_s44] epoch 21/150 train_kl=0.17624 val_kl=0.24222 best=0.16803@9 epoch_sec=19.8 ms/step=54.7 rss=1328.4MB mps_drv=1179.2MB
+[2026-12-23 23:14:48] [mh_autoformer_9f_plain_s44]   epoch 22 step 1/363 loss=0.18164 lr=4.894e-04 grad_norm=52.616 55.3 ms/step rss=1329MB mps_alloc=32MB
+[2026-12-23 23:14:51] [mh_autoformer_9f_plain_s44]   epoch 22 step 50/363 loss=0.19342 lr=4.894e-04 grad_norm=51.668 53.8 ms/step rss=1332MB mps_alloc=32MB
+[2026-12-23 23:14:54] [mh_autoformer_9f_plain_s44]   epoch 22 step 100/363 loss=0.15983 lr=4.894e-04 grad_norm=42.851 54.5 ms/step rss=1336MB mps_alloc=32MB
+[2026-12-23 23:14:56] [mh_autoformer_9f_plain_s44]   epoch 22 step 150/363 loss=0.18198 lr=4.894e-04 grad_norm=51.584 54.6 ms/step rss=1339MB mps_alloc=32MB
+[2026-12-23 23:14:59] [mh_autoformer_9f_plain_s44]   epoch 22 step 200/363 loss=0.22691 lr=4.894e-04 grad_norm=60.044 54.7 ms/step rss=1342MB mps_alloc=32MB
+[2026-12-23 23:15:02] [mh_autoformer_9f_plain_s44]   epoch 22 step 250/363 loss=0.15695 lr=4.894e-04 grad_norm=32.823 54.6 ms/step rss=1345MB mps_alloc=32MB
+[2026-12-23 23:15:04] [mh_autoformer_9f_plain_s44]   epoch 22 step 300/363 loss=0.16202 lr=4.894e-04 grad_norm=45.245 54.6 ms/step rss=1348MB mps_alloc=32MB
+[2026-12-23 23:15:07] [mh_autoformer_9f_plain_s44]   epoch 22 step 350/363 loss=0.21363 lr=4.894e-04 grad_norm=50.906 54.9 ms/step rss=1352MB mps_alloc=32MB
+[2026-12-23 23:15:09] [mh_autoformer_9f_plain_s44] epoch 22/150 train_kl=0.19106 val_kl=0.22360 best=0.16803@9 epoch_sec=19.9 ms/step=54.7 rss=1352.6MB mps_drv=1179.2MB
+[2026-12-23 23:15:09] [mh_autoformer_9f_plain_s44]   epoch 23 step 1/363 loss=0.16100 lr=4.894e-04 grad_norm=53.330 55.4 ms/step rss=1353MB mps_alloc=32MB
+[2026-12-23 23:15:11] [mh_autoformer_9f_plain_s44]   epoch 23 step 50/363 loss=0.24110 lr=4.894e-04 grad_norm=68.121 54.0 ms/step rss=1356MB mps_alloc=32MB
+[2026-12-23 23:15:14] [mh_autoformer_9f_plain_s44]   epoch 23 step 100/363 loss=0.19275 lr=4.894e-04 grad_norm=58.341 54.7 ms/step rss=1359MB mps_alloc=32MB
+[2026-12-23 23:15:17] [mh_autoformer_9f_plain_s44]   epoch 23 step 150/363 loss=0.18056 lr=4.894e-04 grad_norm=49.480 54.6 ms/step rss=1363MB mps_alloc=32MB
+[2026-12-23 23:15:20] [mh_autoformer_9f_plain_s44]   epoch 23 step 200/363 loss=0.23544 lr=4.894e-04 grad_norm=74.120 54.8 ms/step rss=1366MB mps_alloc=32MB
+[2026-12-23 23:15:22] [mh_autoformer_9f_plain_s44]   epoch 23 step 250/363 loss=0.23377 lr=4.894e-04 grad_norm=58.106 54.6 ms/step rss=1369MB mps_alloc=32MB
+[2026-12-23 23:15:25] [mh_autoformer_9f_plain_s44]   epoch 23 step 300/363 loss=0.19981 lr=4.894e-04 grad_norm=59.701 54.5 ms/step rss=1372MB mps_alloc=32MB
+[2026-12-23 23:15:28] [mh_autoformer_9f_plain_s44]   epoch 23 step 350/363 loss=0.20769 lr=4.894e-04 grad_norm=57.683 54.8 ms/step rss=1376MB mps_alloc=32MB
+[2026-12-23 23:15:29] [mh_autoformer_9f_plain_s44] epoch 23/150 train_kl=0.20341 val_kl=0.27839 best=0.16803@9 epoch_sec=19.9 ms/step=54.8 rss=1376.4MB mps_drv=1179.2MB
+[2026-12-23 23:15:29] [mh_autoformer_9f_plain_s44]   epoch 24 step 1/363 loss=0.21926 lr=4.894e-04 grad_norm=61.225 55.6 ms/step rss=1377MB mps_alloc=32MB
+[2026-12-23 23:15:32] [mh_autoformer_9f_plain_s44]   epoch 24 step 50/363 loss=0.26184 lr=4.894e-04 grad_norm=79.913 53.6 ms/step rss=1380MB mps_alloc=32MB
+[2026-12-23 23:15:35] [mh_autoformer_9f_plain_s44]   epoch 24 step 100/363 loss=0.19519 lr=4.894e-04 grad_norm=54.296 54.4 ms/step rss=1384MB mps_alloc=32MB
+[2026-12-23 23:15:37] [mh_autoformer_9f_plain_s44]   epoch 24 step 150/363 loss=0.26093 lr=4.894e-04 grad_norm=59.810 54.8 ms/step rss=1387MB mps_alloc=32MB
+[2026-12-23 23:15:40] [mh_autoformer_9f_plain_s44]   epoch 24 step 200/363 loss=0.23711 lr=4.894e-04 grad_norm=68.325 54.8 ms/step rss=1390MB mps_alloc=32MB
+[2026-12-23 23:15:43] [mh_autoformer_9f_plain_s44]   epoch 24 step 250/363 loss=0.15679 lr=4.894e-04 grad_norm=34.296 54.6 ms/step rss=1393MB mps_alloc=32MB
+[2026-12-23 23:15:46] [mh_autoformer_9f_plain_s44]   epoch 24 step 300/363 loss=0.22602 lr=4.894e-04 grad_norm=66.117 54.5 ms/step rss=1396MB mps_alloc=32MB
+[2026-12-23 23:15:48] [mh_autoformer_9f_plain_s44]   epoch 24 step 350/363 loss=0.19391 lr=4.894e-04 grad_norm=58.231 54.9 ms/step rss=1400MB mps_alloc=32MB
+[2026-12-23 23:15:50] [mh_autoformer_9f_plain_s44] epoch 24/150 train_kl=0.21790 val_kl=0.24405 best=0.16803@9 epoch_sec=19.9 ms/step=54.7 rss=1400.5MB mps_drv=1179.2MB
+[2026-12-23 23:15:50] [mh_autoformer_9f_plain_s44]   epoch 25 step 1/363 loss=0.19391 lr=4.894e-04 grad_norm=78.943 55.2 ms/step rss=1403MB mps_alloc=32MB
+[2026-12-23 23:15:52] [mh_autoformer_9f_plain_s44]   epoch 25 step 50/363 loss=0.27933 lr=4.894e-04 grad_norm=99.321 53.5 ms/step rss=1406MB mps_alloc=32MB
+[2026-12-23 23:15:55] [mh_autoformer_9f_plain_s44]   epoch 25 step 100/363 loss=0.23227 lr=4.894e-04 grad_norm=79.079 55.8 ms/step rss=1410MB mps_alloc=32MB
+[2026-12-23 23:15:58] [mh_autoformer_9f_plain_s44]   epoch 25 step 150/363 loss=0.20486 lr=4.894e-04 grad_norm=70.800 56.3 ms/step rss=1413MB mps_alloc=32MB
+[2026-12-23 23:16:01] [mh_autoformer_9f_plain_s44]   epoch 25 step 200/363 loss=0.17166 lr=4.894e-04 grad_norm=60.464 57.4 ms/step rss=1416MB mps_alloc=32MB
+[2026-12-23 23:16:04] [mh_autoformer_9f_plain_s44]   epoch 25 step 250/363 loss=0.20971 lr=4.894e-04 grad_norm=74.031 57.3 ms/step rss=1419MB mps_alloc=32MB
+[2026-12-23 23:16:07] [mh_autoformer_9f_plain_s44]   epoch 25 step 300/363 loss=0.20038 lr=4.894e-04 grad_norm=59.424 56.8 ms/step rss=1423MB mps_alloc=32MB
+[2026-12-23 23:16:09] [mh_autoformer_9f_plain_s44]   epoch 25 step 350/363 loss=0.19988 lr=4.894e-04 grad_norm=73.491 57.4 ms/step rss=1426MB mps_alloc=32MB
+[2026-12-23 23:16:11] [mh_autoformer_9f_plain_s44] epoch 25/150 train_kl=0.21863 val_kl=0.23293 best=0.16803@9 epoch_sec=20.5 ms/step=56.5 rss=1426.6MB mps_drv=1179.2MB
+[2026-12-23 23:16:11] [mh_autoformer_9f_plain_s44]   epoch 26 step 1/363 loss=0.20028 lr=4.894e-04 grad_norm=88.703 55.9 ms/step rss=1427MB mps_alloc=32MB
+[2026-12-23 23:16:14] [mh_autoformer_9f_plain_s44]   epoch 26 step 50/363 loss=0.21796 lr=4.894e-04 grad_norm=98.907 53.7 ms/step rss=1431MB mps_alloc=32MB
+[2026-12-23 23:16:16] [mh_autoformer_9f_plain_s44]   epoch 26 step 100/363 loss=0.22562 lr=4.894e-04 grad_norm=72.629 54.6 ms/step rss=1434MB mps_alloc=32MB
+[2026-12-23 23:16:19] [mh_autoformer_9f_plain_s44]   epoch 26 step 150/363 loss=0.19041 lr=4.894e-04 grad_norm=51.514 54.7 ms/step rss=1437MB mps_alloc=32MB
+[2026-12-23 23:16:22] [mh_autoformer_9f_plain_s44]   epoch 26 step 200/363 loss=0.19324 lr=4.894e-04 grad_norm=55.030 54.7 ms/step rss=1440MB mps_alloc=32MB
+[2026-12-23 23:16:24] [mh_autoformer_9f_plain_s44]   epoch 26 step 250/363 loss=0.22875 lr=4.894e-04 grad_norm=75.537 54.4 ms/step rss=1443MB mps_alloc=32MB
+[2026-12-23 23:16:27] [mh_autoformer_9f_plain_s44]   epoch 26 step 300/363 loss=0.23405 lr=4.894e-04 grad_norm=65.207 54.8 ms/step rss=1447MB mps_alloc=32MB
+[2026-12-23 23:16:30] [mh_autoformer_9f_plain_s44]   epoch 26 step 350/363 loss=0.20730 lr=4.894e-04 grad_norm=70.036 54.8 ms/step rss=1450MB mps_alloc=32MB
+[2026-12-23 23:16:31] [mh_autoformer_9f_plain_s44] epoch 26/150 train_kl=0.21981 val_kl=0.22081 best=0.16803@9 epoch_sec=19.9 ms/step=54.7 rss=1450.9MB mps_drv=1179.2MB
+[2026-12-23 23:16:31] [mh_autoformer_9f_plain_s44]   epoch 27 step 1/363 loss=0.17826 lr=4.894e-04 grad_norm=52.558 55.0 ms/step rss=1451MB mps_alloc=32MB
+[2026-12-23 23:16:34] [mh_autoformer_9f_plain_s44]   epoch 27 step 50/363 loss=0.22641 lr=4.894e-04 grad_norm=67.823 53.4 ms/step rss=1454MB mps_alloc=32MB
+[2026-12-23 23:16:37] [mh_autoformer_9f_plain_s44]   epoch 27 step 100/363 loss=0.18502 lr=4.894e-04 grad_norm=53.822 54.6 ms/step rss=1457MB mps_alloc=32MB
+[2026-12-23 23:16:39] [mh_autoformer_9f_plain_s44]   epoch 27 step 150/363 loss=0.18550 lr=4.894e-04 grad_norm=44.038 54.7 ms/step rss=1460MB mps_alloc=32MB
+[2026-12-23 23:16:42] [mh_autoformer_9f_plain_s44]   epoch 27 step 200/363 loss=0.22165 lr=4.894e-04 grad_norm=83.061 54.5 ms/step rss=1463MB mps_alloc=32MB
+[2026-12-23 23:16:45] [mh_autoformer_9f_plain_s44]   epoch 27 step 250/363 loss=0.26555 lr=4.894e-04 grad_norm=122.478 54.4 ms/step rss=1466MB mps_alloc=32MB
+[2026-12-23 23:16:48] [mh_autoformer_9f_plain_s44]   epoch 27 step 300/363 loss=0.16576 lr=4.894e-04 grad_norm=65.860 54.7 ms/step rss=1469MB mps_alloc=32MB
+[2026-12-23 23:16:50] [mh_autoformer_9f_plain_s44]   epoch 27 step 350/363 loss=0.16534 lr=4.894e-04 grad_norm=55.674 54.8 ms/step rss=1472MB mps_alloc=32MB
+[2026-12-23 23:16:52] [mh_autoformer_9f_plain_s44] epoch 27/150 train_kl=0.21579 val_kl=0.26424 best=0.16803@9 epoch_sec=19.8 ms/step=54.6 rss=1473.3MB mps_drv=1179.2MB
+[2026-12-23 23:16:52] [mh_autoformer_9f_plain_s44]   epoch 28 step 1/363 loss=0.20922 lr=4.894e-04 grad_norm=99.123 55.1 ms/step rss=1474MB mps_alloc=32MB
+[2026-12-23 23:16:54] [mh_autoformer_9f_plain_s44]   epoch 28 step 50/363 loss=0.22314 lr=4.894e-04 grad_norm=123.866 53.4 ms/step rss=1477MB mps_alloc=32MB
+[2026-12-23 23:16:57] [mh_autoformer_9f_plain_s44]   epoch 28 step 100/363 loss=0.26360 lr=4.894e-04 grad_norm=113.327 54.6 ms/step rss=1481MB mps_alloc=32MB
+[2026-12-23 23:17:00] [mh_autoformer_9f_plain_s44]   epoch 28 step 150/363 loss=0.23069 lr=4.894e-04 grad_norm=88.711 54.7 ms/step rss=1484MB mps_alloc=32MB
+[2026-12-23 23:17:03] [mh_autoformer_9f_plain_s44]   epoch 28 step 200/363 loss=0.19214 lr=4.894e-04 grad_norm=69.098 54.5 ms/step rss=1487MB mps_alloc=32MB
+[2026-12-23 23:17:05] [mh_autoformer_9f_plain_s44]   epoch 28 step 250/363 loss=0.29598 lr=4.894e-04 grad_norm=87.528 54.8 ms/step rss=1490MB mps_alloc=32MB
+[2026-12-23 23:17:08] [mh_autoformer_9f_plain_s44]   epoch 28 step 300/363 loss=0.18567 lr=4.894e-04 grad_norm=63.163 55.2 ms/step rss=1494MB mps_alloc=32MB
+[2026-12-23 23:17:11] [mh_autoformer_9f_plain_s44]   epoch 28 step 350/363 loss=0.20769 lr=4.894e-04 grad_norm=80.587 54.9 ms/step rss=1497MB mps_alloc=32MB
+[2026-12-23 23:17:12] [mh_autoformer_9f_plain_s44] epoch 28/150 train_kl=0.22960 val_kl=0.35978 best=0.16803@9 epoch_sec=19.9 ms/step=54.7 rss=1497.8MB mps_drv=1179.2MB
+[2026-12-23 23:17:12] [mh_autoformer_9f_plain_s44]   epoch 29 step 1/363 loss=0.32578 lr=4.894e-04 grad_norm=156.081 55.4 ms/step rss=1498MB mps_alloc=32MB
+[2026-12-23 23:17:15] [mh_autoformer_9f_plain_s44]   epoch 29 step 50/363 loss=0.27145 lr=4.894e-04 grad_norm=117.190 53.6 ms/step rss=1502MB mps_alloc=32MB
+[2026-12-23 23:17:18] [mh_autoformer_9f_plain_s44]   epoch 29 step 100/363 loss=0.21184 lr=4.894e-04 grad_norm=93.718 55.1 ms/step rss=1505MB mps_alloc=32MB
+[2026-12-23 23:17:21] [mh_autoformer_9f_plain_s44]   epoch 29 step 150/363 loss=0.32661 lr=4.894e-04 grad_norm=165.080 55.4 ms/step rss=1508MB mps_alloc=32MB
+[2026-12-23 23:17:23] [mh_autoformer_9f_plain_s44]   epoch 29 step 200/363 loss=0.30402 lr=4.894e-04 grad_norm=148.725 54.9 ms/step rss=1511MB mps_alloc=32MB
+[2026-12-23 23:17:26] [mh_autoformer_9f_plain_s44]   epoch 29 step 250/363 loss=0.31526 lr=4.894e-04 grad_norm=160.646 54.7 ms/step rss=1515MB mps_alloc=32MB
+[2026-12-23 23:17:29] [mh_autoformer_9f_plain_s44]   epoch 29 step 300/363 loss=0.21553 lr=4.894e-04 grad_norm=121.960 54.9 ms/step rss=1518MB mps_alloc=32MB
+[2026-12-23 23:17:32] [mh_autoformer_9f_plain_s44]   epoch 29 step 350/363 loss=0.24428 lr=4.894e-04 grad_norm=99.018 54.8 ms/step rss=1521MB mps_alloc=32MB
+[2026-12-23 23:17:33] [mh_autoformer_9f_plain_s44] epoch 29/150 train_kl=0.24649 val_kl=0.31706 best=0.16803@9 epoch_sec=19.9 ms/step=54.9 rss=1521.5MB mps_drv=1179.2MB
+[2026-12-23 23:17:33] [mh_autoformer_9f_plain_s44]   epoch 30 step 1/363 loss=0.27228 lr=4.894e-04 grad_norm=118.309 55.1 ms/step rss=1522MB mps_alloc=32MB
+[2026-12-23 23:17:36] [mh_autoformer_9f_plain_s44]   epoch 30 step 50/363 loss=0.32700 lr=4.894e-04 grad_norm=150.397 53.5 ms/step rss=1525MB mps_alloc=32MB
+[2026-12-23 23:17:38] [mh_autoformer_9f_plain_s44]   epoch 30 step 100/363 loss=0.22765 lr=4.894e-04 grad_norm=106.146 54.7 ms/step rss=1528MB mps_alloc=32MB
+[2026-12-23 23:17:41] [mh_autoformer_9f_plain_s44]   epoch 30 step 150/363 loss=0.29969 lr=4.894e-04 grad_norm=198.390 54.8 ms/step rss=1532MB mps_alloc=32MB
+[2026-12-23 23:17:44] [mh_autoformer_9f_plain_s44]   epoch 30 step 200/363 loss=0.23035 lr=4.894e-04 grad_norm=90.628 54.5 ms/step rss=1535MB mps_alloc=32MB
+[2026-12-23 23:17:47] [mh_autoformer_9f_plain_s44]   epoch 30 step 250/363 loss=0.41595 lr=4.894e-04 grad_norm=182.993 54.6 ms/step rss=1538MB mps_alloc=32MB
+[2026-12-23 23:17:49] [mh_autoformer_9f_plain_s44]   epoch 30 step 300/363 loss=0.30167 lr=4.894e-04 grad_norm=164.552 54.9 ms/step rss=1541MB mps_alloc=32MB
+[2026-12-23 23:17:52] [mh_autoformer_9f_plain_s44]   epoch 30 step 350/363 loss=0.22953 lr=4.894e-04 grad_norm=103.820 54.8 ms/step rss=1544MB mps_alloc=32MB
+[2026-12-23 23:17:53] [mh_autoformer_9f_plain_s44] epoch 30/150 train_kl=0.27905 val_kl=0.32540 best=0.16803@9 epoch_sec=19.9 ms/step=54.7 rss=1545.3MB mps_drv=1179.2MB
+[2026-12-23 23:17:53] [mh_autoformer_9f_plain_s44]   epoch 31 step 1/363 loss=0.28000 lr=4.894e-04 grad_norm=148.434 57.5 ms/step rss=1546MB mps_alloc=32MB
+[2026-12-23 23:17:56] [mh_autoformer_9f_plain_s44]   epoch 31 step 50/363 loss=0.30500 lr=4.894e-04 grad_norm=165.973 53.5 ms/step rss=1549MB mps_alloc=32MB
+[2026-12-23 23:17:59] [mh_autoformer_9f_plain_s44]   epoch 31 step 100/363 loss=0.29319 lr=4.894e-04 grad_norm=135.577 54.9 ms/step rss=1552MB mps_alloc=32MB
+[2026-12-23 23:18:02] [mh_autoformer_9f_plain_s44]   epoch 31 step 150/363 loss=0.37348 lr=4.894e-04 grad_norm=200.666 54.8 ms/step rss=1556MB mps_alloc=32MB
+[2026-12-23 23:18:04] [mh_autoformer_9f_plain_s44]   epoch 31 step 200/363 loss=0.25497 lr=4.894e-04 grad_norm=110.318 54.6 ms/step rss=1559MB mps_alloc=32MB
+[2026-12-23 23:18:07] [mh_autoformer_9f_plain_s44]   epoch 31 step 250/363 loss=0.26371 lr=4.894e-04 grad_norm=121.143 54.8 ms/step rss=1562MB mps_alloc=32MB
+[2026-12-23 23:18:10] [mh_autoformer_9f_plain_s44]   epoch 31 step 300/363 loss=0.31886 lr=4.894e-04 grad_norm=160.064 54.9 ms/step rss=1565MB mps_alloc=32MB
+[2026-12-23 23:18:13] [mh_autoformer_9f_plain_s44]   epoch 31 step 350/363 loss=0.26613 lr=4.894e-04 grad_norm=139.075 54.7 ms/step rss=1568MB mps_alloc=32MB
+[2026-12-23 23:18:14] [mh_autoformer_9f_plain_s44] epoch 31/150 train_kl=0.28565 val_kl=0.38729 best=0.16803@9 epoch_sec=19.9 ms/step=54.7 rss=1569.3MB mps_drv=1179.2MB
+[2026-12-23 23:18:14] [mh_autoformer_9f_plain_s44]   epoch 32 step 1/363 loss=0.29385 lr=4.894e-04 grad_norm=131.646 55.2 ms/step rss=1570MB mps_alloc=32MB
+[2026-12-23 23:18:17] [mh_autoformer_9f_plain_s44]   epoch 32 step 50/363 loss=0.25272 lr=4.894e-04 grad_norm=132.197 53.5 ms/step rss=1573MB mps_alloc=32MB
+[2026-12-23 23:18:19] [mh_autoformer_9f_plain_s44]   epoch 32 step 100/363 loss=0.31200 lr=4.894e-04 grad_norm=219.180 54.9 ms/step rss=1576MB mps_alloc=32MB
+[2026-12-23 23:18:22] [mh_autoformer_9f_plain_s44]   epoch 32 step 150/363 loss=0.33636 lr=4.894e-04 grad_norm=208.147 55.0 ms/step rss=1580MB mps_alloc=32MB
+[2026-12-23 23:18:25] [mh_autoformer_9f_plain_s44]   epoch 32 step 200/363 loss=0.31827 lr=4.894e-04 grad_norm=195.296 54.6 ms/step rss=1583MB mps_alloc=32MB
+[2026-12-23 23:18:28] [mh_autoformer_9f_plain_s44]   epoch 32 step 250/363 loss=0.28025 lr=4.894e-04 grad_norm=175.174 54.7 ms/step rss=1586MB mps_alloc=32MB
+[2026-12-23 23:18:30] [mh_autoformer_9f_plain_s44]   epoch 32 step 300/363 loss=0.43647 lr=4.894e-04 grad_norm=233.060 54.9 ms/step rss=1590MB mps_alloc=32MB
+[2026-12-23 23:18:33] [mh_autoformer_9f_plain_s44]   epoch 32 step 350/363 loss=0.37265 lr=4.894e-04 grad_norm=177.388 54.6 ms/step rss=1593MB mps_alloc=32MB
+[2026-12-23 23:18:34] [mh_autoformer_9f_plain_s44] epoch 32/150 train_kl=0.33805 val_kl=0.34680 best=0.16803@9 epoch_sec=19.9 ms/step=54.8 rss=1593.6MB mps_drv=1179.2MB
+[2026-12-23 23:18:34] [mh_autoformer_9f_plain_s44]   epoch 33 step 1/363 loss=0.28519 lr=4.894e-04 grad_norm=134.828 55.6 ms/step rss=1594MB mps_alloc=32MB
+[2026-12-23 23:18:37] [mh_autoformer_9f_plain_s44]   epoch 33 step 50/363 loss=0.26580 lr=4.894e-04 grad_norm=114.075 53.7 ms/step rss=1597MB mps_alloc=32MB
+[2026-12-23 23:18:40] [mh_autoformer_9f_plain_s44]   epoch 33 step 100/363 loss=0.35151 lr=4.894e-04 grad_norm=177.399 54.9 ms/step rss=1601MB mps_alloc=32MB
+[2026-12-23 23:18:43] [mh_autoformer_9f_plain_s44]   epoch 33 step 150/363 loss=0.38158 lr=4.894e-04 grad_norm=203.018 54.9 ms/step rss=1604MB mps_alloc=32MB
+[2026-12-23 23:18:46] [mh_autoformer_9f_plain_s44]   epoch 33 step 200/363 loss=0.31163 lr=4.894e-04 grad_norm=147.741 58.8 ms/step rss=1607MB mps_alloc=32MB
+[2026-12-23 23:18:48] [mh_autoformer_9f_plain_s44]   epoch 33 step 250/363 loss=0.31031 lr=4.894e-04 grad_norm=182.114 55.6 ms/step rss=1610MB mps_alloc=32MB
+[2026-12-23 23:18:51] [mh_autoformer_9f_plain_s44]   epoch 33 step 300/363 loss=0.32604 lr=4.894e-04 grad_norm=176.144 57.2 ms/step rss=1614MB mps_alloc=32MB
+[2026-12-23 23:18:54] [mh_autoformer_9f_plain_s44]   epoch 33 step 350/363 loss=0.32885 lr=4.894e-04 grad_norm=171.732 58.8 ms/step rss=1617MB mps_alloc=32MB
+[2026-12-23 23:18:56] [mh_autoformer_9f_plain_s44] epoch 33/150 train_kl=0.34559 val_kl=0.55336 best=0.16803@9 epoch_sec=20.5 ms/step=56.4 rss=1617.6MB mps_drv=1179.2MB
+[2026-12-23 23:18:56] [mh_autoformer_9f_plain_s44]   epoch 34 step 1/363 loss=0.49508 lr=4.894e-04 grad_norm=246.217 56.6 ms/step rss=1622MB mps_alloc=32MB
+[2026-12-23 23:18:59] [mh_autoformer_9f_plain_s44]   epoch 34 step 50/363 loss=0.37673 lr=4.894e-04 grad_norm=222.227 74.7 ms/step rss=1629MB mps_alloc=32MB
+[2026-12-23 23:19:02] [mh_autoformer_9f_plain_s44]   epoch 34 step 100/363 loss=0.29751 lr=4.894e-04 grad_norm=127.204 57.1 ms/step rss=1632MB mps_alloc=32MB
+[2026-12-23 23:19:05] [mh_autoformer_9f_plain_s44]   epoch 34 step 150/363 loss=0.37681 lr=4.894e-04 grad_norm=229.126 55.8 ms/step rss=1636MB mps_alloc=32MB
+[2026-12-23 23:19:08] [mh_autoformer_9f_plain_s44]   epoch 34 step 200/363 loss=0.48371 lr=4.894e-04 grad_norm=273.284 55.8 ms/step rss=1639MB mps_alloc=32MB
+[2026-12-23 23:19:11] [mh_autoformer_9f_plain_s44]   epoch 34 step 250/363 loss=0.28018 lr=4.894e-04 grad_norm=148.343 56.3 ms/step rss=1642MB mps_alloc=32MB
+[2026-12-23 23:19:13] [mh_autoformer_9f_plain_s44]   epoch 34 step 300/363 loss=0.38747 lr=4.894e-04 grad_norm=156.666 55.6 ms/step rss=1645MB mps_alloc=32MB
+[2026-12-23 23:19:16] [mh_autoformer_9f_plain_s44]   epoch 34 step 350/363 loss=0.28467 lr=4.894e-04 grad_norm=182.075 55.4 ms/step rss=1648MB mps_alloc=32MB
+[2026-12-23 23:19:18] [mh_autoformer_9f_plain_s44] epoch 34/150 train_kl=0.39526 val_kl=0.48143 best=0.16803@9 epoch_sec=21.3 ms/step=58.7 rss=1649.2MB mps_drv=1179.2MB
+[2026-12-23 23:19:18] [mh_autoformer_9f_plain_s44] early stop at epoch 34 (no val improvement > 1e-05 for 25 epochs)
+[2026-12-23 23:19:21] [mh_autoformer_9f_plain_s44] TEST (once, best@9): KL=0.19754 Sp=0.7707 MAE=0.02456 Wass=1.1373 KS=0.3191
+
+[result] status=completed run_id=mh_autoformer_9f_plain_s44 run_dir=/Users/ozgun/ivmeX/Default Project/transofritto/runs/multiarch_hic/mh_autoformer_9f_plain_s44 exp_dir=/Users/ozgun/ivmeX/Default Project/.ivmex/experiments/mh_autoformer_9f_plain_s44
+[result] best_val_kl=0.16803 at epoch 9 epochs_run=34 duration=707.8s
+[result] test: KL=0.19754 MAE=0.02456 MSE=0.00134 RMSE=0.03661 SpearmanR=0.77074 Wasserstein=1.13727 KSstat=0.31915 KL_batchmean_rows=0.19754
+[result] best checkpoint: /Users/ozgun/ivmeX/Default Project/transofritto/runs/multiarch_hic/mh_autoformer_9f_plain_s44/best_model.pt
+[result] record: /Users/ozgun/ivmeX/Default Project/.ivmex/experiments/mh_autoformer_9f_plain_s44/run.json

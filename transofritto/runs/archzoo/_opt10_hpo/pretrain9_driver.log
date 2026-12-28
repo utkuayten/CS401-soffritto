@@ -1,0 +1,3 @@
+[jobs] 1 jobs, concurrency 1, out /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10_hpo/pretrain9
+[1/1] opt10b_pre_9f_p8s2N13_d64e2_h4ff256_mr0.5_nf1_lr1.0e-03_s42: completed_pretrain val=None test=None ep=None/40 mse=0.1925941234794111 wall=229s
+[jobs done] 1/1 completed in 229s -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10_hpo/pretrain9

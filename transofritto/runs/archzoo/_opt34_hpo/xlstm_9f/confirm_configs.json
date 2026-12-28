@@ -1,0 +1,59 @@
+[
+  {
+    "arch_config": {
+      "d_model": 96,
+      "num_blocks": 2,
+      "num_heads": 4,
+      "ffn_factor": 2.0,
+      "dropout": 0.1,
+      "chunk_len": 128
+    },
+    "lr": 0.00022520977086178083,
+    "weight_decay": 0.0005194624532466301,
+    "src_run": "t13_d96_L2_h4_ffn2_bi0_ck128_dr0.1",
+    "note": "HPO best (t13 family)"
+  },
+  {
+    "arch_config": {
+      "d_model": 96,
+      "num_blocks": 2,
+      "num_heads": 4,
+      "ffn_factor": 2.0,
+      "dropout": 0.1,
+      "chunk_len": 128,
+      "bidirectional": true
+    },
+    "lr": 0.00022520977086178083,
+    "weight_decay": 0.0005194624532466301,
+    "src_run": "t13_d96_L2_h4_ffn2_bi0_ck128_dr0.1",
+    "note": "HPO best + bidirectional mLSTM (chunk-local, 2 streams)"
+  },
+  {
+    "arch_config": {
+      "d_model": 64,
+      "num_blocks": 4,
+      "num_heads": 4,
+      "ffn_factor": 1.3,
+      "dropout": 0.1,
+      "chunk_len": 256
+    },
+    "lr": 0.0021169414963163684,
+    "weight_decay": 0.018305237310884577,
+    "src_run": "t08_d64_L4_h4_ffn1.3_bi0_ck256_dr0.1",
+    "note": "HPO #4: d64 L4 ffn1.3 ck256, higher lr"
+  },
+  {
+    "arch_config": {
+      "d_model": 64,
+      "num_blocks": 2,
+      "num_heads": 4,
+      "ffn_factor": 2.0,
+      "dropout": 0.1,
+      "chunk_len": 128
+    },
+    "lr": 0.0004950274812813491,
+    "weight_decay": 0.0003512483632926708,
+    "src_run": "t16_d64_L2_h4_ffn2_bi0_ck128_dr0.1",
+    "note": "HPO top5: d64 L2 ffn2 ck128"
+  }
+]

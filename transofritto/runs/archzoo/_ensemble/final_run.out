@@ -1,0 +1,135 @@
+[2026-12-27 20:17:29] [ensemble] loaded 36 multiarch members
+[2026-12-27 20:17:29] [ensemble] loaded 15 gat members
+[2026-12-27 20:17:29] [ensemble] loaded 20 archzoo members
+[2026-12-27 20:17:32] [ensemble] loaded frozen teacher member
+[2026-12-27 20:17:32] [ensemble] sanity: 36 singles vs saved metrics; max abs diff = 7.521376566704818e-08
+[2026-12-27 20:17:32] [ensemble] single::az_cv5_soffritto_9f_s42_ens        n= 1 rows val/test=3342/2204 | single mean 0.03621/0.03656 | prob_avg 0.03621/0.03656 | logp_avg 0.03621/0.03656
+[2026-12-27 20:17:32] [ensemble] single::az_cv5_soffritto_9f_s42_fold0      n= 1 rows val/test=3342/2204 | single mean 0.04194/0.04282 | prob_avg 0.04194/0.04282 | logp_avg 0.04194/0.04282
+[2026-12-27 20:17:32] [ensemble] single::az_cv5_soffritto_9f_s42_fold1      n= 1 rows val/test=3342/2204 | single mean 0.04211/0.04361 | prob_avg 0.04211/0.04361 | logp_avg 0.04211/0.04361
+[2026-12-27 20:17:32] [ensemble] single::az_cv5_soffritto_9f_s42_fold2      n= 1 rows val/test=3342/2204 | single mean 0.04072/0.04063 | prob_avg 0.04072/0.04063 | logp_avg 0.04072/0.04063
+[2026-12-27 20:17:32] [ensemble] single::az_cv5_soffritto_9f_s42_fold3      n= 1 rows val/test=3342/2204 | single mean 0.04311/0.04350 | prob_avg 0.04311/0.04350 | logp_avg 0.04311/0.04350
+[2026-12-27 20:17:32] [ensemble] single::az_cv5_soffritto_9f_s42_fold4      n= 1 rows val/test=3342/2204 | single mean 0.04082/0.03999 | prob_avg 0.04082/0.03999 | logp_avg 0.04082/0.03999
+[2026-12-27 20:17:32] [ensemble] single::az_soffritto_ema_10f_s42           n= 1 rows val/test=3342/2204 | single mean 0.03732/0.03603 | prob_avg 0.03732/0.03603 | logp_avg 0.03732/0.03603
+[2026-12-27 20:17:32] [ensemble] single::az_soffritto_ema_10f_s43           n= 1 rows val/test=3342/2204 | single mean 0.03673/0.03494 | prob_avg 0.03673/0.03494 | logp_avg 0.03673/0.03494
+[2026-12-27 20:17:32] [ensemble] single::az_soffritto_ema_10f_s44           n= 1 rows val/test=3342/2204 | single mean 0.03689/0.03512 | prob_avg 0.03689/0.03512 | logp_avg 0.03689/0.03512
+[2026-12-27 20:17:32] [ensemble] single::az_soffritto_ema_9f_s42            n= 1 rows val/test=3342/2204 | single mean 0.03682/0.03590 | prob_avg 0.03682/0.03590 | logp_avg 0.03682/0.03590
+[2026-12-27 20:17:32] [ensemble] single::az_soffritto_ema_9f_s43            n= 1 rows val/test=3342/2204 | single mean 0.03735/0.03613 | prob_avg 0.03735/0.03613 | logp_avg 0.03735/0.03613
+[2026-12-27 20:17:32] [ensemble] single::az_soffritto_ema_9f_s44            n= 1 rows val/test=3342/2204 | single mean 0.03802/0.03552 | prob_avg 0.03802/0.03552 | logp_avg 0.03802/0.03552
+[2026-12-27 20:17:32] [ensemble] single::az_stack_conv_9f_s42               n= 1 rows val/test=3342/2204 | single mean 0.03603/0.03763 | prob_avg 0.03603/0.03763 | logp_avg 0.03603/0.03763
+[2026-12-27 20:17:32] [ensemble] single::az_stack_conv_9f_s43               n= 1 rows val/test=3342/2204 | single mean 0.03618/0.03791 | prob_avg 0.03618/0.03791 | logp_avg 0.03618/0.03791
+[2026-12-27 20:17:32] [ensemble] single::az_stack_conv_9f_s44               n= 1 rows val/test=3342/2204 | single mean 0.03610/0.03796 | prob_avg 0.03610/0.03796 | logp_avg 0.03610/0.03796
+[2026-12-27 20:17:32] [ensemble] single::az_stack_features_only_s42         n= 1 rows val/test=3342/2204 | single mean 0.04456/0.04294 | prob_avg 0.04456/0.04294 | logp_avg 0.04456/0.04294
+[2026-12-27 20:17:32] [ensemble] single::az_stack_mlp_10f_s42               n= 1 rows val/test=3342/2204 | single mean 0.03549/0.03748 | prob_avg 0.03549/0.03748 | logp_avg 0.03549/0.03748
+[2026-12-27 20:17:32] [ensemble] single::az_stack_mlp_10f_s43               n= 1 rows val/test=3342/2204 | single mean 0.03592/0.03740 | prob_avg 0.03592/0.03740 | logp_avg 0.03592/0.03740
+[2026-12-27 20:17:32] [ensemble] single::az_stack_mlp_10f_s44               n= 1 rows val/test=3342/2204 | single mean 0.03583/0.03691 | prob_avg 0.03583/0.03691 | logp_avg 0.03583/0.03691
+[2026-12-27 20:17:32] [ensemble] single::az_stack_teacher_only_s42          n= 1 rows val/test=3342/2204 | single mean 0.03626/0.03793 | prob_avg 0.03626/0.03793 | logp_avg 0.03626/0.03793
+[2026-12-27 20:17:32] [ensemble] single::gat_hic_h1_10f_eig250_seed42       n= 1 rows val/test=3342/2204 | single mean 0.05533/0.05527 | prob_avg 0.05533/0.05527 | logp_avg 0.05533/0.05527
+[2026-12-27 20:17:32] [ensemble] single::gat_hic_h1_10f_eig250_seed43       n= 1 rows val/test=3342/2204 | single mean 0.05988/0.05667 | prob_avg 0.05988/0.05667 | logp_avg 0.05988/0.05667
+[2026-12-27 20:17:32] [ensemble] single::gat_hic_h1_10f_eig250_seed44       n= 1 rows val/test=3342/2204 | single mean 0.05957/0.05505 | prob_avg 0.05957/0.05505 | logp_avg 0.05957/0.05505
+[2026-12-27 20:17:32] [ensemble] single::gat_hic_h1_10f_eig50_seed42        n= 1 rows val/test=3342/2204 | single mean 0.05526/0.05682 | prob_avg 0.05526/0.05682 | logp_avg 0.05526/0.05682
+[2026-12-27 20:17:32] [ensemble] single::gat_hic_h1_10f_eig50_seed43        n= 1 rows val/test=3342/2204 | single mean 0.05926/0.05713 | prob_avg 0.05926/0.05713 | logp_avg 0.05926/0.05713
+[2026-12-27 20:17:32] [ensemble] single::gat_hic_h1_10f_eig50_seed44        n= 1 rows val/test=3342/2204 | single mean 0.06026/0.05511 | prob_avg 0.06026/0.05511 | logp_avg 0.06026/0.05511
+[2026-12-27 20:17:32] [ensemble] single::gat_hic_h1_10f_locoe50_seed42      n= 1 rows val/test=3342/2204 | single mean 0.05714/0.05553 | prob_avg 0.05714/0.05553 | logp_avg 0.05714/0.05553
+[2026-12-27 20:17:32] [ensemble] single::gat_hic_h1_10f_locoe50_seed43      n= 1 rows val/test=3342/2204 | single mean 0.06408/0.06066 | prob_avg 0.06408/0.06066 | logp_avg 0.06408/0.06066
+[2026-12-27 20:17:32] [ensemble] single::gat_hic_h1_10f_locoe50_seed44      n= 1 rows val/test=3342/2204 | single mean 0.06126/0.05683 | prob_avg 0.06126/0.05683 | logp_avg 0.06126/0.05683
+[2026-12-27 20:17:32] [ensemble] single::gat_hic_h1_10f_seed42              n= 1 rows val/test=3342/2204 | single mean 0.05571/0.05620 | prob_avg 0.05571/0.05620 | logp_avg 0.05571/0.05620
+[2026-12-27 20:17:32] [ensemble] single::gat_hic_h1_10f_seed43              n= 1 rows val/test=3342/2204 | single mean 0.05827/0.05468 | prob_avg 0.05827/0.05468 | logp_avg 0.05827/0.05468
+[2026-12-27 20:17:32] [ensemble] single::gat_hic_h1_10f_seed44              n= 1 rows val/test=3342/2204 | single mean 0.05998/0.05551 | prob_avg 0.05998/0.05551 | logp_avg 0.05998/0.05551
+[2026-12-27 20:17:32] [ensemble] single::gat_hic_h1_9f_seed42               n= 1 rows val/test=3342/2204 | single mean 0.05439/0.05426 | prob_avg 0.05439/0.05426 | logp_avg 0.05439/0.05426
+[2026-12-27 20:17:32] [ensemble] single::gat_hic_h1_9f_seed43               n= 1 rows val/test=3342/2204 | single mean 0.05629/0.05816 | prob_avg 0.05629/0.05816 | logp_avg 0.05629/0.05816
+[2026-12-27 20:17:32] [ensemble] single::gat_hic_h1_9f_seed44               n= 1 rows val/test=3342/2204 | single mean 0.05826/0.05795 | prob_avg 0.05826/0.05795 | logp_avg 0.05826/0.05795
+[2026-12-27 20:17:32] [ensemble] single::mh_autoformer_10f_plain_s42        n= 1 rows val/test=3310/2172 | single mean 0.17810/0.18063 | prob_avg 0.17810/0.18063 | logp_avg 0.17810/0.18063
+[2026-12-27 20:17:32] [ensemble] single::mh_autoformer_10f_plain_s43        n= 1 rows val/test=3310/2172 | single mean 0.16236/0.17204 | prob_avg 0.16236/0.17204 | logp_avg 0.16236/0.17204
+[2026-12-27 20:17:32] [ensemble] single::mh_autoformer_10f_plain_s44        n= 1 rows val/test=3310/2172 | single mean 0.15607/0.17872 | prob_avg 0.15607/0.17872 | logp_avg 0.15607/0.17872
+[2026-12-27 20:17:32] [ensemble] single::mh_autoformer_10f_teacher_s42      n= 1 rows val/test=3310/2172 | single mean 0.13134/0.13837 | prob_avg 0.13134/0.13837 | logp_avg 0.13134/0.13837
+[2026-12-27 20:17:32] [ensemble] single::mh_autoformer_10f_teacher_s43      n= 1 rows val/test=3310/2172 | single mean 0.19460/0.19169 | prob_avg 0.19460/0.19169 | logp_avg 0.19460/0.19169
+[2026-12-27 20:17:32] [ensemble] single::mh_autoformer_10f_teacher_s44      n= 1 rows val/test=3310/2172 | single mean 0.15323/0.15044 | prob_avg 0.15323/0.15044 | logp_avg 0.15323/0.15044
+[2026-12-27 20:17:32] [ensemble] single::mh_autoformer_9f_plain_s42         n= 1 rows val/test=3310/2172 | single mean 0.16421/0.16838 | prob_avg 0.16421/0.16838 | logp_avg 0.16421/0.16838
+[2026-12-27 20:17:32] [ensemble] single::mh_autoformer_9f_plain_s43         n= 1 rows val/test=3310/2172 | single mean 0.19305/0.24179 | prob_avg 0.19305/0.24179 | logp_avg 0.19305/0.24179
+[2026-12-27 20:17:32] [ensemble] single::mh_autoformer_9f_plain_s44         n= 1 rows val/test=3310/2172 | single mean 0.16803/0.19754 | prob_avg 0.16803/0.19754 | logp_avg 0.16803/0.19754
+[2026-12-27 20:17:32] [ensemble] single::mh_autoformer_9f_teacher_s42       n= 1 rows val/test=3310/2172 | single mean 0.15666/0.16762 | prob_avg 0.15666/0.16762 | logp_avg 0.15666/0.16762
+[2026-12-27 20:17:32] [ensemble] single::mh_itransformer_10f_plain_s42      n= 1 rows val/test=3310/2172 | single mean 0.06877/0.08843 | prob_avg 0.06877/0.08843 | logp_avg 0.06877/0.08843
+[2026-12-27 20:17:32] [ensemble] single::mh_itransformer_10f_plain_s43      n= 1 rows val/test=3310/2172 | single mean 0.07277/0.09371 | prob_avg 0.07277/0.09371 | logp_avg 0.07277/0.09371
+[2026-12-27 20:17:32] [ensemble] single::mh_itransformer_10f_plain_s44      n= 1 rows val/test=3310/2172 | single mean 0.06900/0.09252 | prob_avg 0.06900/0.09252 | logp_avg 0.06900/0.09252
+[2026-12-27 20:17:32] [ensemble] single::mh_itransformer_10f_teacher_s42    n= 1 rows val/test=3310/2172 | single mean 0.06114/0.06595 | prob_avg 0.06114/0.06595 | logp_avg 0.06114/0.06595
+[2026-12-27 20:17:32] [ensemble] single::mh_itransformer_10f_teacher_s43    n= 1 rows val/test=3310/2172 | single mean 0.05939/0.06387 | prob_avg 0.05939/0.06387 | logp_avg 0.05939/0.06387
+[2026-12-27 20:17:32] [ensemble] single::mh_itransformer_10f_teacher_s44    n= 1 rows val/test=3310/2172 | single mean 0.05963/0.06379 | prob_avg 0.05963/0.06379 | logp_avg 0.05963/0.06379
+[2026-12-27 20:17:32] [ensemble] single::mh_itransformer_9f_plain_s42       n= 1 rows val/test=3310/2172 | single mean 0.06625/0.08205 | prob_avg 0.06625/0.08205 | logp_avg 0.06625/0.08205
+[2026-12-27 20:17:32] [ensemble] single::mh_itransformer_9f_plain_s43       n= 1 rows val/test=3310/2172 | single mean 0.06650/0.08409 | prob_avg 0.06650/0.08409 | logp_avg 0.06650/0.08409
+[2026-12-27 20:17:32] [ensemble] single::mh_itransformer_9f_plain_s44       n= 1 rows val/test=3310/2172 | single mean 0.06772/0.07855 | prob_avg 0.06772/0.07855 | logp_avg 0.06772/0.07855
+[2026-12-27 20:17:32] [ensemble] single::mh_itransformer_9f_teacher_s42     n= 1 rows val/test=3310/2172 | single mean 0.06225/0.06504 | prob_avg 0.06225/0.06504 | logp_avg 0.06225/0.06504
+[2026-12-27 20:17:32] [ensemble] single::mh_patchtst_10f_plain_s42          n= 1 rows val/test=3310/2172 | single mean 0.08126/0.08421 | prob_avg 0.08126/0.08421 | logp_avg 0.08126/0.08421
+[2026-12-27 20:17:32] [ensemble] single::mh_patchtst_10f_plain_s43          n= 1 rows val/test=3310/2172 | single mean 0.08297/0.08503 | prob_avg 0.08297/0.08503 | logp_avg 0.08297/0.08503
+[2026-12-27 20:17:32] [ensemble] single::mh_patchtst_10f_plain_s44          n= 1 rows val/test=3310/2172 | single mean 0.08369/0.08658 | prob_avg 0.08369/0.08658 | logp_avg 0.08369/0.08658
+[2026-12-27 20:17:32] [ensemble] single::mh_patchtst_10f_teacher_s42        n= 1 rows val/test=3310/2172 | single mean 0.05850/0.06416 | prob_avg 0.05850/0.06416 | logp_avg 0.05850/0.06416
+[2026-12-27 20:17:32] [ensemble] single::mh_patchtst_10f_teacher_s43        n= 1 rows val/test=3310/2172 | single mean 0.05835/0.06524 | prob_avg 0.05835/0.06524 | logp_avg 0.05835/0.06524
+[2026-12-27 20:17:32] [ensemble] single::mh_patchtst_10f_teacher_s44        n= 1 rows val/test=3310/2172 | single mean 0.05867/0.06346 | prob_avg 0.05867/0.06346 | logp_avg 0.05867/0.06346
+[2026-12-27 20:17:32] [ensemble] single::mh_patchtst_9f_plain_s42           n= 1 rows val/test=3310/2172 | single mean 0.08349/0.08641 | prob_avg 0.08349/0.08641 | logp_avg 0.08349/0.08641
+[2026-12-27 20:17:32] [ensemble] single::mh_patchtst_9f_plain_s43           n= 1 rows val/test=3310/2172 | single mean 0.08416/0.08816 | prob_avg 0.08416/0.08816 | logp_avg 0.08416/0.08816
+[2026-12-27 20:17:32] [ensemble] single::mh_patchtst_9f_plain_s44           n= 1 rows val/test=3310/2172 | single mean 0.08309/0.08628 | prob_avg 0.08309/0.08628 | logp_avg 0.08309/0.08628
+[2026-12-27 20:17:32] [ensemble] single::mh_patchtst_9f_teacher_s42         n= 1 rows val/test=3310/2172 | single mean 0.06002/0.06391 | prob_avg 0.06002/0.06391 | logp_avg 0.06002/0.06391
+[2026-12-27 20:17:32] [ensemble] single::mh_soffritto_10f_plain_s42         n= 1 rows val/test=3342/2204 | single mean 0.03936/0.04270 | prob_avg 0.03936/0.04270 | logp_avg 0.03936/0.04270
+[2026-12-27 20:17:32] [ensemble] single::mh_soffritto_10f_plain_s43         n= 1 rows val/test=3342/2204 | single mean 0.03775/0.03958 | prob_avg 0.03775/0.03958 | logp_avg 0.03775/0.03958
+[2026-12-27 20:17:32] [ensemble] single::mh_soffritto_10f_plain_s44         n= 1 rows val/test=3342/2204 | single mean 0.03951/0.03993 | prob_avg 0.03951/0.03993 | logp_avg 0.03951/0.03993
+[2026-12-27 20:17:32] [ensemble] single::mh_soffritto_9f_plain_s42          n= 1 rows val/test=3342/2204 | single mean 0.03821/0.04230 | prob_avg 0.03821/0.04230 | logp_avg 0.03821/0.04230
+[2026-12-27 20:17:32] [ensemble] single::mh_soffritto_9f_plain_s43          n= 1 rows val/test=3342/2204 | single mean 0.03952/0.03843 | prob_avg 0.03952/0.03843 | logp_avg 0.03952/0.03843
+[2026-12-27 20:17:32] [ensemble] single::mh_soffritto_9f_plain_s44          n= 1 rows val/test=3342/2204 | single mean 0.04022/0.04214 | prob_avg 0.04022/0.04214 | logp_avg 0.04022/0.04214
+[2026-12-27 20:17:32] [ensemble] single::teacher_frozen                     n= 1 rows val/test=3342/2204 | single mean 0.03687/0.03883 | prob_avg 0.03687/0.03883 | logp_avg 0.03687/0.03883
+[2026-12-27 20:17:32] [ensemble] seeds::mh_autoformer_10f_plain             n= 3 rows val/test=3310/2172 | single mean 0.16551/0.17713 | prob_avg 0.13705/0.14531 | logp_avg 0.13590/0.14601
+[2026-12-27 20:17:32] [ensemble] seeds::mh_autoformer_10f_teacher           n= 3 rows val/test=3310/2172 | single mean 0.15972/0.16017 | prob_avg 0.12654/0.12635 | logp_avg 0.12436/0.12481
+[2026-12-27 20:17:32] [ensemble] seeds::mh_autoformer_9f_plain              n= 3 rows val/test=3310/2172 | single mean 0.17509/0.20257 | prob_avg 0.14120/0.16390 | logp_avg 0.14301/0.16680
+[2026-12-27 20:17:32] [ensemble] seeds::mh_itransformer_10f_plain           n= 3 rows val/test=3310/2172 | single mean 0.07018/0.09155 | prob_avg 0.06398/0.08005 | logp_avg 0.06412/0.08051
+[2026-12-27 20:17:32] [ensemble] seeds::mh_itransformer_10f_teacher         n= 3 rows val/test=3310/2172 | single mean 0.06005/0.06454 | prob_avg 0.05732/0.06159 | logp_avg 0.05739/0.06183
+[2026-12-27 20:17:32] [ensemble] seeds::mh_itransformer_9f_plain            n= 3 rows val/test=3310/2172 | single mean 0.06682/0.08157 | prob_avg 0.06322/0.07506 | logp_avg 0.06324/0.07608
+[2026-12-27 20:17:32] [ensemble] seeds::mh_patchtst_10f_plain               n= 3 rows val/test=3310/2172 | single mean 0.08264/0.08527 | prob_avg 0.08061/0.08326 | logp_avg 0.08058/0.08334
+[2026-12-27 20:17:32] [ensemble] seeds::mh_patchtst_10f_teacher             n= 3 rows val/test=3310/2172 | single mean 0.05851/0.06428 | prob_avg 0.05660/0.06219 | logp_avg 0.05659/0.06223
+[2026-12-27 20:17:32] [ensemble] seeds::mh_patchtst_9f_plain                n= 3 rows val/test=3310/2172 | single mean 0.08358/0.08695 | prob_avg 0.08193/0.08521 | logp_avg 0.08197/0.08531
+[2026-12-27 20:17:32] [ensemble] seeds::mh_soffritto_10f_plain              n= 3 rows val/test=3342/2204 | single mean 0.03887/0.04073 | prob_avg 0.03602/0.03714 | logp_avg 0.03613/0.03756
+[2026-12-27 20:17:32] [ensemble] seeds::mh_soffritto_9f_plain               n= 3 rows val/test=3342/2204 | single mean 0.03932/0.04096 | prob_avg 0.03557/0.03643 | logp_avg 0.03544/0.03690
+[2026-12-27 20:17:32] [ensemble] seeds::gat_hic_h1_10f                      n= 3 rows val/test=3342/2204 | single mean 0.05799/0.05546 | prob_avg 0.05423/0.05206 | logp_avg 0.05467/0.05212
+[2026-12-27 20:17:32] [ensemble] seeds::gat_hic_h1_10f_eig250               n= 3 rows val/test=3342/2204 | single mean 0.05826/0.05566 | prob_avg 0.05475/0.05243 | logp_avg 0.05515/0.05245
+[2026-12-27 20:17:32] [ensemble] seeds::gat_hic_h1_10f_eig50                n= 3 rows val/test=3342/2204 | single mean 0.05826/0.05635 | prob_avg 0.05442/0.05295 | logp_avg 0.05473/0.05294
+[2026-12-27 20:17:32] [ensemble] seeds::gat_hic_h1_10f_locoe50              n= 3 rows val/test=3342/2204 | single mean 0.06083/0.05767 | prob_avg 0.05757/0.05422 | logp_avg 0.05770/0.05420
+[2026-12-27 20:17:32] [ensemble] seeds::gat_hic_h1_9f                       n= 3 rows val/test=3342/2204 | single mean 0.05632/0.05679 | prob_avg 0.05303/0.05363 | logp_avg 0.05318/0.05373
+[2026-12-27 20:17:32] [ensemble] xarch::it10t+pt10t                         n= 6 rows val/test=3310/2172 | single mean 0.05928/0.06441 | prob_avg 0.05615/0.06103 | logp_avg 0.05619/0.06118
+[2026-12-27 20:17:32] [ensemble] xarch::it10t+pt10t+it9t+pt9t               n= 8 rows val/test=3310/2172 | single mean 0.05974/0.06443 | prob_avg 0.05645/0.06094 | logp_avg 0.05645/0.06107
+[2026-12-27 20:17:32] [ensemble] xarch::it10t+pt10t+it10p+pt10p             n=12 rows val/test=3310/2172 | single mean 0.06785/0.07641 | prob_avg 0.05784/0.06258 | logp_avg 0.05737/0.06291
+[2026-12-27 20:17:32] [ensemble] xarch::it10t+pt10t+it10p+pt10p+it9t+pt9t   n=14 rows val/test=3310/2172 | single mean 0.06689/0.07471 | prob_avg 0.05730/0.06177 | logp_avg 0.05683/0.06200
+[2026-12-27 20:17:32] [ensemble] xarch::all_windowed_except_autoformer      n=20 rows val/test=3310/2172 | single mean 0.06938/0.07757 | prob_avg 0.05886/0.06304 | logp_avg 0.05836/0.06336
+[2026-12-27 20:17:33] [ensemble] xarch::all_multiarch_36                    n=36 rows val/test=3310/2172 | single mean 0.09109/0.09956 | prob_avg 0.05975/0.06275 | logp_avg 0.05508/0.05902
+[2026-12-27 20:17:33] [ensemble] full::soffritto9f_seeds                    n= 3 rows val/test=3342/2204 | single mean 0.03932/0.04096 | prob_avg 0.03557/0.03643 | logp_avg 0.03544/0.03690
+[2026-12-27 20:17:33] [ensemble] full::soffritto10f_seeds                   n= 3 rows val/test=3342/2204 | single mean 0.03887/0.04073 | prob_avg 0.03602/0.03714 | logp_avg 0.03613/0.03756
+[2026-12-27 20:17:33] [ensemble] full::soffritto9f10f_seeds                 n= 6 rows val/test=3342/2204 | single mean 0.03910/0.04085 | prob_avg 0.03495/0.03577 | logp_avg 0.03497/0.03631
+[2026-12-27 20:17:33] [ensemble] full::teacher+soffritto9f                  n= 4 rows val/test=3342/2204 | single mean 0.03871/0.04042 | prob_avg 0.03495/0.03608 | logp_avg 0.03482/0.03640
+[2026-12-27 20:17:33] [ensemble] full::teacher+soffritto10f                 n= 4 rows val/test=3342/2204 | single mean 0.03837/0.04026 | prob_avg 0.03515/0.03629 | logp_avg 0.03522/0.03670
+[2026-12-27 20:17:33] [ensemble] full::teacher+soffritto9f10f               n= 7 rows val/test=3342/2204 | single mean 0.03878/0.04056 | prob_avg 0.03467/0.03562 | logp_avg 0.03466/0.03608
+[2026-12-27 20:17:33] [ensemble] full::gat9f_seeds                          n= 3 rows val/test=3342/2204 | single mean 0.05632/0.05679 | prob_avg 0.05303/0.05363 | logp_avg 0.05318/0.05373
+[2026-12-27 20:17:33] [ensemble] full::gat10f_seeds                         n= 3 rows val/test=3342/2204 | single mean 0.05799/0.05546 | prob_avg 0.05423/0.05206 | logp_avg 0.05467/0.05212
+[2026-12-27 20:17:33] [ensemble] full::teacher+gat9f+gat10f                 n= 7 rows val/test=3342/2204 | single mean 0.05425/0.05366 | prob_avg 0.04812/0.04792 | logp_avg 0.04804/0.04758
+[2026-12-27 20:17:33] [ensemble] full::teacher+soffritto+gat                n=13 rows val/test=3342/2204 | single mean 0.04726/0.04774 | prob_avg 0.03893/0.03918 | logp_avg 0.03819/0.03857
+[2026-12-27 20:17:33] [ensemble] full::archzoo_all                          n=20 rows val/test=3342/2204 | single mean 0.03822/0.03835 | prob_avg 0.03472/0.03471 | logp_avg 0.03466/0.03481
+[2026-12-27 20:17:33] [ensemble] full::teacher+archzoo                      n=21 rows val/test=3342/2204 | single mean 0.03816/0.03837 | prob_avg 0.03470/0.03479 | logp_avg 0.03465/0.03488
+[2026-12-27 20:17:33] [ensemble] full::teacher+soffritto+archzoo            n=27 rows val/test=3342/2204 | single mean 0.03836/0.03892 | prob_avg 0.03441/0.03460 | logp_avg 0.03434/0.03479
+[2026-12-27 20:17:33] [ensemble] full::stack9f_seeds                        n= 3 rows val/test=3342/2204 | single mean 0.03610/0.03783 | prob_avg 0.03603/0.03775 | logp_avg 0.03603/0.03775
+[2026-12-27 20:17:33] [ensemble] full::stack10f_seeds                       n= 3 rows val/test=3342/2204 | single mean 0.03575/0.03727 | prob_avg 0.03559/0.03713 | logp_avg 0.03557/0.03714
+[2026-12-27 20:17:33] [ensemble] full::stack9f+stack10f_seeds               n= 6 rows val/test=3342/2204 | single mean 0.03592/0.03755 | prob_avg 0.03569/0.03733 | logp_avg 0.03567/0.03734
+[2026-12-27 20:17:33] [ensemble] full::teacher+stack9f                      n= 4 rows val/test=3342/2204 | single mean 0.03629/0.03808 | prob_avg 0.03615/0.03792 | logp_avg 0.03615/0.03792
+[2026-12-27 20:17:33] [ensemble] full::teacher+stack10f                     n= 4 rows val/test=3342/2204 | single mean 0.03603/0.03766 | prob_avg 0.03564/0.03728 | logp_avg 0.03562/0.03729
+[2026-12-27 20:17:33] [ensemble] full::teacher+stack9f+stack10f             n= 7 rows val/test=3342/2204 | single mean 0.03606/0.03773 | prob_avg 0.03576/0.03744 | logp_avg 0.03574/0.03744
+[2026-12-27 20:17:33] [ensemble] full::teacher+soffritto9f10f+stack9f+stack10f n=13 rows val/test=3342/2204 | single mean 0.03746/0.03917 | prob_avg 0.03436/0.03553 | logp_avg 0.03428/0.03574
+[2026-12-27 20:17:33] [ensemble] full::teacher+soffritto+stack              n=13 rows val/test=3342/2204 | single mean 0.03746/0.03917 | prob_avg 0.03436/0.03553 | logp_avg 0.03428/0.03574
+[2026-12-27 20:17:33] [ensemble] full::ema_9f_seeds                         n= 3 rows val/test=3342/2204 | single mean 0.03740/0.03585 | prob_avg 0.03626/0.03459 | logp_avg 0.03625/0.03474
+[2026-12-27 20:17:33] [ensemble] full::ema_10f_seeds                        n= 3 rows val/test=3342/2204 | single mean 0.03698/0.03536 | prob_avg 0.03615/0.03439 | logp_avg 0.03613/0.03444
+[2026-12-27 20:17:33] [ensemble] full::ema_all_seeds                        n= 6 rows val/test=3342/2204 | single mean 0.03719/0.03561 | prob_avg 0.03589/0.03416 | logp_avg 0.03586/0.03429
+[2026-12-27 20:17:33] [ensemble] full::teacher+ema_9f                       n= 4 rows val/test=3342/2204 | single mean 0.03726/0.03660 | prob_avg 0.03540/0.03456 | logp_avg 0.03534/0.03461
+[2026-12-27 20:17:33] [ensemble] full::soffritto9f_raw_vs_ema9              n= 6 rows val/test=3342/2204 | single mean 0.03836/0.03840 | prob_avg 0.03527/0.03482 | logp_avg 0.03517/0.03514
+[2026-12-27 20:17:33] [ensemble] full::cv5_folds_all                        n= 5 rows val/test=3342/2204 | single mean 0.04174/0.04211 | prob_avg 0.03641/0.03631 | logp_avg 0.03621/0.03656
+[2026-12-27 20:17:33] [ensemble] full::teacher+cv5_ens                      n= 2 rows val/test=3342/2204 | single mean 0.03654/0.03770 | prob_avg 0.03522/0.03635 | logp_avg 0.03520/0.03636
+[2026-12-27 20:17:33] [ensemble] full::soffritto10f_seeds+cv5_ens           n= 4 rows val/test=3342/2204 | single mean 0.03821/0.03969 | prob_avg 0.03534/0.03606 | logp_avg 0.03543/0.03648
+[2026-12-27 20:17:33] [ensemble] full::POSTHOC_teacher+soffritto+stack+ema+cv5 n=20 rows val/test=3342/2204 | single mean 0.03732/0.03797 | prob_avg 0.03435/0.03457 | logp_avg 0.03427/0.03474
+[2026-12-27 20:17:33] [ensemble] full::POSTHOC_teacher+stack10f+cv5_ens     n= 5 rows val/test=3342/2204 | single mean 0.03606/0.03744 | prob_avg 0.03503/0.03639 | logp_avg 0.03501/0.03640
+[2026-12-27 20:17:33] [ensemble] full::POSTHOC_teacher+soffritto10f+stack10f n= 7 rows val/test=3342/2204 | single mean 0.03725/0.03898 | prob_avg 0.03449/0.03560 | logp_avg 0.03446/0.03583
+[2026-12-27 20:17:33] [ensemble] mixed::teacher+it10t+pt10t                 n= 7 rows val/test=3310/2172 | single mean 0.05608/0.06074 | prob_avg 0.05008/0.05375 | logp_avg 0.05012/0.05450
+[2026-12-27 20:17:33] [ensemble] mixed::teacher+soffritto9f+soffritto10f+it10t+pt10t n=13 rows val/test=3310/2172 | single mean 0.04819/0.05158 | prob_avg 0.03848/0.04051 | logp_avg 0.03789/0.04042
+[2026-12-27 20:17:33] [ensemble] protocol selected by MEAN val chr6 KL over 56 ensembles: {'prob_avg': 0.049496570603681976, 'logp_avg': 0.049359252831705454} (wins: {'prob_avg': 20, 'logp_avg': 36, 'mean_val_kl': {'prob_avg': 0.049496570603681976, 'logp_avg': 0.049359252831705454}, 'n_ensembles': 56}) -> logp_avg
+[2026-12-27 20:17:34] [ensemble] window done

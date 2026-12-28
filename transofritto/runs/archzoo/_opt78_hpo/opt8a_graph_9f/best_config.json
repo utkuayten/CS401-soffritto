@@ -1,0 +1,93 @@
+{
+  "study": "opt8a_graph_9f",
+  "n_features": 9,
+  "best": {
+    "number": 7,
+    "val_kl": 0.03877600282430649,
+    "params": {
+      "graph_mode": "input",
+      "K": 8,
+      "kernel": "cosine3",
+      "log10_tau": -0.09289090710855341,
+      "gate": 0.13662933196819402,
+      "graph_layers": 2,
+      "learn_gate": false
+    },
+    "run_id": "t07_gi_cosine3_K8_t0.807_g0.137_L1"
+  },
+  "top5": [
+    {
+      "number": 7,
+      "val_kl": 0.03877600282430649,
+      "params": {
+        "graph_mode": "input",
+        "K": 8,
+        "kernel": "cosine3",
+        "log10_tau": -0.09289090710855341,
+        "gate": 0.13662933196819402,
+        "graph_layers": 2,
+        "learn_gate": false
+      },
+      "run_id": "t07_gi_cosine3_K8_t0.807_g0.137_L1"
+    },
+    {
+      "number": 9,
+      "val_kl": 0.03947031870484352,
+      "params": {
+        "graph_mode": "input",
+        "K": 8,
+        "kernel": "cosine3",
+        "log10_tau": 0.05923088949417443,
+        "gate": 0.12965457779913217,
+        "graph_layers": 2,
+        "learn_gate": false
+      },
+      "run_id": "t09_gi_cosine3_K8_t1.15_g0.13_L1"
+    },
+    {
+      "number": 10,
+      "val_kl": 0.03987813740968704,
+      "params": {
+        "graph_mode": "input",
+        "K": 8,
+        "kernel": "cosine3",
+        "log10_tau": -0.05121758121759625,
+        "gate": 0.11586662625104584,
+        "graph_layers": 2,
+        "learn_gate": true
+      },
+      "run_id": "t10_gi_cosine3_K8_t0.889_g0.116_L1"
+    },
+    {
+      "number": 8,
+      "val_kl": 0.03994254395365715,
+      "params": {
+        "graph_mode": "input",
+        "K": 8,
+        "kernel": "cosine3",
+        "log10_tau": 0.07678022778642263,
+        "gate": 0.13992263455612133,
+        "graph_layers": 2,
+        "learn_gate": false
+      },
+      "run_id": "t08_gi_cosine3_K8_t1.19_g0.14_L1"
+    },
+    {
+      "number": 13,
+      "val_kl": 0.04034239798784256,
+      "params": {
+        "graph_mode": "input",
+        "K": 8,
+        "kernel": "cosine3",
+        "log10_tau": 0.06632176278607393,
+        "gate": 0.21740445713644505,
+        "graph_layers": 2,
+        "learn_gate": false
+      },
+      "run_id": "t13_gi_cosine3_K8_t1.17_g0.217_L1"
+    }
+  ],
+  "epochs_cap": 60,
+  "patience": 12,
+  "seed": 42
+}

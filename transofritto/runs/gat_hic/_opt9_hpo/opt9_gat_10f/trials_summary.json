@@ -1,0 +1,169 @@
+{
+  "study": "opt9_gat_10f",
+  "n_features": 10,
+  "n_trials": 7,
+  "n_complete": 5,
+  "n_pruned": 0,
+  "epochs_cap": 70,
+  "patience": 12,
+  "seed": 42,
+  "sum_trial_wall_sec": 2414.5770399570465,
+  "best": {
+    "number": 1,
+    "val_kl": 0.044600583815862765,
+    "params": {
+      "gat_hidden": 64,
+      "gat_heads": 8,
+      "gat_layers": 2,
+      "hop_set": "1-2-4-8",
+      "lstm_hidden": 64,
+      "lstm_layers": 1,
+      "dropout": 0.25102237795745364,
+      "lr": 0.0030000221506422367,
+      "weight_decay": 0.0037088389398181507,
+      "edge_mode": "none"
+    },
+    "run_id": "t001_gh64h8L2_hop1248_lh64ll1_dr0.251_lr3.0e-03_wd3.7e-03_enone",
+    "result": {
+      "best_val_kl": 0.044600583815862765,
+      "best_epoch": 68,
+      "epochs_run": 70,
+      "wall_sec": 512.9222207069397,
+      "status": "completed",
+      "params_total": 316944,
+      "epoch_sec_median": 7.2225
+    }
+  },
+  "top8": [
+    {
+      "number": 1,
+      "val_kl": 0.044600583815862765,
+      "params": {
+        "gat_hidden": 64,
+        "gat_heads": 8,
+        "gat_layers": 2,
+        "hop_set": "1-2-4-8",
+        "lstm_hidden": 64,
+        "lstm_layers": 1,
+        "dropout": 0.25102237795745364,
+        "lr": 0.0030000221506422367,
+        "weight_decay": 0.0037088389398181507,
+        "edge_mode": "none"
+      },
+      "run_id": "t001_gh64h8L2_hop1248_lh64ll1_dr0.251_lr3.0e-03_wd3.7e-03_enone",
+      "result": {
+        "best_val_kl": 0.044600583815862765,
+        "best_epoch": 68,
+        "epochs_run": 70,
+        "wall_sec": 512.9222207069397,
+        "status": "completed",
+        "params_total": 316944,
+        "epoch_sec_median": 7.2225
+      }
+    },
+    {
+      "number": 4,
+      "val_kl": 0.04485588993573774,
+      "params": {
+        "gat_hidden": 64,
+        "gat_heads": 8,
+        "gat_layers": 1,
+        "hop_set": "1-2-4-8",
+        "lstm_hidden": 64,
+        "lstm_layers": 1,
+        "dropout": 0.19652611782746354,
+        "lr": 0.0020396905838418063,
+        "weight_decay": 0.005695950809889685,
+        "edge_mode": "none"
+      },
+      "run_id": "t004_gh64h8L1_hop1248_lh64ll1_dr0.197_lr2.0e-03_wd5.7e-03_enone",
+      "result": {
+        "best_val_kl": 0.04485588993573774,
+        "best_epoch": 70,
+        "epochs_run": 70,
+        "wall_sec": 414.8716230392456,
+        "status": "completed",
+        "params_total": 316944,
+        "epoch_sec_median": 5.8712
+      }
+    },
+    {
+      "number": 3,
+      "val_kl": 0.04603092849412213,
+      "params": {
+        "gat_hidden": 64,
+        "gat_heads": 8,
+        "gat_layers": 2,
+        "hop_set": "1-2-4-8",
+        "lstm_hidden": 64,
+        "lstm_layers": 1,
+        "dropout": 0.25102237795745364,
+        "lr": 0.0030000221506422367,
+        "weight_decay": 0.0037088389398181507,
+        "edge_mode": "l0.5_s2"
+      },
+      "run_id": "t003_gh64h8L2_hop1248_lh64ll1_dr0.251_lr3.0e-03_wd3.7e-03_el05_s2",
+      "result": {
+        "best_val_kl": 0.04603092849412213,
+        "best_epoch": 70,
+        "epochs_run": 70,
+        "wall_sec": 537.1264262199402,
+        "status": "completed",
+        "params_total": 316944,
+        "epoch_sec_median": 7.6127
+      }
+    },
+    {
+      "number": 6,
+      "val_kl": 0.046115452989055596,
+      "params": {
+        "gat_hidden": 64,
+        "gat_heads": 8,
+        "gat_layers": 1,
+        "hop_set": "1-2-4-8",
+        "lstm_hidden": 64,
+        "lstm_layers": 1,
+        "dropout": 0.2703541748961438,
+        "lr": 0.004278647086688327,
+        "weight_decay": 0.00013124110828285364,
+        "edge_mode": "none"
+      },
+      "run_id": "t006_gh64h8L1_hop1248_lh64ll1_dr0.27_lr4.3e-03_wd1.3e-04_enone",
+      "result": {
+        "best_val_kl": 0.046115452989055596,
+        "best_epoch": 54,
+        "epochs_run": 66,
+        "wall_sec": 384.21324396133423,
+        "status": "completed",
+        "params_total": 316944,
+        "epoch_sec_median": 5.8042
+      }
+    },
+    {
+      "number": 0,
+      "val_kl": 0.06864637741883316,
+      "params": {
+        "gat_hidden": 8,
+        "gat_heads": 2,
+        "gat_layers": 1,
+        "hop_set": "1-2-4",
+        "lstm_hidden": 64,
+        "lstm_layers": 2,
+        "dropout": 0.1,
+        "lr": 0.001,
+        "weight_decay": 1e-06,
+        "edge_mode": "none"
+      },
+      "run_id": "t000_gh8h2L1_hop124_lh64ll2_dr0.1_lr1.0e-03_wd1.0e-06_enone",
+      "result": {
+        "best_val_kl": 0.06864637741883316,
+        "best_epoch": 70,
+        "epochs_run": 70,
+        "wall_sec": 565.4435260295868,
+        "status": "completed",
+        "params_total": 143968,
+        "epoch_sec_median": 8.0208
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[2026-12-22 00:24:32] [20261222-002431-real-hic-h1-sanity-1epoch] === START run_id=20261222-002431-real-hic-h1-sanity-1epoch cell=H1 device=mps ===
+[2026-12-22 00:24:32] [20261222-002431-real-hic-h1-sanity-1epoch] data_csv=/Users/ozgun/ivmeX/Default Project/transofritto/data/H1_genomic_hic.csv teacher_ckpt=/Users/ozgun/ivmeX/Default Project/transofritto/data/teachers/H1_intra_cell_line_model.pth decoding_mode=lstm-teacher
+[2026-12-22 00:24:32] [20261222-002431-real-hic-h1-sanity-1epoch] config: seq_len=32 label_len=16 pred_len=1 enc_in=10 d_model=128 n_heads=4 e_layers=2 d_layers=2 d_ff=1024 dropout=0.1 attn=prob lr=0.00025 wd=0.005 batch=128 epochs=1 patience=3 seed=42 sched=constant
+[2026-12-22 00:24:32] [20261222-002431-real-hic-h1-sanity-1epoch] system memory: {'total_gb': 16.0, 'available_gb': 7.22, 'used_gb': 7.14, 'percent': 54.9}
+[2026-12-22 00:24:32] [20261222-002431-real-hic-h1-sanity-1epoch] data: {"train": {"rows": 47224, "windows": 46584}, "val": {"rows": 3342, "windows": 3310}, "test": {"rows": 2204, "windows": 2172}}
+[2026-12-22 00:24:32] [20261222-002431-real-hic-h1-sanity-1epoch] data: selected_cols=['H3K27ac', 'H3K27me3', 'H3K36me3', 'H3K4me1', 'H3K4me3', 'H3K9me3', 'GC_content', 'gene_density', '2-stage', 'HiC'] rt2_idx=8 teacher_scaling=standard
+[2026-12-22 00:24:32] [20261222-002431-real-hic-h1-sanity-1epoch] teacher loaded: hidden=64 layers=4 params=338448 ckpt=/Users/ozgun/ivmeX/Default Project/transofritto/data/teachers/H1_intra_cell_line_model.pth
+[2026-12-22 00:24:32] [20261222-002431-real-hic-h1-sanity-1epoch] model: HiCHybrid(Informer+lstm-teacher) total_params=1804064 trainable=1465616 enc_in=10 dec_in=16 c_out=16
+[2026-12-22 00:24:33] [20261222-002431-real-hic-h1-sanity-1epoch]   epoch 1 step 1/363 loss=0.76625 lr=2.500e-04 grad_norm=1.846 717.8 ms/step rss=621MB mps_alloc=40.2MB mps_drv=1200.5MB
+[2026-12-22 00:24:39] [20261222-002431-real-hic-h1-sanity-1epoch]   epoch 1 step 50/363 loss=0.19137 lr=2.500e-04 grad_norm=0.389 123.3 ms/step rss=631MB mps_alloc=31.8MB mps_drv=1208.5MB
+[2026-12-22 00:24:46] [20261222-002431-real-hic-h1-sanity-1epoch]   epoch 1 step 100/363 loss=0.10968 lr=2.500e-04 grad_norm=0.451 122.5 ms/step rss=634MB mps_alloc=31.8MB mps_drv=1208.5MB
+[2026-12-22 00:24:52] [20261222-002431-real-hic-h1-sanity-1epoch]   epoch 1 step 150/363 loss=0.10336 lr=2.500e-04 grad_norm=0.278 120.7 ms/step rss=636MB mps_alloc=31.8MB mps_drv=1208.5MB
+[2026-12-22 00:24:58] [20261222-002431-real-hic-h1-sanity-1epoch]   epoch 1 step 200/363 loss=0.09644 lr=2.500e-04 grad_norm=0.313 122.1 ms/step rss=639MB mps_alloc=31.8MB mps_drv=1208.5MB
+[2026-12-22 00:25:04] [20261222-002431-real-hic-h1-sanity-1epoch]   epoch 1 step 250/363 loss=0.11049 lr=2.500e-04 grad_norm=0.373 121.8 ms/step rss=641MB mps_alloc=31.8MB mps_drv=1208.5MB
+[2026-12-22 00:25:10] [20261222-002431-real-hic-h1-sanity-1epoch]   epoch 1 step 300/363 loss=0.10580 lr=2.500e-04 grad_norm=0.431 122.4 ms/step rss=644MB mps_alloc=31.8MB mps_drv=1208.5MB
+[2026-12-22 00:25:16] [20261222-002431-real-hic-h1-sanity-1epoch]   epoch 1 step 350/363 loss=0.09327 lr=2.500e-04 grad_norm=0.278 122.5 ms/step rss=646MB mps_alloc=31.8MB mps_drv=1208.5MB
+[2026-12-22 00:25:21] [20261222-002431-real-hic-h1-sanity-1epoch] [epoch 1/1] train_kl=0.14605 val_kl=0.08470 val_spearman=0.9030 best=0.08470@1 time=45.1s (124.2 ms/step, 363 steps) lr=2.50e-04 mem={'rss_mb': 703.8, 'peak_rss_mb': 703.8, 'mps_allocated_mb': 30.2, 'mps_driver_mb': 1208.8} improved=True
+[2026-12-22 00:25:21] [20261222-002431-real-hic-h1-sanity-1epoch] loading best checkpoint /Users/ozgun/ivmeX/Default Project/transofritto/runs/20261222-002431-real-hic-h1-sanity-1epoch/best_model.pth (epoch 1, val_kl=0.08470) for final eval
+[2026-12-22 00:25:27] [20261222-002431-real-hic-h1-sanity-1epoch] FINAL best_val_kl=0.08470@epoch1 val_spearman=0.9030 | TEST KL=0.08529 MAE=0.01539 Spearman=0.8845 Wasserstein=0.6764 KS=0.3044
+[2026-12-22 00:25:27] [20261222-002431-real-hic-h1-sanity-1epoch] === DONE run_id=20261222-002431-real-hic-h1-sanity-1epoch status=completed duration=55.1s ===

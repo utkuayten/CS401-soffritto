@@ -1,0 +1,30 @@
+{
+  "9": {
+    "hpo_trial": 29,
+    "hpo_val": 0.03587670967755719,
+    "params": {
+      "model_type": "conv",
+      "context": 8,
+      "hidden": 64,
+      "layers": 3,
+      "dropout": 0.0,
+      "lr": 0.0024490962933945786,
+      "weight_decay": 0.0002726318056463926,
+      "lam": 0.02836913478687428
+    }
+  },
+  "10": {
+    "hpo_trial": 38,
+    "hpo_val": 0.03545272075142142,
+    "params": {
+      "model_type": "mlp",
+      "context": 4,
+      "hidden": 256,
+      "layers": 1,
+      "dropout": 0.1,
+      "lr": 0.0006254570938720956,
+      "weight_decay": 0.002128610880058942,
+      "lam": 0.006219189854745831
+    }
+  }
+}

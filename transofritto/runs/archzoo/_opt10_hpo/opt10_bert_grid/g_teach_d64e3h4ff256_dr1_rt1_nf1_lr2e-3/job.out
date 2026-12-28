@@ -1,0 +1,27 @@
+[2026-12-28 13:36:50] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] === START g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3 mode=teacher_history nf=10 seed=42 val_only=True device=mps seq_len=32 arch_config={"d_model": 64, "n_heads": 4, "num_layers": 3, "d_ff": 256, "dropout": 0.1, "rt2_concat": true, "norm_first": true} lr=0.002 wd=0.01 batch=256 ===
+[2026-12-28 13:36:50] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] windows: {"train": 46584, "val": 3310} teacher_hist_cache={"path": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10_cache/thist_trainval_10f_s32_l16_p1.npz", "status": "loaded"}
+[2026-12-28 13:36:50] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] model: GenomicBERTWindow params_total=251424 trainable=251424 arch_config={"d_model": 64, "n_heads": 4, "num_layers": 3, "d_ff": 256, "dropout": 0.1, "rt2_concat": true, "norm_first": true} steps/epoch=181
+[2026-12-28 13:37:11] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] epoch 001 train_kl=0.09242 val_kl=0.06512 best=0.06512@1 20.24s
+[2026-12-28 13:37:31] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] epoch 002 train_kl=0.06020 val_kl=0.06191 best=0.06191@2 19.68s
+[2026-12-28 13:37:51] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] epoch 003 train_kl=0.05705 val_kl=0.06020 best=0.06020@3 19.72s
+[2026-12-28 13:38:12] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] epoch 004 train_kl=0.05554 val_kl=0.05971 best=0.05971@4 19.85s
+[2026-12-28 13:38:32] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] epoch 005 train_kl=0.05434 val_kl=0.05898 best=0.05898@5 19.86s
+[2026-12-28 13:38:52] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] epoch 006 train_kl=0.05329 val_kl=0.06238 best=0.05898@5 19.66s
+[2026-12-28 13:39:12] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] epoch 007 train_kl=0.05196 val_kl=0.05848 best=0.05848@7 19.61s
+[2026-12-28 13:39:32] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] epoch 008 train_kl=0.05116 val_kl=0.06096 best=0.05848@7 19.74s
+[2026-12-28 13:39:52] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] epoch 009 train_kl=0.04977 val_kl=0.05765 best=0.05765@9 19.83s
+[2026-12-28 13:40:12] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] epoch 010 train_kl=0.04888 val_kl=0.05926 best=0.05765@9 19.59s
+[2026-12-28 13:40:32] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] epoch 011 train_kl=0.04763 val_kl=0.05892 best=0.05765@9 19.66s
+[2026-12-28 13:40:52] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] epoch 012 train_kl=0.04704 val_kl=0.06012 best=0.05765@9 19.82s
+[2026-12-28 13:41:13] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] epoch 013 train_kl=0.04571 val_kl=0.05944 best=0.05765@9 19.78s
+[2026-12-28 13:41:33] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] epoch 014 train_kl=0.04436 val_kl=0.06131 best=0.05765@9 19.58s
+[2026-12-28 13:41:53] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] epoch 015 train_kl=0.04322 val_kl=0.06014 best=0.05765@9 19.64s
+[2026-12-28 13:42:12] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] epoch 016 train_kl=0.04245 val_kl=0.06057 best=0.05765@9 19.58s
+[2026-12-28 13:42:32] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] epoch 017 train_kl=0.04130 val_kl=0.06331 best=0.05765@9 19.52s
+[2026-12-28 13:42:52] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] epoch 018 train_kl=0.04064 val_kl=0.06325 best=0.05765@9 19.36s
+[2026-12-28 13:43:12] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] epoch 019 train_kl=0.03940 val_kl=0.05936 best=0.05765@9 19.46s
+[2026-12-28 13:43:28] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] epoch 020 train_kl=0.03848 val_kl=0.06534 best=0.05765@9 16.40s
+[2026-12-28 13:43:47] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] epoch 021 train_kl=0.03772 val_kl=0.06181 best=0.05765@9 18.33s
+[2026-12-28 13:43:47] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] early stop at epoch 21 (val no improvement for 12 epochs)
+[2026-12-28 13:43:49] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] VAL @ep9: KL=0.05765 Sp=0.9250 (reload delta 0.00e+00)
+[2026-12-28 13:43:50] [g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3] === DONE g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3 duration=419.8s GenomicBERT[d64_e3_h4_ff256_dr0.1_rt1_nf1][s32][teacher_history] 10f seed 42: best val(chr6) KL 0.05765 @ep9 (run 21/40, cap_binding=False); no test split; reload_delta=0.00e+00 ===

@@ -1,0 +1,197 @@
+{
+  "final": {
+    "best_val_kl": 0.5535557270050049,
+    "best_epoch": 2,
+    "epochs_run": 2,
+    "epochs_cap": 2,
+    "cap_binding": true,
+    "best_epoch_is_last": true,
+    "val": {
+      "KL": 0.5535556855077536,
+      "MAE": 0.05397212581951483,
+      "MSE": 0.003804832133698447,
+      "RMSE": 0.06168332135754727,
+      "SpearmanR": 0.33432484710752347,
+      "Wasserstein": 3.298828226140855,
+      "KSstat": 0.5435368043087971,
+      "KL_batchmean_rows": 0.5535557270050049
+    },
+    "val_window_matched": {
+      "KL": 0.5557425227932206,
+      "MAE": 0.05410911121459851,
+      "MSE": 0.003820672893871446,
+      "RMSE": 0.06181159190533314,
+      "SpearmanR": 0.33514456526336517,
+      "Wasserstein": 3.31122191653264,
+      "KSstat": 0.5440143504531723,
+      "KL_batchmean_rows": 0.5557425618171692
+    },
+    "val_reload_check_abs_delta": 0.0,
+    "test": {
+      "KL": 0.5378840859322371,
+      "MAE": 0.052866157310587324,
+      "MSE": 0.003691206790710084,
+      "RMSE": 0.06075530257278029,
+      "SpearmanR": 0.35944930878321896,
+      "Wasserstein": 3.287349690560086,
+      "KSstat": 0.5381408802177858,
+      "KL_batchmean_rows": 0.5378841161727905
+    },
+    "test_window_matched": {
+      "KL": 0.5389280974329004,
+      "MAE": 0.05291565521392438,
+      "MSE": 0.0037007555326656677,
+      "RMSE": 0.06083383542623026,
+      "SpearmanR": 0.3593621324123307,
+      "Wasserstein": 3.29055903121367,
+      "KSstat": 0.5385589318600368,
+      "KL_batchmean_rows": 0.5389280915260315
+    },
+    "val_per_chrom": {
+      "6": {
+        "rows": 3342,
+        "full": {
+          "KL": 0.5535556855077536,
+          "MAE": 0.05397212581951483,
+          "MSE": 0.003804832133698447,
+          "RMSE": 0.06168332135754727,
+          "SpearmanR": 0.33432484710752347,
+          "Wasserstein": 3.298828226140855,
+          "KSstat": 0.5435368043087971,
+          "KL_batchmean_rows": 0.5535557270050049
+        },
+        "window_matched": {
+          "KL": 0.5557425227932206,
+          "MAE": 0.05410911121459851,
+          "MSE": 0.003820672893871446,
+          "RMSE": 0.06181159190533314,
+          "SpearmanR": 0.33514456526336517,
+          "Wasserstein": 3.31122191653264,
+          "KSstat": 0.5440143504531723,
+          "KL_batchmean_rows": 0.5557425618171692
+        }
+      }
+    },
+    "test_per_chrom": {
+      "9": {
+        "rows": 2204,
+        "full": {
+          "KL": 0.5378840859322371,
+          "MAE": 0.052866157310587324,
+          "MSE": 0.003691206790710084,
+          "RMSE": 0.06075530257278029,
+          "SpearmanR": 0.35944930878321896,
+          "Wasserstein": 3.287349690560086,
+          "KSstat": 0.5381408802177858,
+          "KL_batchmean_rows": 0.5378841161727905
+        },
+        "window_matched": {
+          "KL": 0.5389280974329004,
+          "MAE": 0.05291565521392438,
+          "MSE": 0.0037007555326656677,
+          "RMSE": 0.06083383542623026,
+          "SpearmanR": 0.3593621324123307,
+          "Wasserstein": 3.29055903121367,
+          "KSstat": 0.5385589318600368,
+          "KL_batchmean_rows": 0.5389280915260315
+        }
+      }
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_kl": 0.6222578138113022,
+      "val_kl": 0.5922402739524841,
+      "val_spearman": null,
+      "val_mae": null,
+      "val_window_matched_kl": 0.5946540832519531,
+      "epoch_sec": 0.33915090560913086,
+      "ms_per_step": 42.39386320114136,
+      "steps": 8,
+      "final_lr": 0.001,
+      "best_val_kl": 0.5922402739524841,
+      "best_epoch": 1,
+      "mem_rss_mb": 493.7,
+      "mem_peak_rss_mb": 494.5,
+      "mem_mps_allocated_mb": 5.5,
+      "mem_mps_driver_mb": 27.1
+    },
+    {
+      "epoch": 2,
+      "train_kl": 0.5032847970724106,
+      "val_kl": 0.5535557270050049,
+      "val_spearman": null,
+      "val_mae": null,
+      "val_window_matched_kl": 0.5557425618171692,
+      "epoch_sec": 0.12292814254760742,
+      "ms_per_step": 15.366017818450928,
+      "steps": 8,
+      "final_lr": 0.001,
+      "best_val_kl": 0.5535557270050049,
+      "best_epoch": 2,
+      "mem_rss_mb": 559.3,
+      "mem_peak_rss_mb": 559.3,
+      "mem_mps_allocated_mb": 5.5,
+      "mem_mps_driver_mb": 159.1
+    }
+  ],
+  "duration_seconds": 11.8631272315979,
+  "hardware": {
+    "device": "mps",
+    "gpu_count": 1,
+    "peak_memory": "peak RSS 559 MB; peak mps_driver_allocated 159 MB"
+  },
+  "model": {
+    "name": "soffritto[full-chrom](enc_in=9)",
+    "params_total": 338448,
+    "params_trainable": 338448,
+    "arch_hparams": {
+      "hidden_dim": 64,
+      "num_layers": 4
+    },
+    "cond_hparams": null,
+    "teacher": null
+  },
+  "teacher": null,
+  "run_id": "multiarch_smoke_soffritto_9f_plain_s42",
+  "arch": "soffritto",
+  "mode": "plain",
+  "n_features": 9,
+  "hic_col": null,
+  "seed": 42,
+  "cell": "H1",
+  "data_csv": "/Users/ozgun/ivmeX/Default Project/transofritto/data/H1_genomic_hic.csv",
+  "csv_sha256": "5caffa8f691bb129b04ca7b7a821901e25c4fcf3ffdd1ac4fb3a332f8fdcf4ab",
+  "num_windows": null,
+  "full_chrom_rows": {
+    "train": {
+      "1": 4509,
+      "2": 4631,
+      "3": 3794,
+      "4": 3716,
+      "5": 3451,
+      "7": 3074,
+      "8": 2803,
+      "10": 2615,
+      "11": 2607,
+      "12": 2588,
+      "13": 1921,
+      "14": 1715,
+      "15": 1531,
+      "16": 1569,
+      "17": 1552,
+      "18": 1478,
+      "19": 1082,
+      "20": 1219,
+      "21": 687,
+      "22": 682
+    },
+    "val": {
+      "6": 3342
+    },
+    "test": {
+      "9": 2204
+    }
+  }
+}

@@ -1,0 +1,14 @@
+[jobs] 12 jobs, concurrency 3, out /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10_hpo/opt10_bert_finals
+[1/12] az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_teach_s43: completed val=0.0584239563676882 test=0.06225735565514451 ep=8/24 mse=None wall=566s
+[2/12] az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_teach_s42: completed val=0.0564786195623839 test=0.06053629828531619 ep=15/31 mse=None wall=710s
+[3/12] az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_teach_s44: completed val=0.05651942952135443 test=0.061141114325634176 ep=17/33 mse=None wall=762s
+[4/12] az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s42: completed val=0.05831400878551499 test=0.06399133345881544 ep=12/28 mse=None wall=457s
+[5/12] az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s43: completed val=0.06157420246824741 test=0.06161846960173786 ep=8/24 mse=None wall=374s
+[6/12] az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_10f_plain_s44: completed val=0.059399444953321036 test=0.060808629792427675 ep=6/22 mse=None wall=336s
+[7/12] az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_9f_teach_s43: completed val=0.06034889000287934 test=0.06382701569006542 ep=9/25 mse=None wall=529s
+[8/12] az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_9f_teach_s42: completed val=0.05877096263004847 test=0.06256885074888442 ep=15/31 mse=None wall=661s
+[9/12] az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_9f_teach_s44: completed val=0.061281013132539135 test=0.06321080759067417 ep=13/29 mse=None wall=621s
+[10/12] az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_9f_plain_s43: completed val=0.06255336726909358 test=0.0648921054969111 ep=8/24 mse=None wall=475s
+[11/12] az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_9f_plain_s42: completed val=0.05890852347790313 test=0.06245115293788322 ep=15/31 mse=None wall=587s
+[12/12] az_bert_d64e2h4ff256_s32_dr0.1_rt0_nf0_9f_plain_s44: completed val=0.06154782797281097 test=0.0646029513750386 ep=19/35 mse=None wall=590s
+[jobs done] 12/12 completed in 2310s -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10_hpo/opt10_bert_finals

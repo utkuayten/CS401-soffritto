@@ -1,0 +1,7 @@
+[2026-12-28 05:03:34] [smoke_moderntcn] === START smoke_moderntcn arch=moderntcn nf=10 seed=42 val_only=True device=mps threads=4 arch_config={"dims": [32, 64], "num_blocks": [2, 2], "large_size": [51, 51]} lr=0.001 wd=0.01 ===
+[2026-12-28 05:03:34] [smoke_moderntcn] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {}}
+[2026-12-28 05:03:35] [smoke_moderntcn] model: ModernTCNHiCModel params=1142576 arch_config={"dims": [32, 64], "num_blocks": [2, 2], "large_size": [51, 51]} steps/epoch~20 batch_size=8 ema_decay=0.0
+[2026-12-28 05:03:42] [smoke_moderntcn] epoch 1/2 loss=0.60265 train_kl=0.60265 val_kl=0.49121 best=0.49121@1 ep_sec=6.75 rss=915.3MB
+[2026-12-28 05:03:45] [smoke_moderntcn] epoch 2/2 loss=0.34315 train_kl=0.34315 val_kl=0.38382 best=0.38382@2 ep_sec=3.70 rss=1173.9MB
+[2026-12-28 05:03:49] [smoke_moderntcn] VAL [raw] @ep2: KL=0.38382 Sp=0.6395 (reload delta 0.00e+00)
+[2026-12-28 05:03:49] [smoke_moderntcn] === DONE smoke_moderntcn duration=14.6s moderntcn[d32-64_b2-2_k51-51_ps8_dr0.1] 10f seed 42: raw best val 0.38382@ep2 (run 2/2 epochs, cap_binding=True) ===

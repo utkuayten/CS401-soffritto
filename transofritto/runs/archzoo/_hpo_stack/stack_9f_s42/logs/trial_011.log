@@ -1,0 +1,3 @@
+[2026-12-27 14:55:50] [t11] model: input=stack type=conv in_ch=25 ctx=3 hidden=64 layers=3 dropout=0.0 params=30608 lr=0.0024311035909363077 wd=0.0002530564554924934 lam=0.0012535339922424957 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 14:55:57] [t11] early stop at epoch 57 (no val improvement > 1e-05 for 40 epochs)
+[2026-12-27 14:55:57] [t11] TRIAL 11 done: val_kl=0.03614 @ep17 (57 ep, 7.1s) model=conv ctx=4 h=64 l=3 drop=0.0 lr=2.43e-03 wd=2.53e-04 lam=0.00125

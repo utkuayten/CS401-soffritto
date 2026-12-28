@@ -1,0 +1,94 @@
+[2026-12-22 00:27:54] [optuna] study=hic_hybrid storage=sqlite:////Users/ozgun/ivmeX/Default Project/transofritto/runs/optuna_hic_hybrid.db out_dir=/Users/ozgun/ivmeX/Default Project/transofritto/runs/optuna_hic_hybrid
+[2026-12-22 00:27:54] [optuna] n_trials=30 timeout_hours=None epochs/trial=6 patience=3 batch=128 device=mps pruner=median seq_len_choices=[32, 64]
+[2026-12-22 00:27:54] [optuna] data_csv=/Users/ozgun/ivmeX/Default Project/transofritto/data/H1_genomic_hic.csv cell=H1 teacher_ckpt=None teacher_scaling=standard decoding_mode=lstm-teacher
+[2026-12-22 00:27:54] [optuna] loaded study: 0 existing trials (0 complete); best so far=None
+[2026-12-22 00:27:54] [optuna] --- trial 0 START params={"activation": "relu", "attn": "full", "d_ff": 512, "d_layers": 2, "d_model": 128, "dropout": 0.06780602616231217, "e_layers": 1, "factor": 3, "label_len": 32, "lr": 3.1245650712608725e-05, "n_heads": 2, "seq_len": 64, "weight_decay": 0.0002801635158716259}
+[2026-12-22 00:31:02] [optuna] --- trial 0 DONE val_kl=0.07386 @epoch 6 (6 epochs, 187s, 78.8 ms/step)
+[2026-12-22 00:31:02] [optuna] --- trial 1 START params={"activation": "relu", "attn": "prob", "d_ff": 512, "d_layers": 1, "d_model": 256, "dropout": 0.10408361292114134, "e_layers": 3, "factor": 5, "label_len": 16, "lr": 2.7520696850790512e-05, "n_heads": 4, "seq_len": 32, "weight_decay": 0.0004467752817973908}
+[2026-12-22 00:39:32] [optuna] [best] trial 0 val_kl=0.07386 saved -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/optuna_hic_hybrid/best_config.json
+[2026-12-22 00:39:32] [optuna] --- trial 1 DONE val_kl=0.06900 @epoch 6 (6 epochs, 510s, 200.7 ms/step)
+[2026-12-22 00:39:32] [optuna] --- trial 2 START params={"activation": "gelu", "attn": "prob", "d_ff": 2048, "d_layers": 3, "d_model": 128, "dropout": 0.0367756027452049, "e_layers": 3, "factor": 3, "label_len": 16, "lr": 0.0004749974771378396, "n_heads": 4, "seq_len": 32, "weight_decay": 0.001227380098785297}
+[2026-12-22 00:50:49] [optuna] [best] trial 1 val_kl=0.06900 saved -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/optuna_hic_hybrid/best_config.json
+[2026-12-22 00:50:49] [optuna] --- trial 2 DONE val_kl=0.06782 @epoch 6 (6 epochs, 677s, 288.7 ms/step)
+[2026-12-22 00:50:49] [optuna] --- trial 3 START params={"activation": "gelu", "attn": "full", "d_ff": 512, "d_layers": 2, "d_model": 256, "dropout": 0.14551650957236906, "e_layers": 1, "factor": 3, "label_len": 32, "lr": 0.00020410334065257057, "n_heads": 4, "seq_len": 64, "weight_decay": 9.444574254983567e-05}
+[2026-12-22 00:55:47] [optuna] [best] trial 2 val_kl=0.06782 saved -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/optuna_hic_hybrid/best_config.json
+[2026-12-22 00:55:47] [optuna] --- trial 3 DONE val_kl=0.06386 @epoch 3 (6 epochs, 298s, 128.9 ms/step)
+[2026-12-22 00:55:47] [optuna] --- trial 4 START params={"activation": "gelu", "attn": "full", "d_ff": 2048, "d_layers": 3, "d_model": 256, "dropout": 0.16269769461083175, "e_layers": 1, "factor": 5, "label_len": 32, "lr": 8.247575333443015e-05, "n_heads": 2, "seq_len": 64, "weight_decay": 0.0016973078532467015}
+[2026-12-22 01:05:26] [optuna] [best] trial 3 val_kl=0.06386 saved -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/optuna_hic_hybrid/best_config.json
+[2026-12-22 01:05:26] [optuna] --- trial 4 DONE val_kl=0.06648 @epoch 4 (6 epochs, 580s, 257.8 ms/step)
+[2026-12-22 01:05:27] [optuna] --- trial 5 START params={"activation": "gelu", "attn": "full", "d_ff": 1024, "d_layers": 3, "d_model": 128, "dropout": 0.05783863620681919, "e_layers": 3, "factor": 3, "label_len": 32, "lr": 3.0474420508418125e-05, "n_heads": 2, "seq_len": 64, "weight_decay": 1.4045842344024705e-06}
+[2026-12-22 01:07:36] [optuna] --- trial 5 PRUNE requested at epoch 2 (val_kl=0.08201)
+[2026-12-22 01:07:36] [optuna] --- trial 5 PRUNED after 2 epochs (130s)
+[2026-12-22 01:07:36] [optuna] --- trial 6 START params={"activation": "relu", "attn": "full", "d_ff": 2048, "d_layers": 3, "d_model": 256, "dropout": 0.07094821234462981, "e_layers": 1, "factor": 3, "label_len": 16, "lr": 0.0001009042331598184, "n_heads": 2, "seq_len": 32, "weight_decay": 0.0005131654955148327}
+[2026-12-22 01:13:12] [optuna] --- trial 6 DONE val_kl=0.06196 @epoch 5 (6 epochs, 336s, 144.3 ms/step)
+[2026-12-22 01:13:12] [optuna] --- trial 7 START params={"activation": "relu", "attn": "prob", "d_ff": 512, "d_layers": 2, "d_model": 256, "dropout": 0.1804709940111321, "e_layers": 1, "factor": 3, "label_len": 32, "lr": 3.7670505286095635e-05, "n_heads": 4, "seq_len": 64, "weight_decay": 2.493666083446518e-05}
+[2026-12-22 01:16:00] [optuna] --- trial 7 PRUNE requested at epoch 2 (val_kl=0.08971)
+[2026-12-22 01:16:00] [optuna] --- trial 7 PRUNED after 2 epochs (167s)
+[2026-12-22 01:16:00] [optuna] --- trial 8 START params={"activation": "relu", "attn": "full", "d_ff": 2048, "d_layers": 1, "d_model": 256, "dropout": 0.012963011935106628, "e_layers": 2, "factor": 5, "label_len": 16, "lr": 0.00011615997473737511, "n_heads": 8, "seq_len": 32, "weight_decay": 0.009320745757067936}
+[2026-12-22 01:20:33] [optuna] [best] trial 6 val_kl=0.06196 saved -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/optuna_hic_hybrid/best_config.json
+[2026-12-22 01:20:33] [optuna] --- trial 8 DONE val_kl=0.06183 @epoch 6 (6 epochs, 273s, 116.2 ms/step)
+[2026-12-22 01:20:33] [optuna] --- trial 9 START params={"activation": "relu", "attn": "full", "d_ff": 1024, "d_layers": 1, "d_model": 256, "dropout": 0.011475561285421248, "e_layers": 2, "factor": 5, "label_len": 16, "lr": 0.00018576189511620837, "n_heads": 8, "seq_len": 32, "weight_decay": 0.009886912255790107}
+[2026-12-22 01:24:01] [optuna] [best] trial 8 val_kl=0.06183 saved -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/optuna_hic_hybrid/best_config.json
+[2026-12-22 01:24:01] [optuna] --- trial 9 DONE val_kl=0.06360 @epoch 3 (6 epochs, 208s, 87.1 ms/step)
+[2026-12-22 01:24:01] [optuna] --- trial 10 START params={"activation": "relu", "attn": "prob", "d_ff": 2048, "d_layers": 1, "d_model": 128, "dropout": 0.11723030240978202, "e_layers": 2, "factor": 5, "label_len": 16, "lr": 1.1051158946165513e-05, "n_heads": 8, "seq_len": 32, "weight_decay": 0.009682516338149797}
+[2026-12-22 01:25:56] [optuna] --- trial 10 PRUNE requested at epoch 2 (val_kl=0.13909)
+[2026-12-22 01:25:56] [optuna] --- trial 10 PRUNED after 2 epochs (116s)
+[2026-12-22 01:25:57] [optuna] --- trial 11 START params={"activation": "relu", "attn": "full", "d_ff": 2048, "d_layers": 1, "d_model": 256, "dropout": 0.08361348769639176, "e_layers": 2, "factor": 5, "label_len": 16, "lr": 0.0001181490717641461, "n_heads": 8, "seq_len": 32, "weight_decay": 2.7414238403460058e-05}
+[2026-12-22 01:27:26] [optuna] --- trial 11 PRUNE requested at epoch 2 (val_kl=0.07133)
+[2026-12-22 01:27:26] [optuna] --- trial 11 PRUNED after 2 epochs (89s)
+[2026-12-22 01:27:26] [optuna] --- trial 12 START params={"activation": "relu", "attn": "full", "d_ff": 2048, "d_layers": 3, "d_model": 256, "dropout": 0.010900622734086915, "e_layers": 2, "factor": 3, "label_len": 16, "lr": 6.640414356034978e-05, "n_heads": 8, "seq_len": 32, "weight_decay": 0.002209486025576849}
+[2026-12-22 01:34:24] [optuna] --- trial 12 DONE val_kl=0.06250 @epoch 5 (6 epochs, 418s, 181.2 ms/step)
+[2026-12-22 01:34:24] [optuna] --- trial 13 START params={"activation": "relu", "attn": "full", "d_ff": 2048, "d_layers": 3, "d_model": 256, "dropout": 0.04469635857857337, "e_layers": 1, "factor": 5, "label_len": 16, "lr": 0.0002828949691218172, "n_heads": 2, "seq_len": 32, "weight_decay": 2.1301962599994104e-06}
+[2026-12-22 01:36:13] [optuna] --- trial 13 PRUNE requested at epoch 2 (val_kl=0.07370)
+[2026-12-22 01:36:13] [optuna] --- trial 13 PRUNED after 2 epochs (110s)
+[2026-12-22 01:36:13] [optuna] --- trial 14 START params={"activation": "relu", "attn": "full", "d_ff": 2048, "d_layers": 1, "d_model": 256, "dropout": 0.10114860332047103, "e_layers": 2, "factor": 3, "label_len": 16, "lr": 0.00010828627680510293, "n_heads": 8, "seq_len": 32, "weight_decay": 0.004451417106901581}
+[2026-12-22 01:37:43] [optuna] --- trial 14 PRUNE requested at epoch 2 (val_kl=0.07040)
+[2026-12-22 01:37:43] [optuna] --- trial 14 PRUNED after 2 epochs (90s)
+[2026-12-22 01:37:44] [optuna] --- trial 15 START params={"activation": "relu", "attn": "full", "d_ff": 2048, "d_layers": 1, "d_model": 256, "dropout": 0.027276656148897557, "e_layers": 1, "factor": 5, "label_len": 16, "lr": 5.353079234673615e-05, "n_heads": 2, "seq_len": 32, "weight_decay": 0.0004399859474086945}
+[2026-12-22 01:40:58] [optuna] --- trial 15 DONE val_kl=0.06057 @epoch 5 (6 epochs, 194s, 80.8 ms/step)
+[2026-12-22 01:40:58] [optuna] --- trial 16 START params={"activation": "relu", "attn": "full", "d_ff": 1024, "d_layers": 1, "d_model": 256, "dropout": 0.03184966316543057, "e_layers": 2, "factor": 5, "label_len": 16, "lr": 5.9358332301739067e-05, "n_heads": 2, "seq_len": 32, "weight_decay": 0.00010443765321794155}
+[2026-12-22 01:42:04] [optuna] --- trial 16 PRUNE requested at epoch 2 (val_kl=0.06984)
+[2026-12-22 01:42:04] [optuna] --- trial 16 PRUNED after 2 epochs (67s)
+[2026-12-22 01:42:04] [optuna] --- trial 17 START params={"activation": "relu", "attn": "full", "d_ff": 2048, "d_layers": 1, "d_model": 256, "dropout": 0.022901815100312542, "e_layers": 1, "factor": 5, "label_len": 16, "lr": 1.662567567871629e-05, "n_heads": 8, "seq_len": 32, "weight_decay": 1.337250142891459e-05}
+[2026-12-22 01:43:09] [optuna] --- trial 17 PRUNE requested at epoch 2 (val_kl=0.08410)
+[2026-12-22 01:43:09] [optuna] --- trial 17 PRUNED after 2 epochs (65s)
+[2026-12-22 01:43:09] [optuna] --- trial 18 START params={"activation": "gelu", "attn": "prob", "d_ff": 2048, "d_layers": 1, "d_model": 128, "dropout": 0.05040883118427773, "e_layers": 2, "factor": 5, "label_len": 16, "lr": 4.907608474717329e-05, "n_heads": 8, "seq_len": 32, "weight_decay": 0.0001232315111971922}
+[2026-12-22 01:45:05] [optuna] --- trial 18 PRUNE requested at epoch 2 (val_kl=0.08022)
+[2026-12-22 01:45:05] [optuna] --- trial 18 PRUNED after 2 epochs (116s)
+[2026-12-22 01:45:05] [optuna] --- trial 19 START params={"activation": "relu", "attn": "full", "d_ff": 1024, "d_layers": 1, "d_model": 256, "dropout": 0.1390501195312453, "e_layers": 3, "factor": 5, "label_len": 16, "lr": 0.0001390355720624069, "n_heads": 2, "seq_len": 32, "weight_decay": 0.000862858060137211}
+[2026-12-22 01:46:29] [optuna] --- trial 19 PRUNE requested at epoch 2 (val_kl=0.06949)
+[2026-12-22 01:46:29] [optuna] --- trial 19 PRUNED after 2 epochs (84s)
+[2026-12-22 01:46:29] [optuna] --- trial 20 START params={"activation": "relu", "attn": "full", "d_ff": 2048, "d_layers": 1, "d_model": 256, "dropout": 0.0823414011885343, "e_layers": 2, "factor": 5, "label_len": 16, "lr": 0.0003672352127674888, "n_heads": 8, "seq_len": 32, "weight_decay": 5.374962988851047e-06}
+[2026-12-22 01:47:59] [optuna] --- trial 20 PRUNE requested at epoch 2 (val_kl=0.07077)
+[2026-12-22 01:47:59] [optuna] --- trial 20 PRUNED after 2 epochs (90s)
+[2026-12-22 01:47:59] [optuna] --- trial 21 START params={"activation": "relu", "attn": "full", "d_ff": 2048, "d_layers": 3, "d_model": 256, "dropout": 0.06646238638433338, "e_layers": 1, "factor": 3, "label_len": 16, "lr": 9.538818482675854e-05, "n_heads": 2, "seq_len": 32, "weight_decay": 0.00042111488491718504}
+[2026-12-22 01:49:49] [optuna] --- trial 21 PRUNE requested at epoch 2 (val_kl=0.07119)
+[2026-12-22 01:49:49] [optuna] --- trial 21 PRUNED after 2 epochs (110s)
+[2026-12-22 01:49:49] [optuna] --- trial 22 START params={"activation": "relu", "attn": "full", "d_ff": 2048, "d_layers": 3, "d_model": 256, "dropout": 0.02718552918619738, "e_layers": 1, "factor": 5, "label_len": 16, "lr": 0.00016290656340871634, "n_heads": 2, "seq_len": 32, "weight_decay": 0.0029156809362114312}
+[2026-12-22 01:51:39] [optuna] --- trial 22 PRUNE requested at epoch 2 (val_kl=0.07271)
+[2026-12-22 01:51:39] [optuna] --- trial 22 PRUNED after 2 epochs (110s)
+[2026-12-22 01:51:39] [optuna] --- trial 23 START params={"activation": "relu", "attn": "full", "d_ff": 2048, "d_layers": 2, "d_model": 256, "dropout": 0.08396523318749907, "e_layers": 1, "factor": 3, "label_len": 16, "lr": 7.807800839827523e-05, "n_heads": 2, "seq_len": 32, "weight_decay": 0.00022900436727348806}
+[2026-12-22 01:56:04] [optuna] [best] trial 15 val_kl=0.06057 saved -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/optuna_hic_hybrid/best_config.json
+[2026-12-22 01:56:04] [optuna] --- trial 23 DONE val_kl=0.06207 @epoch 6 (6 epochs, 264s, 112.3 ms/step)
+[2026-12-22 01:56:04] [optuna] --- trial 24 START params={"activation": "relu", "attn": "full", "d_ff": 2048, "d_layers": 1, "d_model": 256, "dropout": 0.04228068353124641, "e_layers": 1, "factor": 5, "label_len": 16, "lr": 4.595548126779805e-05, "n_heads": 2, "seq_len": 32, "weight_decay": 0.0007771114309357147}
+[2026-12-22 01:57:08] [optuna] --- trial 24 PRUNE requested at epoch 2 (val_kl=0.07009)
+[2026-12-22 01:57:08] [optuna] --- trial 24 PRUNED after 2 epochs (64s)
+[2026-12-22 01:57:08] [optuna] --- trial 25 START params={"activation": "relu", "attn": "full", "d_ff": 2048, "d_layers": 3, "d_model": 256, "dropout": 0.0224263733923763, "e_layers": 1, "factor": 5, "label_len": 16, "lr": 0.0002040428212819004, "n_heads": 2, "seq_len": 32, "weight_decay": 0.00434891003463877}
+[2026-12-22 01:58:58] [optuna] --- trial 25 PRUNE requested at epoch 2 (val_kl=0.07534)
+[2026-12-22 01:58:58] [optuna] --- trial 25 PRUNED after 2 epochs (110s)
+[2026-12-22 01:58:58] [optuna] --- trial 26 START params={"activation": "gelu", "attn": "prob", "d_ff": 2048, "d_layers": 1, "d_model": 128, "dropout": 0.06801066130180229, "e_layers": 1, "factor": 3, "label_len": 32, "lr": 2.3337963102220744e-05, "n_heads": 2, "seq_len": 64, "weight_decay": 2.9784944057251757e-05}
+[2026-12-22 02:00:46] [optuna] --- trial 26 PRUNE requested at epoch 2 (val_kl=0.10850)
+[2026-12-22 02:00:46] [optuna] --- trial 26 PRUNED after 2 epochs (108s)
+[2026-12-22 02:00:46] [optuna] --- trial 27 START params={"activation": "relu", "attn": "full", "d_ff": 1024, "d_layers": 1, "d_model": 256, "dropout": 0.12404215446684078, "e_layers": 1, "factor": 5, "label_len": 16, "lr": 5.4988339519771275e-05, "n_heads": 2, "seq_len": 32, "weight_decay": 6.066967255203504e-05}
+[2026-12-22 02:01:36] [optuna] --- trial 27 PRUNE requested at epoch 2 (val_kl=0.07356)
+[2026-12-22 02:01:36] [optuna] --- trial 27 PRUNED after 2 epochs (50s)
+[2026-12-22 02:01:36] [optuna] --- trial 28 START params={"activation": "relu", "attn": "full", "d_ff": 512, "d_layers": 2, "d_model": 256, "dropout": 0.01094719220890648, "e_layers": 3, "factor": 3, "label_len": 16, "lr": 0.00028050196142404753, "n_heads": 4, "seq_len": 32, "weight_decay": 0.00022037923438149006}
+[2026-12-22 02:03:02] [optuna] --- trial 28 PRUNE requested at epoch 2 (val_kl=0.07504)
+[2026-12-22 02:03:02] [optuna] --- trial 28 PRUNED after 2 epochs (87s)
+[2026-12-22 02:03:02] [optuna] --- trial 29 START params={"activation": "relu", "attn": "full", "d_ff": 2048, "d_layers": 3, "d_model": 128, "dropout": 0.062211339169000984, "e_layers": 2, "factor": 3, "label_len": 32, "lr": 0.00013708848260117305, "n_heads": 8, "seq_len": 64, "weight_decay": 0.000580670024028396}
+[2026-12-22 02:05:47] [optuna] --- trial 29 PRUNE requested at epoch 2 (val_kl=0.07163)
+[2026-12-22 02:05:47] [optuna] --- trial 29 PRUNED after 2 epochs (165s)
+[2026-12-22 02:05:47] [optuna] study summary: trials=30 states={'COMPLETE': 11, 'PRUNED': 19} elapsed=5873s
+[2026-12-22 02:05:47] [optuna] BEST trial 15 val_kl=0.06057 params={"activation": "relu", "attn": "full", "d_ff": 2048, "d_layers": 1, "d_model": 256, "dropout": 0.027276656148897557, "e_layers": 1, "factor": 5, "lr": 5.353079234673615e-05, "n_heads": 2, "seq_len": 32, "weight_decay": 0.0004399859474086945}
+[2026-12-22 02:05:47] [optuna] best config -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/optuna_hic_hybrid/best_config.json
+[2026-12-22 02:05:47] [optuna] trials csv  -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/optuna_hic_hybrid/trials.csv

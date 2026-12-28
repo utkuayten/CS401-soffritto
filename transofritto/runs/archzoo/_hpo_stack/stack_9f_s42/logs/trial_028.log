@@ -1,0 +1,1 @@
+[2026-12-27 15:02:28] [t28] model: input=stack type=mlp in_ch=25 ctx=32 hidden=128 layers=3 dropout=0.1 params=243216 lr=0.004032098334299504 wd=0.01968080209430537 lam=0.001955508304453056 seg_len=256 seg_batch=16 segments=195 steps/epoch=13

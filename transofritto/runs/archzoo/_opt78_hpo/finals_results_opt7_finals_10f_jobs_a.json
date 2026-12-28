@@ -1,0 +1,42 @@
+{
+  "jobs_file": "runs/archzoo/_opt78_hpo/opt7_finals_10f_jobs_a.json",
+  "epochs": 200,
+  "patience": 30,
+  "results": [
+    {
+      "run_id": "az_opt7_entropy_0.002_10f_s42",
+      "returncode": 0,
+      "wall_sec": 2264.0551402568817,
+      "command": "/opt/anaconda3/envs/sago/bin/python repo/transofritto/archzoo_hic/train_soffritto_ext.py --n_features 10 --seed 42 --epochs 200 --patience 30 --device mps --run_id az_opt7_entropy_0.002_10f_s42 --runs_root /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo --variant entropy --eps 0.0 --lam 0.002 --sinkhorn_tau 0.1 --graph_mode none --K 8 --graph_kernel gauss --graph_tau 0.5 --gate 0.5 --graph_layers 1 --objective Option 7 final: Soffritto + entropy {'variant': 'entropy', 'lam': 0.002} on 10f, seed 42 (+EMA 0.9999 arm) --notes Option 7 HPO (val chr6 only): Option 7 HPO: best 9f (0.03754) and 2nd best 10f (0.03864 vs 0.03936 baseline); consistent across nf. Final honest run 200 ep / patience 30, test chr9 once. --ema_decay 0.9999 --tags opt7 entropy",
+      "status": "completed",
+      "val_kl": 0.03863667696714401,
+      "best_epoch": 17,
+      "test_kl": 0.04479067365077015,
+      "epochs_run": 47,
+      "cap_binding": false,
+      "reload_delta": 0.0,
+      "duration_seconds": 2259.2647409439087,
+      "ema0.9999_val_kl": 0.03689124435186386,
+      "ema0.9999_test_kl": 0.03592795713982174,
+      "ema0.9999_best_epoch": 20
+    },
+    {
+      "run_id": "az_opt7_label_ordinal_0.03_10f_s42",
+      "returncode": 0,
+      "wall_sec": 2272.205241918564,
+      "command": "/opt/anaconda3/envs/sago/bin/python repo/transofritto/archzoo_hic/train_soffritto_ext.py --n_features 10 --seed 42 --epochs 200 --patience 30 --device mps --run_id az_opt7_label_ordinal_0.03_10f_s42 --runs_root /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo --variant label_ordinal --eps 0.03 --lam 0.0 --sinkhorn_tau 0.1 --graph_mode none --K 8 --graph_kernel gauss --graph_tau 0.5 --gate 0.5 --graph_layers 1 --objective Option 7 final: Soffritto + label_ordinal {'variant': 'label_ordinal', 'eps': 0.03} on 10f, seed 42 (+EMA 0.9999 arm) --notes Option 7 HPO (val chr6 only): Option 7 HPO: best 10f trial (0.03808 vs 0.03936); not better on 9f (HPO 0.03905 vs 0.03821) -> tested on 10f only to check replication. Final honest run 200 ep / patience 30, test chr9 once. --ema_decay 0.9999 --tags opt7 label_ordinal",
+      "status": "completed",
+      "val_kl": 0.03807893395423889,
+      "best_epoch": 17,
+      "test_kl": 0.043721346749151194,
+      "epochs_run": 47,
+      "cap_binding": false,
+      "reload_delta": 0.0,
+      "duration_seconds": 2266.967194080353,
+      "ema0.9999_val_kl": 0.03662635385990143,
+      "ema0.9999_test_kl": 0.037565542905145494,
+      "ema0.9999_best_epoch": 25
+    }
+  ],
+  "elapsed_sec": 2272.209072113037
+}

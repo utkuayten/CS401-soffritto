@@ -1,0 +1,37 @@
+[2026-12-28 15:05:24] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] === START FINETUNE az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44 mode=teacher_history nf=10 seed=44 val_only=False device=mps arch={"patch_len": 8, "stride": 2, "d_model": 64, "n_heads": 4, "n_layers": 2, "d_ff": 256, "dropout": 0.1, "norm_first": true, "mask_ratio": 0.5} init_from=/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10b_pretrain/opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.5_nf1_lr1.0e-03_s42/pretrain_ep40.pt lr=0.0003 wd=0.01 ===
+[2026-12-28 15:05:25] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] windows: {"train": 46584, "val": 3310, "test": 2172}
+[2026-12-28 15:05:25] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] init_from /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10b_pretrain/opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.5_nf1_lr1.0e-03_s42/pretrain_ep40.pt: {"loaded_keys": 28, "fresh_head_cond_keys": 27, "unexpected": [], "init_from": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10b_pretrain/opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.5_nf1_lr1.0e-03_s42/pretrain_ep40.pt", "pretrain_epoch": 40, "pretrain_run_id": "opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.5_nf1_lr1.0e-03_s42"}
+[2026-12-28 15:05:25] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] model: PatchMaskFinetune params_total=321376 trainable=321376 N_patches=13 steps/epoch=181
+[2026-12-28 15:05:34] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 001 train_kl=0.15286 val_kl=0.07358 best=0.07358@1 8.48s
+[2026-12-28 15:05:41] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 002 train_kl=0.06600 val_kl=0.06509 best=0.06509@2 6.66s
+[2026-12-28 15:05:48] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 003 train_kl=0.06090 val_kl=0.06314 best=0.06314@3 7.55s
+[2026-12-28 15:05:56] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 004 train_kl=0.05834 val_kl=0.06053 best=0.06053@4 7.55s
+[2026-12-28 15:06:04] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 005 train_kl=0.05627 val_kl=0.06039 best=0.06039@5 7.92s
+[2026-12-28 15:06:12] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 006 train_kl=0.05434 val_kl=0.05990 best=0.05990@6 7.94s
+[2026-12-28 15:06:20] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 007 train_kl=0.05386 val_kl=0.06189 best=0.05990@6 7.65s
+[2026-12-28 15:06:28] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 008 train_kl=0.05265 val_kl=0.06049 best=0.05990@6 7.68s
+[2026-12-28 15:06:36] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 009 train_kl=0.05173 val_kl=0.06063 best=0.05990@6 7.80s
+[2026-12-28 15:06:44] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 010 train_kl=0.05071 val_kl=0.05894 best=0.05894@10 7.72s
+[2026-12-28 15:06:52] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 011 train_kl=0.04992 val_kl=0.05844 best=0.05844@11 7.58s
+[2026-12-28 15:07:00] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 012 train_kl=0.04963 val_kl=0.05841 best=0.05841@12 7.98s
+[2026-12-28 15:07:08] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 013 train_kl=0.04863 val_kl=0.05944 best=0.05841@12 7.68s
+[2026-12-28 15:07:15] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 014 train_kl=0.04766 val_kl=0.05825 best=0.05825@14 7.63s
+[2026-12-28 15:07:23] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 015 train_kl=0.04679 val_kl=0.06020 best=0.05825@14 7.64s
+[2026-12-28 15:07:31] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 016 train_kl=0.04626 val_kl=0.06161 best=0.05825@14 7.64s
+[2026-12-28 15:07:39] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 017 train_kl=0.04571 val_kl=0.05846 best=0.05825@14 7.84s
+[2026-12-28 15:07:47] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 018 train_kl=0.04484 val_kl=0.06104 best=0.05825@14 7.68s
+[2026-12-28 15:07:55] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 019 train_kl=0.04376 val_kl=0.05922 best=0.05825@14 7.57s
+[2026-12-28 15:08:02] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 020 train_kl=0.04298 val_kl=0.06055 best=0.05825@14 7.05s
+[2026-12-28 15:08:09] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 021 train_kl=0.04225 val_kl=0.06102 best=0.05825@14 7.56s
+[2026-12-28 15:08:17] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 022 train_kl=0.04189 val_kl=0.06051 best=0.05825@14 7.73s
+[2026-12-28 15:08:25] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 023 train_kl=0.04100 val_kl=0.06228 best=0.05825@14 7.59s
+[2026-12-28 15:08:33] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 024 train_kl=0.04047 val_kl=0.06176 best=0.05825@14 7.59s
+[2026-12-28 15:08:41] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 025 train_kl=0.03988 val_kl=0.06387 best=0.05825@14 8.15s
+[2026-12-28 15:08:49] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 026 train_kl=0.03906 val_kl=0.06177 best=0.05825@14 7.62s
+[2026-12-28 15:08:57] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 027 train_kl=0.03820 val_kl=0.06355 best=0.05825@14 7.62s
+[2026-12-28 15:09:04] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 028 train_kl=0.03759 val_kl=0.06274 best=0.05825@14 7.57s
+[2026-12-28 15:09:12] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] epoch 029 train_kl=0.03779 val_kl=0.06441 best=0.05825@14 7.51s
+[2026-12-28 15:09:12] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] early stop at epoch 29 (val no improvement for 15 epochs)
+[2026-12-28 15:09:14] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] VAL @ep14: KL=0.05825 Sp=0.9258 (reload delta 0.00e+00)
+[2026-12-28 15:09:15] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] TEST (once) @ep14: KL=0.06045 Sp=0.9059 MAE=0.01254 Wass=0.5580 KS=0.2871
+[2026-12-28 15:09:16] [az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44] === DONE FINETUNE az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44 duration=230.9s PatchMaskFinetune[p8s2N13_d64_e2_h4_ff256_dr0.1_nf1_mr0.5][teacher_history] 10f seed 44 pretrained: best val(chr6) KL 0.05825 @ep14 (run 29/60, cap_binding=False); test(chr9) KL 0.06045, Sp 0.9059; reload_delta=0.00e+00 ===

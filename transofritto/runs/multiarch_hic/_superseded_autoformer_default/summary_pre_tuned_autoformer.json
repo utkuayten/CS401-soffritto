@@ -1,0 +1,1397 @@
+{
+  "generated_at": "2026-12-23T16:00:33+03:00",
+  "runs_root": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/multiarch_hic",
+  "cell": "H1",
+  "n_runs": 14,
+  "groups": {
+    "autoformer|10f|plain": {
+      "arch": "autoformer",
+      "n_features": 10,
+      "mode": "plain",
+      "n_seeds": 1,
+      "seeds": [
+        42
+      ],
+      "run_ids": [
+        "mh_autoformer_10f_plain_s42"
+      ],
+      "val": {
+        "KL": {
+          "mean": 0.37697875393368824,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.6962117074852598,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.03470420054552126,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 1.5594845603207403,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.31149924471299095,
+          "sd": 0.0
+        }
+      },
+      "test": {
+        "KL": {
+          "mean": 0.41425768803808527,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.6625559303195931,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.037137799119162755,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 1.6686227964965075,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.31083103130755063,
+          "sd": 0.0
+        }
+      },
+      "best_epoch": {
+        "mean": 21.0,
+        "sd": 0.0
+      },
+      "epochs_run": {
+        "mean": 46.0,
+        "sd": 0.0
+      },
+      "cap_binding_count": 0,
+      "duration_seconds": {
+        "mean": 1201.0567400455475,
+        "sd": 0.0
+      }
+    },
+    "autoformer|10f|teacher_history": {
+      "arch": "autoformer",
+      "n_features": 10,
+      "mode": "teacher_history",
+      "n_seeds": 1,
+      "seeds": [
+        42
+      ],
+      "run_ids": [
+        "mh_autoformer_10f_teacher_s42"
+      ],
+      "val": {
+        "KL": {
+          "mean": 0.3820214865602745,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.6678749856335967,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.036483072965655575,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 1.7055116288261158,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.32794561933534744,
+          "sd": 0.0
+        }
+      },
+      "test": {
+        "KL": {
+          "mean": 0.410279952131398,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.6274892833915721,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.03737684237633999,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 1.8201359003435649,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.33321823204419887,
+          "sd": 0.0
+        }
+      },
+      "best_epoch": {
+        "mean": 21.0,
+        "sd": 0.0
+      },
+      "epochs_run": {
+        "mean": 46.0,
+        "sd": 0.0
+      },
+      "cap_binding_count": 0,
+      "duration_seconds": {
+        "mean": 1275.5233087539673,
+        "sd": 0.0
+      }
+    },
+    "autoformer|9f|plain": {
+      "arch": "autoformer",
+      "n_features": 9,
+      "mode": "plain",
+      "n_seeds": 1,
+      "seeds": [
+        42
+      ],
+      "run_ids": [
+        "mh_autoformer_9f_plain_s42"
+      ],
+      "val": {
+        "KL": {
+          "mean": 0.9589608227472786,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.3785179100545628,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.05228915950507512,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 2.6383477092567236,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.34008685800604227,
+          "sd": 0.0
+        }
+      },
+      "test": {
+        "KL": {
+          "mean": 1.183008080536416,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.23345312319438039,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.059684656260574676,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 3.1297372221796236,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.34685773480662985,
+          "sd": 0.0
+        }
+      },
+      "best_epoch": {
+        "mean": 10.0,
+        "sd": 0.0
+      },
+      "epochs_run": {
+        "mean": 35.0,
+        "sd": 0.0
+      },
+      "cap_binding_count": 0,
+      "duration_seconds": {
+        "mean": 896.8209209442139,
+        "sd": 0.0
+      }
+    },
+    "autoformer|9f|teacher_history": {
+      "arch": "autoformer",
+      "n_features": 9,
+      "mode": "teacher_history",
+      "n_seeds": 1,
+      "seeds": [
+        42
+      ],
+      "run_ids": [
+        "mh_autoformer_9f_teacher_s42"
+      ],
+      "val": {
+        "KL": {
+          "mean": 0.761690202086014,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.5081802057273592,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.0445250710432634,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 2.2636180863648683,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.3380287009063444,
+          "sd": 0.0
+        }
+      },
+      "test": {
+        "KL": {
+          "mean": 0.9583212690577775,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.3901701439542614,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.050136344370378394,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 2.7017104488739565,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.3515481123388582,
+          "sd": 0.0
+        }
+      },
+      "best_epoch": {
+        "mean": 26.0,
+        "sd": 0.0
+      },
+      "epochs_run": {
+        "mean": 51.0,
+        "sd": 0.0
+      },
+      "cap_binding_count": 0,
+      "duration_seconds": {
+        "mean": 1416.075455904007,
+        "sd": 0.0
+      }
+    },
+    "itransformer|10f|plain": {
+      "arch": "itransformer",
+      "n_features": 10,
+      "mode": "plain",
+      "n_seeds": 1,
+      "seeds": [
+        42
+      ],
+      "run_ids": [
+        "mh_itransformer_10f_plain_s42"
+      ],
+      "val": {
+        "KL": {
+          "mean": 0.06876864321701043,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.9090662796363763,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.01403578495513538,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 0.5846032460936925,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.3020392749244713,
+          "sd": 0.0
+        }
+      },
+      "test": {
+        "KL": {
+          "mean": 0.08842634257158079,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.8770247530738648,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.015302113607401928,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 0.6716367647094784,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.2999539594843462,
+          "sd": 0.0
+        }
+      },
+      "best_epoch": {
+        "mean": 29.0,
+        "sd": 0.0
+      },
+      "epochs_run": {
+        "mean": 54.0,
+        "sd": 0.0
+      },
+      "cap_binding_count": 0,
+      "duration_seconds": {
+        "mean": 1046.7846329212189,
+        "sd": 0.0
+      }
+    },
+    "itransformer|10f|teacher_history": {
+      "arch": "itransformer",
+      "n_features": 10,
+      "mode": "teacher_history",
+      "n_seeds": 1,
+      "seeds": [
+        42
+      ],
+      "run_ids": [
+        "mh_itransformer_10f_teacher_s42"
+      ],
+      "val": {
+        "KL": {
+          "mean": 0.0611400783632533,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.9229565794231189,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.01295821216247232,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 0.5576824016630347,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.29901812688821755,
+          "sd": 0.0
+        }
+      },
+      "test": {
+        "KL": {
+          "mean": 0.06595424797895506,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.9038542191349372,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.013184227252813352,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 0.5881905958008674,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.2941701197053407,
+          "sd": 0.0
+        }
+      },
+      "best_epoch": {
+        "mean": 29.0,
+        "sd": 0.0
+      },
+      "epochs_run": {
+        "mean": 54.0,
+        "sd": 0.0
+      },
+      "cap_binding_count": 0,
+      "duration_seconds": {
+        "mean": 1264.0348596572876,
+        "sd": 0.0
+      }
+    },
+    "itransformer|9f|plain": {
+      "arch": "itransformer",
+      "n_features": 9,
+      "mode": "plain",
+      "n_seeds": 1,
+      "seeds": [
+        42
+      ],
+      "run_ids": [
+        "mh_itransformer_9f_plain_s42"
+      ],
+      "val": {
+        "KL": {
+          "mean": 0.06625196378912485,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.9111735977382712,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.013650845199175777,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 0.5726642572746223,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.29964123867069486,
+          "sd": 0.0
+        }
+      },
+      "test": {
+        "KL": {
+          "mean": 0.08205323363195612,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.8835346376791684,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.014616519501660454,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 0.6290147970406454,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.2947456261510129,
+          "sd": 0.0
+        }
+      },
+      "best_epoch": {
+        "mean": 26.0,
+        "sd": 0.0
+      },
+      "epochs_run": {
+        "mean": 51.0,
+        "sd": 0.0
+      },
+      "cap_binding_count": 0,
+      "duration_seconds": {
+        "mean": 979.9126648902893,
+        "sd": 0.0
+      }
+    },
+    "itransformer|9f|teacher_history": {
+      "arch": "itransformer",
+      "n_features": 9,
+      "mode": "teacher_history",
+      "n_seeds": 1,
+      "seeds": [
+        42
+      ],
+      "run_ids": [
+        "mh_itransformer_9f_teacher_s42"
+      ],
+      "val": {
+        "KL": {
+          "mean": 0.06225223546490609,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.9208957017234917,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.01324091117484525,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 0.5744498759798191,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.30249244712990936,
+          "sd": 0.0
+        }
+      },
+      "test": {
+        "KL": {
+          "mean": 0.06503856765711052,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.90268883462845,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.013167810259688967,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 0.5897039940074963,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.29575276243093923,
+          "sd": 0.0
+        }
+      },
+      "best_epoch": {
+        "mean": 29.0,
+        "sd": 0.0
+      },
+      "epochs_run": {
+        "mean": 54.0,
+        "sd": 0.0
+      },
+      "cap_binding_count": 0,
+      "duration_seconds": {
+        "mean": 1272.0129339694977,
+        "sd": 0.0
+      }
+    },
+    "patchtst|10f|plain": {
+      "arch": "patchtst",
+      "n_features": 10,
+      "mode": "plain",
+      "n_seeds": 1,
+      "seeds": [
+        42
+      ],
+      "run_ids": [
+        "mh_patchtst_10f_plain_s42"
+      ],
+      "val": {
+        "KL": {
+          "mean": 0.08125958060350343,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.8811613543254807,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.01471182059519077,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 0.6211066447692782,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.304059667673716,
+          "sd": 0.0
+        }
+      },
+      "test": {
+        "KL": {
+          "mean": 0.08420754673224143,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.8548115698844037,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.014718939925738065,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 0.626072679554531,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.2971052025782689,
+          "sd": 0.0
+        }
+      },
+      "best_epoch": {
+        "mean": 47.0,
+        "sd": 0.0
+      },
+      "epochs_run": {
+        "mean": 67.0,
+        "sd": 0.0
+      },
+      "cap_binding_count": 0,
+      "duration_seconds": {
+        "mean": 4491.912250757217,
+        "sd": 0.0
+      }
+    },
+    "patchtst|10f|teacher_history": {
+      "arch": "patchtst",
+      "n_features": 10,
+      "mode": "teacher_history",
+      "n_seeds": 1,
+      "seeds": [
+        42
+      ],
+      "run_ids": [
+        "mh_patchtst_10f_teacher_s42"
+      ],
+      "val": {
+        "KL": {
+          "mean": 0.05850285368498349,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.9228793326646371,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.012648000953966594,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 0.5449667742322023,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.29767749244712993,
+          "sd": 0.0
+        }
+      },
+      "test": {
+        "KL": {
+          "mean": 0.06415757056191183,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.9011594584330067,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.013026452277209551,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 0.5772913667073774,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.29077463167587475,
+          "sd": 0.0
+        }
+      },
+      "best_epoch": {
+        "mean": 16.0,
+        "sd": 0.0
+      },
+      "epochs_run": {
+        "mean": 36.0,
+        "sd": 0.0
+      },
+      "cap_binding_count": 0,
+      "duration_seconds": {
+        "mean": 2668.515188932419,
+        "sd": 0.0
+      }
+    },
+    "patchtst|9f|plain": {
+      "arch": "patchtst",
+      "n_features": 9,
+      "mode": "plain",
+      "n_seeds": 1,
+      "seeds": [
+        42
+      ],
+      "run_ids": [
+        "mh_patchtst_9f_plain_s42"
+      ],
+      "val": {
+        "KL": {
+          "mean": 0.08348743473894392,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.8774717116960631,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.014869218965014934,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 0.6357860394711768,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.30547583081570995,
+          "sd": 0.0
+        }
+      },
+      "test": {
+        "KL": {
+          "mean": 0.0864114252097653,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.8513772611971933,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.014738347126749722,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 0.6322740114284029,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.2968462246777164,
+          "sd": 0.0
+        }
+      },
+      "best_epoch": {
+        "mean": 15.0,
+        "sd": 0.0
+      },
+      "epochs_run": {
+        "mean": 35.0,
+        "sd": 0.0
+      },
+      "cap_binding_count": 0,
+      "duration_seconds": {
+        "mean": 2142.5371367931366,
+        "sd": 0.0
+      }
+    },
+    "patchtst|9f|teacher_history": {
+      "arch": "patchtst",
+      "n_features": 9,
+      "mode": "teacher_history",
+      "n_seeds": 1,
+      "seeds": [
+        42
+      ],
+      "run_ids": [
+        "mh_patchtst_9f_teacher_s42"
+      ],
+      "val": {
+        "KL": {
+          "mean": 0.060023890216737916,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.9236982016575715,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.012763201924424056,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 0.5533203636602725,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.29998111782477344,
+          "sd": 0.0
+        }
+      },
+      "test": {
+        "KL": {
+          "mean": 0.06391045555058253,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.9037323279220036,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.0129486484480042,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 0.5800325733448144,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.29221339779005523,
+          "sd": 0.0
+        }
+      },
+      "best_epoch": {
+        "mean": 41.0,
+        "sd": 0.0
+      },
+      "epochs_run": {
+        "mean": 61.0,
+        "sd": 0.0
+      },
+      "cap_binding_count": 0,
+      "duration_seconds": {
+        "mean": 4066.549954891205,
+        "sd": 0.0
+      }
+    },
+    "soffritto|10f|plain": {
+      "arch": "soffritto",
+      "n_features": 10,
+      "mode": "plain",
+      "n_seeds": 1,
+      "seeds": [
+        42
+      ],
+      "run_ids": [
+        "mh_soffritto_10f_plain_s42"
+      ],
+      "val": {
+        "KL": {
+          "mean": 0.0393574061560707,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.9389311814712783,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.00998563736405518,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 0.4297337896447771,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.28403650508677436,
+          "sd": 0.0
+        }
+      },
+      "test": {
+        "KL": {
+          "mean": 0.0427000255237617,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.9288026866705188,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.010097325240259306,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 0.43657837146984074,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.27719487295825773,
+          "sd": 0.0
+        }
+      },
+      "val_window_matched": {
+        "KL": {
+          "mean": 0.03915762948578551,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.9390983265571664,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.00995575731167915,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 0.42764968908423256,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.28470543806646526,
+          "sd": 0.0
+        }
+      },
+      "test_window_matched": {
+        "KL": {
+          "mean": 0.042704615107562245,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.9287455778769078,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.010089312772932043,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 0.43609008119315235,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.27750920810313073,
+          "sd": 0.0
+        }
+      },
+      "best_epoch": {
+        "mean": 17.0,
+        "sd": 0.0
+      },
+      "epochs_run": {
+        "mean": 47.0,
+        "sd": 0.0
+      },
+      "cap_binding_count": 0,
+      "duration_seconds": {
+        "mean": 1286.4233767986298,
+        "sd": 0.0
+      }
+    },
+    "soffritto|9f|plain": {
+      "arch": "soffritto",
+      "n_features": 9,
+      "mode": "plain",
+      "n_seeds": 1,
+      "seeds": [
+        42
+      ],
+      "run_ids": [
+        "mh_soffritto_9f_plain_s42"
+      ],
+      "val": {
+        "KL": {
+          "mean": 0.038209233974986795,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.939266411789978,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.009890786639974376,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 0.4249586494257337,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.2865611909036505,
+          "sd": 0.0
+        }
+      },
+      "test": {
+        "KL": {
+          "mean": 0.04229726656184243,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.9290278530625076,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.00996795715083836,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 0.4414280540715002,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.27900975499092556,
+          "sd": 0.0
+        }
+      },
+      "val_window_matched": {
+        "KL": {
+          "mean": 0.0380948050968738,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.9394330528533265,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.009865840428361323,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 0.4229330202022202,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.28729229607250756,
+          "sd": 0.0
+        }
+      },
+      "test_window_matched": {
+        "KL": {
+          "mean": 0.04237938971190781,
+          "sd": 0.0
+        },
+        "SpearmanR": {
+          "mean": 0.9288266868089329,
+          "sd": 0.0
+        },
+        "MAE": {
+          "mean": 0.009959928818385855,
+          "sd": 0.0
+        },
+        "Wasserstein": {
+          "mean": 0.4416673358359121,
+          "sd": 0.0
+        },
+        "KSstat": {
+          "mean": 0.2790918508287293,
+          "sd": 0.0
+        }
+      },
+      "best_epoch": {
+        "mean": 17.0,
+        "sd": 0.0
+      },
+      "epochs_run": {
+        "mean": 47.0,
+        "sd": 0.0
+      },
+      "cap_binding_count": 0,
+      "duration_seconds": {
+        "mean": 1254.752332687378,
+        "sd": 0.0
+      }
+    }
+  },
+  "paired_delta_10f_minus_9f": {
+    "autoformer|plain|10\u21929": {
+      "arch": "autoformer",
+      "group": "plain",
+      "seeds": [
+        42
+      ],
+      "val_delta": [
+        -0.5819820688135904
+      ],
+      "test_delta": [
+        -0.7687503924983308
+      ],
+      "val_delta_mean": -0.5819820688135904,
+      "val_delta_sd": 0.0,
+      "val_delta_better_count": 1,
+      "val_delta_per_seed": [
+        -0.581982
+      ],
+      "test_delta_mean": -0.7687503924983308,
+      "test_delta_sd": 0.0,
+      "test_delta_better_count": 1,
+      "test_delta_per_seed": [
+        -0.76875
+      ]
+    },
+    "autoformer|teacher_history|10\u21929": {
+      "arch": "autoformer",
+      "group": "teacher_history",
+      "seeds": [
+        42
+      ],
+      "val_delta": [
+        -0.3796687155257395
+      ],
+      "test_delta": [
+        -0.5480413169263795
+      ],
+      "val_delta_mean": -0.3796687155257395,
+      "val_delta_sd": 0.0,
+      "val_delta_better_count": 1,
+      "val_delta_per_seed": [
+        -0.379669
+      ],
+      "test_delta_mean": -0.5480413169263795,
+      "test_delta_sd": 0.0,
+      "test_delta_better_count": 1,
+      "test_delta_per_seed": [
+        -0.548041
+      ]
+    },
+    "itransformer|plain|10\u21929": {
+      "arch": "itransformer",
+      "group": "plain",
+      "seeds": [
+        42
+      ],
+      "val_delta": [
+        0.002516679427885582
+      ],
+      "test_delta": [
+        0.006373108939624672
+      ],
+      "val_delta_mean": 0.002516679427885582,
+      "val_delta_sd": 0.0,
+      "val_delta_better_count": 0,
+      "val_delta_per_seed": [
+        0.002517
+      ],
+      "test_delta_mean": 0.006373108939624672,
+      "test_delta_sd": 0.0,
+      "test_delta_better_count": 0,
+      "test_delta_per_seed": [
+        0.006373
+      ]
+    },
+    "itransformer|teacher_history|10\u21929": {
+      "arch": "itransformer",
+      "group": "teacher_history",
+      "seeds": [
+        42
+      ],
+      "val_delta": [
+        -0.001112157101652786
+      ],
+      "test_delta": [
+        0.0009156803218445392
+      ],
+      "val_delta_mean": -0.001112157101652786,
+      "val_delta_sd": 0.0,
+      "val_delta_better_count": 1,
+      "val_delta_per_seed": [
+        -0.001112
+      ],
+      "test_delta_mean": 0.0009156803218445392,
+      "test_delta_sd": 0.0,
+      "test_delta_better_count": 0,
+      "test_delta_per_seed": [
+        0.000916
+      ]
+    },
+    "patchtst|plain|10\u21929": {
+      "arch": "patchtst",
+      "group": "plain",
+      "seeds": [
+        42
+      ],
+      "val_delta": [
+        -0.0022278541354404935
+      ],
+      "test_delta": [
+        -0.002203878477523874
+      ],
+      "val_delta_mean": -0.0022278541354404935,
+      "val_delta_sd": 0.0,
+      "val_delta_better_count": 1,
+      "val_delta_per_seed": [
+        -0.002228
+      ],
+      "test_delta_mean": -0.002203878477523874,
+      "test_delta_sd": 0.0,
+      "test_delta_better_count": 1,
+      "test_delta_per_seed": [
+        -0.002204
+      ]
+    },
+    "patchtst|teacher_history|10\u21929": {
+      "arch": "patchtst",
+      "group": "teacher_history",
+      "seeds": [
+        42
+      ],
+      "val_delta": [
+        -0.0015210365317544286
+      ],
+      "test_delta": [
+        0.0002471150113293047
+      ],
+      "val_delta_mean": -0.0015210365317544286,
+      "val_delta_sd": 0.0,
+      "val_delta_better_count": 1,
+      "val_delta_per_seed": [
+        -0.001521
+      ],
+      "test_delta_mean": 0.0002471150113293047,
+      "test_delta_sd": 0.0,
+      "test_delta_better_count": 0,
+      "test_delta_per_seed": [
+        0.000247
+      ]
+    },
+    "soffritto|plain|10\u21929": {
+      "arch": "soffritto",
+      "group": "plain",
+      "seeds": [
+        42
+      ],
+      "val_delta": [
+        0.0011481721810839077
+      ],
+      "test_delta": [
+        0.00040275896191927646
+      ],
+      "val_delta_mean": 0.0011481721810839077,
+      "val_delta_sd": 0.0,
+      "val_delta_better_count": 0,
+      "val_delta_per_seed": [
+        0.001148
+      ],
+      "test_delta_mean": 0.00040275896191927646,
+      "test_delta_sd": 0.0,
+      "test_delta_better_count": 0,
+      "test_delta_per_seed": [
+        0.000403
+      ]
+    }
+  },
+  "paired_delta_teacher_minus_plain": {
+    "autoformer|10f|teacher_history\u2192plain": {
+      "arch": "autoformer",
+      "group": "10f",
+      "seeds": [
+        42
+      ],
+      "val_delta": [
+        0.005042732626586277
+      ],
+      "test_delta": [
+        -0.003977735906687263
+      ],
+      "val_delta_mean": 0.005042732626586277,
+      "val_delta_sd": 0.0,
+      "val_delta_better_count": 0,
+      "val_delta_per_seed": [
+        0.005043
+      ],
+      "test_delta_mean": -0.003977735906687263,
+      "test_delta_sd": 0.0,
+      "test_delta_better_count": 1,
+      "test_delta_per_seed": [
+        -0.003978
+      ]
+    },
+    "autoformer|9f|teacher_history\u2192plain": {
+      "arch": "autoformer",
+      "group": "9f",
+      "seeds": [
+        42
+      ],
+      "val_delta": [
+        -0.19727062066126455
+      ],
+      "test_delta": [
+        -0.22468681147863856
+      ],
+      "val_delta_mean": -0.19727062066126455,
+      "val_delta_sd": 0.0,
+      "val_delta_better_count": 1,
+      "val_delta_per_seed": [
+        -0.197271
+      ],
+      "test_delta_mean": -0.22468681147863856,
+      "test_delta_sd": 0.0,
+      "test_delta_better_count": 1,
+      "test_delta_per_seed": [
+        -0.224687
+      ]
+    },
+    "itransformer|10f|teacher_history\u2192plain": {
+      "arch": "itransformer",
+      "group": "10f",
+      "seeds": [
+        42
+      ],
+      "val_delta": [
+        -0.007628564853757125
+      ],
+      "test_delta": [
+        -0.022472094592625724
+      ],
+      "val_delta_mean": -0.007628564853757125,
+      "val_delta_sd": 0.0,
+      "val_delta_better_count": 1,
+      "val_delta_per_seed": [
+        -0.007629
+      ],
+      "test_delta_mean": -0.022472094592625724,
+      "test_delta_sd": 0.0,
+      "test_delta_better_count": 1,
+      "test_delta_per_seed": [
+        -0.022472
+      ]
+    },
+    "itransformer|9f|teacher_history\u2192plain": {
+      "arch": "itransformer",
+      "group": "9f",
+      "seeds": [
+        42
+      ],
+      "val_delta": [
+        -0.003999728324218757
+      ],
+      "test_delta": [
+        -0.01701466597484559
+      ],
+      "val_delta_mean": -0.003999728324218757,
+      "val_delta_sd": 0.0,
+      "val_delta_better_count": 1,
+      "val_delta_per_seed": [
+        -0.004
+      ],
+      "test_delta_mean": -0.01701466597484559,
+      "test_delta_sd": 0.0,
+      "test_delta_better_count": 1,
+      "test_delta_per_seed": [
+        -0.017015
+      ]
+    },
+    "patchtst|10f|teacher_history\u2192plain": {
+      "arch": "patchtst",
+      "group": "10f",
+      "seeds": [
+        42
+      ],
+      "val_delta": [
+        -0.02275672691851994
+      ],
+      "test_delta": [
+        -0.020049976170329595
+      ],
+      "val_delta_mean": -0.02275672691851994,
+      "val_delta_sd": 0.0,
+      "val_delta_better_count": 1,
+      "val_delta_per_seed": [
+        -0.022757
+      ],
+      "test_delta_mean": -0.020049976170329595,
+      "test_delta_sd": 0.0,
+      "test_delta_better_count": 1,
+      "test_delta_per_seed": [
+        -0.02005
+      ]
+    },
+    "patchtst|9f|teacher_history\u2192plain": {
+      "arch": "patchtst",
+      "group": "9f",
+      "seeds": [
+        42
+      ],
+      "val_delta": [
+        -0.023463544522206004
+      ],
+      "test_delta": [
+        -0.022500969659182773
+      ],
+      "val_delta_mean": -0.023463544522206004,
+      "val_delta_sd": 0.0,
+      "val_delta_better_count": 1,
+      "val_delta_per_seed": [
+        -0.023464
+      ],
+      "test_delta_mean": -0.022500969659182773,
+      "test_delta_sd": 0.0,
+      "test_delta_better_count": 1,
+      "test_delta_per_seed": [
+        -0.022501
+      ]
+    }
+  },
+  "teacher_reference": {
+    "chr6_KL": 0.03686957891298555,
+    "chr9_KL": 0.03883092331837337,
+    "chr6_SpearmanR": 0.9403645924743246,
+    "chr9_SpearmanR": 0.9307705140980864
+  }
+}

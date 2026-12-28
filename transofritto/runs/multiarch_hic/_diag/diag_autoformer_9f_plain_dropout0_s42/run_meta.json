@@ -1,0 +1,19 @@
+{
+  "run_id": "diag_autoformer_9f_plain_dropout0_s42",
+  "arch": "autoformer",
+  "mode": "plain",
+  "seed": 42,
+  "n_features": 9,
+  "hic_col": null,
+  "epochs_run": 25,
+  "best_epoch": 8,
+  "best_val_kl": 0.16420513769651107,
+  "cap_binding": true,
+  "duration_seconds": 565.937108039856,
+  "params": {
+    "params_total": 469344,
+    "params_trainable": 469344
+  },
+  "device": "mps",
+  "command": "transofritto/multiarch_hic/train_multiarch.py --arch autoformer --cell H1 --n_features 9 --hic_col HiC --mode plain --seed 42 --epochs 25 --patience 25 --dropout 0.0 --run_id diag_autoformer_9f_plain_dropout0_s42 --runs_root '/Users/ozgun/ivmeX/Default Project/transofritto/runs/multiarch_hic/_diag' --exp_root /private/tmp/ivmex/diag_exp --no_record --device mps --log_every 400 --tags diagnostic"
+}

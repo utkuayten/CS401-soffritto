@@ -1,0 +1,13 @@
+[launch] gat_hic_h1_9f_seed42 -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/gat_hic_h1_9f_seed42
+[launch] gat_hic_h1_9f_seed43 -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/gat_hic_h1_9f_seed43
+[launch] gat_hic_h1_9f_seed44 -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/gat_hic_h1_9f_seed44
+[done] gat_hic_h1_9f_seed42 exit=0 log=/Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/_logs/gat_hic_h1_9f_seed42.log
+[done] gat_hic_h1_9f_seed43 exit=0 log=/Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/_logs/gat_hic_h1_9f_seed43.log
+[done] gat_hic_h1_9f_seed44 exit=0 log=/Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/_logs/gat_hic_h1_9f_seed44.log
+[launch] gat_hic_h1_10f_seed42 -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/gat_hic_h1_10f_seed42
+[launch] gat_hic_h1_10f_seed43 -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/gat_hic_h1_10f_seed43
+[launch] gat_hic_h1_10f_seed44 -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/gat_hic_h1_10f_seed44
+[done] gat_hic_h1_10f_seed42 exit=0 log=/Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/_logs/gat_hic_h1_10f_seed42.log
+[done] gat_hic_h1_10f_seed44 exit=0 log=/Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/_logs/gat_hic_h1_10f_seed44.log
+[done] gat_hic_h1_10f_seed43 exit=0 log=/Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/_logs/gat_hic_h1_10f_seed43.log
+repo/GAT/hic_gat/run_paired_h1.sh: line 80: pids[@]: unbound variable

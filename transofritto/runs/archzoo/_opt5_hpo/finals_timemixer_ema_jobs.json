@@ -1,0 +1,200 @@
+[
+ {
+  "run_id": "az_timemixer_ema_9f_s42",
+  "arch": "timemixer",
+  "arch_config": {
+   "d_model": 64,
+   "e_layers": 4,
+   "n_scales": 3,
+   "moving_avg": 7,
+   "seg_len": 512,
+   "d_ff_factor": 4.0,
+   "head_mode": "finest",
+   "residual": true,
+   "dropout": 0.1
+  },
+  "lr": 0.001799428504645618,
+  "weight_decay": 0.09390203547622014,
+  "n_features": 9,
+  "seed": 42,
+  "epochs": 600,
+  "patience": 60,
+  "batch_size": 8,
+  "ema_decay": 0.9999,
+  "ema_warmup_epochs": 1.0,
+  "device": "mps",
+  "tags": [
+   "opt4b",
+   "timemixer",
+   "ema",
+   "9f"
+  ],
+  "notes": "Option 4b/5 add-on: TimeMixer best OPT4 config + EMA0.9999 arm (identical optimizer trajectory to OPT4 raw run; EMA shadow warmup 1 epoch; raw and EMA arms each select on val chr6, test chr9 once per arm).",
+  "objective": "Option 4b TimeMixer + EMA0.9999 add-on (9f/10f, 3 seeds)"
+ },
+ {
+  "run_id": "az_timemixer_ema_9f_s43",
+  "arch": "timemixer",
+  "arch_config": {
+   "d_model": 64,
+   "e_layers": 4,
+   "n_scales": 3,
+   "moving_avg": 7,
+   "seg_len": 512,
+   "d_ff_factor": 4.0,
+   "head_mode": "finest",
+   "residual": true,
+   "dropout": 0.1
+  },
+  "lr": 0.001799428504645618,
+  "weight_decay": 0.09390203547622014,
+  "n_features": 9,
+  "seed": 43,
+  "epochs": 600,
+  "patience": 60,
+  "batch_size": 8,
+  "ema_decay": 0.9999,
+  "ema_warmup_epochs": 1.0,
+  "device": "mps",
+  "tags": [
+   "opt4b",
+   "timemixer",
+   "ema",
+   "9f"
+  ],
+  "notes": "Option 4b/5 add-on: TimeMixer best OPT4 config + EMA0.9999 arm (identical optimizer trajectory to OPT4 raw run; EMA shadow warmup 1 epoch; raw and EMA arms each select on val chr6, test chr9 once per arm).",
+  "objective": "Option 4b TimeMixer + EMA0.9999 add-on (9f/10f, 3 seeds)"
+ },
+ {
+  "run_id": "az_timemixer_ema_9f_s44",
+  "arch": "timemixer",
+  "arch_config": {
+   "d_model": 64,
+   "e_layers": 4,
+   "n_scales": 3,
+   "moving_avg": 7,
+   "seg_len": 512,
+   "d_ff_factor": 4.0,
+   "head_mode": "finest",
+   "residual": true,
+   "dropout": 0.1
+  },
+  "lr": 0.001799428504645618,
+  "weight_decay": 0.09390203547622014,
+  "n_features": 9,
+  "seed": 44,
+  "epochs": 600,
+  "patience": 60,
+  "batch_size": 8,
+  "ema_decay": 0.9999,
+  "ema_warmup_epochs": 1.0,
+  "device": "mps",
+  "tags": [
+   "opt4b",
+   "timemixer",
+   "ema",
+   "9f"
+  ],
+  "notes": "Option 4b/5 add-on: TimeMixer best OPT4 config + EMA0.9999 arm (identical optimizer trajectory to OPT4 raw run; EMA shadow warmup 1 epoch; raw and EMA arms each select on val chr6, test chr9 once per arm).",
+  "objective": "Option 4b TimeMixer + EMA0.9999 add-on (9f/10f, 3 seeds)"
+ },
+ {
+  "run_id": "az_timemixer_ema_10f_s42",
+  "arch": "timemixer",
+  "arch_config": {
+   "d_model": 64,
+   "e_layers": 4,
+   "n_scales": 3,
+   "moving_avg": 7,
+   "seg_len": 512,
+   "d_ff_factor": 4.0,
+   "head_mode": "finest",
+   "residual": true,
+   "dropout": 0.1
+  },
+  "lr": 0.001799428504645618,
+  "weight_decay": 0.09390203547622014,
+  "n_features": 10,
+  "seed": 42,
+  "epochs": 600,
+  "patience": 60,
+  "batch_size": 8,
+  "ema_decay": 0.9999,
+  "ema_warmup_epochs": 1.0,
+  "device": "mps",
+  "tags": [
+   "opt4b",
+   "timemixer",
+   "ema",
+   "10f"
+  ],
+  "notes": "Option 4b/5 add-on: TimeMixer best OPT4 config + EMA0.9999 arm (identical optimizer trajectory to OPT4 raw run; EMA shadow warmup 1 epoch; raw and EMA arms each select on val chr6, test chr9 once per arm).",
+  "objective": "Option 4b TimeMixer + EMA0.9999 add-on (9f/10f, 3 seeds)"
+ },
+ {
+  "run_id": "az_timemixer_ema_10f_s43",
+  "arch": "timemixer",
+  "arch_config": {
+   "d_model": 64,
+   "e_layers": 4,
+   "n_scales": 3,
+   "moving_avg": 7,
+   "seg_len": 512,
+   "d_ff_factor": 4.0,
+   "head_mode": "finest",
+   "residual": true,
+   "dropout": 0.1
+  },
+  "lr": 0.001799428504645618,
+  "weight_decay": 0.09390203547622014,
+  "n_features": 10,
+  "seed": 43,
+  "epochs": 600,
+  "patience": 60,
+  "batch_size": 8,
+  "ema_decay": 0.9999,
+  "ema_warmup_epochs": 1.0,
+  "device": "mps",
+  "tags": [
+   "opt4b",
+   "timemixer",
+   "ema",
+   "10f"
+  ],
+  "notes": "Option 4b/5 add-on: TimeMixer best OPT4 config + EMA0.9999 arm (identical optimizer trajectory to OPT4 raw run; EMA shadow warmup 1 epoch; raw and EMA arms each select on val chr6, test chr9 once per arm).",
+  "objective": "Option 4b TimeMixer + EMA0.9999 add-on (9f/10f, 3 seeds)"
+ },
+ {
+  "run_id": "az_timemixer_ema_10f_s44",
+  "arch": "timemixer",
+  "arch_config": {
+   "d_model": 64,
+   "e_layers": 4,
+   "n_scales": 3,
+   "moving_avg": 7,
+   "seg_len": 512,
+   "d_ff_factor": 4.0,
+   "head_mode": "finest",
+   "residual": true,
+   "dropout": 0.1
+  },
+  "lr": 0.001799428504645618,
+  "weight_decay": 0.09390203547622014,
+  "n_features": 10,
+  "seed": 44,
+  "epochs": 600,
+  "patience": 60,
+  "batch_size": 8,
+  "ema_decay": 0.9999,
+  "ema_warmup_epochs": 1.0,
+  "device": "mps",
+  "tags": [
+   "opt4b",
+   "timemixer",
+   "ema",
+   "10f"
+  ],
+  "notes": "Option 4b/5 add-on: TimeMixer best OPT4 config + EMA0.9999 arm (identical optimizer trajectory to OPT4 raw run; EMA shadow warmup 1 epoch; raw and EMA arms each select on val chr6, test chr9 once per arm).",
+  "objective": "Option 4b TimeMixer + EMA0.9999 add-on (9f/10f, 3 seeds)"
+ }
+]

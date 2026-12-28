@@ -1,0 +1,53 @@
+{
+  "run_id": "az_ema_tune_9f_s42",
+  "arch": "soffritto_ema_swa",
+  "seed": 42,
+  "n_features": 9,
+  "hic_col": null,
+  "epochs_run": 47,
+  "best_epoch_raw": 17,
+  "best_val_kl_raw": 0.038209229707717896,
+  "cap_binding": false,
+  "arms": {
+    "raw": {
+      "val": 0.038209229707717896,
+      "epoch": 17
+    },
+    "ema0.99": {
+      "val": 0.03723927587270737,
+      "epoch": 18
+    },
+    "ema0.999": {
+      "val": 0.037259627133607864,
+      "epoch": 18
+    },
+    "ema0.9995": {
+      "val": 0.03729353845119476,
+      "epoch": 20
+    },
+    "ema0.9999": {
+      "val": 0.03682386502623558,
+      "epoch": 23
+    },
+    "swa5": {
+      "val": 0.037586603313684464,
+      "epoch": 19
+    },
+    "swa10": {
+      "val": 0.037896543741226196,
+      "epoch": 24
+    },
+    "swa20": {
+      "val": 0.03824927657842636,
+      "epoch": 27
+    }
+  },
+  "duration_seconds": 1992.6845848560333,
+  "params": {
+    "params_total": 338448,
+    "params_trainable": 338448
+  },
+  "device": "mps",
+  "command": "repo/transofritto/archzoo_hic/train_ema_soffritto.py --n_features 9 --seed 42 --val_only --epochs 200 --patience 30 --run_id az_ema_tune_9f_s42 --device mps --tags h1 soffritto ema tune",
+  "primary_arm": "ema0.99"
+}

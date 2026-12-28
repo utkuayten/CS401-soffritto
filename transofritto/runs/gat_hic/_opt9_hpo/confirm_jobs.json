@@ -1,0 +1,97 @@
+[
+ {
+  "run_id": "cf9f_A_gh64h8L2_e_g05",
+  "n_features": 9,
+  "seed": 42,
+  "val_only": true,
+  "config": {
+   "gat_hidden": 64,
+   "gat_heads": 8,
+   "gat_layers": 2,
+   "hop_set": "1-2-4-8",
+   "lstm_hidden": 64,
+   "lstm_layers": 1,
+   "dropout": 0.25102237795745364,
+   "lr": 0.0030000221506422367,
+   "weight_decay": 0.0037088389398181507,
+   "edge_mode": "g0.5_s2"
+  },
+  "note": "9f HPO best t015 (L2, g0.5_s2)"
+ },
+ {
+  "run_id": "cf9f_B_gh64h8L1_e_g05",
+  "n_features": 9,
+  "seed": 42,
+  "val_only": true,
+  "config": {
+   "gat_hidden": 64,
+   "gat_heads": 8,
+   "gat_layers": 1,
+   "hop_set": "1-2-4-8",
+   "lstm_hidden": 64,
+   "lstm_layers": 1,
+   "dropout": 0.19652611782746354,
+   "lr": 0.0020396905838418063,
+   "weight_decay": 0.005695950809889685,
+   "edge_mode": "g0.5_s2"
+  },
+  "note": "9f HPO #2 t021 (L1, g0.5_s2)"
+ },
+ {
+  "run_id": "cf10f_D_gh64h8L2_e_none",
+  "n_features": 10,
+  "seed": 42,
+  "val_only": true,
+  "config": {
+   "gat_hidden": 64,
+   "gat_heads": 8,
+   "gat_layers": 2,
+   "hop_set": "1-2-4-8",
+   "lstm_hidden": 64,
+   "lstm_layers": 1,
+   "dropout": 0.25102237795745364,
+   "lr": 0.0030000221506422367,
+   "weight_decay": 0.0037088389398181507,
+   "edge_mode": "none"
+  },
+  "note": "10f study best t001 = t015 arch, no edge"
+ },
+ {
+  "run_id": "cf10f_E_gh64h8L1_e_none",
+  "n_features": 10,
+  "seed": 42,
+  "val_only": true,
+  "config": {
+   "gat_hidden": 64,
+   "gat_heads": 8,
+   "gat_layers": 1,
+   "hop_set": "1-2-4-8",
+   "lstm_hidden": 64,
+   "lstm_layers": 1,
+   "dropout": 0.19652611782746354,
+   "lr": 0.0020396905838418063,
+   "weight_decay": 0.005695950809889685,
+   "edge_mode": "none"
+  },
+  "note": "10f study #2 t004 = t021 arch, no edge"
+ },
+ {
+  "run_id": "cf10f_F_gh64h8L2_e_g05",
+  "n_features": 10,
+  "seed": 42,
+  "val_only": true,
+  "config": {
+   "gat_hidden": 64,
+   "gat_heads": 8,
+   "gat_layers": 2,
+   "hop_set": "1-2-4-8",
+   "lstm_hidden": 64,
+   "lstm_layers": 1,
+   "dropout": 0.25102237795745364,
+   "lr": 0.0030000221506422367,
+   "weight_decay": 0.0037088389398181507,
+   "edge_mode": "g0.5_s2"
+  },
+  "note": "10f, t015 arch + gauss edge (8B edge check)"
+ }
+]

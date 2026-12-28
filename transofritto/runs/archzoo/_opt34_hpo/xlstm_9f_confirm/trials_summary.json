@@ -1,0 +1,124 @@
+{
+  "study": "xlstm_9f_confirm",
+  "arch": "xlstm",
+  "n_features": 9,
+  "n_trials": 4,
+  "n_complete": 4,
+  "elapsed_sec": 859.3060557842255,
+  "top5": [
+    {
+      "run_id": "f01_d96_L2_h4_ffn2_bi1_ck128_dr0.1",
+      "best_val_kl": 0.041397515684366226,
+      "config": {
+        "arch_config": {
+          "d_model": 96,
+          "num_blocks": 2,
+          "num_heads": 4,
+          "ffn_factor": 2.0,
+          "dropout": 0.1,
+          "chunk_len": 128,
+          "bidirectional": true
+        },
+        "lr": 0.00022520977086178083,
+        "weight_decay": 0.0005194624532466301,
+        "src_run": "t13_d96_L2_h4_ffn2_bi0_ck128_dr0.1",
+        "note": "HPO best + bidirectional mLSTM (chunk-local, 2 streams)"
+      },
+      "best_epoch": 18,
+      "epochs_run": 48,
+      "cap_binding": false,
+      "params_total": 481392
+    },
+    {
+      "run_id": "f00_d96_L2_h4_ffn2_bi0_ck128_dr0.1",
+      "best_val_kl": 0.04663139954209328,
+      "config": {
+        "arch_config": {
+          "d_model": 96,
+          "num_blocks": 2,
+          "num_heads": 4,
+          "ffn_factor": 2.0,
+          "dropout": 0.1,
+          "chunk_len": 128
+        },
+        "lr": 0.00022520977086178083,
+        "weight_decay": 0.0005194624532466301,
+        "src_run": "t13_d96_L2_h4_ffn2_bi0_ck128_dr0.1",
+        "note": "HPO best (t13 family)"
+      },
+      "best_epoch": 28,
+      "epochs_run": 58,
+      "cap_binding": false,
+      "params_total": 240704
+    },
+    {
+      "run_id": "f02_d64_L4_h4_ffn1.3_bi0_ck256_dr0.1",
+      "best_val_kl": 0.046661127358675,
+      "config": {
+        "arch_config": {
+          "d_model": 64,
+          "num_blocks": 4,
+          "num_heads": 4,
+          "ffn_factor": 1.3,
+          "dropout": 0.1,
+          "chunk_len": 256
+        },
+        "lr": 0.0021169414963163684,
+        "weight_decay": 0.018305237310884577,
+        "src_run": "t08_d64_L4_h4_ffn1.3_bi0_ck256_dr0.1",
+        "note": "HPO #4: d64 L4 ffn1.3 ck256, higher lr"
+      },
+      "best_epoch": 62,
+      "epochs_run": 92,
+      "cap_binding": false,
+      "params_total": 186352
+    },
+    {
+      "run_id": "f03_d64_L2_h4_ffn2_bi0_ck128_dr0.1",
+      "best_val_kl": 0.0473150834441185,
+      "config": {
+        "arch_config": {
+          "d_model": 64,
+          "num_blocks": 2,
+          "num_heads": 4,
+          "ffn_factor": 2.0,
+          "dropout": 0.1,
+          "chunk_len": 128
+        },
+        "lr": 0.0004950274812813491,
+        "weight_decay": 0.0003512483632926708,
+        "src_run": "t16_d64_L2_h4_ffn2_bi0_ck128_dr0.1",
+        "note": "HPO top5: d64 L2 ffn2 ck128"
+      },
+      "best_epoch": 28,
+      "epochs_run": 58,
+      "cap_binding": false,
+      "params_total": 111328
+    }
+  ],
+  "best": {
+    "run_id": "f01_d96_L2_h4_ffn2_bi1_ck128_dr0.1",
+    "best_val_kl": 0.041397515684366226,
+    "config": {
+      "arch_config": {
+        "d_model": 96,
+        "num_blocks": 2,
+        "num_heads": 4,
+        "ffn_factor": 2.0,
+        "dropout": 0.1,
+        "chunk_len": 128,
+        "bidirectional": true
+      },
+      "lr": 0.00022520977086178083,
+      "weight_decay": 0.0005194624532466301,
+      "src_run": "t13_d96_L2_h4_ffn2_bi0_ck128_dr0.1",
+      "note": "HPO best + bidirectional mLSTM (chunk-local, 2 streams)"
+    },
+    "best_epoch": 18,
+    "epochs_run": 48,
+    "cap_binding": false,
+    "params_total": 481392
+  },
+  "n_pruned": 0,
+  "n_fail": 0
+}

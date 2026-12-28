@@ -1,0 +1,25 @@
+{
+  "created_at": "",
+  "arch": "xlstm",
+  "study": "xlstm_9f_confirm",
+  "n_features": 9,
+  "epochs_cap": 100,
+  "patience": 30,
+  "seed": 42,
+  "device": "cpu",
+  "cpu_threads": 1,
+  "workers": 4,
+  "mode": "fixed_configs",
+  "search_space": "fixed list confirm_configs.json: top HPO configs (val chr6) re-run at a longer epoch budget",
+  "optimizer": "AdamW, constant lr, grad_clip 1.0",
+  "data": {
+    "train_chroms": "1..22 except 6,9",
+    "val_chroms": [
+      6
+    ],
+    "test_chroms": [],
+    "note": "val chr6 only; test chr9 split never built during HPO/confirm"
+  },
+  "objective": "best val chr6 full-chromosome KL at the confirmation epoch budget",
+  "command": "PYTHONPATH=repo /opt/anaconda3/envs/sago/bin/python repo/transofritto/archzoo_hic/tune_opt34.py --arch xlstm --study xlstm_9f_confirm --nf 9 --workers 4 --epochs 100 --patience 30 --seed 42 --device cpu --cpu_threads 1 --fixed_configs runs/archzoo/_opt34_hpo/xlstm_9f/confirm_configs.json"
+}

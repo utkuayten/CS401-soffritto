@@ -1,0 +1,4 @@
+seed 42 rc=0 [result] status=completed run_id=az_soffritto_ema_9f_s42 raw_val=0.03821@ep17 ema0.9999=0.03682@23 swa5=0.03759@19 duration=1633.5s
+seed 43 rc=0 [result] status=completed run_id=az_soffritto_ema_9f_s43 raw_val=0.03952@ep15 ema0.9999=0.03735@22 swa5=0.03966@18 duration=1572.1s
+seed 44 rc=0 [result] status=completed run_id=az_soffritto_ema_9f_s44 raw_val=0.04022@ep12 ema0.9999=0.03802@20 swa5=0.03839@14 duration=1472.3s
+DONE

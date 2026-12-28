@@ -1,0 +1,7 @@
+[2026-12-28 05:03:51] [smoke_tsmixer] === START smoke_tsmixer arch=tsmixer nf=10 seed=42 val_only=True device=mps threads=4 arch_config={"seg_len": 256, "d_model": 128, "e_layers": 4, "dropout": 0.1} lr=0.001 wd=0.01 ===
+[2026-12-28 05:03:51] [smoke_tsmixer] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {}}
+[2026-12-28 05:03:51] [smoke_tsmixer] model: TSMixerHiCModel params=274648 arch_config={"seg_len": 256, "d_model": 128, "e_layers": 4, "dropout": 0.1} steps/epoch~24 batch_size=8 ema_decay=0.0
+[2026-12-28 05:03:52] [smoke_tsmixer] epoch 1/2 loss=0.95812 train_kl=0.95812 val_kl=0.76020 best=0.76020@1 ep_sec=0.55 rss=548.6MB
+[2026-12-28 05:03:52] [smoke_tsmixer] epoch 2/2 loss=0.79407 train_kl=0.79407 val_kl=0.67624 best=0.67624@2 ep_sec=0.04 rss=549.5MB
+[2026-12-28 05:03:55] [smoke_tsmixer] VAL [raw] @ep2: KL=0.67624 Sp=-0.0141 (reload delta 0.00e+00)
+[2026-12-28 05:03:56] [smoke_tsmixer] === DONE smoke_tsmixer duration=4.4s tsmixer[d128_e4_S256_dr0.1_nnone] 10f seed 42: raw best val 0.67624@ep2 (run 2/2 epochs, cap_binding=True) ===

@@ -1,0 +1,78 @@
+{
+  "created_at": "2026-12-28T03:51:20",
+  "arch": "timemixer",
+  "study": "timemixer_9f",
+  "n_features": 9,
+  "epochs_cap": 120,
+  "patience": 30,
+  "seed": 42,
+  "device": "mps",
+  "cpu_threads": null,
+  "workers": 2,
+  "trials_per_worker": 10,
+  "search_space": {
+    "d_model": [
+      32,
+      64,
+      96,
+      128
+    ],
+    "e_layers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_scales": [
+      2,
+      3,
+      4
+    ],
+    "moving_avg": [
+      7,
+      15,
+      25,
+      51
+    ],
+    "seg_len": [
+      256,
+      512
+    ],
+    "d_ff_factor": [
+      1.0,
+      2.0,
+      4.0
+    ],
+    "head_mode": [
+      "sum",
+      "finest"
+    ],
+    "residual": [
+      false,
+      true
+    ],
+    "dropout": [
+      0.0,
+      0.1
+    ],
+    "lr": "log-uniform [3e-4, 6e-3]",
+    "weight_decay": "log-uniform [1e-4, 1e-1]",
+    "fixed": {
+      "downsample_window": 2,
+      "batch_size": 8,
+      "layer_norm": false
+    }
+  },
+  "optimizer": "AdamW, constant lr, grad_clip 1.0",
+  "data": {
+    "train_chroms": "1..22 except 6,9",
+    "val_chroms": [
+      6
+    ],
+    "test_chroms": [],
+    "note": "val chr6 only; test chr9 split never built during HPO"
+  },
+  "objective": "best val chr6 full-chromosome KL within the trial epoch cap",
+  "pruning": "none during a trial; early stopping patience on val chr6 inside each trial",
+  "command": "/opt/anaconda3/envs/sago/bin/python /Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/archzoo_hic/tune_opt34.py --arch timemixer --study timemixer_9f --nf 9 --workers 2 --trials_per_worker 10 --epochs 120 --patience 30 --seed 42 --device mps"
+}

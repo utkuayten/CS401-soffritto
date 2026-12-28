@@ -1,0 +1,14 @@
+[jobs] 12 jobs, concurrency 3, out /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10_hpo/opt10b_finals
+[1/12] az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s43: completed val=0.05897618302006921 test=0.06299568807867664 ep=6/21 mse=None wall=171s
+[2/12] az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_scr_s42: completed val=0.06121763345128248 test=0.0652135894552401 ep=10/25 mse=None wall=202s
+[3/12] az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s42: completed val=0.05637059378299173 test=0.06202736991359087 ep=12/27 mse=None wall=217s
+[4/12] az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_scr_s43: completed val=0.06344276999273123 test=0.06824983060025257 ep=8/23 mse=None wall=187s
+[5/12] az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_scr_s44: completed val=0.06204279619535617 test=0.06650274315291192 ep=11/26 mse=None wall=212s
+[6/12] az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_10f_teach_pre_s44: completed val=0.05825077852008028 test=0.060453678277558834 ep=14/29 mse=None wall=234s
+[7/12] az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_9f_teach_pre_s42: completed val=0.06095476645619447 test=0.06327794110512659 ep=12/27 mse=None wall=218s
+[8/12] az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_9f_teach_pre_s43: completed val=0.061286011007176504 test=0.0652922683161873 ep=6/21 mse=None wall=170s
+[9/12] az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_9f_teach_scr_s42: completed val=0.06466622920171831 test=0.06641608404705306 ep=7/22 mse=None wall=178s
+[10/12] az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_9f_teach_scr_s43: completed val=0.06294392286511016 test=0.06741306755946032 ep=9/24 mse=None wall=190s
+[11/12] az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_9f_teach_scr_s44: completed val=0.06516653949803095 test=0.06602003187770122 ep=8/23 mse=None wall=181s
+[12/12] az_patchmask_p8s2N13_d64e2h4ff256_dr0.1_9f_teach_pre_s44: completed val=0.061437843721087744 test=0.06284763739046288 ep=12/27 mse=None wall=201s
+[jobs done] 12/12 completed in 806s -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10_hpo/opt10b_finals

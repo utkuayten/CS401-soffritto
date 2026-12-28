@@ -1,0 +1,54 @@
+[2026-12-28 01:07:30] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] === START az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43 soffritto_ext nf=9 seed=43 val_only=False loss={'variant': 'none', 'eps': 0.0, 'lam': 0.0, 'sinkhorn_tau': 0.1, 'sinkhorn_iters': 40} graph={'mode': 'input', 'K': 8, 'kernel': 'cosine3', 'tau': 0.8074, 'gate': 0.1366, 'layers': 2, 'learn_gate': False, 'topo_hic_col': 'HiC'} ema={'decay': 0.9999, 'warmup_epochs': 1.0} ===
+[2026-12-28 01:07:31] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] topology: {'topo_col': 'HiC', 'rows': 52770, 'masked_bins': 1109}
+[2026-12-28 01:07:33] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {"9": 2204}}
+[2026-12-28 01:07:34] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] model: SoffrittoBiLSTM hidden=64 layers=4 params=338448 (graph 0) chunk=32 steps/epoch~1466
+[2026-12-28 01:08:17] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 1/200 loss=0.09569 train_kl=0.09569 aux=nan val_kl=0.05847 best=0.05847@1 ep_sec=42.3 | ema0.9999=0.05456
+[2026-12-28 01:09:01] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 2/200 loss=0.05491 train_kl=0.05491 aux=nan val_kl=0.05931 best=0.05847@1 ep_sec=43.3 | ema0.9999=0.05232
+[2026-12-28 01:09:47] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 3/200 loss=0.04862 train_kl=0.04862 aux=nan val_kl=0.05033 best=0.05033@3 ep_sec=45.4 | ema0.9999=0.05031
+[2026-12-28 01:10:31] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 4/200 loss=0.04469 train_kl=0.04469 aux=nan val_kl=0.04642 best=0.04642@4 ep_sec=43.7 | ema0.9999=0.04869
+[2026-12-28 01:11:16] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 5/200 loss=0.04283 train_kl=0.04283 aux=nan val_kl=0.04790 best=0.04642@4 ep_sec=44.0 | ema0.9999=0.04749
+[2026-12-28 01:12:00] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 6/200 loss=0.04056 train_kl=0.04056 aux=nan val_kl=0.04621 best=0.04621@6 ep_sec=44.0 | ema0.9999=0.04652
+[2026-12-28 01:12:45] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 7/200 loss=0.03909 train_kl=0.03909 aux=nan val_kl=0.04438 best=0.04438@7 ep_sec=44.1 | ema0.9999=0.04569
+[2026-12-28 01:13:30] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 8/200 loss=0.03796 train_kl=0.03796 aux=nan val_kl=0.04589 best=0.04438@7 ep_sec=44.6 | ema0.9999=0.04484
+[2026-12-28 01:14:16] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 9/200 loss=0.03625 train_kl=0.03625 aux=nan val_kl=0.05458 best=0.04438@7 ep_sec=44.8 | ema0.9999=0.04411
+[2026-12-28 01:15:01] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 10/200 loss=0.03541 train_kl=0.03541 aux=nan val_kl=0.05938 best=0.04438@7 ep_sec=45.2 | ema0.9999=0.04346
+[2026-12-28 01:15:47] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 11/200 loss=0.03467 train_kl=0.03467 aux=nan val_kl=0.04449 best=0.04438@7 ep_sec=45.5 | ema0.9999=0.04283
+[2026-12-28 01:16:34] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 12/200 loss=0.03326 train_kl=0.03326 aux=nan val_kl=0.05461 best=0.04438@7 ep_sec=45.8 | ema0.9999=0.04216
+[2026-12-28 01:17:20] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 13/200 loss=0.03255 train_kl=0.03255 aux=nan val_kl=0.04648 best=0.04438@7 ep_sec=45.9 | ema0.9999=0.04157
+[2026-12-28 01:18:06] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 14/200 loss=0.03105 train_kl=0.03105 aux=nan val_kl=0.04598 best=0.04438@7 ep_sec=45.9 | ema0.9999=0.04098
+[2026-12-28 01:18:53] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 15/200 loss=0.03016 train_kl=0.03016 aux=nan val_kl=0.04106 best=0.04106@15 ep_sec=46.4 | ema0.9999=0.04039
+[2026-12-28 01:19:40] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 16/200 loss=0.02889 train_kl=0.02889 aux=nan val_kl=0.05478 best=0.04106@15 ep_sec=46.4 | ema0.9999=0.03988
+[2026-12-28 01:20:28] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 17/200 loss=0.02838 train_kl=0.02838 aux=nan val_kl=0.04618 best=0.04106@15 ep_sec=46.9 | ema0.9999=0.03945
+[2026-12-28 01:21:16] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 18/200 loss=0.02820 train_kl=0.02820 aux=nan val_kl=0.04408 best=0.04106@15 ep_sec=47.2 | ema0.9999=0.03908
+[2026-12-28 01:22:04] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 19/200 loss=0.02590 train_kl=0.02590 aux=nan val_kl=0.05005 best=0.04106@15 ep_sec=47.7 | ema0.9999=0.03870
+[2026-12-28 01:22:52] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 20/200 loss=0.02512 train_kl=0.02512 aux=nan val_kl=0.04512 best=0.04106@15 ep_sec=48.0 | ema0.9999=0.03851
+[2026-12-28 01:23:41] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 21/200 loss=0.02500 train_kl=0.02500 aux=nan val_kl=0.04554 best=0.04106@15 ep_sec=48.6 | ema0.9999=0.03836
+[2026-12-28 01:24:31] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 22/200 loss=0.02296 train_kl=0.02296 aux=nan val_kl=0.04644 best=0.04106@15 ep_sec=48.6 | ema0.9999=0.03834
+[2026-12-28 01:25:20] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 23/200 loss=0.02214 train_kl=0.02214 aux=nan val_kl=0.04414 best=0.04106@15 ep_sec=48.9 | ema0.9999=0.03841
+[2026-12-28 01:26:10] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 24/200 loss=0.02120 train_kl=0.02120 aux=nan val_kl=0.04541 best=0.04106@15 ep_sec=49.1 | ema0.9999=0.03850
+[2026-12-28 01:27:00] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 25/200 loss=0.02050 train_kl=0.02050 aux=nan val_kl=0.04807 best=0.04106@15 ep_sec=49.5 | ema0.9999=0.03879
+[2026-12-28 01:27:50] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 26/200 loss=0.01975 train_kl=0.01975 aux=nan val_kl=0.04871 best=0.04106@15 ep_sec=49.8 | ema0.9999=0.03915
+[2026-12-28 01:28:40] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 27/200 loss=0.01945 train_kl=0.01945 aux=nan val_kl=0.04953 best=0.04106@15 ep_sec=49.8 | ema0.9999=0.03951
+[2026-12-28 01:29:31] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 28/200 loss=0.01832 train_kl=0.01832 aux=nan val_kl=0.05212 best=0.04106@15 ep_sec=50.2 | ema0.9999=0.03994
+[2026-12-28 01:30:23] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 29/200 loss=0.01791 train_kl=0.01791 aux=nan val_kl=0.04783 best=0.04106@15 ep_sec=50.9 | ema0.9999=0.04028
+[2026-12-28 01:31:15] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 30/200 loss=0.01708 train_kl=0.01708 aux=nan val_kl=0.04559 best=0.04106@15 ep_sec=52.0 | ema0.9999=0.04047
+[2026-12-28 01:32:07] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 31/200 loss=0.01581 train_kl=0.01581 aux=nan val_kl=0.05320 best=0.04106@15 ep_sec=51.7 | ema0.9999=0.04073
+[2026-12-28 01:32:55] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 32/200 loss=0.01655 train_kl=0.01655 aux=nan val_kl=0.04729 best=0.04106@15 ep_sec=47.5 | ema0.9999=0.04102
+[2026-12-28 01:33:41] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 33/200 loss=0.01562 train_kl=0.01562 aux=nan val_kl=0.04710 best=0.04106@15 ep_sec=45.0 | ema0.9999=0.04127
+[2026-12-28 01:34:27] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 34/200 loss=0.01500 train_kl=0.01500 aux=nan val_kl=0.04935 best=0.04106@15 ep_sec=45.6 | ema0.9999=0.04137
+[2026-12-28 01:35:13] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 35/200 loss=0.01478 train_kl=0.01478 aux=nan val_kl=0.05044 best=0.04106@15 ep_sec=45.9 | ema0.9999=0.04155
+[2026-12-28 01:35:59] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 36/200 loss=0.01422 train_kl=0.01422 aux=nan val_kl=0.04814 best=0.04106@15 ep_sec=45.3 | ema0.9999=0.04174
+[2026-12-28 01:36:45] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 37/200 loss=0.01403 train_kl=0.01403 aux=nan val_kl=0.05020 best=0.04106@15 ep_sec=45.6 | ema0.9999=0.04184
+[2026-12-28 01:37:32] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 38/200 loss=0.01376 train_kl=0.01376 aux=nan val_kl=0.04884 best=0.04106@15 ep_sec=45.6 | ema0.9999=0.04201
+[2026-12-28 01:38:18] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 39/200 loss=0.01358 train_kl=0.01358 aux=nan val_kl=0.04426 best=0.04106@15 ep_sec=45.9 | ema0.9999=0.04200
+[2026-12-28 01:39:05] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 40/200 loss=0.01263 train_kl=0.01263 aux=nan val_kl=0.04508 best=0.04106@15 ep_sec=46.1 | ema0.9999=0.04214
+[2026-12-28 01:39:52] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 41/200 loss=0.01266 train_kl=0.01266 aux=nan val_kl=0.04870 best=0.04106@15 ep_sec=46.4 | ema0.9999=0.04225
+[2026-12-28 01:40:38] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 42/200 loss=0.01252 train_kl=0.01252 aux=nan val_kl=0.04963 best=0.04106@15 ep_sec=46.3 | ema0.9999=0.04236
+[2026-12-28 01:41:25] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 43/200 loss=0.01193 train_kl=0.01193 aux=nan val_kl=0.05150 best=0.04106@15 ep_sec=46.2 | ema0.9999=0.04265
+[2026-12-28 01:42:07] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 44/200 loss=0.01188 train_kl=0.01188 aux=nan val_kl=0.04851 best=0.04106@15 ep_sec=41.0 | ema0.9999=0.04283
+[2026-12-28 01:42:48] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] epoch 45/200 loss=0.01207 train_kl=0.01207 aux=nan val_kl=0.05341 best=0.04106@15 ep_sec=40.9 | ema0.9999=0.04298
+[2026-12-28 01:42:48] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] early stop at epoch 45 (raw val no improvement for 30 epochs)
+[2026-12-28 01:43:07] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] TEST (once) arm raw @ep15: KL=0.03963 Sp=0.9296
+[2026-12-28 01:43:07] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] VAL arm raw @ep15: KL=0.04106 (reload delta 0.00e+00)
+[2026-12-28 01:43:26] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] TEST (once) arm ema0.9999 @ep22: KL=0.03617 Sp=0.9320
+[2026-12-28 01:43:26] [az_opt8a_gi_cosine3_K8_t0.8074_g0.1366_L1_9f_s43] VAL arm ema0.9999 @ep22: KL=0.03834 (reload delta 0.00e+00)

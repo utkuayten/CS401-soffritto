@@ -1,0 +1,75 @@
+{
+  "run_id": "t16_inv_d128_e3_sc10x8_dr0",
+  "config": {
+    "arch_config": {
+      "fine_mode": "inv",
+      "d_model": 128,
+      "e_layers": 3,
+      "n_heads": 4,
+      "d_ff": 512,
+      "dropout": 0.0,
+      "scales": [
+        [
+          10,
+          8
+        ]
+      ],
+      "seq_len": 32,
+      "pos_enc": "abs",
+      "fusion": "concat"
+    },
+    "lr": 0.0009909459451513934,
+    "weight_decay": 0.0003923103957643718,
+    "tag_params": {
+      "pos_enc": "rope",
+      "fusion": "gate",
+      "patch_cfg": "16x8",
+      "scales_key": "10x8",
+      "d_ff_factor": 4.0
+    }
+  },
+  "mode": "teacher_history",
+  "n_features": 10,
+  "seed": 42,
+  "epochs_cap": 70,
+  "patience": 18,
+  "returncode": 0,
+  "wall_sec": 354.82863903045654,
+  "command": "/opt/anaconda3/envs/sago/bin/python repo/transofritto/archzoo_hic/train_ms_window.py --arch_config {\"fine_mode\": \"inv\", \"d_model\": 128, \"e_layers\": 3, \"n_heads\": 4, \"d_ff\": 512, \"dropout\": 0.0, \"scales\": [[10, 8]], \"seq_len\": 32, \"pos_enc\": \"abs\", \"fusion\": \"concat\"} --mode teacher_history --n_features 10 --lr 0.0009909459451513934 --weight_decay 0.0003923103957643718 --epochs 70 --patience 18 --seed 42 --val_only --no_record --device mps --batch_size 128 --run_id t16_inv_d128_e3_sc10x8_dr0 --runs_root /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ms_10f_teacher",
+  "status": "completed",
+  "best_val_kl": 0.060060007118386445,
+  "best_epoch": 4,
+  "epochs_run": 22,
+  "cap_binding": false,
+  "val_spearman": 0.9252841995488312,
+  "val_reload_delta": 0.0,
+  "epoch_sec_median": 15.556818008422852,
+  "peak_memory": "peak RSS 1038 MB; peak mps_driver_allocated 129 MB",
+  "duration_seconds": 352.003653049469,
+  "params_total": 829920,
+  "params_trainable": 829920,
+  "val_trajectory": [
+    0.065512,
+    0.061235,
+    0.061411,
+    0.06006,
+    0.061074,
+    0.062254,
+    0.064933,
+    0.06829,
+    0.064719,
+    0.067154,
+    0.069457,
+    0.066978,
+    0.072053,
+    0.073777,
+    0.080152,
+    0.073617,
+    0.072733,
+    0.072978,
+    0.076154,
+    0.075273,
+    0.077549,
+    0.076101
+  ]
+}

@@ -1,0 +1,4 @@
+[2026-12-27 14:49:20] [tune_stack_9f] === tune_stack start nf=9 trials=45 timeout=1500.0s epochs=120 patience=40 device=mps seed=42 study=stack_resid_9f_s42 ===
+[2026-12-27 14:49:23] [tune_stack_9f] val chr6 rows=3342 teacher-only KL=0.03687 train rows=47224
+[2026-12-27 15:08:35] [tune_stack_9f] optimize finished in 1151.5s; trials=45 states={'COMPLETE': 19, 'PRUNED': 26, 'FAIL': 0}
+[2026-12-27 15:08:35] [tune_stack_9f] best trial: {"number": 29, "params": {"model_type": "conv", "context": 8, "hidden": 64, "layers": 3, "dropout": 0.0, "lr": 0.0024490962933945786, "weight_decay": 0.0002726318056463926, "lam": 0.02836913478687428}, "value_best_val_kl": 0.03587670967755719, "best_epoch": 57, "epochs_run": 97, "params_count": 50192}

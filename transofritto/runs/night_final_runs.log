@@ -1,0 +1,78 @@
+=== driver start 2026-12-22 02:17:08 tsv=scripts/night_final_runs.tsv ===
+2026-12-22 02:17:08 START final_h1_hic_best cell=H1 mode=hic data=data/H1_genomic_hic.csv
+2026-12-22 02:21:23 END final_h1_hic_best rc=0 wall=255s val_kl/test_kl=0.06057 0.06469
+2026-12-22 02:21:23 START final_h1_nohic_best cell=H1 mode=nohic data=repo/transofritto/data/H1_genomic.csv
+2026-12-22 02:29:21 END final_h1_nohic_best rc=0 wall=478s val_kl/test_kl=0.06166 0.06233
+2026-12-22 02:29:21 START final_H9_hic_best cell=H9 mode=hic data=data/H9_genomic_hic.csv
+2026-12-22 02:36:50 END final_H9_hic_best rc=0 wall=449s val_kl/test_kl=0.07102 0.1074
+2026-12-22 02:36:50 START final_HCT116_hic_best cell=HCT116 mode=hic data=data/HCT116_genomic_hic.csv
+2026-12-22 02:41:08 END final_HCT116_hic_best rc=0 wall=258s val_kl/test_kl=0.10849 0.06331
+2026-12-22 02:41:08 START final_mESC_hic_best cell=mESC mode=hic data=data/mESC_genomic_hic.csv
+2026-12-22 02:44:57 END final_mESC_hic_best rc=0 wall=229s val_kl/test_kl=0.10099 0.08796
+2026-12-22 02:44:57 START final_mNPC_hic_best cell=mNPC mode=hic data=data/mNPC_genomic_hic.csv
+2026-12-22 02:47:32 END final_mNPC_hic_best rc=0 wall=155s val_kl/test_kl=0.07804 0.08237
+2026-12-22 02:47:32 START final_H9_nohic_best cell=H9 mode=nohic data=repo/transofritto/data/H9_genomic.csv
+2026-12-22 02:55:00 END final_H9_nohic_best rc=0 wall=448s val_kl/test_kl=0.07307 0.09297
+2026-12-22 02:55:00 START final_HCT116_nohic_best cell=HCT116 mode=nohic data=repo/transofritto/data/HCT116_genomic.csv
+2026-12-22 02:59:18 END final_HCT116_nohic_best rc=0 wall=258s val_kl/test_kl=0.10305 0.0642
+2026-12-22 02:59:18 START final_mESC_nohic_best cell=mESC mode=nohic data=repo/transofritto/data/mESC_genomic.csv
+2026-12-22 03:04:48 END final_mESC_nohic_best rc=0 wall=330s val_kl/test_kl=0.09561 0.09012
+2026-12-22 03:04:48 START final_mNPC_nohic_best cell=mNPC mode=nohic data=repo/transofritto/data/mNPC_genomic.csv
+2026-12-22 03:08:36 END final_mNPC_nohic_best rc=0 wall=228s val_kl/test_kl=0.07862 0.07317
+2026-12-22 03:08:36 START final_h1_hic_eig250 cell=H1 mode=hic data=data/tmp/H1_genomic_hic_alt_eig250.csv
+2026-12-22 03:12:54 END final_h1_hic_eig250 rc=0 wall=258s val_kl/test_kl=0.0598 0.06452
+2026-12-22 03:12:54 START final_h1_hic_locoe50 cell=H1 mode=hic data=data/tmp/H1_genomic_hic_alt_locoe50.csv
+2026-12-22 03:17:13 END final_h1_hic_locoe50 rc=0 wall=259s val_kl/test_kl=0.06152 0.06592
+=== driver done 2026-12-22 03:17:13 ===
+=== driver start 2026-12-22 03:17:21 tsv=scripts/night_final_runs_seeds.tsv ===
+2026-12-22 03:17:21 START final_h1_hic_best_s43 cell=H1 mode=hic data=data/H1_genomic_hic.csv
+2026-12-22 03:22:42 END final_h1_hic_best_s43 rc=0 wall=321s val_kl/test_kl=0.06007 0.0651
+2026-12-22 03:22:42 START final_h1_nohic_best_s43 cell=H1 mode=nohic data=repo/transofritto/data/H1_genomic.csv
+2026-12-22 03:29:38 END final_h1_nohic_best_s43 rc=0 wall=416s val_kl/test_kl=0.06182 0.06674
+2026-12-22 03:29:38 START final_h1_hic_best_s44 cell=H1 mode=hic data=data/H1_genomic_hic.csv
+2026-12-22 03:34:59 END final_h1_hic_best_s44 rc=0 wall=321s val_kl/test_kl=0.06015 0.06439
+2026-12-22 03:34:59 START final_h1_nohic_best_s44 cell=H1 mode=nohic data=repo/transofritto/data/H1_genomic.csv
+2026-12-22 03:41:24 END final_h1_nohic_best_s44 rc=0 wall=385s val_kl/test_kl=0.06284 0.06297
+2026-12-22 03:41:24 START final_H9_hic_best_s43 cell=H9 mode=hic data=data/H9_genomic_hic.csv
+2026-12-22 03:45:29 END final_H9_hic_best_s43 rc=0 wall=245s val_kl/test_kl=0.07313 0.10196
+2026-12-22 03:45:29 START final_H9_nohic_best_s43 cell=H9 mode=nohic data=repo/transofritto/data/H9_genomic.csv
+2026-12-22 03:50:41 END final_H9_nohic_best_s43 rc=0 wall=312s val_kl/test_kl=0.07337 0.09287
+2026-12-22 03:50:41 START final_HCT116_hic_best_s43 cell=HCT116 mode=hic data=data/HCT116_genomic_hic.csv
+2026-12-22 03:57:37 END final_HCT116_hic_best_s43 rc=0 wall=416s val_kl/test_kl=0.09909 0.06324
+2026-12-22 03:57:37 START final_HCT116_nohic_best_s43 cell=HCT116 mode=nohic data=repo/transofritto/data/HCT116_genomic.csv
+2026-12-22 04:02:58 END final_HCT116_nohic_best_s43 rc=0 wall=321s val_kl/test_kl=0.1025 0.06356
+2026-12-22 04:02:58 START final_mESC_hic_best_s43 cell=mESC mode=hic data=data/mESC_genomic_hic.csv
+2026-12-22 04:09:17 END final_mESC_hic_best_s43 rc=0 wall=379s val_kl/test_kl=0.09724 0.08711
+2026-12-22 04:09:17 START final_mESC_nohic_best_s43 cell=mESC mode=nohic data=repo/transofritto/data/mESC_genomic.csv
+2026-12-22 04:15:37 END final_mESC_nohic_best_s43 rc=0 wall=380s val_kl/test_kl=0.09795 0.08812
+2026-12-22 04:15:37 START final_mNPC_hic_best_s43 cell=mNPC mode=hic data=data/mNPC_genomic_hic.csv
+2026-12-22 04:19:50 END final_mNPC_hic_best_s43 rc=0 wall=253s val_kl/test_kl=0.07804 0.08098
+2026-12-22 04:19:50 START final_mNPC_nohic_best_s43 cell=mNPC mode=nohic data=repo/transofritto/data/mNPC_genomic.csv
+2026-12-22 04:22:48 END final_mNPC_nohic_best_s43 rc=0 wall=178s val_kl/test_kl=0.08139 0.07795
+2026-12-22 04:22:48 START final_h1_hic_eig250_s43 cell=H1 mode=hic data=data/tmp/H1_genomic_hic_alt_eig250.csv
+2026-12-22 04:29:13 END final_h1_hic_eig250_s43 rc=0 wall=385s val_kl/test_kl=0.0604 0.0667
+2026-12-22 04:29:13 START final_h1_hic_locoe50_s43 cell=H1 mode=hic data=data/tmp/H1_genomic_hic_alt_locoe50.csv
+2026-12-22 04:34:34 END final_h1_hic_locoe50_s43 rc=0 wall=321s val_kl/test_kl=0.06111 0.06642
+=== driver done 2026-12-22 04:34:34 ===
+=== driver start 2026-12-22 04:35:21 tsv=scripts/night_final_runs_seeds44.tsv ===
+2026-12-22 04:35:21 START final_H9_hic_best_s44 cell=H9 mode=hic data=data/H9_genomic_hic.csv
+2026-12-22 04:42:47 END final_H9_hic_best_s44 rc=0 wall=446s val_kl/test_kl=0.06975 0.10423
+2026-12-22 04:42:47 START final_H9_nohic_best_s44 cell=H9 mode=nohic data=repo/transofritto/data/H9_genomic.csv
+2026-12-22 04:50:17 END final_H9_nohic_best_s44 rc=0 wall=450s val_kl/test_kl=0.07096 0.09286
+2026-12-22 04:50:17 START final_HCT116_hic_best_s44 cell=HCT116 mode=hic data=data/HCT116_genomic_hic.csv
+2026-12-22 04:56:10 END final_HCT116_hic_best_s44 rc=0 wall=353s val_kl/test_kl=0.10842 0.06281
+2026-12-22 04:56:10 START final_HCT116_nohic_best_s44 cell=HCT116 mode=nohic data=repo/transofritto/data/HCT116_genomic.csv
+2026-12-22 05:02:02 END final_HCT116_nohic_best_s44 rc=0 wall=352s val_kl/test_kl=0.10436 0.06234
+2026-12-22 05:02:02 START final_mESC_hic_best_s44 cell=mESC mode=hic data=data/mESC_genomic_hic.csv
+2026-12-22 05:08:22 END final_mESC_hic_best_s44 rc=0 wall=380s val_kl/test_kl=0.09833 0.08619
+2026-12-22 05:08:22 START final_mESC_nohic_best_s44 cell=mESC mode=nohic data=repo/transofritto/data/mESC_genomic.csv
+2026-12-22 05:10:56 END final_mESC_nohic_best_s44 rc=0 wall=154s val_kl/test_kl=0.10812 0.09501
+2026-12-22 05:10:56 START final_mNPC_hic_best_s44 cell=mNPC mode=hic data=data/mNPC_genomic_hic.csv
+2026-12-22 05:13:30 END final_mNPC_hic_best_s44 rc=0 wall=154s val_kl/test_kl=0.07875 0.08073
+2026-12-22 05:13:30 START final_mNPC_nohic_best_s44 cell=mNPC mode=nohic data=repo/transofritto/data/mNPC_genomic.csv
+2026-12-22 05:16:04 END final_mNPC_nohic_best_s44 rc=0 wall=154s val_kl/test_kl=0.08503 0.08107
+2026-12-22 05:16:04 START final_h1_hic_eig250_s44 cell=H1 mode=hic data=data/tmp/H1_genomic_hic_alt_eig250.csv
+2026-12-22 05:21:25 END final_h1_hic_eig250_s44 rc=0 wall=321s val_kl/test_kl=0.05939 0.06569
+2026-12-22 05:21:25 START final_h1_hic_locoe50_s44 cell=H1 mode=hic data=data/tmp/H1_genomic_hic_alt_locoe50.csv
+2026-12-22 05:26:46 END final_h1_hic_locoe50_s44 rc=0 wall=321s val_kl/test_kl=0.06108 0.06413
+=== driver done 2026-12-22 05:26:46 ===

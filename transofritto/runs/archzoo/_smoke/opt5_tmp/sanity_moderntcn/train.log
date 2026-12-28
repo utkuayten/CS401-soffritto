@@ -1,0 +1,8 @@
+[2026-12-28 05:04:25] [sanity_moderntcn] === START sanity_moderntcn arch=moderntcn nf=10 seed=42 val_only=True device=mps threads=4 arch_config={"dims": [32, 64], "num_blocks": [2, 2], "large_size": [51, 51]} lr=0.001 wd=0.01 ===
+[2026-12-28 05:04:25] [sanity_moderntcn] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {}}
+[2026-12-28 05:04:26] [sanity_moderntcn] model: ModernTCNHiCModel params=1142576 arch_config={"dims": [32, 64], "num_blocks": [2, 2], "large_size": [51, 51]} steps/epoch~20 batch_size=8 ema_decay=0.0
+[2026-12-28 05:04:46] [sanity_moderntcn] epoch 1/12 loss=0.30260 train_kl=0.30260 val_kl=0.20166 best=0.20166@1 ep_sec=19.79 rss=2379.5MB
+[2026-12-28 05:04:58] [sanity_moderntcn] epoch 6/12 loss=0.07988 train_kl=0.07988 val_kl=0.08338 best=0.08338@6 ep_sec=2.45 rss=2397.0MB
+[2026-12-28 05:05:13] [sanity_moderntcn] epoch 12/12 loss=0.05787 train_kl=0.05787 val_kl=0.09448 best=0.07014@11 ep_sec=2.46 rss=2402.8MB
+[2026-12-28 05:05:16] [sanity_moderntcn] VAL [raw] @ep11: KL=0.07014 Sp=0.9141 (reload delta 0.00e+00)
+[2026-12-28 05:05:17] [sanity_moderntcn] === DONE sanity_moderntcn duration=50.9s moderntcn[d32-64_b2-2_k51-51_ps8_dr0.1] 10f seed 42: raw best val 0.07014@ep11 (run 12/12 epochs, cap_binding=True) ===

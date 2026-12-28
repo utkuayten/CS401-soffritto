@@ -1,0 +1,3 @@
+[2026-12-27 15:02:06] [t26] model: input=stack type=mlp in_ch=25 ctx=16 hidden=64 layers=3 dropout=0.0 params=62224 lr=0.004043916974963579 wd=0.0010709365051447474 lam=0.0014847930566406064 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:02:13] [t26] early stop at epoch 44 (no val improvement > 1e-05 for 40 epochs)
+[2026-12-27 15:02:13] [t26] TRIAL 26 done: val_kl=0.03631 @ep4 (44 ep, 7.2s) model=mlp ctx=16 h=64 l=3 drop=0.0 lr=4.04e-03 wd=1.07e-03 lam=0.00148

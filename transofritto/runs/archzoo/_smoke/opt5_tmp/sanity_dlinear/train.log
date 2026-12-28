@@ -1,0 +1,16 @@
+[2026-12-28 05:05:44] [sanity_dlinear] === START sanity_dlinear arch=dlinear nf=10 seed=42 val_only=True device=mps threads=4 arch_config={"seg_len": 256, "moving_avg": 25, "individual": false} lr=0.001 wd=0.01 ===
+[2026-12-28 05:05:44] [sanity_dlinear] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {}}
+[2026-12-28 05:05:45] [sanity_dlinear] model: DLinearHiCModel params=131760 arch_config={"seg_len": 256, "moving_avg": 25, "individual": false} steps/epoch~24 batch_size=8 ema_decay=0.0
+[2026-12-28 05:05:45] [sanity_dlinear] epoch 1/60 loss=0.66042 train_kl=0.66042 val_kl=0.60612 best=0.60612@1 ep_sec=0.37 rss=503.1MB
+[2026-12-28 05:05:46] [sanity_dlinear] epoch 6/60 loss=0.37806 train_kl=0.37806 val_kl=0.33626 best=0.33626@6 ep_sec=0.11 rss=505.7MB
+[2026-12-28 05:05:46] [sanity_dlinear] epoch 12/60 loss=0.23442 train_kl=0.23442 val_kl=0.22826 best=0.22826@12 ep_sec=0.10 rss=506.2MB
+[2026-12-28 05:05:47] [sanity_dlinear] epoch 18/60 loss=0.17289 train_kl=0.17289 val_kl=0.18786 best=0.18786@18 ep_sec=0.10 rss=506.7MB
+[2026-12-28 05:05:48] [sanity_dlinear] epoch 24/60 loss=0.13530 train_kl=0.13530 val_kl=0.15288 best=0.15288@24 ep_sec=0.10 rss=507.2MB
+[2026-12-28 05:05:48] [sanity_dlinear] epoch 30/60 loss=0.11119 train_kl=0.11119 val_kl=0.13245 best=0.13245@30 ep_sec=0.11 rss=507.7MB
+[2026-12-28 05:05:49] [sanity_dlinear] epoch 36/60 loss=0.10234 train_kl=0.10234 val_kl=0.11669 best=0.11669@36 ep_sec=0.11 rss=508.2MB
+[2026-12-28 05:05:50] [sanity_dlinear] epoch 42/60 loss=0.09288 train_kl=0.09288 val_kl=0.10799 best=0.10799@42 ep_sec=0.10 rss=508.7MB
+[2026-12-28 05:05:50] [sanity_dlinear] epoch 48/60 loss=0.08963 train_kl=0.08963 val_kl=0.10102 best=0.10102@48 ep_sec=0.11 rss=509.4MB
+[2026-12-28 05:05:51] [sanity_dlinear] epoch 54/60 loss=0.08799 train_kl=0.08799 val_kl=0.09596 best=0.09596@54 ep_sec=0.11 rss=509.9MB
+[2026-12-28 05:05:52] [sanity_dlinear] epoch 60/60 loss=0.08413 train_kl=0.08413 val_kl=0.09361 best=0.09361@60 ep_sec=0.11 rss=510.3MB
+[2026-12-28 05:05:55] [sanity_dlinear] VAL [raw] @ep60: KL=0.09361 Sp=0.8727 (reload delta 0.00e+00)
+[2026-12-28 05:05:55] [sanity_dlinear] === DONE sanity_dlinear duration=10.5s dlinear[S256_ma25_ind0] 10f seed 42: raw best val 0.09361@ep60 (run 60/60 epochs, cap_binding=True) ===

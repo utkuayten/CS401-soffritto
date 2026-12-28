@@ -1,0 +1,82 @@
+{
+  "created_at": "2026-12-27T15:08:35+03:00",
+  "n_features": 9,
+  "study_name": "stack_resid_9f_s42",
+  "n_trials": 45,
+  "n_complete": 19,
+  "n_pruned": 26,
+  "n_fail": 0,
+  "elapsed_sec": 1151.548889875412,
+  "teacher_val_kl_chr6": 0.03686950441705372,
+  "epochs_cap": 120,
+  "patience": 40,
+  "seed": 42,
+  "note": "val chr6 only; test chr9 never built or evaluated during HPO",
+  "best": {
+    "number": 29,
+    "params": {
+      "model_type": "conv",
+      "context": 8,
+      "hidden": 64,
+      "layers": 3,
+      "dropout": 0.0,
+      "lr": 0.0024490962933945786,
+      "weight_decay": 0.0002726318056463926,
+      "lam": 0.02836913478687428
+    },
+    "value_best_val_kl": 0.03587670967755719,
+    "best_epoch": 57,
+    "epochs_run": 97,
+    "params_count": 50192
+  },
+  "best_per_model_type": {
+    "conv": {
+      "number": 29,
+      "params": {
+        "model_type": "conv",
+        "context": 8,
+        "hidden": 64,
+        "layers": 3,
+        "dropout": 0.0,
+        "lr": 0.0024490962933945786,
+        "weight_decay": 0.0002726318056463926,
+        "lam": 0.02836913478687428
+      },
+      "value_best_val_kl": 0.03587670967755719,
+      "best_epoch": 57,
+      "epochs_run": 97
+    },
+    "mlp": {
+      "number": 43,
+      "params": {
+        "model_type": "mlp",
+        "context": 8,
+        "hidden": 256,
+        "layers": 1,
+        "dropout": 0.1,
+        "lr": 0.0003925428659671518,
+        "weight_decay": 0.0010983601040796562,
+        "lam": 0.012359054586631854
+      },
+      "value_best_val_kl": 0.035954611201881835,
+      "best_epoch": 41,
+      "epochs_run": 81
+    },
+    "bilstm": {
+      "number": 36,
+      "params": {
+        "model_type": "bilstm",
+        "context": 8,
+        "hidden": 256,
+        "layers": 1,
+        "dropout": 0.1,
+        "lr": 0.0007034954456844455,
+        "weight_decay": 0.0001583635210166927,
+        "lam": 0.013413127744630304
+      },
+      "value_best_val_kl": 0.03598313283095054,
+      "best_epoch": 41,
+      "epochs_run": 81
+    }
+  }
+}

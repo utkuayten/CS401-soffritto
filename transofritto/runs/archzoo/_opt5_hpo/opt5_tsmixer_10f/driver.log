@@ -1,0 +1,2 @@
+[parent] all workers done in 1262s
+[summary] {"study": "opt5_tsmixer_10f", "n_trials": 16, "states": {"COMPLETE": 16, "PRUNED": 0, "FAIL": 0}, "best_val_kl": 0.04509052634239197, "best_config": {"arch_config": {"seg_len": 128, "d_model": 256, "e_layers": 4, "dropout": 0.1, "norm": "none"}, "lr": 0.0009361869981390098, "weight_decay": 0.0010815691816059984}}

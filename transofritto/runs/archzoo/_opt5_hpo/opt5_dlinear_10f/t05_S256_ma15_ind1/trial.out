@@ -1,0 +1,6 @@
+[2026-12-28 05:37:00] [t05_S256_ma15_ind1] === START t05_S256_ma15_ind1 arch=dlinear nf=10 seed=42 val_only=True device=mps threads=4 arch_config={"seg_len": 256, "moving_avg": 15, "individual": true} lr=0.0058408867010945635 wd=1.1007452048672183e-05 ===
+[2026-12-28 05:37:00] [t05_S256_ma15_ind1] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {}}
+[2026-12-28 05:37:01] [t05_S256_ma15_ind1] model: DLinearHiCModel params=1316016 arch_config={"seg_len": 256, "moving_avg": 15, "individual": true} steps/epoch~24 batch_size=8 ema_decay=0.0
+[2026-12-28 05:38:23] [t05_S256_ma15_ind1] early stop at epoch 123 (val no improvement for 50 epochs)
+[2026-12-28 05:38:27] [t05_S256_ma15_ind1] VAL [raw] @ep73: KL=0.08245 Sp=0.8817 (reload delta 0.00e+00)
+[2026-12-28 05:38:28] [t05_S256_ma15_ind1] === DONE t05_S256_ma15_ind1 duration=87.3s dlinear[S256_ma15_ind1] 10f seed 42: raw best val 0.08245@ep73 (run 123/250 epochs, cap_binding=False) ===

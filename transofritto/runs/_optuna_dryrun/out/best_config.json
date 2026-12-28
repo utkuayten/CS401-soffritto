@@ -1,0 +1,60 @@
+{
+  "study_name": "dryrun_hic_hybrid",
+  "trial_number": 0,
+  "best_val_kl": 0.13085553368247813,
+  "params": {
+    "seq_len": 64,
+    "d_model": 128,
+    "n_heads": 2,
+    "e_layers": 1,
+    "d_layers": 2,
+    "d_ff": 512,
+    "dropout": 0.06780602616231217,
+    "factor": 3,
+    "lr": 3.1245650712608725e-05,
+    "weight_decay": 0.0002801635158716259,
+    "activation": "relu",
+    "attn": "full"
+  },
+  "user_attrs": {
+    "best_epoch": 1,
+    "duration_sec": 37.02234101295471,
+    "epochs_run": 1,
+    "error": "",
+    "n_params": 741008,
+    "peak_rss_mb": 685.3,
+    "run_dir": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/_optuna_dryrun/out/trials/trial_0000"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_kl": 0.3555740626664135,
+      "val_kl": 0.13085553368247813,
+      "val_metrics": {
+        "KL": 0.13085544841156588,
+        "MAE": 0.020220810928833828,
+        "MSE": 0.0008351734319675274,
+        "RMSE": 0.02889936732815318,
+        "SpearmanR": 0.8447147803817934,
+        "Wasserstein": 0.9268025276659344,
+        "KSstat": 0.3416526845637584,
+        "KL_batchmean_rows": 0.13085553368247813
+      },
+      "steps": 358,
+      "epoch_sec": 29.043172121047974,
+      "sec_per_step": 0.08112617910907255,
+      "ms_per_step": 81.12617910907255,
+      "final_lr": 3.1245650712608725e-05,
+      "last_grad_norm": 0.49468547105789185,
+      "mem_rss_mb": 685.3,
+      "mem_peak_rss_mb": 685.3,
+      "mem_mps_allocated_mb": 19.9,
+      "mem_mps_driver_mb": 1264.4,
+      "val_sec": 1.118278980255127,
+      "improved": true,
+      "best_val_kl": 0.13085553368247813
+    }
+  ],
+  "saved_at": "2026-12-22 00:26:43",
+  "how_to_use": "python transofritto/hic_hybrid/train_hic_hybrid.py --cell <cell> --data_csv <csv> --seq_len 64 --label_len 32 --pred_len 1 --d_model 128 --n_heads 2 --e_layers 1 --d_layers 2 --d_ff 512 --dropout 0.06780602616231217 --factor 3 --activation relu --attn full --lr 3.1245650712608725e-05 --weight_decay 0.0002801635158716259 --epochs 15 --patience 3 --batch_size <recommended>"
+}

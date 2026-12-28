@@ -1,0 +1,8 @@
+[2026-12-28 21:36:54] [t003] trial 3 params={"model_config": {"model_type": "bilstm", "context": 16, "hidden": 64, "layers": 1, "dropout": 0.1}, "lr": 0.0011454201562599393, "weight_decay": 0.0009833181933644897, "lam": 0.0016634129977434798}
+[2026-12-28 21:36:54] [t003] === START h1_stack_9f_s42_t003 family=stack protocol=intra_H1 nf=9 seed=42 val_only=True device=mps model_config={"model_type": "bilstm", "context": 16, "hidden": 64, "layers": 1, "dropout": 0.1} lr=0.0011454201562599393 wd=0.0009833181933644897 epochs=300 patience=60 ema=[] swa=[] ===
+[2026-12-28 21:36:54] [t003] data rows: {"train": {"H1:1": 4509, "H1:2": 4631, "H1:3": 3794, "H1:4": 3716, "H1:5": 3451, "H1:7": 3074, "H1:8": 2803, "H1:10": 2615, "H1:11": 2607, "H1:12": 2588, "H1:13": 1921, "H1:14": 1715, "H1:15": 1531, "H1:16": 1569, "H1:17": 1552, "H1:18": 1478, "H1:19": 1082, "H1:20": 1219, "H1:21": 687, "H1:22": 682}, "val": {"H1:6": 3342}, "test": {}} scaler_fit_rows=47224 data_id=ba73525990929fe4
+[2026-12-28 21:36:55] [t003] model: StackResidual params=48656 config={"model_type": "bilstm", "context": 16, "hidden": 64, "layers": 1, "dropout": 0.1} steps/epoch~13 ema_warmup_steps=0
+[2026-12-28 21:36:55] [t003] stack segments: 195 (seg_len=256, halo k=16, seg_batch=16, steps/epoch=13, lam=0.0016634129977434798)
+[2026-12-28 21:37:41] [t003] early stop at epoch 87 (patience 60 satisfied for all arms; last arm improvement at epoch 27)
+[2026-12-28 21:37:44] [t003] VAL [raw] @ep27: KL=0.03621 Sp=0.9412 (reload delta 0.00e+00)
+[2026-12-28 21:37:44] [t003] === DONE h1_stack_9f_s42_t003 duration=49.8s stack[bilstm_c16_h64_l1_do0.1] intra_H1 9f seed 42: raw val 0.03621@ep27 | run 87/300 ep, stop=early_stop, cap_binding=False, primary=raw ===

@@ -1,0 +1,7 @@
+[2026-12-28 05:10:56] [t_patch_alibi_gate] === START t_patch_alibi_gate mode=teacher_history nf=10 seed=42 val_only=True device=mps arch_config={"fine_mode": "patch", "pos_enc": "alibi", "fusion": "gate", "d_model": 64, "n_heads": 4, "e_layers": 2, "d_ff": 128, "patch_len": 8, "patch_stride": 4, "scales": [[10, 8], [100, 8]], "dropout": 0.1} lr=0.001 wd=0.01 ===
+[2026-12-28 05:10:56] [t_patch_alibi_gate] windows: {"train": 46584, "val": 3310}
+[2026-12-28 05:10:57] [t_patch_alibi_gate] model: MSWindowTransformer params_total=567232 trainable=228784 arch_config={"fine_mode": "patch", "pos_enc": "alibi", "fusion": "gate", "d_model": 64, "n_heads": 4, "e_layers": 2, "d_ff": 128, "patch_len": 8, "patch_stride": 4, "scales": [[10, 8], [100, 8]], "dropout": 0.1} steps/epoch=363
+[2026-12-28 05:11:12] [t_patch_alibi_gate] epoch 1/2 train_kl=0.22577 val_kl=0.09099 best=0.09099@1 ep_sec=13.16 ms/step=164.5 rss=461.4MB
+[2026-12-28 05:11:22] [t_patch_alibi_gate] epoch 2/2 train_kl=0.08449 val_kl=0.07605 best=0.07605@2 ep_sec=8.64 ms/step=108.0 rss=409.6MB
+[2026-12-28 05:11:25] [t_patch_alibi_gate] VAL @ep2: KL=0.07605 Sp=0.9059 (reload delta 0.00e+00)
+[2026-12-28 05:11:25] [t_patch_alibi_gate] === DONE t_patch_alibi_gate duration=28.9s MSWindowTransformer[patch_alibi_gate_d64_e2_h4_pl8s4_sc10x8-100x8_dr0.1][teacher_history] 10f seed 42: best val(chr6) KL 0.07605 @ep2 (run 2/2, cap_binding=True); no test split; reload_delta=0.00e+00 ===

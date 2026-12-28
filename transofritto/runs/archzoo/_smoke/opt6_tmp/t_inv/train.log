@@ -1,0 +1,7 @@
+[2026-12-28 05:11:28] [t_inv] === START t_inv mode=teacher_history nf=10 seed=42 val_only=True device=mps arch_config={"fine_mode": "inv", "pos_enc": "abs", "fusion": "concat", "d_model": 64, "n_heads": 4, "e_layers": 2, "d_ff": 128, "scales": [[10, 8], [100, 8]], "dropout": 0.1} lr=0.001 wd=0.01 ===
+[2026-12-28 05:11:28] [t_inv] windows: {"train": 46584, "val": 3310}
+[2026-12-28 05:11:29] [t_inv] model: MSWindowTransformer params_total=510192 trainable=171744 arch_config={"fine_mode": "inv", "pos_enc": "abs", "fusion": "concat", "d_model": 64, "n_heads": 4, "e_layers": 2, "d_ff": 128, "scales": [[10, 8], [100, 8]], "dropout": 0.1} steps/epoch=363
+[2026-12-28 05:11:39] [t_inv] epoch 1/2 train_kl=0.20616 val_kl=0.09175 best=0.09175@1 ep_sec=8.42 ms/step=105.2 rss=411.2MB
+[2026-12-28 05:11:46] [t_inv] epoch 2/2 train_kl=0.07962 val_kl=0.07808 best=0.07808@2 ep_sec=5.66 ms/step=70.8 rss=375.9MB
+[2026-12-28 05:11:49] [t_inv] VAL @ep2: KL=0.07808 Sp=0.9046 (reload delta 0.00e+00)
+[2026-12-28 05:11:50] [t_inv] === DONE t_inv duration=21.0s MSWindowTransformer[inv_abs_concat_d64_e2_h4_pl8s4_sc10x8-100x8_dr0.1][teacher_history] 10f seed 42: best val(chr6) KL 0.07808 @ep2 (run 2/2, cap_binding=True); no test split; reload_delta=0.00e+00 ===

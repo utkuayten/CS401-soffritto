@@ -1,0 +1,16 @@
+[2026-12-22 00:26:06] [trial_0000] === START run_id=trial_0000 cell=H1 device=mps ===
+[2026-12-22 00:26:06] [trial_0000] data_csv=/Users/ozgun/ivmeX/Default Project/transofritto/data/H1_genomic_hic.csv teacher_ckpt=/Users/ozgun/ivmeX/Default Project/transofritto/data/teachers/H1_intra_cell_line_model.pth decoding_mode=lstm-teacher
+[2026-12-22 00:26:06] [trial_0000] config: seq_len=64 label_len=32 pred_len=1 enc_in=10 d_model=128 n_heads=2 e_layers=1 d_layers=2 d_ff=512 dropout=0.06780602616231217 attn=full lr=3.1245650712608725e-05 wd=0.0002801635158716259 batch=128 epochs=1 patience=3 seed=42 sched=constant
+[2026-12-22 00:26:06] [trial_0000] system memory: {'total_gb': 16.0, 'available_gb': 7.2, 'used_gb': 7.16, 'percent': 55.0}
+[2026-12-22 00:26:06] [trial_0000] data: {"train": {"rows": 47224, "windows": 45944}, "val": {"rows": 3342, "windows": 3278}, "test": {"rows": 2204, "windows": 2140}}
+[2026-12-22 00:26:06] [trial_0000] data: selected_cols=['H3K27ac', 'H3K27me3', 'H3K36me3', 'H3K4me1', 'H3K4me3', 'H3K9me3', 'GC_content', 'gene_density', '2-stage', 'HiC'] rt2_idx=8 teacher_scaling=standard
+[2026-12-22 00:26:06] [trial_0000] teacher loaded: hidden=64 layers=4 params=338448 ckpt=/Users/ozgun/ivmeX/Default Project/transofritto/data/teachers/H1_intra_cell_line_model.pth
+[2026-12-22 00:26:06] [trial_0000] model: HiCHybrid(Informer+lstm-teacher) total_params=1079456 trainable=741008 enc_in=10 dec_in=16 c_out=16
+[2026-12-22 00:26:07] [trial_0000]   epoch 1 step 1/358 loss=0.84312 lr=3.125e-05 grad_norm=2.594 714.0 ms/step rss=646MB mps_alloc=21.7MB mps_drv=1264.4MB
+[2026-12-22 00:26:15] [trial_0000]   epoch 1 step 100/358 loss=0.47276 lr=3.125e-05 grad_norm=0.269 79.3 ms/step rss=672MB mps_alloc=19.9MB mps_drv=1264.4MB
+[2026-12-22 00:26:23] [trial_0000]   epoch 1 step 200/358 loss=0.29438 lr=3.125e-05 grad_norm=0.526 79.5 ms/step rss=678MB mps_alloc=19.9MB mps_drv=1264.4MB
+[2026-12-22 00:26:31] [trial_0000]   epoch 1 step 300/358 loss=0.19773 lr=3.125e-05 grad_norm=0.451 78.4 ms/step rss=682MB mps_alloc=19.9MB mps_drv=1264.4MB
+[2026-12-22 00:26:38] [trial_0000] [epoch 1/1] train_kl=0.35557 val_kl=0.13086 val_spearman=0.8447 best=0.13086@1 time=29.0s (81.1 ms/step, 358 steps) lr=3.12e-05 mem={'rss_mb': 723.1, 'peak_rss_mb': 723.1, 'mps_allocated_mb': 18.3, 'mps_driver_mb': 1264.5} improved=True
+[2026-12-22 00:26:38] [trial_0000] loading best checkpoint /Users/ozgun/ivmeX/Default Project/transofritto/runs/_optuna_dryrun/out/trials/trial_0000/best_model.pth (epoch 1, val_kl=0.13086) for final eval
+[2026-12-22 00:26:43] [trial_0000] FINAL best_val_kl=0.13086@epoch1 val_spearman=0.8447 | TEST KL=0.13572 MAE=0.02034 Spearman=0.8246 Wasserstein=0.9337 KS=0.3396
+[2026-12-22 00:26:43] [trial_0000] === DONE run_id=trial_0000 status=completed duration=37.0s ===

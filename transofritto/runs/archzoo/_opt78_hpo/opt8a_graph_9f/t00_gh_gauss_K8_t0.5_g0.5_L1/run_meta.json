@@ -1,0 +1,43 @@
+{
+  "run_id": "t00_gh_gauss_K8_t0.5_g0.5_L1",
+  "arch": "soffritto_ext",
+  "seed": 42,
+  "n_features": 9,
+  "hic_col": null,
+  "epochs_run": 29,
+  "best_epoch_raw": 17,
+  "best_val_kl_raw": 0.04061019420623779,
+  "cap_binding": false,
+  "arms": {
+    "raw": {
+      "val": 0.04061019420623779,
+      "epoch": 17
+    }
+  },
+  "duration_seconds": 1327.5962171554565,
+  "params": {
+    "params_total": 354960,
+    "params_graph": 16512
+  },
+  "device": "mps",
+  "command": "repo/transofritto/archzoo_hic/train_soffritto_ext.py --n_features 9 --graph_mode hidden --K 8 --graph_kernel gauss --graph_tau 0.5 --gate 0.5 --graph_layers 1 --seed 42 --epochs 60 --patience 12 --val_only --no_record --device mps --run_id t00_gh_gauss_K8_t0.5_g0.5_L1 --runs_root '/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt78_hpo/opt8a_graph_9f'",
+  "tag": "gh_gauss_K8_t0.5_g0.5_L1",
+  "loss": {
+    "variant": "none",
+    "eps": 0.0,
+    "lam": 0.0,
+    "sinkhorn_tau": 0.1,
+    "sinkhorn_iters": 40
+  },
+  "graph": {
+    "mode": "hidden",
+    "K": 8,
+    "kernel": "gauss",
+    "tau": 0.5,
+    "gate": 0.5,
+    "layers": 1,
+    "learn_gate": false,
+    "topo_hic_col": "HiC"
+  },
+  "val_only": true
+}

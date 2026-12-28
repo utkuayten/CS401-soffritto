@@ -1,0 +1,7 @@
+[2026-12-27 17:25:49] [cv5_9f_s42] folds (held-out train chroms): [[2, 12, 15, 22], [1, 11, 17, 21], [3, 10, 13, 19], [4, 8, 14, 20], [5, 7, 16, 18]]; row counts [9432, 9355, 9412, 9453, 9572]
+[2026-12-27 17:44:36] [cv5_9f_s42] fold 0 done: val 0.04194 test 0.04282 best_ep 14 (44 ep, cap_binding=False, 1127s)
+[2026-12-27 18:01:08] [cv5_9f_s42] fold 1 done: val 0.04211 test 0.04361 best_ep 9 (39 ep, cap_binding=False, 991s)
+[2026-12-27 18:19:15] [cv5_9f_s42] fold 2 done: val 0.04072 test 0.04063 best_ep 14 (44 ep, cap_binding=False, 1087s)
+[2026-12-27 18:38:18] [cv5_9f_s42] fold 3 done: val 0.04311 test 0.04350 best_ep 15 (45 ep, cap_binding=False, 1143s)
+[2026-12-27 18:56:30] [cv5_9f_s42] fold 4 done: val 0.04082 test 0.03999 best_ep 14 (44 ep, cap_binding=False, 1092s)
+[2026-12-27 18:56:49] [cv5_9f_s42] CV5 ensemble az_cv5_soffritto_9f_s42_ens: val 0.03621 test 0.03656 (protocol logp_avg); per-fold val [0.04194, 0.04211, 0.04072, 0.04311, 0.04082] test [0.04282, 0.04361, 0.04063, 0.0435, 0.03999]

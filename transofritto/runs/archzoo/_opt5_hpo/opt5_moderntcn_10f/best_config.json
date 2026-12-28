@@ -1,0 +1,277 @@
+{
+  "study": "opt5_moderntcn_10f",
+  "arch": "moderntcn",
+  "n_features": 10,
+  "epochs_cap": 70,
+  "patience": 20,
+  "seed": 42,
+  "best": {
+    "run_id": "t17_d26-52_b1-1_k15-15_ps16_dr0",
+    "arch": "moderntcn",
+    "config": {
+      "arch_config": {
+        "dims": [
+          26,
+          52
+        ],
+        "num_blocks": [
+          1,
+          1
+        ],
+        "large_size": [
+          15,
+          15
+        ],
+        "ffn_ratio": 4.0,
+        "dropout": 0.0,
+        "head_dropout": 0.1,
+        "patch_size": 16,
+        "small_size": 5,
+        "use_multi_scale": true,
+        "downsample_ratio": 2
+      },
+      "lr": 0.0010353642180133491,
+      "weight_decay": 0.03349546261225178
+    },
+    "n_features": 10,
+    "seed": 42,
+    "epochs_cap": 70,
+    "patience": 20,
+    "returncode": 0,
+    "wall_sec": 73.8338189125061,
+    "command": "/opt/anaconda3/envs/sago/bin/python repo/transofritto/archzoo_hic/train_fullchrom_seq.py --arch moderntcn --arch_config {\"dims\": [26, 52], \"num_blocks\": [1, 1], \"large_size\": [15, 15], \"ffn_ratio\": 4.0, \"dropout\": 0.0, \"head_dropout\": 0.1, \"patch_size\": 16, \"small_size\": 5, \"use_multi_scale\": true, \"downsample_ratio\": 2} --n_features 10 --lr 0.0010353642180133491 --weight_decay 0.03349546261225178 --epochs 70 --patience 20 --seed 42 --val_only --no_record --device mps --cpu_threads 1 --run_id t17_d26-52_b1-1_k15-15_ps16_dr0 --runs_root /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt5_hpo/opt5_moderntcn_10f",
+    "status": "completed",
+    "best_val_kl": 0.048942409455776215,
+    "best_epoch": 50,
+    "epochs_run": 70,
+    "cap_binding": true,
+    "val_spearman": 0.9243685522280418,
+    "val_reload_delta": 0.0,
+    "epoch_sec_median": 0.8168079853057861,
+    "peak_memory": "peak RSS 2236 MB; peak mps_driver_allocated 1177 MB",
+    "duration_seconds": 70.74948382377625,
+    "params_total": 389366,
+    "val_trajectory": [
+      0.222673,
+      0.108428,
+      0.092595,
+      0.098994,
+      0.086002,
+      0.073224,
+      0.09458,
+      0.069058,
+      0.069082,
+      0.066633,
+      0.061706,
+      0.076392,
+      0.060732,
+      0.056609,
+      0.056255,
+      0.056068,
+      0.060254,
+      0.054192,
+      0.055109,
+      0.059088,
+      0.064862,
+      0.065835,
+      0.052493,
+      0.054056,
+      0.05214,
+      0.053868,
+      0.056502,
+      0.055887,
+      0.055715,
+      0.052082,
+      0.051864,
+      0.052561,
+      0.053072,
+      0.053742,
+      0.052446,
+      0.0535,
+      0.054459,
+      0.059344,
+      0.051585,
+      0.052407,
+      0.050983,
+      0.050333,
+      0.049973,
+      0.051843,
+      0.051713,
+      0.05334,
+      0.05122,
+      0.053877,
+      0.056084,
+      0.048942,
+      0.054831,
+      0.059254,
+      0.050285,
+      0.053301,
+      0.050281,
+      0.056489,
+      0.050268,
+      0.057254,
+      0.052401,
+      0.056839,
+      0.052491,
+      0.050071,
+      0.051346,
+      0.056018,
+      0.053606,
+      0.054463,
+      0.050229,
+      0.056475,
+      0.053784,
+      0.054926
+    ],
+    "number": 17,
+    "optuna_state": "COMPLETE",
+    "optuna_value": 0.048942409455776215
+  },
+  "top5": [
+    {
+      "run_id": "t17_d26-52_b1-1_k15-15_ps16_dr0",
+      "best_val_kl": 0.048942409455776215,
+      "config": {
+        "arch_config": {
+          "dims": [
+            26,
+            52
+          ],
+          "num_blocks": [
+            1,
+            1
+          ],
+          "large_size": [
+            15,
+            15
+          ],
+          "ffn_ratio": 4.0,
+          "dropout": 0.0,
+          "head_dropout": 0.1,
+          "patch_size": 16,
+          "small_size": 5,
+          "use_multi_scale": true,
+          "downsample_ratio": 2
+        },
+        "lr": 0.0010353642180133491,
+        "weight_decay": 0.03349546261225178
+      }
+    },
+    {
+      "run_id": "t15_d26-52_b1-1_k15-15_ps8_dr0.1",
+      "best_val_kl": 0.05004534870386124,
+      "config": {
+        "arch_config": {
+          "dims": [
+            26,
+            52
+          ],
+          "num_blocks": [
+            1,
+            1
+          ],
+          "large_size": [
+            15,
+            15
+          ],
+          "ffn_ratio": 4.0,
+          "dropout": 0.1,
+          "head_dropout": 0.1,
+          "patch_size": 8,
+          "small_size": 5,
+          "use_multi_scale": true,
+          "downsample_ratio": 2
+        },
+        "lr": 0.00046295403478277466,
+        "weight_decay": 0.08650678561794892
+      }
+    },
+    {
+      "run_id": "t12_d26-52_b1-1_k15-15_ps8_dr0.1",
+      "best_val_kl": 0.05014372244477272,
+      "config": {
+        "arch_config": {
+          "dims": [
+            26,
+            52
+          ],
+          "num_blocks": [
+            1,
+            1
+          ],
+          "large_size": [
+            15,
+            15
+          ],
+          "ffn_ratio": 4.0,
+          "dropout": 0.1,
+          "head_dropout": 0.1,
+          "patch_size": 8,
+          "small_size": 5,
+          "use_multi_scale": true,
+          "downsample_ratio": 2
+        },
+        "lr": 0.0004419089538253442,
+        "weight_decay": 0.027606607746084037
+      }
+    },
+    {
+      "run_id": "t16_d32-64_b1-1_k15-15_ps8_dr0.1",
+      "best_val_kl": 0.050761736929416656,
+      "config": {
+        "arch_config": {
+          "dims": [
+            32,
+            64
+          ],
+          "num_blocks": [
+            1,
+            1
+          ],
+          "large_size": [
+            15,
+            15
+          ],
+          "ffn_ratio": 4.0,
+          "dropout": 0.1,
+          "head_dropout": 0.1,
+          "patch_size": 8,
+          "small_size": 5,
+          "use_multi_scale": true,
+          "downsample_ratio": 2
+        },
+        "lr": 0.001013071795080563,
+        "weight_decay": 0.006404427438933263
+      }
+    },
+    {
+      "run_id": "t13_d26-52_b1-1_k15-15_ps8_dr0.1",
+      "best_val_kl": 0.051043801009655,
+      "config": {
+        "arch_config": {
+          "dims": [
+            26,
+            52
+          ],
+          "num_blocks": [
+            1,
+            1
+          ],
+          "large_size": [
+            15,
+            15
+          ],
+          "ffn_ratio": 4.0,
+          "dropout": 0.1,
+          "head_dropout": 0.1,
+          "patch_size": 8,
+          "small_size": 5,
+          "use_multi_scale": true,
+          "downsample_ratio": 2
+        },
+        "lr": 0.00038635870838942834,
+        "weight_decay": 0.028585477634019252
+      }
+    }
+  ]
+}

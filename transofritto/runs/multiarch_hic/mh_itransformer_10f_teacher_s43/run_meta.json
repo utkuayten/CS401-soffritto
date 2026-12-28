@@ -1,0 +1,19 @@
+{
+  "run_id": "mh_itransformer_10f_teacher_s43",
+  "arch": "itransformer",
+  "mode": "teacher_history",
+  "seed": 43,
+  "n_features": 10,
+  "hic_col": "HiC",
+  "epochs_run": 82,
+  "best_epoch": 57,
+  "best_val_kl": 0.05938647398415649,
+  "cap_binding": false,
+  "duration_seconds": 2038.1101460456848,
+  "params": {
+    "params_total": 3048721,
+    "params_trainable": 2710273
+  },
+  "device": "mps",
+  "command": "'/Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/multiarch_hic/train_multiarch.py' --arch itransformer --cell H1 --n_features 10 --hic_col HiC --mode teacher_history --seed 43 --device mps --run_id mh_itransformer_10f_teacher_s43 --runs_root '/Users/ozgun/ivmeX/Default Project/transofritto/runs/multiarch_hic' --exp_root '/Users/ozgun/ivmeX/Default Project/.ivmex/experiments' --tags multiarch suite seed43"
+}

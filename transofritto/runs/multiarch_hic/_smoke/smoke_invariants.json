@@ -1,0 +1,440 @@
+{
+  "data": {
+    "ok": true,
+    "checks": {
+      "window_counts_10f": {
+        "train": 46584,
+        "val": 3310,
+        "test": 2172
+      },
+      "window_counts_9f": {
+        "train": 46584,
+        "val": 3310,
+        "test": 2172
+      },
+      "window_counts_identical_9f_10f": true,
+      "window_counts_H1_expected": true,
+      "feature_cols_ok": true,
+      "scaler_fit_on_train_only": true,
+      "scaler_10th_col_mean_train_vs_all_vs_val": [
+        -0.003965171573740307,
+        -0.003810750777653513,
+        0.01122698903007371
+      ],
+      "scaler_differs_from_all_row_fit": true,
+      "scaler_differs_from_val_fit": true,
+      "hic_col": {
+        "raw_std_train": 0.9971831584936102,
+        "train_mean": 1.938690763481077e-09,
+        "train_std": 1.0,
+        "val_mean": 0.01523508783429861,
+        "val_std": 0.840112566947937
+      },
+      "hic_col_standardised_ok": true,
+      "first9_cols_identical_9f_10f": true,
+      "hic_hybrid_dataset_parity": true,
+      "teacher_scaler_columns": [
+        "H3K27ac",
+        "H3K27me3",
+        "H3K36me3",
+        "H3K4me1",
+        "H3K4me3",
+        "H3K9me3",
+        "GC_content",
+        "gene_density",
+        "2-stage"
+      ],
+      "teacher_scaling": "standard",
+      "teacher_input_dim_9": true,
+      "fullchrom_scaler_equals_window_scaler": true,
+      "fullchrom_val_rows_equal_window_data": true,
+      "soffritto_window_matched_rows_aligned": true,
+      "sum_train_windows_from_chrom_lengths": 46584,
+      "fullchrom_9f_10f_same_first9": true,
+      "fullchrom_csv_rows": {
+        "train": 47224,
+        "val": 3342,
+        "test": 2204
+      }
+    }
+  },
+  "models": {
+    "ok": true,
+    "per_condition": {
+      "autoformer_9f_plain": {
+        "ok": true,
+        "shape": [
+          4,
+          1,
+          16
+        ],
+        "finite": true,
+        "logprob_norm_max_err": 1.1920928955078125e-07,
+        "loss": 0.8077133893966675,
+        "batch_y_perturb_max_diff": 0.0,
+        "forward_batch_vs_direct": 0.0,
+        "x_teacher_perturb_max_diff": 0.0,
+        "teacher_eval_after_model_train": true,
+        "reload_max_abs_diff": {
+          "cpu": 0.0,
+          "mps": 0.0
+        },
+        "params": {
+          "params_total": 469344,
+          "params_trainable": 469344
+        }
+      },
+      "autoformer_9f_teacher_history": {
+        "ok": true,
+        "shape": [
+          4,
+          1,
+          16
+        ],
+        "finite": true,
+        "logprob_norm_max_err": 2.384185791015625e-07,
+        "loss": 0.9064359068870544,
+        "batch_y_perturb_max_diff": 0.0,
+        "forward_batch_vs_direct": 0.0,
+        "x_teacher_perturb_max_diff": 0.19876837730407715,
+        "teacher_eval_after_model_train": true,
+        "reload_max_abs_diff": {
+          "cpu": 0.0,
+          "mps": 0.0
+        },
+        "params": {
+          "params_total": 807792,
+          "params_trainable": 469344
+        }
+      },
+      "autoformer_10f_plain": {
+        "ok": true,
+        "shape": [
+          4,
+          1,
+          16
+        ],
+        "finite": true,
+        "logprob_norm_max_err": 1.1920928955078125e-07,
+        "loss": 0.8209874033927917,
+        "batch_y_perturb_max_diff": 0.0,
+        "forward_batch_vs_direct": 0.0,
+        "x_teacher_perturb_max_diff": 0.0,
+        "teacher_eval_after_model_train": true,
+        "reload_max_abs_diff": {
+          "cpu": 0.0,
+          "mps": 0.0
+        },
+        "params": {
+          "params_total": 469552,
+          "params_trainable": 469552
+        }
+      },
+      "autoformer_10f_teacher_history": {
+        "ok": true,
+        "shape": [
+          4,
+          1,
+          16
+        ],
+        "finite": true,
+        "logprob_norm_max_err": 1.1920928955078125e-07,
+        "loss": 0.7081639766693115,
+        "batch_y_perturb_max_diff": 0.0,
+        "forward_batch_vs_direct": 0.0,
+        "x_teacher_perturb_max_diff": 0.17630958557128906,
+        "teacher_eval_after_model_train": true,
+        "reload_max_abs_diff": {
+          "cpu": 0.0,
+          "mps": 0.0
+        },
+        "params": {
+          "params_total": 808000,
+          "params_trainable": 469552
+        }
+      },
+      "itransformer_9f_plain": {
+        "ok": true,
+        "shape": [
+          4,
+          1,
+          16
+        ],
+        "finite": true,
+        "logprob_norm_max_err": 2.384185791015625e-07,
+        "loss": 0.4303116202354431,
+        "batch_y_perturb_max_diff": 0.0,
+        "forward_batch_vs_direct": 0.0,
+        "x_teacher_perturb_max_diff": 0.0,
+        "teacher_eval_after_model_train": true,
+        "reload_max_abs_diff": {
+          "cpu": 0.0,
+          "mps": 0.0
+        },
+        "params": {
+          "params_total": 2639521,
+          "params_trainable": 2639521
+        }
+      },
+      "itransformer_9f_teacher_history": {
+        "ok": true,
+        "shape": [
+          4,
+          1,
+          16
+        ],
+        "finite": true,
+        "logprob_norm_max_err": 2.384185791015625e-07,
+        "loss": 0.42623579502105713,
+        "batch_y_perturb_max_diff": 0.0,
+        "forward_batch_vs_direct": 0.0,
+        "x_teacher_perturb_max_diff": 0.01054525375366211,
+        "teacher_eval_after_model_train": true,
+        "reload_max_abs_diff": {
+          "cpu": 0.0,
+          "mps": 0.0
+        },
+        "params": {
+          "params_total": 3048705,
+          "params_trainable": 2710257
+        }
+      },
+      "itransformer_10f_plain": {
+        "ok": true,
+        "shape": [
+          4,
+          1,
+          16
+        ],
+        "finite": true,
+        "logprob_norm_max_err": 2.384185791015625e-07,
+        "loss": 0.4243205189704895,
+        "batch_y_perturb_max_diff": 0.0,
+        "forward_batch_vs_direct": 0.0,
+        "x_teacher_perturb_max_diff": 0.0,
+        "teacher_eval_after_model_train": true,
+        "reload_max_abs_diff": {
+          "cpu": 0.0,
+          "mps": 0.0
+        },
+        "params": {
+          "params_total": 2639537,
+          "params_trainable": 2639537
+        }
+      },
+      "itransformer_10f_teacher_history": {
+        "ok": true,
+        "shape": [
+          4,
+          1,
+          16
+        ],
+        "finite": true,
+        "logprob_norm_max_err": 2.384185791015625e-07,
+        "loss": 0.42428505420684814,
+        "batch_y_perturb_max_diff": 0.0,
+        "forward_batch_vs_direct": 0.0,
+        "x_teacher_perturb_max_diff": 0.010041952133178711,
+        "teacher_eval_after_model_train": true,
+        "reload_max_abs_diff": {
+          "cpu": 0.0,
+          "mps": 0.0
+        },
+        "params": {
+          "params_total": 3048721,
+          "params_trainable": 2710273
+        }
+      },
+      "patchtst_9f_plain": {
+        "ok": true,
+        "shape": [
+          4,
+          1,
+          16
+        ],
+        "finite": true,
+        "logprob_norm_max_err": 2.384185791015625e-07,
+        "loss": 0.49443918466567993,
+        "batch_y_perturb_max_diff": 0.0,
+        "forward_batch_vs_direct": 0.0,
+        "x_teacher_perturb_max_diff": 0.0,
+        "teacher_eval_after_model_train": true,
+        "reload_max_abs_diff": {
+          "cpu": 0.0,
+          "mps": 0.0
+        },
+        "params": {
+          "params_total": 601030,
+          "params_trainable": 601026
+        }
+      },
+      "patchtst_9f_teacher_history": {
+        "ok": true,
+        "shape": [
+          4,
+          1,
+          16
+        ],
+        "finite": true,
+        "logprob_norm_max_err": 2.384185791015625e-07,
+        "loss": 0.4998527467250824,
+        "batch_y_perturb_max_diff": 0.0,
+        "forward_batch_vs_direct": 0.0,
+        "x_teacher_perturb_max_diff": 0.012964010238647461,
+        "teacher_eval_after_model_train": true,
+        "reload_max_abs_diff": {
+          "cpu": 0.0,
+          "mps": 0.0
+        },
+        "params": {
+          "params_total": 1100326,
+          "params_trainable": 761874
+        }
+      },
+      "patchtst_10f_plain": {
+        "ok": true,
+        "shape": [
+          4,
+          1,
+          16
+        ],
+        "finite": true,
+        "logprob_norm_max_err": 2.384185791015625e-07,
+        "loss": 0.47848454117774963,
+        "batch_y_perturb_max_diff": 0.0,
+        "forward_batch_vs_direct": 0.0,
+        "x_teacher_perturb_max_diff": 0.0,
+        "teacher_eval_after_model_train": true,
+        "reload_max_abs_diff": {
+          "cpu": 0.0,
+          "mps": 0.0
+        },
+        "params": {
+          "params_total": 601062,
+          "params_trainable": 601058
+        }
+      },
+      "patchtst_10f_teacher_history": {
+        "ok": true,
+        "shape": [
+          4,
+          1,
+          16
+        ],
+        "finite": true,
+        "logprob_norm_max_err": 2.384185791015625e-07,
+        "loss": 0.4775747060775757,
+        "batch_y_perturb_max_diff": 0.0,
+        "forward_batch_vs_direct": 0.0,
+        "x_teacher_perturb_max_diff": 0.009778976440429688,
+        "teacher_eval_after_model_train": true,
+        "reload_max_abs_diff": {
+          "cpu": 0.0,
+          "mps": 0.0
+        },
+        "params": {
+          "params_total": 1100358,
+          "params_trainable": 761906
+        }
+      }
+    },
+    "teacher": {
+      "frozen": true,
+      "history_tensor_exact": true,
+      "zero_pad_step": true,
+      "history_shape": [
+        6,
+        17,
+        16
+      ],
+      "ckpt": "/Users/ozgun/ivmeX/Default Project/transofritto/data/teachers/H1_intra_cell_line_model.pth",
+      "hidden": 64,
+      "layers": 4,
+      "history_sum_per_step_max_err": 2.384185791015625e-07
+    },
+    "metrics": {
+      "same_function_object": true,
+      "identical_dict": true,
+      "KL": 2.2037488581656635,
+      "KL_manual_batchmean": 2.2037488581656635,
+      "KL_abs_diff_vs_manual": 0.0,
+      "kl_loss_vs_hic_hybrid_kl_loss_abs_diff": 0.0,
+      "keys": [
+        "KL",
+        "KSstat",
+        "MAE",
+        "MSE",
+        "RMSE",
+        "SpearmanR",
+        "Wasserstein"
+      ]
+    }
+  },
+  "soffritto": {
+    "ok": true,
+    "checks": {
+      "strict_load_frozen_teacher_ckpt": true,
+      "matches_frozen_teacher_module": 1.430511474609375e-06,
+      "zero_hidden_state_equals_fresh": 0.0,
+      "module_names": [
+        "fc",
+        "log_softmax",
+        "lstm"
+      ],
+      "10f_forward_shape": [
+        1,
+        128,
+        16
+      ],
+      "10f_logprob_norm_err": 3.5762786865234375e-07,
+      "hidden_carry_changes_second_chunk_max_diff": 0.02364349365234375,
+      "hidden_carry_semantics": true,
+      "fullchrom_val_rows": 3342,
+      "window_matched_rows": 3310,
+      "window_matched_rows_expected": 3310,
+      "fullchrom_metrics_finite": true,
+      "window_matched_metrics_finite": true
+    }
+  },
+  "repo_equivalence": {
+    "ok": true,
+    "per_arch": {
+      "itransformer": {
+        "arch": "itransformer",
+        "ok": true,
+        "max_abs_diff_10f": 0.0,
+        "strict_load_10f": true,
+        "max_abs_diff_9f": 0.0,
+        "strict_load_9f": true,
+        "returncode": 0
+      },
+      "patchtst": {
+        "arch": "patchtst",
+        "ok": true,
+        "max_abs_diff_10f": 0.0,
+        "strict_load_10f": true,
+        "max_abs_diff_9f": 0.0,
+        "strict_load_9f": true,
+        "returncode": 0
+      },
+      "autoformer": {
+        "arch": "autoformer",
+        "ok": true,
+        "repo_enc10_dec16_bug": true,
+        "repo_enc10_dec16_error": "Sizes of tensors must match except in dimension 1. Expected size 10 but got size 16 for tensor number 1 in the list.",
+        "repo_eval_cuda_bug": true,
+        "repo_eval_cuda_error": "AssertionError: Torch not compiled with CUDA enabled",
+        "equiv_enc16_trainmode_max_abs_diff": 0.0,
+        "strict_load_enc16": true,
+        "ours_enc10_dec16_shape": [
+          3,
+          1,
+          16
+        ],
+        "ours_enc10_dec16_finite": true,
+        "ours_enc10_logprob_norm_err": 1.1920928955078125e-07,
+        "returncode": 0
+      }
+    }
+  }
+}

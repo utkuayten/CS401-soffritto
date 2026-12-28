@@ -1,0 +1,133 @@
+{
+  "name": "smoke_stack_hpo",
+  "model": "stack",
+  "protocol": "intra",
+  "cell": "mESC",
+  "fold": null,
+  "n_features": 9,
+  "search_space": {
+    "model_type": [
+      "conv",
+      "mlp",
+      "bilstm"
+    ],
+    "context": [
+      0,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "hidden": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "layers": [
+      1,
+      2,
+      3
+    ],
+    "dropout": [
+      0.0,
+      0.1
+    ],
+    "lr": "log[1e-4, 5e-3]",
+    "weight_decay": "log[1e-4, 1e-1]",
+    "lam": "log[1e-3, 3]"
+  },
+  "trial_epoch_cap": 2,
+  "trial_patience": 2,
+  "pruner": "none",
+  "n_trials": 2,
+  "n_complete": 2,
+  "n_pruned": 0,
+  "n_fail": 0,
+  "elapsed_sec": 10.263002872467041,
+  "test_split_built": false,
+  "best": {
+    "number": 1,
+    "value": 0.04661721491209128,
+    "params": {
+      "model_config": {
+        "model_type": "bilstm",
+        "context": 4,
+        "hidden": 256,
+        "layers": 1,
+        "dropout": 0.1
+      },
+      "lr": 0.0005595074635794797,
+      "weight_decay": 0.00023233503515390126,
+      "lam": 0.05269751777340593
+    },
+    "raw_params": {
+      "model_type": "bilstm",
+      "context": 4,
+      "hidden": 256,
+      "layers": 1,
+      "dropout": 0.1,
+      "lr": 0.0005595074635794797,
+      "weight_decay": 0.00023233503515390126,
+      "lam": 0.05269751777340593
+    },
+    "epochs_run": 2,
+    "best_epoch": 1,
+    "cap_binding": true,
+    "run_dir": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/_smoke/t/hpo/trials/smoke_stack_hpo_t001"
+  },
+  "trials": [
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 0.04661721491209128,
+      "best_val_kl_reported": 0.04661721474242054,
+      "epochs_run": 2,
+      "best_epoch": 1,
+      "cap_binding": true,
+      "stop_reason": "cap",
+      "duration_seconds": 3.7682371139526367,
+      "params_total": 587792,
+      "params": {
+        "model_config": {
+          "model_type": "bilstm",
+          "context": 4,
+          "hidden": 256,
+          "layers": 1,
+          "dropout": 0.1
+        },
+        "lr": 0.0005595074635794797,
+        "weight_decay": 0.00023233503515390126,
+        "lam": 0.05269751777340593
+      },
+      "run_dir": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/_smoke/t/hpo/trials/smoke_stack_hpo_t001"
+    },
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 0.0468098250935269,
+      "best_val_kl_reported": 0.04680982492452652,
+      "epochs_run": 2,
+      "best_epoch": 2,
+      "cap_binding": true,
+      "stop_reason": "cap",
+      "duration_seconds": 5.959410905838013,
+      "params_total": 210192,
+      "params": {
+        "model_config": {
+          "model_type": "mlp",
+          "context": 32,
+          "hidden": 128,
+          "layers": 1,
+          "dropout": 0.1
+        },
+        "lr": 0.0005418282319533242,
+        "weight_decay": 0.0007476312062252305,
+        "lam": 0.13411788774467906
+      },
+      "run_dir": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/_smoke/t/hpo/trials/smoke_stack_hpo_t000"
+    }
+  ],
+  "generated_at": "2026-12-28T21:30:30+03:00"
+}

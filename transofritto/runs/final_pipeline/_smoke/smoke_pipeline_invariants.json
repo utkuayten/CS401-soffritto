@@ -1,0 +1,87 @@
+{
+  "generated_at": "2026-12-28 21:32:04",
+  "n_checks": 13,
+  "n_pass": 13,
+  "all_pass": true,
+  "elapsed_sec": 0.9,
+  "checks": [
+    {
+      "name": "1_column_mapping",
+      "pass": true,
+      "detail": "9f = 6 histones+GC+gene_density+2-stage; 10f = 9f + HiC (10th); all 5 CSVs consistent; H9 HiC_insul50 absent (fails loudly)",
+      "sec": 0.88
+    },
+    {
+      "name": "2_10f_equals_9f_plus_hic",
+      "pass": true,
+      "detail": "X10[:, :9] == X9 exactly (train/val/test); 10th col = z-scored HiC with the 10-col train scaler; HiC scaler uses train rows",
+      "sec": 0.01
+    },
+    {
+      "name": "3_chrom_boundary_reset",
+      "pass": true,
+      "detail": "Soffritto hidden reset at chrom boundary (carrying state into B changes B's log-probs; per-key eval invariant); TimeMixer per-key tiling independent; stack halo zero-padded per chrom",
+      "sec": 0.92
+    },
+    {
+      "name": "4_scaler_train_rows_only",
+      "pass": true,
+      "detail": "intra: perturbing chr6/chr9 leaves scalers + train arrays identical; loclo: perturbing held-out chr6/chr9 leaves the pooled 4-cell scaler identical; loco: perturbing fold chroms t and v(t) leaves the fold scaler identical",
+      "sec": 0.05
+    },
+    {
+      "name": "5_pooled_and_fold_scaler_rules",
+      "pass": true,
+      "detail": "LOCLO pooled scaler == independent refit on 4-cell train rows; fit rows [171128, 171125, 171245, 179956, 179954]; val = 4xchr6, test = held-out chr9; LOCO 104 folds (22*3 human + 19*2 mouse) fold-scaler/train/val/test rules OK; v(6)=5",
+      "sec": 0.88
+    },
+    {
+      "name": "6_teacher_logp_invariants",
+      "pass": true,
+      "detail": "official intra H1 teacher (64/4, 338448 params) strict load, frozen, deterministic, cache==recompute; perturbing Y and X leaves teacher log-probs identical; loclo resolves the left_out checkpoint of the held-out cell; loco without fold teacher raises FileNotFoundError (no intra-teacher fallback)",
+      "sec": 6.1
+    },
+    {
+      "name": "7_stack_zero_init_equals_teacher",
+      "pass": true,
+      "detail": "zero-init head => stack logp == teacher logp at init (conv: max|logp-teacher|=4.8e-07 KL=0.03687; mlp: max|logp-teacher|=4.8e-07 KL=0.03687; bilstm: max|logp-teacher|=4.8e-07 KL=0.03687)",
+      "sec": 0.07
+    },
+    {
+      "name": "8_evaluate_reload_delta_zero_all_families",
+      "pass": true,
+      "detail": "train+standalone evaluate PASS with delta 0: stack:1 arms, timemixer:2 arms, soffritto:3 arms, loclo(stack,10f,HCT116), loco(stack,9f,H1,fold5)+fold teacher",
+      "sec": 151.67
+    },
+    {
+      "name": "9_protocol_chrom_lists",
+      "pass": true,
+      "detail": "intra: train=all\\{6,9}, val=6, test=9 (human 20 train chroms, mouse 17); loclo: 4 train cells x train chroms, val=4x chr6, test=held-out chr9; loco: 104 folds rule OK; mouse fold 22 rejected",
+      "sec": 0.0
+    },
+    {
+      "name": "10_val_only_never_builds_test_hpo",
+      "pass": true,
+      "detail": "2-trial HPO study ran; every trial metrics: val_only=True, test_keys=[], test rows {}, no test metrics/checkpoints; study_summary/trials.csv/TRIALS.md/study.db written",
+      "sec": 12.3
+    },
+    {
+      "name": "11_official_checkpoints",
+      "pass": true,
+      "detail": "10 official checkpoints: manifest sha256 == source sha256, hyperparameter JSONs consistent, strict state-dict load into SoffrittoBiLSTM, param counts & forward shapes OK",
+      "sec": 0.07
+    },
+    {
+      "name": "12_bit_identical_to_archzoo_runs",
+      "pass": true,
+      "detail": "stack=bit-identical(57 ep, val/train/test/logp); timemixer=bit-identical(2 ep, raw+ema0.99); soffritto=bit-identical(1 ep, raw+ema0.9999)",
+      "sec": 67.83
+    },
+    {
+      "name": "13_deterministic_seeding",
+      "pass": true,
+      "detail": "two identical stack runs (seed 42, H9 intra) have identical val KL histories",
+      "sec": 14.95
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+[parent] all workers done in 1302s
+[summary] {"study": "opt5_moderntcn_10f", "n_trials": 18, "states": {"COMPLETE": 18, "PRUNED": 0, "FAIL": 0}, "best_val_kl": 0.048942409455776215, "best_config": {"arch_config": {"dims": [26, 52], "num_blocks": [1, 1], "large_size": [15, 15], "ffn_ratio": 4.0, "dropout": 0.0, "head_dropout": 0.1, "patch_size": 16, "small_size": 5, "use_multi_scale": true, "downsample_ratio": 2}, "lr": 0.0010353642180133491, "weight_decay": 0.03349546261225178}}

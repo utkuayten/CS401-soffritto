@@ -1,0 +1,158 @@
+{
+  "name": "probe",
+  "model": "stack",
+  "protocol": "intra",
+  "cell": "H1",
+  "fold": null,
+  "n_features": 9,
+  "search_space": {
+    "model_type": [
+      "conv",
+      "mlp",
+      "bilstm"
+    ],
+    "context": [
+      0,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "hidden": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "layers": [
+      1,
+      2,
+      3
+    ],
+    "dropout": [
+      0.0,
+      0.1
+    ],
+    "lr": "log[1e-4, 5e-3]",
+    "weight_decay": "log[1e-4, 1e-1]",
+    "lam": "log[1e-3, 3]"
+  },
+  "trial_epoch_cap": 300,
+  "trial_patience": 60,
+  "pruner": "none",
+  "n_trials": 3,
+  "n_complete": 3,
+  "n_pruned": 0,
+  "n_fail": 0,
+  "elapsed_sec": 114.20570516586304,
+  "test_split_built": false,
+  "best": {
+    "number": 1,
+    "value": 0.03614976526028946,
+    "params": {
+      "model_config": {
+        "model_type": "bilstm",
+        "context": 4,
+        "hidden": 256,
+        "layers": 1,
+        "dropout": 0.1
+      },
+      "lr": 0.0005595074635794797,
+      "weight_decay": 0.00023233503515390126,
+      "lam": 0.05269751777340593
+    },
+    "raw_params": {
+      "model_type": "bilstm",
+      "context": 4,
+      "hidden": 256,
+      "layers": 1,
+      "dropout": 0.1,
+      "lr": 0.0005595074635794797,
+      "weight_decay": 0.00023233503515390126,
+      "lam": 0.05269751777340593
+    },
+    "epochs_run": 107,
+    "best_epoch": 47,
+    "cap_binding": false,
+    "run_dir": "runs/final_pipeline/_smoke/hpo_probe/trials/probe_t001"
+  },
+  "trials": [
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 0.03614976526028946,
+      "best_val_kl_reported": 0.036149765242040326,
+      "epochs_run": 107,
+      "best_epoch": 47,
+      "cap_binding": false,
+      "stop_reason": "early_stop",
+      "duration_seconds": 67.05704498291016,
+      "params_total": 587792,
+      "params": {
+        "model_config": {
+          "model_type": "bilstm",
+          "context": 4,
+          "hidden": 256,
+          "layers": 1,
+          "dropout": 0.1
+        },
+        "lr": 0.0005595074635794797,
+        "weight_decay": 0.00023233503515390126,
+        "lam": 0.05269751777340593
+      },
+      "run_dir": "runs/final_pipeline/_smoke/hpo_probe/trials/probe_t001"
+    },
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 0.03671465803312696,
+      "best_val_kl_reported": 0.03671465801473785,
+      "epochs_run": 78,
+      "best_epoch": 18,
+      "cap_binding": false,
+      "stop_reason": "early_stop",
+      "duration_seconds": 26.827300786972046,
+      "params_total": 210192,
+      "params": {
+        "model_config": {
+          "model_type": "mlp",
+          "context": 32,
+          "hidden": 128,
+          "layers": 1,
+          "dropout": 0.1
+        },
+        "lr": 0.0005418282319533242,
+        "weight_decay": 0.0007476312062252305,
+        "lam": 0.13411788774467906
+      },
+      "run_dir": "runs/final_pipeline/_smoke/hpo_probe/trials/probe_t000"
+    },
+    {
+      "number": 2,
+      "state": "COMPLETE",
+      "value": 0.03685400420859946,
+      "best_val_kl_reported": 0.03685400419023619,
+      "epochs_run": 63,
+      "best_epoch": 3,
+      "cap_binding": false,
+      "stop_reason": "early_stop",
+      "duration_seconds": 19.63008403778076,
+      "params_total": 207504,
+      "params": {
+        "model_config": {
+          "model_type": "mlp",
+          "context": 64,
+          "hidden": 64,
+          "layers": 1,
+          "dropout": 0.1
+        },
+        "lr": 0.00045745782054754043,
+        "weight_decay": 0.0006516990611177178,
+        "lam": 0.7614139119869378
+      },
+      "run_dir": "runs/final_pipeline/_smoke/hpo_probe/trials/probe_t002"
+    }
+  ],
+  "generated_at": "2026-12-28T21:34:40+03:00"
+}

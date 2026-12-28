@@ -1,0 +1,19 @@
+[2026-12-22 01:25:57] [trial_0011] === START run_id=trial_0011 cell=H1 device=mps ===
+[2026-12-22 01:25:57] [trial_0011] data_csv=/Users/ozgun/ivmeX/Default Project/transofritto/data/H1_genomic_hic.csv teacher_ckpt=/Users/ozgun/ivmeX/Default Project/transofritto/data/teachers/H1_intra_cell_line_model.pth decoding_mode=lstm-teacher
+[2026-12-22 01:25:57] [trial_0011] config: seq_len=32 label_len=16 pred_len=1 enc_in=10 d_model=256 n_heads=8 e_layers=2 d_layers=1 d_ff=2048 dropout=0.08361348769639176 attn=full lr=0.0001181490717641461 wd=2.7414238403460058e-05 batch=128 epochs=6 patience=3 seed=42 sched=constant
+[2026-12-22 01:25:57] [trial_0011] system memory: {'total_gb': 16.0, 'available_gb': 5.5, 'used_gb': 8.9, 'percent': 65.6}
+[2026-12-22 01:25:57] [trial_0011] data: {"train": {"rows": 47224, "windows": 46584}, "val": {"rows": 3342, "windows": 3310}, "test": {"rows": 2204, "windows": 2172}}
+[2026-12-22 01:25:57] [trial_0011] data: selected_cols=['H3K27ac', 'H3K27me3', 'H3K36me3', 'H3K4me1', 'H3K4me3', 'H3K9me3', 'GC_content', 'gene_density', '2-stage', 'HiC'] rt2_idx=8 teacher_scaling=standard
+[2026-12-22 01:25:57] [trial_0011] teacher loaded: hidden=64 layers=4 params=338448 ckpt=/Users/ozgun/ivmeX/Default Project/transofritto/data/teachers/H1_intra_cell_line_model.pth
+[2026-12-22 01:25:57] [trial_0011] model: HiCHybrid(Informer+lstm-teacher) total_params=4574496 trainable=4236048 enc_in=10 dec_in=16 c_out=16
+[2026-12-22 01:25:57] [trial_0011]   epoch 1 step 1/363 loss=0.73104 lr=1.181e-04 grad_norm=2.276 146.0 ms/step rss=2590MB mps_alloc=83.9MB mps_drv=3408.6MB
+[2026-12-22 01:26:08] [trial_0011]   epoch 1 step 100/363 loss=0.10750 lr=1.181e-04 grad_norm=0.301 111.6 ms/step rss=2597MB mps_alloc=84.1MB mps_drv=3408.6MB
+[2026-12-22 01:26:20] [trial_0011]   epoch 1 step 200/363 loss=0.09502 lr=1.181e-04 grad_norm=0.474 113.9 ms/step rss=2601MB mps_alloc=84.1MB mps_drv=3408.6MB
+[2026-12-22 01:26:31] [trial_0011]   epoch 1 step 300/363 loss=0.09117 lr=1.181e-04 grad_norm=0.752 115.2 ms/step rss=2604MB mps_alloc=84.1MB mps_drv=3408.6MB
+[2026-12-22 01:26:41] [trial_0011] [epoch 1/6] train_kl=0.13263 val_kl=0.07764 val_spearman=0.9082 best=0.07764@1 time=41.5s (114.3 ms/step, 363 steps) lr=1.18e-04 mem={'rss_mb': 2606.6, 'peak_rss_mb': 2606.6, 'mps_allocated_mb': 83.3, 'mps_driver_mb': 3408.6} improved=True
+[2026-12-22 01:26:41] [trial_0011]   epoch 2 step 1/363 loss=0.07957 lr=1.181e-04 grad_norm=0.304 145.7 ms/step rss=2606MB mps_alloc=83.9MB mps_drv=3380.6MB
+[2026-12-22 01:26:53] [trial_0011]   epoch 2 step 100/363 loss=0.07906 lr=1.181e-04 grad_norm=0.541 114.8 ms/step rss=2610MB mps_alloc=84.1MB mps_drv=3368.6MB
+[2026-12-22 01:27:04] [trial_0011]   epoch 2 step 200/363 loss=0.05871 lr=1.181e-04 grad_norm=0.254 115.8 ms/step rss=2614MB mps_alloc=84.1MB mps_drv=3368.6MB
+[2026-12-22 01:27:16] [trial_0011]   epoch 2 step 300/363 loss=0.08273 lr=1.181e-04 grad_norm=0.458 116.7 ms/step rss=2618MB mps_alloc=84.1MB mps_drv=3368.6MB
+[2026-12-22 01:27:26] [trial_0011] [epoch 2/6] train_kl=0.07426 val_kl=0.07133 val_spearman=0.9111 best=0.07133@2 time=42.2s (116.4 ms/step, 363 steps) lr=1.18e-04 mem={'rss_mb': 2619.8, 'peak_rss_mb': 2619.8, 'mps_allocated_mb': 83.3, 'mps_driver_mb': 3368.6} improved=True
+[2026-12-22 01:27:26] [trial_0011] === STOP run_id=trial_0011 status=pruned duration=89.3s error=TrialPruned:  ===

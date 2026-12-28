@@ -1,0 +1,136 @@
+[
+ {
+  "run_id": "abl_abs_concat_sc10x8",
+  "arch_config": {
+   "fine_mode": "patch",
+   "d_model": 128,
+   "e_layers": 3,
+   "n_heads": 4,
+   "d_ff": 512,
+   "patch_len": 8,
+   "patch_stride": 8,
+   "seq_len": 32,
+   "dropout": 0.1,
+   "pos_enc": "abs",
+   "fusion": "concat",
+   "scales": [
+    [
+     10,
+     8
+    ]
+   ]
+  },
+  "lr": 0.000888761547323652,
+  "weight_decay": 0.0021188670092819975
+ },
+ {
+  "run_id": "abl_rope_concat_sc10x8",
+  "arch_config": {
+   "fine_mode": "patch",
+   "d_model": 128,
+   "e_layers": 3,
+   "n_heads": 4,
+   "d_ff": 512,
+   "patch_len": 8,
+   "patch_stride": 8,
+   "seq_len": 32,
+   "dropout": 0.1,
+   "pos_enc": "rope",
+   "fusion": "concat",
+   "scales": [
+    [
+     10,
+     8
+    ]
+   ]
+  },
+  "lr": 0.000888761547323652,
+  "weight_decay": 0.0021188670092819975
+ },
+ {
+  "run_id": "abl_alibi_concat_sc10x8",
+  "arch_config": {
+   "fine_mode": "patch",
+   "d_model": 128,
+   "e_layers": 3,
+   "n_heads": 4,
+   "d_ff": 512,
+   "patch_len": 8,
+   "patch_stride": 8,
+   "seq_len": 32,
+   "dropout": 0.1,
+   "pos_enc": "alibi",
+   "fusion": "concat",
+   "scales": [
+    [
+     10,
+     8
+    ]
+   ]
+  },
+  "lr": 0.000888761547323652,
+  "weight_decay": 0.0021188670092819975
+ },
+ {
+  "run_id": "abl_abs_concat_noscale",
+  "arch_config": {
+   "fine_mode": "patch",
+   "d_model": 128,
+   "e_layers": 3,
+   "n_heads": 4,
+   "d_ff": 512,
+   "patch_len": 8,
+   "patch_stride": 8,
+   "seq_len": 32,
+   "dropout": 0.1,
+   "pos_enc": "abs",
+   "fusion": "concat",
+   "scales": []
+  },
+  "lr": 0.000888761547323652,
+  "weight_decay": 0.0021188670092819975
+ },
+ {
+  "run_id": "abl_rope_concat_noscale",
+  "arch_config": {
+   "fine_mode": "patch",
+   "d_model": 128,
+   "e_layers": 3,
+   "n_heads": 4,
+   "d_ff": 512,
+   "patch_len": 8,
+   "patch_stride": 8,
+   "seq_len": 32,
+   "dropout": 0.1,
+   "pos_enc": "rope",
+   "fusion": "concat",
+   "scales": []
+  },
+  "lr": 0.000888761547323652,
+  "weight_decay": 0.0021188670092819975
+ },
+ {
+  "run_id": "abl_abs_gate_sc10x8",
+  "arch_config": {
+   "fine_mode": "patch",
+   "d_model": 128,
+   "e_layers": 3,
+   "n_heads": 4,
+   "d_ff": 512,
+   "patch_len": 8,
+   "patch_stride": 8,
+   "seq_len": 32,
+   "dropout": 0.1,
+   "pos_enc": "abs",
+   "fusion": "gate",
+   "scales": [
+    [
+     10,
+     8
+    ]
+   ]
+  },
+  "lr": 0.000888761547323652,
+  "weight_decay": 0.0021188670092819975
+ }
+]

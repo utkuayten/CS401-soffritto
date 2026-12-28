@@ -1,0 +1,19 @@
+{
+  "run_id": "mh_autoformer_10f_plain_s44",
+  "arch": "autoformer",
+  "mode": "plain",
+  "seed": 44,
+  "n_features": 10,
+  "hic_col": "HiC",
+  "epochs_run": 34,
+  "best_epoch": 9,
+  "best_val_kl": 0.15607307468656326,
+  "cap_binding": false,
+  "duration_seconds": 852.099457025528,
+  "params": {
+    "params_total": 469552,
+    "params_trainable": 469552
+  },
+  "device": "mps",
+  "command": "'/Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/multiarch_hic/train_multiarch.py' --arch autoformer --cell H1 --n_features 10 --hic_col HiC --mode plain --seed 44 --device mps --run_id mh_autoformer_10f_plain_s44 --runs_root '/Users/ozgun/ivmeX/Default Project/transofritto/runs/multiarch_hic' --exp_root '/Users/ozgun/ivmeX/Default Project/.ivmex/experiments' --tags multiarch suite seed44"
+}

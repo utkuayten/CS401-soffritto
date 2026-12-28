@@ -1,0 +1,13 @@
+[1/12] az_tsmixer_d256_e4_S128_dr0.1_nnone_9f_s44: completed val=0.04727485030889511 test=0.047837493913991336 ep=77/127 wall=103s elapsed=103s
+[2/12] az_tsmixer_d256_e4_S128_dr0.1_nnone_9f_s43: completed val=0.04417334124445915 test=0.045992462969741986 ep=119/169 wall=135s elapsed=135s
+[3/12] az_tsmixer_d256_e4_S128_dr0.1_nnone_9f_s42: completed val=0.044631801545619965 test=0.0452219523063728 ep=170/220 wall=171s elapsed=171s
+[4/12] az_tsmixer_d256_e4_S128_dr0.1_nnone_10f_s43: completed val=0.0430234931409359 test=0.04465168120728481 ep=161/211 wall=166s elapsed=301s
+[5/12] az_tsmixer_d256_e4_S128_dr0.1_nnone_10f_s44: completed val=0.04266617074608803 test=0.045217417714110926 ep=138/188 wall=149s elapsed=321s
+[6/12] az_tsmixer_d256_e4_S128_dr0.1_nnone_10f_s42: completed val=0.041639044880867004 test=0.04332398557461911 ep=254/304 wall=235s elapsed=338s
+[7/12] az_dlinear_S128_ma51_ind0_9f_s42: completed val=0.08021358400583267 test=0.07876370055385636 ep=300/380 wall=113s elapsed=414s
+[8/12] az_dlinear_S128_ma51_ind0_9f_s44: completed val=0.0801585391163826 test=0.0782582960895766 ep=169/249 wall=78s elapsed=416s
+[9/12] az_dlinear_S128_ma51_ind0_9f_s43: completed val=0.080436572432518 test=0.07841065230483511 ep=344/424 wall=125s elapsed=446s
+[10/12] az_dlinear_S128_ma51_ind0_10f_s44: completed val=0.07988924533128738 test=0.07733454548222823 ep=169/249 wall=79s elapsed=525s
+[11/12] az_dlinear_S128_ma51_ind0_10f_s43: completed val=0.07985272258520126 test=0.07730315598520549 ep=344/424 wall=127s elapsed=542s
+[12/12] az_dlinear_S128_ma51_ind0_10f_s42: completed val=0.07925692945718765 test=0.07730100715614034 ep=423/503 wall=145s elapsed=559s
+wrote /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt5_hpo/finals_results_finals_tsmixer_dlinear_jobs.json

@@ -1,0 +1,145 @@
+{
+  "final": {
+    "best_val_kl": 0.07808364107529563,
+    "best_epoch": 2,
+    "epochs_run": 2,
+    "epochs_cap": 2,
+    "cap_binding": true,
+    "best_epoch_is_last": true,
+    "val": {
+      "KL": 0.07808355574470381,
+      "MAE": 0.015026360359852308,
+      "MSE": 0.0005149329183796455,
+      "RMSE": 0.022692133403002142,
+      "SpearmanR": 0.9045656348971906,
+      "Wasserstein": 0.6494470344441158,
+      "KSstat": 0.3138972809667674,
+      "KL_batchmean_rows": 0.07808364107529563
+    },
+    "val_reload_check_abs_delta": 0.0,
+    "val_windows": 3310
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_kl": 0.20615547690540553,
+      "val_kl": 0.09175132538256689,
+      "best_val_kl": 0.09175132538256689,
+      "best_epoch": 1,
+      "epoch_sec": 8.418207883834839,
+      "ms_per_step": 105.22759854793549,
+      "steps": 80,
+      "grad_norm": 0.2955436706542969,
+      "mem_rss_mb": 411.2,
+      "mem_peak_rss_mb": 751.9,
+      "mem_mps_driver_mb": 1204.4,
+      "mem_mps_driver_peak_mb": 1204.7
+    },
+    {
+      "epoch": 2,
+      "train_kl": 0.0796217325143516,
+      "val_kl": 0.07808364107529563,
+      "best_val_kl": 0.07808364107529563,
+      "best_epoch": 2,
+      "epoch_sec": 5.662770986557007,
+      "ms_per_step": 70.78463733196259,
+      "steps": 80,
+      "grad_norm": 0.42317527532577515,
+      "mem_rss_mb": 375.9,
+      "mem_peak_rss_mb": 751.9,
+      "mem_mps_driver_mb": 1204.7,
+      "mem_mps_driver_peak_mb": 1204.7
+    }
+  ],
+  "duration_seconds": 20.988476991653442,
+  "hardware": {
+    "device": "mps",
+    "gpu_count": 1,
+    "peak_memory": "peak RSS 752 MB; peak mps_driver_allocated 1205 MB",
+    "system_memory": {
+      "total_gb": 16.0,
+      "available_gb": 2.8,
+      "used_gb": 9.35,
+      "percent": 82.5
+    },
+    "epoch_sec_median": 8.418207883834839,
+    "steps_per_epoch": 80
+  },
+  "model": {
+    "name": "MSWindowTransformer[teacher_history](enc_in=10)",
+    "params_total": 510192,
+    "params_trainable": 171744,
+    "arch_hparams": {
+      "fine_mode": "inv",
+      "pos_enc": "abs",
+      "fusion": "concat",
+      "d_model": 64,
+      "n_heads": 4,
+      "e_layers": 2,
+      "d_ff": 128,
+      "scales": [
+        [
+          10,
+          8
+        ],
+        [
+          100,
+          8
+        ]
+      ],
+      "dropout": 0.1
+    },
+    "teacher": {
+      "cell": "H1",
+      "frozen": true
+    }
+  },
+  "run_id": "t_inv",
+  "arch": "ms_window",
+  "fine_mode": "inv",
+  "mode": "teacher_history",
+  "n_features": 10,
+  "hic_col": "HiC",
+  "seed": 42,
+  "cell": "H1",
+  "data_csv": "/Users/ozgun/ivmeX/Default Project/transofritto/data/H1_genomic_hic.csv",
+  "csv_sha256": "5caffa8f691bb129b04ca7b7a821901e25c4fcf3ffdd1ac4fb3a332f8fdcf4ab",
+  "tag": "inv_abs_concat_d64_e2_h4_pl8s4_sc10x8-100x8_dr0.1",
+  "arch_config": {
+    "fine_mode": "inv",
+    "pos_enc": "abs",
+    "fusion": "concat",
+    "d_model": 64,
+    "n_heads": 4,
+    "e_layers": 2,
+    "d_ff": 128,
+    "scales": [
+      [
+        10,
+        8
+      ],
+      [
+        100,
+        8
+      ]
+    ],
+    "dropout": 0.1
+  },
+  "scales": [
+    [
+      10,
+      8
+    ],
+    [
+      100,
+      8
+    ]
+  ],
+  "num_windows": {
+    "train": 46584,
+    "val": 3310
+  },
+  "val_only": true,
+  "lr": 0.001,
+  "weight_decay": 0.01
+}

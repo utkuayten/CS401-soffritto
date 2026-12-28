@@ -1,0 +1,32 @@
+[2026-12-27 22:24:09] [t06_entropy_l0.005] === START t06_entropy_l0.005 soffritto_ext nf=10 seed=42 val_only=True loss={'variant': 'entropy', 'eps': 0.0, 'lam': 0.005, 'sinkhorn_tau': 0.1, 'sinkhorn_iters': 40} graph={'mode': 'none', 'K': 8, 'kernel': 'gauss', 'tau': 0.5, 'gate': 0.5, 'layers': 1, 'learn_gate': False, 'topo_hic_col': None} ema=None ===
+[2026-12-27 22:24:09] [t06_entropy_l0.005] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {}}
+[2026-12-27 22:24:10] [t06_entropy_l0.005] model: SoffrittoBiLSTM hidden=64 layers=4 params=338960 (graph 0) chunk=32 steps/epoch~1466
+[2026-12-27 22:24:48] [t06_entropy_l0.005] epoch 1/60 loss=0.10668 train_kl=0.09544 aux=2.24820 val_kl=0.06983 best=0.06983@1 ep_sec=38.2
+[2026-12-27 22:25:27] [t06_entropy_l0.005] epoch 2/60 loss=0.06467 train_kl=0.05366 aux=2.20203 val_kl=0.08770 best=0.06983@1 ep_sec=38.6
+[2026-12-27 22:26:03] [t06_entropy_l0.005] epoch 3/60 loss=0.06088 train_kl=0.04990 aux=2.19730 val_kl=0.06264 best=0.06264@3 ep_sec=36.5
+[2026-12-27 22:26:40] [t06_entropy_l0.005] epoch 4/60 loss=0.05610 train_kl=0.04513 aux=2.19339 val_kl=0.05416 best=0.05416@4 ep_sec=36.6
+[2026-12-27 22:27:17] [t06_entropy_l0.005] epoch 5/60 loss=0.05346 train_kl=0.04250 aux=2.19126 val_kl=0.04353 best=0.04353@5 ep_sec=36.7
+[2026-12-27 22:27:54] [t06_entropy_l0.005] epoch 6/60 loss=0.05087 train_kl=0.03993 aux=2.18808 val_kl=0.04969 best=0.04353@5 ep_sec=36.8
+[2026-12-27 22:28:31] [t06_entropy_l0.005] epoch 7/60 loss=0.05015 train_kl=0.03922 aux=2.18748 val_kl=0.05495 best=0.04353@5 ep_sec=36.9
+[2026-12-27 22:29:08] [t06_entropy_l0.005] epoch 8/60 loss=0.04772 train_kl=0.03680 aux=2.18540 val_kl=0.04598 best=0.04353@5 ep_sec=36.9
+[2026-12-27 22:29:46] [t06_entropy_l0.005] epoch 9/60 loss=0.04661 train_kl=0.03569 aux=2.18423 val_kl=0.04271 best=0.04271@9 ep_sec=37.1
+[2026-12-27 22:30:23] [t06_entropy_l0.005] epoch 10/60 loss=0.04570 train_kl=0.03478 aux=2.18287 val_kl=0.04389 best=0.04271@9 ep_sec=36.9
+[2026-12-27 22:31:00] [t06_entropy_l0.005] epoch 11/60 loss=0.04409 train_kl=0.03318 aux=2.18230 val_kl=0.04615 best=0.04271@9 ep_sec=36.9
+[2026-12-27 22:31:37] [t06_entropy_l0.005] epoch 12/60 loss=0.04361 train_kl=0.03271 aux=2.18137 val_kl=0.04547 best=0.04271@9 ep_sec=36.8
+[2026-12-27 22:32:14] [t06_entropy_l0.005] epoch 13/60 loss=0.04240 train_kl=0.03150 aux=2.18027 val_kl=0.04486 best=0.04271@9 ep_sec=37.2
+[2026-12-27 22:32:51] [t06_entropy_l0.005] epoch 14/60 loss=0.04067 train_kl=0.02978 aux=2.17868 val_kl=0.04280 best=0.04271@9 ep_sec=37.1
+[2026-12-27 22:33:29] [t06_entropy_l0.005] epoch 15/60 loss=0.03932 train_kl=0.02843 aux=2.17731 val_kl=0.03962 best=0.03962@15 ep_sec=37.0
+[2026-12-27 22:34:06] [t06_entropy_l0.005] epoch 16/60 loss=0.03930 train_kl=0.02841 aux=2.17737 val_kl=0.04103 best=0.03962@15 ep_sec=37.1
+[2026-12-27 22:34:43] [t06_entropy_l0.005] epoch 17/60 loss=0.03762 train_kl=0.02674 aux=2.17578 val_kl=0.04087 best=0.03962@15 ep_sec=37.1
+[2026-12-27 22:35:21] [t06_entropy_l0.005] epoch 18/60 loss=0.03665 train_kl=0.02578 aux=2.17451 val_kl=0.04986 best=0.03962@15 ep_sec=37.1
+[2026-12-27 22:35:58] [t06_entropy_l0.005] epoch 19/60 loss=0.03553 train_kl=0.02467 aux=2.17353 val_kl=0.04334 best=0.03962@15 ep_sec=37.0
+[2026-12-27 22:36:35] [t06_entropy_l0.005] epoch 20/60 loss=0.03453 train_kl=0.02366 aux=2.17274 val_kl=0.04170 best=0.03962@15 ep_sec=37.3
+[2026-12-27 22:37:12] [t06_entropy_l0.005] epoch 21/60 loss=0.03375 train_kl=0.02289 aux=2.17213 val_kl=0.05012 best=0.03962@15 ep_sec=36.7
+[2026-12-27 22:37:49] [t06_entropy_l0.005] epoch 22/60 loss=0.03243 train_kl=0.02158 aux=2.17070 val_kl=0.06444 best=0.03962@15 ep_sec=36.6
+[2026-12-27 22:38:26] [t06_entropy_l0.005] epoch 23/60 loss=0.03193 train_kl=0.02108 aux=2.17017 val_kl=0.04971 best=0.03962@15 ep_sec=36.9
+[2026-12-27 22:39:03] [t06_entropy_l0.005] epoch 24/60 loss=0.03011 train_kl=0.01927 aux=2.16849 val_kl=0.04105 best=0.03962@15 ep_sec=36.9
+[2026-12-27 22:39:40] [t06_entropy_l0.005] epoch 25/60 loss=0.03004 train_kl=0.01920 aux=2.16843 val_kl=0.04373 best=0.03962@15 ep_sec=36.9
+[2026-12-27 22:40:18] [t06_entropy_l0.005] epoch 26/60 loss=0.02927 train_kl=0.01843 aux=2.16749 val_kl=0.04756 best=0.03962@15 ep_sec=36.9
+[2026-12-27 22:40:55] [t06_entropy_l0.005] epoch 27/60 loss=0.02827 train_kl=0.01744 aux=2.16659 val_kl=0.04317 best=0.03962@15 ep_sec=36.8
+[2026-12-27 22:40:55] [t06_entropy_l0.005] early stop at epoch 27 (raw val no improvement for 12 epochs)
+[2026-12-27 22:41:03] [t06_entropy_l0.005] VAL arm raw @ep15: KL=0.03962 (reload delta 0.00e+00)

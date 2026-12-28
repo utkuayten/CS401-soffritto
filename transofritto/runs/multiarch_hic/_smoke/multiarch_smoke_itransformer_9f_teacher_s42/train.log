@@ -1,0 +1,14 @@
+[2026-12-23 08:44:13] [multiarch_smoke_itransformer_9f_teacher_s42] === START run_id=multiarch_smoke_itransformer_9f_teacher_s42 arch=itransformer mode=teacher_history n_features=9 hic_col=None cell=H1 device=mps seed=42 ===
+[2026-12-23 08:44:13] [multiarch_smoke_itransformer_9f_teacher_s42] config: {"epochs": 2, "patience": 35, "batch_size": 128, "lr": 0.0004952468083, "weight_decay": 0.0, "grad_clip": 1.0, "lr_schedule": "constant", "seq_len": 32, "label_len": 16, "pred_len": 1}
+[2026-12-23 08:44:13] [multiarch_smoke_itransformer_9f_teacher_s42] arch_hparams={'d_model': 256, 'n_heads': 2, 'e_layers': 2, 'd_ff': 2048, 'dropout': 0.1572093622, 'factor': 2, 'embed': 'timeF', 'freq': 'w', 'use_norm': 0, 'activation': 'gelu'} cond_hparams={'d_cond': 64, 'n_heads': 4, 'n_layers': 1, 'd_ff': 128, 'dropout': 0.0}
+[2026-12-23 08:44:13] [multiarch_smoke_itransformer_9f_teacher_s42] data: {"train": {"rows": 47224, "windows": 46584}, "val": {"rows": 3342, "windows": 3310}, "test": {"rows": 2204, "windows": 2172}}
+[2026-12-23 08:44:13] [multiarch_smoke_itransformer_9f_teacher_s42] model: arch=itransformer mode=teacher_history enc_in=9 params_total=3048705 trainable=2710257 arch_hparams={'d_model': 256, 'n_heads': 2, 'e_layers': 2, 'd_ff': 2048, 'dropout': 0.1572093622, 'factor': 2, 'embed': 'timeF', 'freq': 'w', 'use_norm': 0, 'activation': 'gelu'}
+[2026-12-23 08:44:14] [multiarch_smoke_itransformer_9f_teacher_s42]   epoch 1 step 1/363 loss=0.69349 lr=4.952e-04 grad_norm=1.165 629.9 ms/step rss=717MB mps_alloc=134MB
+[2026-12-23 08:44:14] [multiarch_smoke_itransformer_9f_teacher_s42]   epoch 1 step 2/363 loss=0.86034 lr=4.952e-04 grad_norm=3.196 41.0 ms/step rss=722MB mps_alloc=112MB
+[2026-12-23 08:44:15] [multiarch_smoke_itransformer_9f_teacher_s42]   epoch 1 step 4/363 loss=0.65738 lr=4.952e-04 grad_norm=1.813 62.3 ms/step rss=724MB mps_alloc=112MB
+[2026-12-23 08:44:15] [multiarch_smoke_itransformer_9f_teacher_s42] epoch 1/2 train_kl=0.73227 val_kl=0.61127 best=0.61127@1 epoch_sec=0.8 ms/step=209.5 rss=724.4MB mps_drv=1195.0MB
+[2026-12-23 08:44:15] [multiarch_smoke_itransformer_9f_teacher_s42]   epoch 2 step 1/363 loss=0.68272 lr=4.952e-04 grad_norm=1.389 63.8 ms/step rss=737MB mps_alloc=112MB
+[2026-12-23 08:44:15] [multiarch_smoke_itransformer_9f_teacher_s42]   epoch 2 step 2/363 loss=0.68188 lr=4.952e-04 grad_norm=1.051 31.1 ms/step rss=737MB mps_alloc=112MB
+[2026-12-23 08:44:15] [multiarch_smoke_itransformer_9f_teacher_s42]   epoch 2 step 4/363 loss=0.58168 lr=4.952e-04 grad_norm=0.721 61.4 ms/step rss=738MB mps_alloc=112MB
+[2026-12-23 08:44:15] [multiarch_smoke_itransformer_9f_teacher_s42] epoch 2/2 train_kl=0.63365 val_kl=0.56758 best=0.56758@2 epoch_sec=0.3 ms/step=62.5 rss=738.2MB mps_drv=1195.0MB
+[2026-12-23 08:44:15] [multiarch_smoke_itransformer_9f_teacher_s42] TEST (once, best@2): KL=0.54751 Sp=0.2121 MAE=0.05166 Wass=3.0577 KS=0.4685

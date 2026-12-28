@@ -1,0 +1,48 @@
+{
+  "run_id": "az_opt7_entropy_0.002_10f_s44",
+  "arch": "soffritto_ext",
+  "seed": 44,
+  "n_features": 10,
+  "hic_col": "HiC",
+  "epochs_run": 42,
+  "best_epoch_raw": 12,
+  "best_val_kl_raw": 0.0406295545399189,
+  "cap_binding": false,
+  "arms": {
+    "raw": {
+      "val": 0.0406295545399189,
+      "epoch": 12
+    },
+    "ema0.9999": {
+      "val": 0.03698935732245445,
+      "epoch": 20
+    }
+  },
+  "duration_seconds": 1980.8879790306091,
+  "params": {
+    "params_total": 338960,
+    "params_trainable": 338960,
+    "params_graph": 0
+  },
+  "device": "mps",
+  "command": "repo/transofritto/archzoo_hic/train_soffritto_ext.py --n_features 10 --seed 44 --epochs 200 --patience 30 --device mps --run_id az_opt7_entropy_0.002_10f_s44 --runs_root '/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo' --variant entropy --eps 0.0 --lam 0.002 --sinkhorn_tau 0.1 --graph_mode none --K 8 --graph_kernel gauss --graph_tau 0.5 --gate 0.5 --graph_layers 1 --objective 'Option 7 final: Soffritto + entropy {'\"'\"'variant'\"'\"': '\"'\"'entropy'\"'\"', '\"'\"'lam'\"'\"': 0.002} on 10f, seed 44 (+EMA 0.9999 arm)' --notes 'Option 7 HPO (val chr6 only): Option 7 HPO: best 9f (0.03754) and 2nd best 10f (0.03864 vs 0.03936 baseline); consistent across nf. Final honest run 200 ep / patience 30, test chr9 once.' --ema_decay 0.9999 --tags opt7 entropy",
+  "tag": "entropy_l0.002",
+  "loss": {
+    "variant": "entropy",
+    "eps": 0.0,
+    "lam": 0.002,
+    "sinkhorn_tau": 0.1,
+    "sinkhorn_iters": 40
+  },
+  "graph": {
+    "mode": "none",
+    "K": 8,
+    "kernel": "gauss",
+    "tau": 0.5,
+    "gate": 0.5,
+    "layers": 1,
+    "learn_gate": false,
+    "topo_hic_col": null
+  },
+  "val_only": false
+}

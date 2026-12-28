@@ -1,0 +1,9 @@
+[2026-12-28 06:19:17] [az_timemixer_ema0.99_10f_s44] === START az_timemixer_ema0.99_10f_s44 arch=timemixer nf=10 seed=44 val_only=False device=mps threads=4 arch_config={"d_model": 64, "e_layers": 4, "n_scales": 3, "moving_avg": 7, "seg_len": 512, "d_ff_factor": 4.0, "head_mode": "finest", "residual": true, "dropout": 0.1} lr=0.001799428504645618 wd=0.09390203547622014 ===
+[2026-12-28 06:19:17] [az_timemixer_ema0.99_10f_s44] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {"9": 2204}}
+[2026-12-28 06:19:18] [az_timemixer_ema0.99_10f_s44] model: TimeMixerHiCModel params=3224784 arch_config={"d_model": 64, "e_layers": 4, "n_scales": 3, "moving_avg": 7, "seg_len": 512, "d_ff_factor": 4.0, "head_mode": "finest", "residual": true, "dropout": 0.1} steps/epoch~12 batch_size=8 ema_decay=0.99
+[2026-12-28 06:24:15] [az_timemixer_ema0.99_10f_s44] early stop at epoch 252 (val no improvement for 60 epochs)
+[2026-12-28 06:24:19] [az_timemixer_ema0.99_10f_s44] VAL [raw] @ep192: KL=0.03748 Sp=0.9392 (reload delta 0.00e+00)
+[2026-12-28 06:24:21] [az_timemixer_ema0.99_10f_s44] TEST (once) [raw] @ep192: KL=0.03889 Sp=0.9256
+[2026-12-28 06:24:24] [az_timemixer_ema0.99_10f_s44] VAL [ema0.99] @ep228: KL=0.03704 Sp=0.9405 (reload delta 0.00e+00)
+[2026-12-28 06:24:26] [az_timemixer_ema0.99_10f_s44] TEST (once) [ema0.99] @ep228: KL=0.03660 Sp=0.9285
+[2026-12-28 06:24:27] [az_timemixer_ema0.99_10f_s44] === DONE az_timemixer_ema0.99_10f_s44 duration=309.3s timemixer[d64_e4_sc3_ma7_S512_ff4_res1_hdfinest_dr0.1] 10f seed 44: ema0.99 best val 0.03704@ep228 (run 252/600 epochs, cap_binding=False); test 0.03660@228; raw best val 0.03748@ep192 test 0.03889 ===

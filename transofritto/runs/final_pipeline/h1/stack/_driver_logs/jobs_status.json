@@ -1,0 +1,218 @@
+[
+  {
+    "run_id": "fp_stack_intra_H1_bil64c4l2_t34_9f_s43",
+    "returncode": 0,
+    "seconds": 67.7,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_bil64c4l2_t34_9f_s43.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_bil64c4l2_t34_9f_s42",
+    "returncode": 0,
+    "seconds": 79.9,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_bil64c4l2_t34_9f_s42.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_bil64c4l2_t34_9f_s44",
+    "returncode": 0,
+    "seconds": 49.1,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_bil64c4l2_t34_9f_s44.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_bil64c4l2_t35_9f_s42",
+    "returncode": 0,
+    "seconds": 78.6,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_bil64c4l2_t35_9f_s42.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_bil64c4l2_t35_9f_s43",
+    "returncode": 0,
+    "seconds": 78.0,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_bil64c4l2_t35_9f_s43.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_conv256c4l2_t41_9f_s42",
+    "returncode": 0,
+    "seconds": 22.9,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_conv256c4l2_t41_9f_s42.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_conv256c4l2_t41_9f_s43",
+    "returncode": 0,
+    "seconds": 21.2,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_conv256c4l2_t41_9f_s43.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_bil64c4l2_t35_9f_s44",
+    "returncode": 0,
+    "seconds": 82.9,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_bil64c4l2_t35_9f_s44.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_conv64c8l3_oldfinal_9f_s42",
+    "returncode": 0,
+    "seconds": 21.5,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_conv64c8l3_oldfinal_9f_s42.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_conv256c4l2_t41_9f_s44",
+    "returncode": 0,
+    "seconds": 26.6,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_conv256c4l2_t41_9f_s44.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_conv64c8l3_oldfinal_9f_s44",
+    "returncode": 0,
+    "seconds": 19.0,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_conv64c8l3_oldfinal_9f_s44.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_conv64c8l3_oldfinal_9f_s43",
+    "returncode": 0,
+    "seconds": 26.2,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_conv64c8l3_oldfinal_9f_s43.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_bil128c8l3_t33_10f_s42",
+    "returncode": 0,
+    "seconds": 127.5,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_bil128c8l3_t33_10f_s42.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_bil128c8l3_t33_10f_s43",
+    "returncode": 0,
+    "seconds": 123.4,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_bil128c8l3_t33_10f_s43.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_conv256c8l3_t41_10f_s42",
+    "returncode": 0,
+    "seconds": 36.9,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_conv256c8l3_t41_10f_s42.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_conv256c8l3_t41_10f_s43",
+    "returncode": 0,
+    "seconds": 43.1,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_conv256c8l3_t41_10f_s43.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_conv256c8l3_t41_10f_s44",
+    "returncode": 0,
+    "seconds": 37.5,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_conv256c8l3_t41_10f_s44.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_conv128c8l3_t37_10f_s42",
+    "returncode": 0,
+    "seconds": 22.6,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_conv128c8l3_t37_10f_s42.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_bil128c8l3_t33_10f_s44",
+    "returncode": 0,
+    "seconds": 142.5,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_bil128c8l3_t33_10f_s44.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_conv128c8l3_t37_10f_s44",
+    "returncode": 0,
+    "seconds": 23.1,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_conv128c8l3_t37_10f_s44.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_conv128c8l3_t37_10f_s43",
+    "returncode": 0,
+    "seconds": 31.3,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_conv128c8l3_t37_10f_s43.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_mlp256c4l1_oldfinal_10f_s42",
+    "returncode": 0,
+    "seconds": 23.3,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_mlp256c4l1_oldfinal_10f_s42.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_mlp256c4l1_oldfinal_10f_s43",
+    "returncode": 0,
+    "seconds": 21.3,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_mlp256c4l1_oldfinal_10f_s43.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_mlp256c4l1_oldfinal_10f_s44",
+    "returncode": 0,
+    "seconds": 22.2,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_mlp256c4l1_oldfinal_10f_s44.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_conv256c4l2_t41_10f_s42",
+    "returncode": 0,
+    "seconds": 35.2,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_conv256c4l2_t41_10f_s42.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_conv256c4l2_t41_10f_s43",
+    "returncode": 0,
+    "seconds": 37.6,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_conv256c4l2_t41_10f_s43.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_conv256c4l2_t41_10f_s44",
+    "returncode": 0,
+    "seconds": 32.6,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_conv256c4l2_t41_10f_s44.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_bil64c4l2_t34_10f_s42",
+    "returncode": 0,
+    "seconds": 62.0,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_bil64c4l2_t34_10f_s42.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_bil64c4l2_t34_10f_s43",
+    "returncode": 0,
+    "seconds": 65.9,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_bil64c4l2_t34_10f_s43.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_mlp64c4l2_t11_9f_s42",
+    "returncode": 0,
+    "seconds": 15.1,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_mlp64c4l2_t11_9f_s42.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_mlp64c4l2_t11_9f_s43",
+    "returncode": 0,
+    "seconds": 15.3,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_mlp64c4l2_t11_9f_s43.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_mlp64c4l2_t11_9f_s44",
+    "returncode": 0,
+    "seconds": 17.8,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_mlp64c4l2_t11_9f_s44.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_bil64c4l2_t34_10f_s44",
+    "returncode": 0,
+    "seconds": 68.7,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_bil64c4l2_t34_10f_s44.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_mlp64c4l2_t11_10f_s42",
+    "returncode": 0,
+    "seconds": 18.8,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_mlp64c4l2_t11_10f_s42.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_mlp64c4l2_t11_10f_s43",
+    "returncode": 0,
+    "seconds": 15.8,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_mlp64c4l2_t11_10f_s43.log"
+  },
+  {
+    "run_id": "fp_stack_intra_H1_mlp64c4l2_t11_10f_s44",
+    "returncode": 0,
+    "seconds": 29.9,
+    "log": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/h1/stack/_driver_logs/fp_stack_intra_H1_mlp64c4l2_t11_10f_s44.log"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "number": 29,
+  "params": {
+    "model_type": "conv",
+    "context": 8,
+    "hidden": 64,
+    "layers": 3,
+    "dropout": 0.0,
+    "lr": 0.0024490962933945786,
+    "weight_decay": 0.0002726318056463926,
+    "lam": 0.02836913478687428
+  },
+  "value_best_val_kl": 0.03587670967755719,
+  "best_epoch": 57,
+  "epochs_run": 97,
+  "params_count": 50192
+}

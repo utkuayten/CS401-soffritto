@@ -1,0 +1,7 @@
+[2026-12-28 21:27:48] [sm_stack] === START sm_stack family=stack protocol=intra_H1 nf=9 seed=42 val_only=False device=mps model_config={"model_type": "mlp", "context": 4, "hidden": 16, "layers": 1, "dropout": 0.0} lr=0.001 wd=0.01 epochs=2 patience=10 ema=[] swa=[] ===
+[2026-12-28 21:27:48] [sm_stack] data rows: {"train": {"H1:1": 4509, "H1:2": 4631, "H1:3": 3794, "H1:4": 3716, "H1:5": 3451, "H1:7": 3074, "H1:8": 2803, "H1:10": 2615, "H1:11": 2607, "H1:12": 2588, "H1:13": 1921, "H1:14": 1715, "H1:15": 1531, "H1:16": 1569, "H1:17": 1552, "H1:18": 1478, "H1:19": 1082, "H1:20": 1219, "H1:21": 687, "H1:22": 682}, "val": {"H1:6": 3342}, "test": {"H1:9": 2204}} scaler_fit_rows=47224 data_id=2c62ef6911226ac2
+[2026-12-28 21:27:51] [sm_stack] model: StackResidual params=3888 config={"model_type": "mlp", "context": 4, "hidden": 16, "layers": 1, "dropout": 0.0} steps/epoch~13 ema_warmup_steps=0
+[2026-12-28 21:27:51] [sm_stack] stack segments: 195 (seg_len=256, halo k=4, seg_batch=16, steps/epoch=13, lam=0.01)
+[2026-12-28 21:27:55] [sm_stack] VAL [raw] @ep1: KL=0.03671 Sp=0.9403 (reload delta 0.00e+00)
+[2026-12-28 21:27:57] [sm_stack] TEST (once) [raw] @ep1: KL=0.03856 Sp=0.9308
+[2026-12-28 21:27:57] [sm_stack] === DONE sm_stack duration=8.9s stack[mlp_c4_h16_l1_do0] intra_H1 9f seed 42: raw val 0.03671@ep1 test 0.03856 | run 2/2 ep, stop=cap, cap_binding=True, primary=raw ===

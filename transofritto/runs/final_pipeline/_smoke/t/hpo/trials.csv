@@ -1,0 +1,3 @@
+number,state,value_best_val_kl,epochs_run,best_epoch,cap_binding,stop_reason,duration_seconds,params_total,model_config,lr,weight_decay,lam
+1,COMPLETE,0.04661721491209128,2,1,True,cap,3.7682371139526367,587792,"{""model_type"": ""bilstm"", ""context"": 4, ""hidden"": 256, ""layers"": 1, ""dropout"": 0.1}",0.0005595074635794797,0.00023233503515390126,0.05269751777340593
+0,COMPLETE,0.0468098250935269,2,2,True,cap,5.959410905838013,210192,"{""model_type"": ""mlp"", ""context"": 32, ""hidden"": 128, ""layers"": 1, ""dropout"": 0.1}",0.0005418282319533242,0.0007476312062252305,0.13411788774467906

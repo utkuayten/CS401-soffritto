@@ -1,0 +1,7 @@
+[2026-12-28 05:10:21] [t_patch_abs_concat] === START t_patch_abs_concat mode=teacher_history nf=10 seed=42 val_only=True device=mps arch_config={"fine_mode": "patch", "pos_enc": "abs", "fusion": "concat", "d_model": 64, "n_heads": 4, "e_layers": 2, "d_ff": 128, "patch_len": 8, "patch_stride": 4, "scales": [[10, 8], [100, 8]], "dropout": 0.1} lr=0.001 wd=0.01 ===
+[2026-12-28 05:10:21] [t_patch_abs_concat] windows: {"train": 46584, "val": 3310}
+[2026-12-28 05:10:22] [t_patch_abs_concat] model: MSWindowTransformer params_total=472560 trainable=134112 arch_config={"fine_mode": "patch", "pos_enc": "abs", "fusion": "concat", "d_model": 64, "n_heads": 4, "e_layers": 2, "d_ff": 128, "patch_len": 8, "patch_stride": 4, "scales": [[10, 8], [100, 8]], "dropout": 0.1} steps/epoch=363
+[2026-12-28 05:10:39] [t_patch_abs_concat] epoch 1/2 train_kl=0.21313 val_kl=0.09303 best=0.09303@1 ep_sec=13.57 ms/step=169.6 rss=376.7MB
+[2026-12-28 05:10:49] [t_patch_abs_concat] epoch 2/2 train_kl=0.08359 val_kl=0.07544 best=0.07544@2 ep_sec=8.56 ms/step=107.0 rss=337.5MB
+[2026-12-28 05:10:52] [t_patch_abs_concat] VAL @ep2: KL=0.07544 Sp=0.9062 (reload delta 0.00e+00)
+[2026-12-28 05:10:53] [t_patch_abs_concat] === DONE t_patch_abs_concat duration=31.5s MSWindowTransformer[patch_abs_concat_d64_e2_h4_pl8s4_sc10x8-100x8_dr0.1][teacher_history] 10f seed 42: best val(chr6) KL 0.07544 @ep2 (run 2/2, cap_binding=True); no test split; reload_delta=0.00e+00 ===

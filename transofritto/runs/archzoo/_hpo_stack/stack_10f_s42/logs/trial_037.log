@@ -1,0 +1,2 @@
+[2026-12-27 15:27:41] [t37] model: input=stack type=mlp in_ch=26 ctx=4 hidden=64 layers=1 dropout=0.0 params=16080 lr=0.0005700280340901181 wd=0.0008434903910207077 lam=0.01286661425593644 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:27:58] [t37] TRIAL 37 done: val_kl=0.03570 @ep99 (120 ep, 16.3s) model=mlp ctx=4 h=64 l=1 drop=0.0 lr=5.70e-04 wd=8.43e-04 lam=0.0129

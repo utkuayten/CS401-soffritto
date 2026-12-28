@@ -1,0 +1,9 @@
+[jobs] 7 jobs, concurrency 3, out /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10_hpo/opt10_bert_grid
+[1/7] g_plain_d64e3h4ff256_dr1_rt1_nf1_lr2e-3: completed val=0.05793630508707238 test=None ep=12/24 mse=None wall=388s
+[2/7] g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3: completed val=0.05765040671963848 test=None ep=9/21 mse=None wall=422s
+[3/7] g_teach_d64e4h2ff128_dr038_rt0_nf1_lr4.7e-3: completed val=0.057823375037157634 test=None ep=12/24 mse=None wall=497s
+[4/7] g_teach_d64e2h4ff256_dr1_rt1_nf0_lr1e-3: completed val=0.05736187975294066 test=None ep=5/17 mse=None wall=265s
+[5/7] g_teach_d64e4h4ff512_dr15_rt1_nf1_lr1.5e-3: completed val=0.05760139813595446 test=None ep=9/21 mse=None wall=742s
+[6/7] g_teach_d64e3h4ff256_dr1_rt1_nf1_lr2e-3_s64: completed val=0.05962109104407994 test=None ep=6/18 mse=None wall=673s
+[7/7] g_teach_d128e3h4ff512_dr1_rt1_nf1_lr2e-3: completed val=0.059678952349864776 test=None ep=7/19 mse=None wall=587s
+[jobs done] 7/7 completed in 1240s -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10_hpo/opt10_bert_grid

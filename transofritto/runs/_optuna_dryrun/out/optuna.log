@@ -1,0 +1,21 @@
+[2026-12-22 00:26:05] [optuna] study=dryrun_hic_hybrid storage=sqlite:////Users/ozgun/ivmeX/Default Project/transofritto/runs/_optuna_dryrun/dryrun.db out_dir=/Users/ozgun/ivmeX/Default Project/transofritto/runs/_optuna_dryrun/out
+[2026-12-22 00:26:05] [optuna] n_trials=1 timeout_hours=None epochs/trial=1 patience=3 batch=128 device=mps pruner=median seq_len_choices=[32, 64]
+[2026-12-22 00:26:05] [optuna] data_csv=/Users/ozgun/ivmeX/Default Project/transofritto/data/H1_genomic_hic.csv cell=H1 teacher_ckpt=None teacher_scaling=standard decoding_mode=lstm-teacher
+[2026-12-22 00:26:06] [optuna] loaded study: 0 existing trials (0 complete); best so far=None
+[2026-12-22 00:26:06] [optuna] --- trial 0 START params={"activation": "relu", "attn": "full", "d_ff": 512, "d_layers": 2, "d_model": 128, "dropout": 0.06780602616231217, "e_layers": 1, "factor": 3, "label_len": 32, "lr": 3.1245650712608725e-05, "n_heads": 2, "seq_len": 64, "weight_decay": 0.0002801635158716259}
+[2026-12-22 00:26:43] [optuna] --- trial 0 DONE val_kl=0.13086 @epoch 1 (1 epochs, 37s, 81.1 ms/step)
+[2026-12-22 00:26:43] [optuna] [best] trial 0 val_kl=0.13086 saved -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/_optuna_dryrun/out/best_config.json
+[2026-12-22 00:26:43] [optuna] study summary: trials=1 states={'COMPLETE': 1} elapsed=37s
+[2026-12-22 00:26:43] [optuna] BEST trial 0 val_kl=0.13086 params={"activation": "relu", "attn": "full", "d_ff": 512, "d_layers": 2, "d_model": 128, "dropout": 0.06780602616231217, "e_layers": 1, "factor": 3, "lr": 3.1245650712608725e-05, "n_heads": 2, "seq_len": 64, "weight_decay": 0.0002801635158716259}
+[2026-12-22 00:26:43] [optuna] best config -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/_optuna_dryrun/out/best_config.json
+[2026-12-22 00:26:43] [optuna] trials csv  -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/_optuna_dryrun/out/trials.csv
+[2026-12-22 00:26:48] [optuna] study=dryrun_hic_hybrid storage=sqlite:////Users/ozgun/ivmeX/Default Project/transofritto/runs/_optuna_dryrun/dryrun.db out_dir=/Users/ozgun/ivmeX/Default Project/transofritto/runs/_optuna_dryrun/out
+[2026-12-22 00:26:48] [optuna] n_trials=1 timeout_hours=None epochs/trial=1 patience=3 batch=128 device=mps pruner=median seq_len_choices=[32, 64]
+[2026-12-22 00:26:48] [optuna] data_csv=/Users/ozgun/ivmeX/Default Project/transofritto/data/H1_genomic_hic.csv cell=H1 teacher_ckpt=None teacher_scaling=standard decoding_mode=lstm-teacher
+[2026-12-22 00:26:49] [optuna] loaded study: 1 existing trials (1 complete); best so far=0.13085553368247813
+[2026-12-22 00:26:49] [optuna] --- trial 1 START params={"activation": "relu", "attn": "full", "d_ff": 512, "d_layers": 2, "d_model": 128, "dropout": 0.06780602616231217, "e_layers": 1, "factor": 3, "label_len": 32, "lr": 3.1245650712608725e-05, "n_heads": 2, "seq_len": 64, "weight_decay": 0.0002801635158716259}
+[2026-12-22 00:27:26] [optuna] --- trial 1 DONE val_kl=0.13086 @epoch 1 (1 epochs, 37s, 82.0 ms/step)
+[2026-12-22 00:27:26] [optuna] study summary: trials=2 states={'COMPLETE': 2} elapsed=37s
+[2026-12-22 00:27:26] [optuna] BEST trial 0 val_kl=0.13086 params={"activation": "relu", "attn": "full", "d_ff": 512, "d_layers": 2, "d_model": 128, "dropout": 0.06780602616231217, "e_layers": 1, "factor": 3, "lr": 3.1245650712608725e-05, "n_heads": 2, "seq_len": 64, "weight_decay": 0.0002801635158716259}
+[2026-12-22 00:27:26] [optuna] best config -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/_optuna_dryrun/out/best_config.json
+[2026-12-22 00:27:26] [optuna] trials csv  -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/_optuna_dryrun/out/trials.csv

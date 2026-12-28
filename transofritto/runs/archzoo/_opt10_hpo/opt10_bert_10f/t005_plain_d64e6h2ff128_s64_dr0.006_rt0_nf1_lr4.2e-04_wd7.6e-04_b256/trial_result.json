@@ -1,0 +1,28 @@
+{
+  "run_id": "t005_plain_d64e6h2ff128_s64_dr0.006_rt0_nf1_lr4.2e-04_wd7.6e-04_b256",
+  "config": {
+    "d_model": 64,
+    "num_layers": 6,
+    "n_heads": 2,
+    "d_ff": 128,
+    "seq_len": 64,
+    "dropout": 0.006,
+    "lr": 0.0004172,
+    "weight_decay": 0.0007554,
+    "rt2_concat": false,
+    "norm_first": true,
+    "batch_size": 256
+  },
+  "mode": "plain",
+  "n_features": 10,
+  "seed": 42,
+  "epochs_cap": 32,
+  "patience": 10,
+  "val_only": true,
+  "returncode": -15,
+  "wall_sec": 410.9894142150879,
+  "command": "/opt/anaconda3/envs/sago/bin/python /Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/archzoo_hic/train_bert_window.py --cell H1 --n_features 10 --mode plain --seq_len 64 --lr 0.0004172 --weight_decay 0.0007554 --batch_size 256 --epochs 32 --patience 10 --min_delta 1e-05 --seed 42 --device mps --arch_config {\"d_model\": 64, \"num_layers\": 6, \"n_heads\": 2, \"d_ff\": 128, \"dropout\": 0.006, \"rt2_concat\": false, \"norm_first\": true} --run_id t005_plain_d64e6h2ff128_s64_dr0.006_rt0_nf1_lr4.2e-04_wd7.6e-04_b256 --runs_root /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10_hpo/opt10_bert_10f --cache_dir /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10_cache --val_only --no_record --tags opt10_hpo --objective Option 10A GenomicBERT val-only HPO trial",
+  "status": "failed",
+  "best_val_kl": null,
+  "error_tail": "teps/epoch=179\n[2026-12-28 13:18:04] [t005_plain_d64e6h2ff128_s64_dr0.006_rt0_nf1_lr4.2e-04_wd7.6e-04_b256] epoch 001 train_kl=0.13960 val_kl=0.07873 best=0.07873@1 78.53s\n[2026-12-28 13:19:24] [t005_plain_d64e6h2ff128_s64_dr0.006_rt0_nf1_lr4.2e-04_wd7.6e-04_b256] epoch 002 train_kl=0.07472 val_kl=0.07222 best=0.07222@2 78.58s\n[2026-12-28 13:20:45] [t005_plain_d64e6h2ff128_s64_dr0.006_rt0_nf1_lr4.2e-04_wd7.6e-04_b256] epoch 003 train_kl=0.06915 val_kl=0.07035 best=0.07035@3 79.48s\n[2026-12-28 13:22:08] [t005_plain_d64e6h2ff128_s64_dr0.006_rt0_nf1_lr4.2e-04_wd7.6e-04_b256] epoch 004 train_kl=0.06427 val_kl=0.07181 best=0.07035@3 80.89s\n[2026-12-28 13:23:29] [t005_plain_d64e6h2ff128_s64_dr0.006_rt0_nf1_lr4.2e-04_wd7.6e-04_b256] epoch 005 train_kl=0.06065 val_kl=0.06164 best=0.06164@5 79.81s\n"
+}

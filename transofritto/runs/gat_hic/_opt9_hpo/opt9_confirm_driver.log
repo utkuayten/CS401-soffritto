@@ -1,0 +1,6 @@
+[1/5] cf9f_A_gh64h8L2_e_g05: completed val=0.041352941189982936 test=None ep=179/209 wall=3215s
+[2/5] cf9f_B_gh64h8L1_e_g05: completed val=0.0414088196170826 test=None ep=191/220 wall=3254s
+[3/5] cf10f_D_gh64h8L2_e_none: completed val=0.039643486825863355 test=None ep=217/220 wall=3227s
+[4/5] cf10f_E_gh64h8L1_e_none: completed val=0.03984196361107484 test=None ep=180/210 wall=3149s
+[5/5] cf10f_F_gh64h8L2_e_g05: completed val=0.04279888286829821 test=None ep=123/153 wall=2588s
+[fixed done] {"n_complete": 5, "best": "cf10f_D_gh64h8L2_e_none"}

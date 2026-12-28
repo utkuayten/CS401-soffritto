@@ -1,0 +1,169 @@
+{
+  "csv_path": "/Users/ozgun/ivmeX/Default Project/transofritto/data/H1_genomic_hic.csv",
+  "csv_sha256": "b9c97a7763a1a0b801553cf36ceaedc9655642c5e85e3b69447f5415f1a44312",
+  "csv_rows": 52770,
+  "train_chroms": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "val_chroms": [
+    6
+  ],
+  "test_chroms": [
+    9
+  ],
+  "selected_cols": [
+    "H3K27ac",
+    "H3K27me3",
+    "H3K36me3",
+    "H3K4me1",
+    "H3K4me3",
+    "H3K9me3",
+    "GC_content",
+    "gene_density",
+    "2-stage",
+    "HiC"
+  ],
+  "teacher_cols": [
+    "H3K27ac",
+    "H3K27me3",
+    "H3K36me3",
+    "H3K4me1",
+    "H3K4me3",
+    "H3K9me3",
+    "GC_content",
+    "gene_density",
+    "2-stage"
+  ],
+  "target_cols": [
+    "target_1",
+    "target_2",
+    "target_3",
+    "target_4",
+    "target_5",
+    "target_6",
+    "target_7",
+    "target_8",
+    "target_9",
+    "target_10",
+    "target_11",
+    "target_12",
+    "target_13",
+    "target_14",
+    "target_15",
+    "target_16"
+  ],
+  "enc_in": 10,
+  "teacher_dim": 9,
+  "seq_len": 32,
+  "label_len": 16,
+  "pred_len": 1,
+  "scale_x": true,
+  "teacher_scaling": "standard",
+  "date_min": 50000.0,
+  "date_max": 248850000.0,
+  "rt2_idx": 8,
+  "splits": {
+    "train": {
+      "split": "train",
+      "rows_in_split": 47224,
+      "num_windows": 46584,
+      "seq_len": 32,
+      "label_len": 16,
+      "pred_len": 1,
+      "chroms": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "windows_per_chrom": {
+        "1": 4477,
+        "2": 4599,
+        "3": 3762,
+        "4": 3684,
+        "5": 3419,
+        "7": 3042,
+        "8": 2771,
+        "10": 2583,
+        "11": 2575,
+        "12": 2556,
+        "13": 1889,
+        "14": 1683,
+        "15": 1499,
+        "16": 1537,
+        "17": 1520,
+        "18": 1446,
+        "19": 1050,
+        "20": 1187,
+        "21": 655,
+        "22": 650
+      },
+      "rt2_idx": 8
+    },
+    "val": {
+      "split": "val",
+      "rows_in_split": 3342,
+      "num_windows": 3310,
+      "seq_len": 32,
+      "label_len": 16,
+      "pred_len": 1,
+      "chroms": [
+        6
+      ],
+      "windows_per_chrom": {
+        "6": 3310
+      },
+      "rt2_idx": 8
+    },
+    "test": {
+      "split": "test",
+      "rows_in_split": 2204,
+      "num_windows": 2172,
+      "seq_len": 32,
+      "label_len": 16,
+      "pred_len": 1,
+      "chroms": [
+        9
+      ],
+      "windows_per_chrom": {
+        "9": 2172
+      },
+      "rt2_idx": 8
+    }
+  }
+}

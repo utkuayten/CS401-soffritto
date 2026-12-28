@@ -1,0 +1,151 @@
+{
+  "final": {
+    "best_val_kl": 0.48346027731895447,
+    "best_epoch": 2,
+    "epochs_run": 2,
+    "epochs_cap": 2,
+    "cap_binding": true,
+    "best_epoch_is_last": true,
+    "val": {
+      "KL": 0.48346017811036013,
+      "MAE": 0.048280230183414714,
+      "MSE": 0.0032761830347598463,
+      "RMSE": 0.05723795100071146,
+      "SpearmanR": 0.327160267928287,
+      "Wasserstein": 2.790955245821695,
+      "KSstat": 0.431396484375,
+      "KL_batchmean_rows": 0.48346027731895447
+    },
+    "val_reload_check_abs_delta": 0.0,
+    "test": {
+      "KL": 0.5496361382130659,
+      "MAE": 0.051441976578190524,
+      "MSE": 0.0037635386314786995,
+      "RMSE": 0.06134768643949582,
+      "SpearmanR": 0.1967756889468933,
+      "Wasserstein": 3.166962137339792,
+      "KSstat": 0.435546875,
+      "KL_batchmean_rows": 0.5496362447738647
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_kl": 0.6989181339740753,
+      "val_kl": 0.499785453081131,
+      "val_spearman": null,
+      "val_mae": null,
+      "epoch_sec": 0.807135820388794,
+      "ms_per_step": 201.7839550971985,
+      "steps": 4,
+      "final_lr": 0.0004894470598,
+      "best_val_kl": 0.499785453081131,
+      "best_epoch": 1,
+      "mem_rss_mb": 738.0,
+      "mem_peak_rss_mb": 738.0,
+      "mem_mps_allocated_mb": 40.4,
+      "mem_mps_driver_mb": 1253.0
+    },
+    {
+      "epoch": 2,
+      "train_kl": 0.6528614312410355,
+      "val_kl": 0.48346027731895447,
+      "val_spearman": null,
+      "val_mae": null,
+      "epoch_sec": 0.293626070022583,
+      "ms_per_step": 73.40651750564575,
+      "steps": 4,
+      "final_lr": 0.0004894470598,
+      "best_val_kl": 0.48346027731895447,
+      "best_epoch": 2,
+      "mem_rss_mb": 762.5,
+      "mem_peak_rss_mb": 762.5,
+      "mem_mps_allocated_mb": 40.8,
+      "mem_mps_driver_mb": 1271.1
+    }
+  ],
+  "duration_seconds": 2.5435609817504883,
+  "hardware": {
+    "device": "mps",
+    "gpu_count": 1,
+    "peak_memory": "peak RSS 762 MB; peak mps_driver_allocated 1271 MB"
+  },
+  "model": {
+    "name": "autoformer[teacher_history](enc_in=9)",
+    "params_total": 807792,
+    "params_trainable": 469344,
+    "arch_hparams": {
+      "d_model": 64,
+      "n_heads": 8,
+      "e_layers": 2,
+      "d_layers": 1,
+      "d_ff": 1024,
+      "moving_avg": 25,
+      "factor": 5,
+      "dropout": 0.2474417505,
+      "embed_type": 1,
+      "embed": "timeF",
+      "freq": "w",
+      "activation": "gelu"
+    },
+    "cond_hparams": null,
+    "teacher": {
+      "ckpt_path": "/Users/ozgun/ivmeX/Default Project/transofritto/data/teachers/H1_intra_cell_line_model.pth",
+      "hparams_json": "/Users/ozgun/ivmeX/Default Project/transofritto/data/teachers/H1_intra_cell_line_model_hyperparameters.json",
+      "hidden_dim": 64,
+      "num_layers": 4,
+      "input_dim": 9,
+      "num_classes": 16,
+      "n_params": 338448,
+      "hp_json_values": {
+        "hidden_size": 64,
+        "num_layers": 4
+      },
+      "inferred_from_state_dict": {
+        "hidden": 64,
+        "layers": 4,
+        "input_dim": 9,
+        "num_classes": 16
+      },
+      "cell": "H1",
+      "frozen": true,
+      "ckpt_sha256": "8cb05dd731dbf15f0929e5fb4a51c5d858c8264d6b7844b2d586706417c8db3e"
+    }
+  },
+  "teacher": {
+    "ckpt_path": "/Users/ozgun/ivmeX/Default Project/transofritto/data/teachers/H1_intra_cell_line_model.pth",
+    "hparams_json": "/Users/ozgun/ivmeX/Default Project/transofritto/data/teachers/H1_intra_cell_line_model_hyperparameters.json",
+    "hidden_dim": 64,
+    "num_layers": 4,
+    "input_dim": 9,
+    "num_classes": 16,
+    "n_params": 338448,
+    "hp_json_values": {
+      "hidden_size": 64,
+      "num_layers": 4
+    },
+    "inferred_from_state_dict": {
+      "hidden": 64,
+      "layers": 4,
+      "input_dim": 9,
+      "num_classes": 16
+    },
+    "cell": "H1",
+    "frozen": true,
+    "ckpt_sha256": "8cb05dd731dbf15f0929e5fb4a51c5d858c8264d6b7844b2d586706417c8db3e"
+  },
+  "run_id": "multiarch_smoke_autoformer_9f_teacher_s42",
+  "arch": "autoformer",
+  "mode": "teacher_history",
+  "n_features": 9,
+  "hic_col": null,
+  "seed": 42,
+  "cell": "H1",
+  "data_csv": "/Users/ozgun/ivmeX/Default Project/transofritto/data/H1_genomic_hic.csv",
+  "csv_sha256": "5caffa8f691bb129b04ca7b7a821901e25c4fcf3ffdd1ac4fb3a332f8fdcf4ab",
+  "num_windows": {
+    "train": 46584,
+    "val": 3310,
+    "test": 2172
+  }
+}

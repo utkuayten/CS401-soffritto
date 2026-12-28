@@ -1,0 +1,93 @@
+{
+  "run_id": "sm_sob",
+  "created_at": "2026-12-28T21:28:50+03:00",
+  "git": {
+    "git_commit": "0e91c58101d418d920c1193d273e9e74551a3a52",
+    "branch": "hic-integration",
+    "dirty": true
+  },
+  "environment": {
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.11.12",
+    "torch": "2.6.0",
+    "gpu": "mps",
+    "device_name": "Apple MPS (unified memory)",
+    "mps_available": true,
+    "cuda_available": false,
+    "cpu_count": 8,
+    "total_ram_gb": 16.0,
+    "key_packages": {
+      "transformers": "4.51.3",
+      "optuna": "4.3.0",
+      "pandas": "2.2.3",
+      "numpy": "1.26.4",
+      "sklearn": "1.6.1",
+      "scipy": "1.13.1",
+      "psutil": "7.0.0"
+    },
+    "created_at": "2026-12-28T21:28:50+03:00",
+    "system_memory": {
+      "total_gb": 16.0,
+      "available_gb": 7.12,
+      "used_gb": 7.7,
+      "percent": 55.5
+    }
+  },
+  "command": "'/Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/final_pipeline/train.py' --model soffritto --n_features 10 --config '{\"hidden\": 8, \"layers\": 1}' --ema_decays 0.99 --swa_windows 1 --max_chunks_per_epoch 3 --run_id sm_sob --protocol intra --cell H1 --epochs 2 --patience 10 --seed 42 --no_record --runs_root '/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/_smoke/t/eval'",
+  "config": {
+    "run_id": "sm_sob",
+    "family": "soffritto",
+    "protocol": "intra",
+    "protocol_tag": "intra_H1",
+    "cell": "H1",
+    "fold": null,
+    "n_features": 10,
+    "hic_col": "HiC",
+    "model_config": {
+      "hidden": 8,
+      "layers": 1
+    },
+    "tag": "h8_l1",
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "optimizer": "AdamW+EMA/SWA",
+    "lr_schedule": "constant",
+    "epochs": 2,
+    "patience": 10,
+    "min_delta": 1e-05,
+    "batch_size": 32,
+    "seg_len": null,
+    "seg_batch": null,
+    "eval_len": null,
+    "lam": null,
+    "ema_decays": [
+      0.99
+    ],
+    "ema_warmup_epochs": 1.0,
+    "swa_windows": [
+      1
+    ],
+    "early_stop_criterion": "any-arm patience (stop when every tracked arm has gone `patience` epochs without its own best)",
+    "seed": 42,
+    "device": "auto",
+    "val_only": false,
+    "log_every": 0,
+    "max_chunks_per_epoch": 3,
+    "max_train_rows": null,
+    "save_checkpoints": true,
+    "primary_arm": null,
+    "run_dir": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/_smoke/t/eval/sm_sob",
+    "runs_root": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/_smoke/t/eval",
+    "exp_dir": "/Users/ozgun/ivmeX/Default Project/.ivmex/experiments/sm_sob",
+    "exp_root": "/Users/ozgun/ivmeX/Default Project/.ivmex/experiments",
+    "write_record": false,
+    "objective": null,
+    "notes": "",
+    "tags": [],
+    "protocol_description": "train chroms excl. val/test; protocol scalers fit on training rows only; select/early-stop on val split full-coverage KL; test evaluated once at the end with the best-val checkpoint (final mode only); intra: train all cell chroms \\ {6,9}, val chr6, test chr9; loclo: pooled 4-cell train rows + one global scaler, val = chr6 of the 4 training cells (aggregate), test = held-out cell chr9; loco: fold t, val = chr6 (or chr5 if t==6), train = all \\ {t, v(t)}, test = t"
+  },
+  "status": "completed",
+  "duration_seconds": 17.11383080482483,
+  "data_id": "d83283ee4c03288c"
+}

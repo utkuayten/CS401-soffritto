@@ -1,0 +1,113 @@
+=== train_gat_hic run_id=gat_hic_h1_9f_seed42 ===
+cmd: /opt/anaconda3/envs/sago/bin/python /Users/ozgun/ivmeX/Default Project/transofritto/repo/GAT/hic_gat/train_gat_hic.py --cell H1 --device mps --epochs 100 --patience 20 --seed 42 --n_features 9 --run_id gat_hic_h1_9f_seed42 --out_dir /Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/gat_hic_h1_9f_seed42 --objective Paired H1 honest-protocol GATxSoffritto: condition=9f seed=42; val chr6 selection, test chr9 held out --tags gat_hic h1 paired 9f
+[train] device=mps gat_impl=pyg:GATv2Conv in_dim=9 out_dim=16 seed=42 protocol=honest
+[train] features=/Users/ozgun/ivmeX/Default Project/transofritto/repo/GAT/data/H1_features.npz labels=/Users/ozgun/ivmeX/Default Project/transofritto/repo/GAT/data/H1_labels.npz
+[train] train_chroms=['1', '2', '3', '4', '5', '7', '8', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22'] val=6 test=9
+[train] selected_cols=['H3K27ac', 'H3K27me3', 'H3K36me3', 'H3K4me1', 'H3K4me3', 'H3K9me3', 'GC_content', 'gene_density', '2-stage']
+epoch 001 | train_KL=0.638269 | val_KL=0.596922 | best_val=0.596922@001 | 8.449s
+epoch 002 | train_KL=0.625885 | val_KL=0.584513 | best_val=0.584513@002 | 5.957s
+epoch 003 | train_KL=0.613566 | val_KL=0.571400 | best_val=0.571400@003 | 5.827s
+epoch 004 | train_KL=0.600544 | val_KL=0.556979 | best_val=0.556979@004 | 5.754s
+epoch 005 | train_KL=0.586259 | val_KL=0.540722 | best_val=0.540722@005 | 5.917s
+epoch 006 | train_KL=0.570067 | val_KL=0.522175 | best_val=0.522175@006 | 5.870s
+epoch 007 | train_KL=0.551500 | val_KL=0.501000 | best_val=0.501000@007 | 5.838s
+epoch 008 | train_KL=0.530000 | val_KL=0.477063 | best_val=0.477063@008 | 5.851s
+epoch 009 | train_KL=0.505530 | val_KL=0.450562 | best_val=0.450562@009 | 5.836s
+epoch 010 | train_KL=0.478047 | val_KL=0.422155 | best_val=0.422155@010 | 5.840s
+epoch 011 | train_KL=0.448081 | val_KL=0.393028 | best_val=0.393028@011 | 6.077s
+epoch 012 | train_KL=0.416669 | val_KL=0.364812 | best_val=0.364812@012 | 5.937s
+epoch 013 | train_KL=0.384790 | val_KL=0.339293 | best_val=0.339293@013 | 5.880s
+epoch 014 | train_KL=0.355112 | val_KL=0.317924 | best_val=0.317924@014 | 5.872s
+epoch 015 | train_KL=0.329561 | val_KL=0.301337 | best_val=0.301337@015 | 5.744s
+epoch 016 | train_KL=0.308397 | val_KL=0.289087 | best_val=0.289087@016 | 5.996s
+epoch 017 | train_KL=0.293174 | val_KL=0.279827 | best_val=0.279827@017 | 6.182s
+epoch 018 | train_KL=0.281408 | val_KL=0.272025 | best_val=0.272025@018 | 5.890s
+epoch 019 | train_KL=0.272383 | val_KL=0.264491 | best_val=0.264491@019 | 6.427s
+epoch 020 | train_KL=0.263811 | val_KL=0.256627 | best_val=0.256627@020 | 6.127s
+epoch 021 | train_KL=0.256531 | val_KL=0.248232 | best_val=0.248232@021 | 6.009s
+epoch 022 | train_KL=0.248412 | val_KL=0.239389 | best_val=0.239389@022 | 5.897s
+epoch 023 | train_KL=0.238703 | val_KL=0.230199 | best_val=0.230199@023 | 5.942s
+epoch 024 | train_KL=0.228576 | val_KL=0.220576 | best_val=0.220576@024 | 6.070s
+epoch 025 | train_KL=0.218608 | val_KL=0.210505 | best_val=0.210505@025 | 5.975s
+epoch 026 | train_KL=0.209573 | val_KL=0.199831 | best_val=0.199831@026 | 6.105s
+epoch 027 | train_KL=0.198122 | val_KL=0.188657 | best_val=0.188657@027 | 5.809s
+epoch 028 | train_KL=0.188032 | val_KL=0.177420 | best_val=0.177420@028 | 6.058s
+epoch 029 | train_KL=0.178975 | val_KL=0.166841 | best_val=0.166841@029 | 6.412s
+epoch 030 | train_KL=0.171162 | val_KL=0.157576 | best_val=0.157576@030 | 6.043s
+epoch 031 | train_KL=0.164177 | val_KL=0.149947 | best_val=0.149947@031 | 6.095s
+epoch 032 | train_KL=0.158492 | val_KL=0.143645 | best_val=0.143645@032 | 6.052s
+epoch 033 | train_KL=0.154069 | val_KL=0.138126 | best_val=0.138126@033 | 6.171s
+epoch 034 | train_KL=0.147592 | val_KL=0.133369 | best_val=0.133369@034 | 5.978s
+epoch 035 | train_KL=0.141578 | val_KL=0.129870 | best_val=0.129870@035 | 6.012s
+epoch 036 | train_KL=0.135485 | val_KL=0.128160 | best_val=0.128160@036 | 5.657s
+epoch 037 | train_KL=0.129257 | val_KL=0.127570 | best_val=0.127570@037 | 6.051s
+epoch 038 | train_KL=0.125525 | val_KL=0.126034 | best_val=0.126034@038 | 5.965s
+epoch 039 | train_KL=0.122289 | val_KL=0.122335 | best_val=0.122335@039 | 6.028s
+epoch 040 | train_KL=0.117175 | val_KL=0.116915 | best_val=0.116915@040 | 6.022s
+epoch 041 | train_KL=0.113801 | val_KL=0.112082 | best_val=0.112082@041 | 5.993s
+epoch 042 | train_KL=0.110383 | val_KL=0.108999 | best_val=0.108999@042 | 6.168s
+epoch 043 | train_KL=0.108185 | val_KL=0.106538 | best_val=0.106538@043 | 6.089s
+epoch 044 | train_KL=0.104063 | val_KL=0.104645 | best_val=0.104645@044 | 5.994s
+epoch 045 | train_KL=0.100933 | val_KL=0.103605 | best_val=0.103605@045 | 6.038s
+epoch 046 | train_KL=0.098388 | val_KL=0.100929 | best_val=0.100929@046 | 6.070s
+epoch 047 | train_KL=0.095752 | val_KL=0.096256 | best_val=0.096256@047 | 6.191s
+epoch 048 | train_KL=0.092621 | val_KL=0.091922 | best_val=0.091922@048 | 6.176s
+epoch 049 | train_KL=0.090206 | val_KL=0.089267 | best_val=0.089267@049 | 6.039s
+epoch 050 | train_KL=0.088809 | val_KL=0.087571 | best_val=0.087571@050 | 6.227s
+epoch 051 | train_KL=0.086247 | val_KL=0.086768 | best_val=0.086768@051 | 5.585s
+epoch 052 | train_KL=0.084413 | val_KL=0.084979 | best_val=0.084979@052 | 5.967s
+epoch 053 | train_KL=0.082580 | val_KL=0.081868 | best_val=0.081868@053 | 5.945s
+epoch 054 | train_KL=0.080898 | val_KL=0.079343 | best_val=0.079343@054 | 6.108s
+epoch 055 | train_KL=0.079059 | val_KL=0.077966 | best_val=0.077966@055 | 5.827s
+epoch 056 | train_KL=0.077205 | val_KL=0.077486 | best_val=0.077486@056 | 6.424s
+epoch 057 | train_KL=0.075938 | val_KL=0.075970 | best_val=0.075970@057 | 6.123s
+epoch 058 | train_KL=0.074746 | val_KL=0.073999 | best_val=0.073999@058 | 6.090s
+epoch 059 | train_KL=0.072992 | val_KL=0.072985 | best_val=0.072985@059 | 6.129s
+epoch 060 | train_KL=0.071694 | val_KL=0.072905 | best_val=0.072905@060 | 6.209s
+epoch 061 | train_KL=0.070625 | val_KL=0.071277 | best_val=0.071277@061 | 5.887s
+epoch 062 | train_KL=0.069820 | val_KL=0.069107 | best_val=0.069107@062 | 6.163s
+epoch 063 | train_KL=0.068740 | val_KL=0.068518 | best_val=0.068518@063 | 6.309s
+epoch 064 | train_KL=0.067261 | val_KL=0.068965 | best_val=0.068518@063 | 5.608s
+epoch 065 | train_KL=0.066749 | val_KL=0.067816 | best_val=0.067816@065 | 6.028s
+epoch 066 | train_KL=0.065644 | val_KL=0.066121 | best_val=0.066121@066 | 6.109s
+epoch 067 | train_KL=0.065357 | val_KL=0.065549 | best_val=0.065549@067 | 5.981s
+epoch 068 | train_KL=0.063555 | val_KL=0.066675 | best_val=0.065549@067 | 6.162s
+epoch 069 | train_KL=0.063806 | val_KL=0.066259 | best_val=0.065549@067 | 6.154s
+epoch 070 | train_KL=0.062875 | val_KL=0.064001 | best_val=0.064001@070 | 5.820s
+epoch 071 | train_KL=0.061741 | val_KL=0.062811 | best_val=0.062811@071 | 6.152s
+epoch 072 | train_KL=0.061427 | val_KL=0.062651 | best_val=0.062651@072 | 5.861s
+epoch 073 | train_KL=0.060063 | val_KL=0.063911 | best_val=0.062651@072 | 5.851s
+epoch 074 | train_KL=0.059896 | val_KL=0.063126 | best_val=0.062651@072 | 6.244s
+epoch 075 | train_KL=0.059727 | val_KL=0.060878 | best_val=0.060878@075 | 6.144s
+epoch 076 | train_KL=0.058279 | val_KL=0.060004 | best_val=0.060004@076 | 5.964s
+epoch 077 | train_KL=0.057999 | val_KL=0.060165 | best_val=0.060004@076 | 5.936s
+epoch 078 | train_KL=0.057091 | val_KL=0.061322 | best_val=0.060004@076 | 5.708s
+epoch 079 | train_KL=0.057017 | val_KL=0.060223 | best_val=0.060004@076 | 5.674s
+epoch 080 | train_KL=0.056284 | val_KL=0.058450 | best_val=0.058450@080 | 5.691s
+epoch 081 | train_KL=0.055803 | val_KL=0.058005 | best_val=0.058005@081 | 5.721s
+epoch 082 | train_KL=0.055625 | val_KL=0.058568 | best_val=0.058005@081 | 6.116s
+epoch 083 | train_KL=0.054369 | val_KL=0.059862 | best_val=0.058005@081 | 5.907s
+epoch 084 | train_KL=0.054298 | val_KL=0.058829 | best_val=0.058005@081 | 5.932s
+epoch 085 | train_KL=0.054046 | val_KL=0.056694 | best_val=0.056694@085 | 5.963s
+epoch 086 | train_KL=0.053746 | val_KL=0.056570 | best_val=0.056570@086 | 6.145s
+epoch 087 | train_KL=0.053247 | val_KL=0.057484 | best_val=0.056570@086 | 6.001s
+epoch 088 | train_KL=0.053034 | val_KL=0.057315 | best_val=0.056570@086 | 6.260s
+epoch 089 | train_KL=0.052632 | val_KL=0.056089 | best_val=0.056089@089 | 5.919s
+epoch 090 | train_KL=0.052015 | val_KL=0.056334 | best_val=0.056089@089 | 6.046s
+epoch 091 | train_KL=0.052417 | val_KL=0.056117 | best_val=0.056089@089 | 6.135s
+epoch 092 | train_KL=0.052431 | val_KL=0.055557 | best_val=0.055557@092 | 6.059s
+epoch 093 | train_KL=0.050987 | val_KL=0.055855 | best_val=0.055557@092 | 6.157s
+epoch 094 | train_KL=0.051449 | val_KL=0.055198 | best_val=0.055198@094 | 6.003s
+epoch 095 | train_KL=0.050481 | val_KL=0.055626 | best_val=0.055198@094 | 6.321s
+epoch 096 | train_KL=0.051221 | val_KL=0.055756 | best_val=0.055198@094 | 6.234s
+epoch 097 | train_KL=0.051973 | val_KL=0.054437 | best_val=0.054437@097 | 6.061s
+epoch 098 | train_KL=0.050054 | val_KL=0.055003 | best_val=0.054437@097 | 5.923s
+epoch 099 | train_KL=0.050637 | val_KL=0.055794 | best_val=0.054437@097 | 6.152s
+epoch 100 | train_KL=0.051550 | val_KL=0.054394 | best_val=0.054394@100 | 6.104s
+[reload-check] test KL reloaded=0.05425997 vs trained=0.05425997 | delta=3.70e-10
+[final] VAL  : {"KL": 0.05439402247020437, "MAE": 0.012115559369221788, "MSE": 0.00035756150284141857, "RMSE": 0.018909296730482035, "SpearmanR": 0.9209408356789268, "Wasserstein": 0.5134873659527694, "KSstat": 0.30371035308198685, "KL_batchmean_rows": 0.05439402245524273}
+[final] TEST : {"KL": 0.054259968408768934, "MAE": 0.011883540299734817, "MSE": 0.00034581683073122007, "RMSE": 0.018596150965487994, "SpearmanR": 0.9028341776961373, "Wasserstein": 0.5155220148786581, "KSstat": 0.2961377041742287, "KL_batchmean_rows": 0.054259968237439955}
+[final] best_epoch=100 epochs_run=100 duration=608.3s
+[final] [honest] best epoch 100 (100 epochs run, 608.3s on mps, pyg:GATv2Conv). VAL chr6: KL 0.05439, Sp 0.9209. TEST chr9: KL 0.05426, Sp 0.9028. Reload delta 3.70e-10.
+[record] wrote /Users/ozgun/ivmeX/Default Project/.ivmex/experiments/gat_hic_h1_9f_seed42
+=== done run_id=gat_hic_h1_9f_seed42 duration=608.3s ===

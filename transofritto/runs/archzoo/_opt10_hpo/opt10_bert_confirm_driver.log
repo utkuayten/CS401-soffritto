@@ -1,0 +1,6 @@
+[jobs] 4 jobs, concurrency 3, out /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10_hpo/opt10_bert_confirm
+[1/4] c1_d64e2h4ff256_dr0.1_rt1_nf0_lr1.0e-3: completed val=0.05736187975294066 test=None ep=5/23 mse=None wall=328s
+[2/4] c1_nf1_d64e2h4ff256_dr0.1_rt1_nf1_lr1.0e-3: completed val=0.05786162780749777 test=None ep=15/33 mse=None wall=472s
+[3/4] c1_rt2flip_d64e2h4ff256_dr0.1_nf0_lr1.0e-3: completed val=0.0564786195623839 test=None ep=15/33 mse=None wall=472s
+[4/4] c2_d64e4h4ff512_dr0.15_rt1_nf1_lr1.5e-3: completed val=0.05760139813595446 test=None ep=9/27 mse=None wall=461s
+[jobs done] 4/4 completed in 789s -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10_hpo/opt10_bert_confirm

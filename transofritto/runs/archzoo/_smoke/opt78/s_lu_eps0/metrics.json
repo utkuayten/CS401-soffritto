@@ -1,0 +1,144 @@
+{
+  "final": {
+    "best_epoch": 2,
+    "epochs_run": 2,
+    "epochs_cap": 2,
+    "cap_binding": true,
+    "arms": {
+      "raw": {
+        "best_val_kl": 0.11940985172986984,
+        "best_epoch": 2,
+        "val": {
+          "KL": 0.11940984075942125,
+          "MAE": 0.01927502626364115,
+          "MSE": 0.0007975666409674125,
+          "RMSE": 0.028241222370276618,
+          "SpearmanR": 0.8543501883635111,
+          "Wasserstein": 0.8563017378751454,
+          "KSstat": 0.3255535607420706,
+          "KL_batchmean_rows": 0.11940985172986984
+        },
+        "val_per_chrom": {
+          "6": {
+            "rows": 3342,
+            "metrics": {
+              "KL": 0.11940984075942125,
+              "MAE": 0.01927502626364115,
+              "MSE": 0.0007975666409674125,
+              "RMSE": 0.028241222370276618,
+              "SpearmanR": 0.8543501883635111,
+              "Wasserstein": 0.8563017378751454,
+              "KSstat": 0.3255535607420706,
+              "KL_batchmean_rows": 0.11940985172986984
+            },
+            "window_matched_kl": 0.11950687319040298
+          }
+        },
+        "val_reload_check_abs_delta": 0.0
+      }
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_kl": 0.4414271414279938,
+      "train_loss": 0.441427089770635,
+      "train_aux": NaN,
+      "val_kl": 0.2571837902069092,
+      "best_val_kl": 0.2571837902069092,
+      "best_epoch": 1,
+      "epoch_sec": 2.3055379390716553,
+      "ms_per_step": 38.425632317860924,
+      "steps": 60,
+      "mem_rss_mb": 575.3,
+      "mem_peak_rss_mb": 575.3,
+      "mem_mps_driver_mb": 159.1
+    },
+    {
+      "epoch": 2,
+      "train_kl": 0.17795330286026,
+      "train_loss": 0.17795331916983384,
+      "train_aux": NaN,
+      "val_kl": 0.11940985172986984,
+      "best_val_kl": 0.11940985172986984,
+      "best_epoch": 2,
+      "epoch_sec": 2.2423012256622314,
+      "ms_per_step": 37.37168709437052,
+      "steps": 60,
+      "mem_rss_mb": 374.6,
+      "mem_peak_rss_mb": 576.6,
+      "mem_mps_driver_mb": 159.4
+    }
+  ],
+  "duration_seconds": 15.677820920944214,
+  "hardware": {
+    "device": "mps",
+    "gpu_count": 1,
+    "peak_memory": "peak RSS 577 MB; peak mps_driver_allocated 159 MB",
+    "system_memory": {
+      "total_gb": 16.0,
+      "available_gb": 5.93,
+      "used_gb": 5.26,
+      "percent": 62.9
+    },
+    "epoch_sec_median": 2.3055379390716553,
+    "steps_per_epoch": 60
+  },
+  "model": {
+    "name": "SoffrittoBiLSTM(enc_in=9)",
+    "params_total": 338448,
+    "params_trainable": 338448,
+    "params_graph": 0,
+    "arch_hparams": {
+      "hidden_dim": 64,
+      "num_layers": 4
+    },
+    "loss": {
+      "variant": "label_uniform",
+      "eps": 0.0,
+      "lam": 0.0,
+      "sinkhorn_tau": 0.1,
+      "sinkhorn_iters": 40
+    },
+    "graph": {
+      "mode": "none",
+      "K": 8,
+      "kernel": "gauss",
+      "tau": 0.5,
+      "gate": 0.5,
+      "layers": 1,
+      "learn_gate": false,
+      "topo_hic_col": null
+    },
+    "ema": null,
+    "topology_stats": null
+  },
+  "run_id": "s_lu_eps0",
+  "arch": "soffritto_ext",
+  "n_features": 9,
+  "hic_col": null,
+  "seed": 42,
+  "cell": "H1",
+  "data_csv": "/Users/ozgun/ivmeX/Default Project/transofritto/data/H1_genomic_hic.csv",
+  "csv_sha256": "5caffa8f691bb129b04ca7b7a821901e25c4fcf3ffdd1ac4fb3a332f8fdcf4ab",
+  "tag": "label_uniform_e0",
+  "loss": {
+    "variant": "label_uniform",
+    "eps": 0.0,
+    "lam": 0.0,
+    "sinkhorn_tau": 0.1,
+    "sinkhorn_iters": 40
+  },
+  "graph": {
+    "mode": "none",
+    "K": 8,
+    "kernel": "gauss",
+    "tau": 0.5,
+    "gate": 0.5,
+    "layers": 1,
+    "learn_gate": false,
+    "topo_hic_col": null
+  },
+  "primary_arm": "raw",
+  "val_only": true
+}

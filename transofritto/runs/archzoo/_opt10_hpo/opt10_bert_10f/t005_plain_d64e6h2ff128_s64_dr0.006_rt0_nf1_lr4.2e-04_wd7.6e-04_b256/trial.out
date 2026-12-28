@@ -1,0 +1,8 @@
+[2026-12-28 13:16:42] [t005_plain_d64e6h2ff128_s64_dr0.006_rt0_nf1_lr4.2e-04_wd7.6e-04_b256] === START t005_plain_d64e6h2ff128_s64_dr0.006_rt0_nf1_lr4.2e-04_wd7.6e-04_b256 mode=plain nf=10 seed=42 val_only=True device=mps seq_len=64 arch_config={"d_model": 64, "n_heads": 2, "num_layers": 6, "d_ff": 128, "dropout": 0.006, "rt2_concat": false, "norm_first": true} lr=0.0004172 wd=0.0007554 batch=256 ===
+[2026-12-28 13:16:43] [t005_plain_d64e6h2ff128_s64_dr0.006_rt0_nf1_lr4.2e-04_wd7.6e-04_b256] windows: {"train": 45944, "val": 3278} teacher_hist_cache=null
+[2026-12-28 13:16:44] [t005_plain_d64e6h2ff128_s64_dr0.006_rt0_nf1_lr4.2e-04_wd7.6e-04_b256] model: GenomicBERTWindow params_total=244688 trainable=244688 arch_config={"d_model": 64, "n_heads": 2, "num_layers": 6, "d_ff": 128, "dropout": 0.006, "rt2_concat": false, "norm_first": true} steps/epoch=179
+[2026-12-28 13:18:04] [t005_plain_d64e6h2ff128_s64_dr0.006_rt0_nf1_lr4.2e-04_wd7.6e-04_b256] epoch 001 train_kl=0.13960 val_kl=0.07873 best=0.07873@1 78.53s
+[2026-12-28 13:19:24] [t005_plain_d64e6h2ff128_s64_dr0.006_rt0_nf1_lr4.2e-04_wd7.6e-04_b256] epoch 002 train_kl=0.07472 val_kl=0.07222 best=0.07222@2 78.58s
+[2026-12-28 13:20:45] [t005_plain_d64e6h2ff128_s64_dr0.006_rt0_nf1_lr4.2e-04_wd7.6e-04_b256] epoch 003 train_kl=0.06915 val_kl=0.07035 best=0.07035@3 79.48s
+[2026-12-28 13:22:08] [t005_plain_d64e6h2ff128_s64_dr0.006_rt0_nf1_lr4.2e-04_wd7.6e-04_b256] epoch 004 train_kl=0.06427 val_kl=0.07181 best=0.07035@3 80.89s
+[2026-12-28 13:23:29] [t005_plain_d64e6h2ff128_s64_dr0.006_rt0_nf1_lr4.2e-04_wd7.6e-04_b256] epoch 005 train_kl=0.06065 val_kl=0.06164 best=0.06164@5 79.81s

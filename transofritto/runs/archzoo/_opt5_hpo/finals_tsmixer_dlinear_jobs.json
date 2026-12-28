@@ -1,0 +1,302 @@
+[
+ {
+  "run_id": "az_tsmixer_d256_e4_S128_dr0.1_nnone_9f_s42",
+  "arch": "tsmixer",
+  "arch_config": {
+   "seg_len": 128,
+   "d_model": 256,
+   "e_layers": 4,
+   "dropout": 0.1,
+   "norm": "none"
+  },
+  "lr": 0.0009361869981390098,
+  "weight_decay": 0.0010815691816059984,
+  "n_features": 9,
+  "seed": 42,
+  "epochs": 400,
+  "patience": 50,
+  "batch_size": 8,
+  "device": "mps",
+  "tags": [
+   "opt5",
+   "tsmixer",
+   "9f"
+  ],
+  "notes": "Option 5b TSMixer final: HPO-best config (val chr6 only HPO, 16 trials; best val 0.04509 @ep~110/120).",
+  "objective": "Option 5b TSMixer all-MLP final (HPO best config)"
+ },
+ {
+  "run_id": "az_tsmixer_d256_e4_S128_dr0.1_nnone_9f_s43",
+  "arch": "tsmixer",
+  "arch_config": {
+   "seg_len": 128,
+   "d_model": 256,
+   "e_layers": 4,
+   "dropout": 0.1,
+   "norm": "none"
+  },
+  "lr": 0.0009361869981390098,
+  "weight_decay": 0.0010815691816059984,
+  "n_features": 9,
+  "seed": 43,
+  "epochs": 400,
+  "patience": 50,
+  "batch_size": 8,
+  "device": "mps",
+  "tags": [
+   "opt5",
+   "tsmixer",
+   "9f"
+  ],
+  "notes": "Option 5b TSMixer final: HPO-best config (val chr6 only HPO, 16 trials; best val 0.04509 @ep~110/120).",
+  "objective": "Option 5b TSMixer all-MLP final (HPO best config)"
+ },
+ {
+  "run_id": "az_tsmixer_d256_e4_S128_dr0.1_nnone_9f_s44",
+  "arch": "tsmixer",
+  "arch_config": {
+   "seg_len": 128,
+   "d_model": 256,
+   "e_layers": 4,
+   "dropout": 0.1,
+   "norm": "none"
+  },
+  "lr": 0.0009361869981390098,
+  "weight_decay": 0.0010815691816059984,
+  "n_features": 9,
+  "seed": 44,
+  "epochs": 400,
+  "patience": 50,
+  "batch_size": 8,
+  "device": "mps",
+  "tags": [
+   "opt5",
+   "tsmixer",
+   "9f"
+  ],
+  "notes": "Option 5b TSMixer final: HPO-best config (val chr6 only HPO, 16 trials; best val 0.04509 @ep~110/120).",
+  "objective": "Option 5b TSMixer all-MLP final (HPO best config)"
+ },
+ {
+  "run_id": "az_tsmixer_d256_e4_S128_dr0.1_nnone_10f_s42",
+  "arch": "tsmixer",
+  "arch_config": {
+   "seg_len": 128,
+   "d_model": 256,
+   "e_layers": 4,
+   "dropout": 0.1,
+   "norm": "none"
+  },
+  "lr": 0.0009361869981390098,
+  "weight_decay": 0.0010815691816059984,
+  "n_features": 10,
+  "seed": 42,
+  "epochs": 400,
+  "patience": 50,
+  "batch_size": 8,
+  "device": "mps",
+  "tags": [
+   "opt5",
+   "tsmixer",
+   "10f"
+  ],
+  "notes": "Option 5b TSMixer final: HPO-best config (val chr6 only HPO, 16 trials; best val 0.04509 @ep~110/120).",
+  "objective": "Option 5b TSMixer all-MLP final (HPO best config)"
+ },
+ {
+  "run_id": "az_tsmixer_d256_e4_S128_dr0.1_nnone_10f_s43",
+  "arch": "tsmixer",
+  "arch_config": {
+   "seg_len": 128,
+   "d_model": 256,
+   "e_layers": 4,
+   "dropout": 0.1,
+   "norm": "none"
+  },
+  "lr": 0.0009361869981390098,
+  "weight_decay": 0.0010815691816059984,
+  "n_features": 10,
+  "seed": 43,
+  "epochs": 400,
+  "patience": 50,
+  "batch_size": 8,
+  "device": "mps",
+  "tags": [
+   "opt5",
+   "tsmixer",
+   "10f"
+  ],
+  "notes": "Option 5b TSMixer final: HPO-best config (val chr6 only HPO, 16 trials; best val 0.04509 @ep~110/120).",
+  "objective": "Option 5b TSMixer all-MLP final (HPO best config)"
+ },
+ {
+  "run_id": "az_tsmixer_d256_e4_S128_dr0.1_nnone_10f_s44",
+  "arch": "tsmixer",
+  "arch_config": {
+   "seg_len": 128,
+   "d_model": 256,
+   "e_layers": 4,
+   "dropout": 0.1,
+   "norm": "none"
+  },
+  "lr": 0.0009361869981390098,
+  "weight_decay": 0.0010815691816059984,
+  "n_features": 10,
+  "seed": 44,
+  "epochs": 400,
+  "patience": 50,
+  "batch_size": 8,
+  "device": "mps",
+  "tags": [
+   "opt5",
+   "tsmixer",
+   "10f"
+  ],
+  "notes": "Option 5b TSMixer final: HPO-best config (val chr6 only HPO, 16 trials; best val 0.04509 @ep~110/120).",
+  "objective": "Option 5b TSMixer all-MLP final (HPO best config)"
+ },
+ {
+  "run_id": "az_dlinear_S128_ma51_ind0_9f_s42",
+  "arch": "dlinear",
+  "arch_config": {
+   "seg_len": 128,
+   "moving_avg": 51,
+   "individual": false
+  },
+  "lr": 0.000563703939073907,
+  "weight_decay": 4.544704141904794e-05,
+  "n_features": 9,
+  "seed": 42,
+  "epochs": 800,
+  "patience": 80,
+  "batch_size": 8,
+  "device": "mps",
+  "tags": [
+   "opt5",
+   "dlinear",
+   "9f"
+  ],
+  "notes": "Option 5c DLinear-style final: HPO-best config (val chr6 only HPO, 16 trials; best val 0.08054 @ep238/250, cap binding -> 800-epoch final budget).",
+  "objective": "Option 5c DLinear-style decomposition-linear final (HPO best config)"
+ },
+ {
+  "run_id": "az_dlinear_S128_ma51_ind0_9f_s43",
+  "arch": "dlinear",
+  "arch_config": {
+   "seg_len": 128,
+   "moving_avg": 51,
+   "individual": false
+  },
+  "lr": 0.000563703939073907,
+  "weight_decay": 4.544704141904794e-05,
+  "n_features": 9,
+  "seed": 43,
+  "epochs": 800,
+  "patience": 80,
+  "batch_size": 8,
+  "device": "mps",
+  "tags": [
+   "opt5",
+   "dlinear",
+   "9f"
+  ],
+  "notes": "Option 5c DLinear-style final: HPO-best config (val chr6 only HPO, 16 trials; best val 0.08054 @ep238/250, cap binding -> 800-epoch final budget).",
+  "objective": "Option 5c DLinear-style decomposition-linear final (HPO best config)"
+ },
+ {
+  "run_id": "az_dlinear_S128_ma51_ind0_9f_s44",
+  "arch": "dlinear",
+  "arch_config": {
+   "seg_len": 128,
+   "moving_avg": 51,
+   "individual": false
+  },
+  "lr": 0.000563703939073907,
+  "weight_decay": 4.544704141904794e-05,
+  "n_features": 9,
+  "seed": 44,
+  "epochs": 800,
+  "patience": 80,
+  "batch_size": 8,
+  "device": "mps",
+  "tags": [
+   "opt5",
+   "dlinear",
+   "9f"
+  ],
+  "notes": "Option 5c DLinear-style final: HPO-best config (val chr6 only HPO, 16 trials; best val 0.08054 @ep238/250, cap binding -> 800-epoch final budget).",
+  "objective": "Option 5c DLinear-style decomposition-linear final (HPO best config)"
+ },
+ {
+  "run_id": "az_dlinear_S128_ma51_ind0_10f_s42",
+  "arch": "dlinear",
+  "arch_config": {
+   "seg_len": 128,
+   "moving_avg": 51,
+   "individual": false
+  },
+  "lr": 0.000563703939073907,
+  "weight_decay": 4.544704141904794e-05,
+  "n_features": 10,
+  "seed": 42,
+  "epochs": 800,
+  "patience": 80,
+  "batch_size": 8,
+  "device": "mps",
+  "tags": [
+   "opt5",
+   "dlinear",
+   "10f"
+  ],
+  "notes": "Option 5c DLinear-style final: HPO-best config (val chr6 only HPO, 16 trials; best val 0.08054 @ep238/250, cap binding -> 800-epoch final budget).",
+  "objective": "Option 5c DLinear-style decomposition-linear final (HPO best config)"
+ },
+ {
+  "run_id": "az_dlinear_S128_ma51_ind0_10f_s43",
+  "arch": "dlinear",
+  "arch_config": {
+   "seg_len": 128,
+   "moving_avg": 51,
+   "individual": false
+  },
+  "lr": 0.000563703939073907,
+  "weight_decay": 4.544704141904794e-05,
+  "n_features": 10,
+  "seed": 43,
+  "epochs": 800,
+  "patience": 80,
+  "batch_size": 8,
+  "device": "mps",
+  "tags": [
+   "opt5",
+   "dlinear",
+   "10f"
+  ],
+  "notes": "Option 5c DLinear-style final: HPO-best config (val chr6 only HPO, 16 trials; best val 0.08054 @ep238/250, cap binding -> 800-epoch final budget).",
+  "objective": "Option 5c DLinear-style decomposition-linear final (HPO best config)"
+ },
+ {
+  "run_id": "az_dlinear_S128_ma51_ind0_10f_s44",
+  "arch": "dlinear",
+  "arch_config": {
+   "seg_len": 128,
+   "moving_avg": 51,
+   "individual": false
+  },
+  "lr": 0.000563703939073907,
+  "weight_decay": 4.544704141904794e-05,
+  "n_features": 10,
+  "seed": 44,
+  "epochs": 800,
+  "patience": 80,
+  "batch_size": 8,
+  "device": "mps",
+  "tags": [
+   "opt5",
+   "dlinear",
+   "10f"
+  ],
+  "notes": "Option 5c DLinear-style final: HPO-best config (val chr6 only HPO, 16 trials; best val 0.08054 @ep238/250, cap binding -> 800-epoch final budget).",
+  "objective": "Option 5c DLinear-style decomposition-linear final (HPO best config)"
+ }
+]

@@ -1,0 +1,57 @@
+[2026-12-27 16:07:08] [az_soffritto_ema_9f_s42] === START az_soffritto_ema_9f_s42 soffritto+EMA/SWA nf=9 seed=42 val_only=False decays=[0.9999] swa_windows=[5] ===
+[2026-12-27 16:07:08] [az_soffritto_ema_9f_s42] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {"9": 2204}}
+[2026-12-27 16:07:08] [az_soffritto_ema_9f_s42] model: hidden=64 layers=4 params=338448 chunk=32 steps/epoch~1466 ema_warmup_steps=1466
+[2026-12-27 16:07:42] [az_soffritto_ema_9f_s42] epoch 1/200 train_kl=0.09480 val_kl=0.06902 best=0.06902@1 ep_sec=33.4 | ema0.9999=0.06197 | swa5=nan
+[2026-12-27 16:08:14] [az_soffritto_ema_9f_s42] epoch 2/200 train_kl=0.05367 val_kl=0.07539 best=0.06902@1 ep_sec=30.9 | ema0.9999=0.05764 | swa5=nan
+[2026-12-27 16:08:46] [az_soffritto_ema_9f_s42] epoch 3/200 train_kl=0.04937 val_kl=0.05938 best=0.05938@3 ep_sec=32.0 | ema0.9999=0.05355 | swa5=nan
+[2026-12-27 16:09:19] [az_soffritto_ema_9f_s42] epoch 4/200 train_kl=0.04537 val_kl=0.05103 best=0.05103@4 ep_sec=31.7 | ema0.9999=0.05027 | swa5=nan
+[2026-12-27 16:09:52] [az_soffritto_ema_9f_s42] epoch 5/200 train_kl=0.04180 val_kl=0.04389 best=0.04389@5 ep_sec=32.2 | ema0.9999=0.04770 | swa5=0.04816
+[2026-12-27 16:10:24] [az_soffritto_ema_9f_s42] epoch 6/200 train_kl=0.03961 val_kl=0.05195 best=0.04389@5 ep_sec=31.9 | ema0.9999=0.04574 | swa5=0.04584
+[2026-12-27 16:10:58] [az_soffritto_ema_9f_s42] epoch 7/200 train_kl=0.03872 val_kl=0.05185 best=0.04389@5 ep_sec=33.2 | ema0.9999=0.04428 | swa5=0.04429
+[2026-12-27 16:11:32] [az_soffritto_ema_9f_s42] epoch 8/200 train_kl=0.03669 val_kl=0.04930 best=0.04389@5 ep_sec=33.4 | ema0.9999=0.04297 | swa5=0.04327
+[2026-12-27 16:12:05] [az_soffritto_ema_9f_s42] epoch 9/200 train_kl=0.03575 val_kl=0.04851 best=0.04389@5 ep_sec=32.3 | ema0.9999=0.04195 | swa5=0.04243
+[2026-12-27 16:12:39] [az_soffritto_ema_9f_s42] epoch 10/200 train_kl=0.03463 val_kl=0.04212 best=0.04212@10 ep_sec=32.9 | ema0.9999=0.04107 | swa5=0.04178
+[2026-12-27 16:13:12] [az_soffritto_ema_9f_s42] epoch 11/200 train_kl=0.03346 val_kl=0.04840 best=0.04212@10 ep_sec=32.7 | ema0.9999=0.04030 | swa5=0.04106
+[2026-12-27 16:13:46] [az_soffritto_ema_9f_s42] epoch 12/200 train_kl=0.03173 val_kl=0.04643 best=0.04212@10 ep_sec=33.2 | ema0.9999=0.03967 | swa5=0.04061
+[2026-12-27 16:14:20] [az_soffritto_ema_9f_s42] epoch 13/200 train_kl=0.03111 val_kl=0.04382 best=0.04212@10 ep_sec=33.4 | ema0.9999=0.03912 | swa5=0.04042
+[2026-12-27 16:14:54] [az_soffritto_ema_9f_s42] epoch 14/200 train_kl=0.02924 val_kl=0.04879 best=0.04212@10 ep_sec=32.7 | ema0.9999=0.03872 | swa5=0.04100
+[2026-12-27 16:15:27] [az_soffritto_ema_9f_s42] epoch 15/200 train_kl=0.02901 val_kl=0.04248 best=0.04212@10 ep_sec=32.4 | ema0.9999=0.03833 | swa5=0.04187
+[2026-12-27 16:16:01] [az_soffritto_ema_9f_s42] epoch 16/200 train_kl=0.02788 val_kl=0.04956 best=0.04212@10 ep_sec=33.2 | ema0.9999=0.03793 | swa5=0.04172
+[2026-12-27 16:16:35] [az_soffritto_ema_9f_s42] epoch 17/200 train_kl=0.02649 val_kl=0.03821 best=0.03821@17 ep_sec=33.0 | ema0.9999=0.03771 | swa5=0.03983
+[2026-12-27 16:17:08] [az_soffritto_ema_9f_s42] epoch 18/200 train_kl=0.02581 val_kl=0.04133 best=0.03821@17 ep_sec=33.1 | ema0.9999=0.03740 | swa5=0.03857
+[2026-12-27 16:17:43] [az_soffritto_ema_9f_s42] epoch 19/200 train_kl=0.02431 val_kl=0.04349 best=0.03821@17 ep_sec=33.3 | ema0.9999=0.03712 | swa5=0.03759
+[2026-12-27 16:18:16] [az_soffritto_ema_9f_s42] epoch 20/200 train_kl=0.02399 val_kl=0.04593 best=0.03821@17 ep_sec=33.0 | ema0.9999=0.03695 | swa5=0.03805
+[2026-12-27 16:18:51] [az_soffritto_ema_9f_s42] epoch 21/200 train_kl=0.02274 val_kl=0.05470 best=0.03821@17 ep_sec=33.8 | ema0.9999=0.03685 | swa5=0.03846
+[2026-12-27 16:19:25] [az_soffritto_ema_9f_s42] epoch 22/200 train_kl=0.02150 val_kl=0.05241 best=0.03821@17 ep_sec=33.5 | ema0.9999=0.03686 | swa5=0.03895
+[2026-12-27 16:19:59] [az_soffritto_ema_9f_s42] epoch 23/200 train_kl=0.02043 val_kl=0.04557 best=0.03821@17 ep_sec=33.6 | ema0.9999=0.03682 | swa5=0.04013
+[2026-12-27 16:20:33] [az_soffritto_ema_9f_s42] epoch 24/200 train_kl=0.01943 val_kl=0.04104 best=0.03821@17 ep_sec=33.5 | ema0.9999=0.03685 | swa5=0.04021
+[2026-12-27 16:21:07] [az_soffritto_ema_9f_s42] epoch 25/200 train_kl=0.01882 val_kl=0.04537 best=0.03821@17 ep_sec=33.1 | ema0.9999=0.03688 | swa5=0.04021
+[2026-12-27 16:21:41] [az_soffritto_ema_9f_s42] epoch 26/200 train_kl=0.01854 val_kl=0.04357 best=0.03821@17 ep_sec=33.4 | ema0.9999=0.03698 | swa5=0.03955
+[2026-12-27 16:22:16] [az_soffritto_ema_9f_s42] epoch 27/200 train_kl=0.01679 val_kl=0.05098 best=0.03821@17 ep_sec=33.5 | ema0.9999=0.03726 | swa5=0.04097
+[2026-12-27 16:22:49] [az_soffritto_ema_9f_s42] epoch 28/200 train_kl=0.01655 val_kl=0.04509 best=0.03821@17 ep_sec=32.6 | ema0.9999=0.03761 | swa5=0.04122
+[2026-12-27 16:23:23] [az_soffritto_ema_9f_s42] epoch 29/200 train_kl=0.01606 val_kl=0.05073 best=0.03821@17 ep_sec=33.1 | ema0.9999=0.03797 | swa5=0.04260
+[2026-12-27 16:23:57] [az_soffritto_ema_9f_s42] epoch 30/200 train_kl=0.01585 val_kl=0.04421 best=0.03821@17 ep_sec=33.8 | ema0.9999=0.03824 | swa5=0.04190
+[2026-12-27 16:24:32] [az_soffritto_ema_9f_s42] epoch 31/200 train_kl=0.01483 val_kl=0.04550 best=0.03821@17 ep_sec=33.9 | ema0.9999=0.03842 | swa5=0.04211
+[2026-12-27 16:25:06] [az_soffritto_ema_9f_s42] epoch 32/200 train_kl=0.01430 val_kl=0.04587 best=0.03821@17 ep_sec=33.3 | ema0.9999=0.03860 | swa5=0.04117
+[2026-12-27 16:25:41] [az_soffritto_ema_9f_s42] epoch 33/200 train_kl=0.01480 val_kl=0.04402 best=0.03821@17 ep_sec=33.9 | ema0.9999=0.03881 | swa5=0.04115
+[2026-12-27 16:26:15] [az_soffritto_ema_9f_s42] epoch 34/200 train_kl=0.01362 val_kl=0.04674 best=0.03821@17 ep_sec=34.0 | ema0.9999=0.03893 | swa5=0.04070
+[2026-12-27 16:26:49] [az_soffritto_ema_9f_s42] epoch 35/200 train_kl=0.01371 val_kl=0.04917 best=0.03821@17 ep_sec=33.3 | ema0.9999=0.03895 | swa5=0.04132
+[2026-12-27 16:27:24] [az_soffritto_ema_9f_s42] epoch 36/200 train_kl=0.01340 val_kl=0.04301 best=0.03821@17 ep_sec=33.6 | ema0.9999=0.03905 | swa5=0.04114
+[2026-12-27 16:27:58] [az_soffritto_ema_9f_s42] epoch 37/200 train_kl=0.01296 val_kl=0.04559 best=0.03821@17 ep_sec=33.4 | ema0.9999=0.03914 | swa5=0.04126
+[2026-12-27 16:28:32] [az_soffritto_ema_9f_s42] epoch 38/200 train_kl=0.01327 val_kl=0.04458 best=0.03821@17 ep_sec=33.5 | ema0.9999=0.03930 | swa5=0.04143
+[2026-12-27 16:29:06] [az_soffritto_ema_9f_s42] epoch 39/200 train_kl=0.01199 val_kl=0.04478 best=0.03821@17 ep_sec=33.2 | ema0.9999=0.03948 | swa5=0.04155
+[2026-12-27 16:29:40] [az_soffritto_ema_9f_s42] epoch 40/200 train_kl=0.01203 val_kl=0.04570 best=0.03821@17 ep_sec=33.1 | ema0.9999=0.03973 | swa5=0.04122
+[2026-12-27 16:30:14] [az_soffritto_ema_9f_s42] epoch 41/200 train_kl=0.01194 val_kl=0.04249 best=0.03821@17 ep_sec=33.9 | ema0.9999=0.03985 | swa5=0.04111
+[2026-12-27 16:30:48] [az_soffritto_ema_9f_s42] epoch 42/200 train_kl=0.01127 val_kl=0.04634 best=0.03821@17 ep_sec=33.4 | ema0.9999=0.03994 | swa5=0.04143
+[2026-12-27 16:31:23] [az_soffritto_ema_9f_s42] epoch 43/200 train_kl=0.01145 val_kl=0.04377 best=0.03821@17 ep_sec=33.6 | ema0.9999=0.03991 | swa5=0.04148
+[2026-12-27 16:31:57] [az_soffritto_ema_9f_s42] epoch 44/200 train_kl=0.01150 val_kl=0.04214 best=0.03821@17 ep_sec=33.5 | ema0.9999=0.03992 | swa5=0.04089
+[2026-12-27 16:32:30] [az_soffritto_ema_9f_s42] epoch 45/200 train_kl=0.01089 val_kl=0.04272 best=0.03821@17 ep_sec=32.7 | ema0.9999=0.03977 | swa5=0.04054
+[2026-12-27 16:33:06] [az_soffritto_ema_9f_s42] epoch 46/200 train_kl=0.01060 val_kl=0.04303 best=0.03821@17 ep_sec=35.1 | ema0.9999=0.03973 | swa5=0.04043
+[2026-12-27 16:33:41] [az_soffritto_ema_9f_s42] epoch 47/200 train_kl=0.01040 val_kl=0.04308 best=0.03821@17 ep_sec=34.3 | ema0.9999=0.03968 | swa5=0.04000
+[2026-12-27 16:33:41] [az_soffritto_ema_9f_s42] early stop at epoch 47 (raw val no improvement for 30 epochs)
+[2026-12-27 16:33:55] [az_soffritto_ema_9f_s42] TEST (once) arm raw @ep17: KL=0.04230 Sp=0.9290
+[2026-12-27 16:33:55] [az_soffritto_ema_9f_s42] VAL arm raw @ep17: KL=0.03821 (reload delta 0.00e+00)
+[2026-12-27 16:34:08] [az_soffritto_ema_9f_s42] TEST (once) arm ema0.9999 @ep23: KL=0.03590 Sp=0.9345
+[2026-12-27 16:34:08] [az_soffritto_ema_9f_s42] VAL arm ema0.9999 @ep23: KL=0.03682 (reload delta 0.00e+00)
+[2026-12-27 16:34:21] [az_soffritto_ema_9f_s42] TEST (once) arm swa5 @ep19: KL=0.03863 Sp=0.9325
+[2026-12-27 16:34:21] [az_soffritto_ema_9f_s42] VAL arm swa5 @ep19: KL=0.03759 (reload delta 0.00e+00)

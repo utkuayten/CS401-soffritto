@@ -1,0 +1,12 @@
+[2026-12-27 20:25:06] [s_w1] === START s_w1 soffritto_ext nf=9 seed=42 val_only=True loss={'variant': 'wasserstein', 'eps': 0.0, 'lam': 0.1, 'sinkhorn_tau': 0.1, 'sinkhorn_iters': 40} graph={'mode': 'none', 'K': 8, 'kernel': 'gauss', 'tau': 0.5, 'gate': 0.5, 'layers': 1, 'learn_gate': False, 'topo_hic_col': None} ema=None ===
+[2026-12-27 20:25:07] [s_w1] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {}}
+[2026-12-27 20:25:07] [s_w1] model: SoffrittoBiLSTM hidden=64 layers=4 params=338448 (graph 0) chunk=32 steps/epoch~1466
+[2026-12-27 20:25:09] [s_w1] epoch 1/2 loss=0.45753 train_kl=0.44036 aux=0.17167 val_kl=0.26016 best=0.26016@1 ep_sec=2.1
+[2026-12-27 20:25:11] [s_w1] epoch 2/2 loss=0.18541 train_kl=0.17800 aux=0.07408 val_kl=0.13500 best=0.13500@2 ep_sec=1.2
+[2026-12-27 20:25:19] [s_w1] VAL arm raw @ep2: KL=0.13500 (reload delta 0.00e+00)
+[2026-12-27 20:34:33] [s_w1] === START s_w1 soffritto_ext nf=9 seed=42 val_only=True loss={'variant': 'wasserstein', 'eps': 0.0, 'lam': 0.1, 'sinkhorn_tau': 0.1, 'sinkhorn_iters': 40} graph={'mode': 'none', 'K': 8, 'kernel': 'gauss', 'tau': 0.5, 'gate': 0.5, 'layers': 1, 'learn_gate': False, 'topo_hic_col': None} ema=None ===
+[2026-12-27 20:34:33] [s_w1] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {}}
+[2026-12-27 20:34:33] [s_w1] model: SoffrittoBiLSTM hidden=64 layers=4 params=338448 (graph 0) chunk=32 steps/epoch~1466
+[2026-12-27 20:34:37] [s_w1] epoch 1/2 loss=0.45753 train_kl=0.44036 aux=0.17167 val_kl=0.26016 best=0.26016@1 ep_sec=3.1
+[2026-12-27 20:34:40] [s_w1] epoch 2/2 loss=0.18541 train_kl=0.17800 aux=0.07408 val_kl=0.13500 best=0.13500@2 ep_sec=2.8
+[2026-12-27 20:34:56] [s_w1] VAL arm raw @ep2: KL=0.13500 (reload delta 0.00e+00)

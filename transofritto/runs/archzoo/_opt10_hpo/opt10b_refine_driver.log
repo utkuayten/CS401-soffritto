@@ -1,0 +1,4 @@
+[jobs] 2 jobs, concurrency 2, out /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10_hpo/opt10b_refine
+[1/2] ft_mr05_ep20_lr3e-4: completed val=0.05785015084955551 test=None ep=12/24 mse=None wall=185s
+[2/2] ft_mr05_ep40_lr3e-4: completed val=0.05637059378299173 test=None ep=12/24 mse=None wall=185s
+[jobs done] 2/2 completed in 185s -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10_hpo/opt10b_refine

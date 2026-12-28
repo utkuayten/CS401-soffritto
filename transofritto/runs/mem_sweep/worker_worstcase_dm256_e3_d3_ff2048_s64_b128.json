@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "config": {
+    "d_model": 256,
+    "n_heads": 8,
+    "e_layers": 3,
+    "d_layers": 3,
+    "d_ff": 2048,
+    "seq_len": 64,
+    "label_len": 32,
+    "pred_len": 1,
+    "batch_size": 128,
+    "attn": "prob",
+    "dropout": 0.1
+  },
+  "sysmem_before": {
+    "avail_gb": 10.43,
+    "used_gb": 3.56,
+    "pct": 34.8
+  },
+  "n_params_trainable": 8708624,
+  "sysmem_after_setup": {
+    "avail_gb": 10.16,
+    "used_gb": 3.83,
+    "pct": 36.5
+  },
+  "rss_after_setup_mb": 438.5,
+  "mps_recommended_max_mb": 12124.2,
+  "loss_last": 0.5395569801330566,
+  "finite_loss": true,
+  "ms_per_step_mean": 643.46,
+  "ms_per_step_median": 643.73,
+  "ms_per_step_min": 639.58,
+  "ms_per_step_max": 649.62,
+  "sec_per_step_median": 0.6437,
+  "samples_per_sec": 198.8,
+  "peak_mps_current_allocated_mb": 222.2,
+  "mps_driver_allocated_mb_end": 3962.4,
+  "mps_current_allocated_mb_end": 211.1,
+  "peak_rss_mb": 629.1,
+  "peak_sys_used_gb": 7.74,
+  "sysmem_after": {
+    "avail_gb": 6.27,
+    "used_gb": 7.74,
+    "pct": 60.8
+  }
+}

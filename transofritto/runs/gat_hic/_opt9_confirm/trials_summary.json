@@ -1,0 +1,25 @@
+{
+  "study": "opt9_confirm",
+  "n_features": 9,
+  "n_trials": 5,
+  "n_complete": 5,
+  "elapsed_sec": 3253.533511161804,
+  "epochs_cap": 220,
+  "patience": 30,
+  "best": {
+    "run_id": "cf10f_D_gh64h8L2_e_none",
+    "val_kl": 0.039643486825863355,
+    "config": {
+      "gat_hidden": 64,
+      "gat_heads": 8,
+      "gat_layers": 2,
+      "hop_set": "1-2-4-8",
+      "lstm_hidden": 64,
+      "lstm_layers": 1,
+      "dropout": 0.25102237795745364,
+      "lr": 0.0030000221506422367,
+      "weight_decay": 0.0037088389398181507,
+      "edge_mode": "none"
+    }
+  }
+}

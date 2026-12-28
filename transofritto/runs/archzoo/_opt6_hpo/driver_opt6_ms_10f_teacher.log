@@ -1,0 +1,2 @@
+[parent] all workers done in 2985s
+[summary] {"study": "opt6_ms_10f_teacher", "n_trials": 21, "states": {"COMPLETE": 21, "PRUNED": 0, "FAIL": 0}, "best_val_kl": 0.058321153289241735, "best_config": {"arch_config": {"fine_mode": "inv", "d_model": 128, "e_layers": 2, "n_heads": 4, "d_ff": 512, "dropout": 0.0, "scales": [], "seq_len": 32, "pos_enc": "abs", "fusion": "concat"}, "lr": 0.0024036888356863883, "weight_decay": 0.0004236814527087084, "tag_params": {"pos_enc": "alibi", "fusion": "gate", "patch_cfg": "16x8", "scales_key": "none", "d_ff_factor": 4.0}}}

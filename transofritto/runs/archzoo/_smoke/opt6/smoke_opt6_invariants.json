@@ -1,0 +1,129 @@
+{
+  "created_at": "2026-12-28T08:11:53",
+  "n_checks": 15,
+  "n_pass": 15,
+  "all_pass": true,
+  "checks": [
+    {
+      "check": "D1_eval_windows_identical_to_multiarch",
+      "ok": true,
+      "detail": {
+        "val": {
+          "multiarch_windows": 3310,
+          "ms_windows": 3310,
+          "rows_equal": true,
+          "fine_max_diff": 0.0,
+          "teacher_max_diff": 0.0,
+          "y_max_diff": 0.0
+        },
+        "test": {
+          "multiarch_windows": 2172,
+          "ms_windows": 2172,
+          "rows_equal": true,
+          "fine_max_diff": 0.0,
+          "teacher_max_diff": 0.0,
+          "y_max_diff": 0.0
+        }
+      }
+    },
+    {
+      "check": "D4_teacher_history_exact",
+      "ok": true,
+      "detail": "offline_vs_runtime_max_diff=0.00e+00 fresh_vs_runtime_max_diff=0.00e+00 shape=(3310, 17, 16) zero_pad_last=0.0"
+    },
+    {
+      "check": "D2_coarse_blocks_and_mask",
+      "ok": true,
+      "detail": "max_diff=5.96e-07 mask_mismatch=0"
+    },
+    {
+      "check": "D3_no_cross_chrom_leakage",
+      "ok": true,
+      "detail": "chr2 valid all 7: 0.0; invalid all 0: 0.0; n_invalid_chr2=2484"
+    },
+    {
+      "check": "D5_batch_y_perturb_delta_zero",
+      "ok": true,
+      "detail": "signature=['self', 'x_fine', 'coarse', 'coarse_mask', 'teacher_hist']"
+    },
+    {
+      "check": "D6_reload_delta_zero",
+      "ok": true,
+      "detail": "max_abs_diff=0.00e+00"
+    },
+    {
+      "check": "D7_determinism_eval",
+      "ok": true,
+      "detail": "max_abs_diff=0.00e+00"
+    },
+    {
+      "check": "D8_all_variants_shape_norm_finite",
+      "ok": true,
+      "detail": {
+        "patch_abs_concat": [
+          6,
+          16
+        ],
+        "patch_rope_concat": [
+          6,
+          16
+        ],
+        "patch_alibi_concat": [
+          6,
+          16
+        ],
+        "patch_rope_gate": [
+          6,
+          16
+        ],
+        "patch_alibi_gate": [
+          6,
+          16
+        ],
+        "patch_noscale": [
+          6,
+          16
+        ],
+        "inv": [
+          6,
+          16
+        ]
+      }
+    },
+    {
+      "check": "D9_rope_translation_invariance",
+      "ok": true,
+      "detail": "max_abs_diff_after_shift=8.94e-08"
+    },
+    {
+      "check": "D10_alibi_translation_invariance",
+      "ok": true,
+      "detail": "max_abs_diff_after_shift=0.00e+00 slopes=[0.25, 0.0625, 0.0156, 0.0039] init=[0.25, 0.0625, 0.0156, 0.0039]"
+    },
+    {
+      "check": "D11_abs_baseline_is_learned_absolute_pe",
+      "ok": true,
+      "detail": "pos_emb_shape=(23, 32) perturb_delta=6.432e-01 rope_has_pos_emb=False"
+    },
+    {
+      "check": "D12_gate_all_coarse_masked_finite",
+      "ok": true,
+      "detail": "finite=True"
+    },
+    {
+      "check": "D13_token_geometry",
+      "ok": true,
+      "detail": "n_tok=23 last_fine_pos=0.0 newest_coarse_pos=0.0,0.0"
+    },
+    {
+      "check": "D14_plain_ignores_teacher_hist",
+      "ok": true,
+      "detail": "max_abs_diff=0.00e+00"
+    },
+    {
+      "check": "D15_teacher_and_coarse_are_used",
+      "ok": true,
+      "detail": "teacher_perturb_delta=1.088e-01 coarse_perturb_delta=1.073e-01"
+    }
+  ]
+}

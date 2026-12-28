@@ -1,0 +1,68 @@
+{
+  "created_at": "2026-12-28T05:08:51",
+  "arch": "moderntcn",
+  "study": "opt5_moderntcn_10f",
+  "n_features": 10,
+  "epochs_cap": 70,
+  "patience": 20,
+  "seed": 42,
+  "device": "mps",
+  "cpu_threads": null,
+  "workers": 3,
+  "trials_per_worker": 6,
+  "search_space": {
+    "n_stages": [
+      2,
+      3
+    ],
+    "d_base": [
+      24,
+      26,
+      32
+    ],
+    "dims": "[d, 2d] or [d, 2d, 2d]",
+    "blocks_per_stage": [
+      1,
+      2
+    ],
+    "large_size": [
+      15,
+      31,
+      51
+    ],
+    "ffn_ratio": [
+      2.0,
+      4.0
+    ],
+    "dropout": [
+      0.0,
+      0.1
+    ],
+    "patch_size": [
+      8,
+      16
+    ],
+    "lr": "log-uniform [3e-4, 5e-3]",
+    "weight_decay": "log-uniform [1e-4, 1e-1]",
+    "fixed": {
+      "small_size": 5,
+      "use_multi_scale": true,
+      "downsample_ratio": 2,
+      "head_dropout": 0.1,
+      "batch_size": "1 chromosome/step"
+    }
+  },
+  "optimizer": "AdamW, constant lr, grad_clip 1.0",
+  "data": {
+    "train_chroms": "1..22 except 6,9",
+    "val_chroms": [
+      6
+    ],
+    "test_chroms": [],
+    "note": "val chr6 only; test chr9 split never built during HPO"
+  },
+  "objective": "best val chr6 full-chromosome KL within the trial epoch cap",
+  "pruning": "none during a trial; early stopping patience on val chr6 inside each trial",
+  "command": "/opt/anaconda3/envs/sago/bin/python /Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/archzoo_hic/tune_opt5.py --arch moderntcn --study opt5_moderntcn_10f --nf 10 --workers 3 --trials_per_worker 6 --epochs 70 --patience 20 --device mps",
+  "elapsed_sec": 1302.4129178524017
+}

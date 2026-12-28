@@ -1,0 +1,27 @@
+[bench] mtcn_d32-64_b2-2_k51-51 mps w=1: ms/step 88.3 agg 24903 bins/s epoch 1.90s rss_sum 483MB mps_drv 449MB
+[bench] mtcn_d32-64_b2-2_k51-51 mps w=3: ms/step 113.1 agg 59731 bins/s epoch 0.79s rss_sum 1447MB mps_drv 449MB
+[bench] mtcn_d24-48_b1-1_k31-31_ff2 mps w=1: ms/step 24.0 agg 91654 bins/s epoch 0.52s rss_sum 483MB mps_drv 161MB
+[bench] mtcn_d24-48_b1-1_k31-31_ff2 mps w=3: ms/step 38.8 agg 184696 bins/s epoch 0.26s rss_sum 1444MB mps_drv 161MB
+[bench] mtcn_d48-96_b2-2_k51-51 mps w=1: ms/step 136.7 agg 16092 bins/s epoch 2.93s rss_sum 486MB mps_drv 1129MB
+[bench] mtcn_d48-96_b2-2_k51-51 mps w=3: ms/step 279.8 agg 23603 bins/s epoch 2.00s rss_sum 1460MB mps_drv 1129MB
+[bench] tsm_d128_e4_S256 mps w=1: ms/step 6.2 agg 332700 bins/s epoch 0.14s rss_sum 366MB mps_drv 51MB
+[bench] tsm_d128_e4_S256 mps w=3: ms/step 7.1 agg 870622 bins/s epoch 0.05s rss_sum 1090MB mps_drv 51MB
+[bench] tsm_d128_e4_S256 cpu w=1: ms/step 3.8 agg 541087 bins/s epoch 0.09s rss_sum 312MB mps_drv 0MB
+[bench] tsm_d128_e4_S512 mps w=1: ms/step 6.2 agg 658275 bins/s epoch 0.07s rss_sum 365MB mps_drv 67MB
+[bench] tsm_d128_e4_S512 mps w=3: ms/step 7.7 agg 1589282 bins/s epoch 0.03s rss_sum 1084MB mps_drv 67MB
+[bench] tsm_d128_e4_S512 cpu w=1: ms/step 7.3 agg 558586 bins/s epoch 0.08s rss_sum 332MB mps_drv 0MB
+[bench] tsm_d256_e4_S512 mps w=1: ms/step 6.3 agg 652214 bins/s epoch 0.07s rss_sum 365MB mps_drv 67MB
+[bench] tsm_d256_e4_S512 mps w=3: ms/step 8.3 agg 1498285 bins/s epoch 0.03s rss_sum 1092MB mps_drv 67MB
+[bench] tsm_d256_e4_S512 cpu w=1: ms/step 13.9 agg 293954 bins/s epoch 0.16s rss_sum 364MB mps_drv 0MB
+[bench] dlin_S256 mps w=1: ms/step 1.5 agg 1355877 bins/s epoch 0.03s rss_sum 339MB mps_drv 27MB
+[bench] dlin_S256 mps w=3: ms/step 1.9 agg 3222713 bins/s epoch 0.01s rss_sum 1009MB mps_drv 27MB
+[bench] dlin_S256 cpu w=1: ms/step 0.7 agg 2736810 bins/s epoch 0.02s rss_sum 298MB mps_drv 0MB
+[bench] dlin_S512_ind0 mps w=1: ms/step 2.0 agg 2046481 bins/s epoch 0.02s rss_sum 341MB mps_drv 27MB
+[bench] dlin_S512_ind0 mps w=3: ms/step 2.1 agg 5887388 bins/s epoch 0.01s rss_sum 1015MB mps_drv 27MB
+[bench] dlin_S512_ind0 cpu w=1: ms/step 1.5 agg 2739501 bins/s epoch 0.02s rss_sum 301MB mps_drv 0MB
+[bench] dlin_S512_ind1 mps w=1: ms/step 4.9 agg 833671 bins/s epoch 0.06s rss_sum 359MB mps_drv 59MB
+[bench] dlin_S512_ind1 mps w=3: ms/step 6.2 agg 1975319 bins/s epoch 0.02s rss_sum 1071MB mps_drv 59MB
+[bench] dlin_S512_ind1 cpu w=1: ms/step 5.8 agg 705635 bins/s epoch 0.07s rss_sum 365MB mps_drv 0MB
+[bench] tm_d64_e4_sc3_ma7_S512_ff4_res1_hdfinest_dr0.1 mps w=1: ms/step 36.9 agg 110867 bins/s epoch 0.43s rss_sum 443MB mps_drv 371MB
+[bench] tm_d64_e4_sc3_ma7_S512_ff4_res1_hdfinest_dr0.1 mps w=3: ms/step 87.3 agg 140731 bins/s epoch 0.34s rss_sum 1365MB mps_drv 371MB
+wrote /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_bench/BENCH_OPT5.md

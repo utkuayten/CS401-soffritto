@@ -1,0 +1,247 @@
+{
+  "study": "opt9_gat_9f",
+  "n_features": 9,
+  "n_trials": 24,
+  "n_complete": 24,
+  "n_pruned": 0,
+  "epochs_cap": 90,
+  "patience": 12,
+  "seed": 42,
+  "sum_trial_wall_sec": 26796.797599077225,
+  "best": {
+    "number": 15,
+    "val_kl": 0.045070882638193366,
+    "params": {
+      "gat_hidden": 64,
+      "gat_heads": 8,
+      "gat_layers": 2,
+      "hop_set": "1-2-4-8",
+      "lstm_hidden": 64,
+      "lstm_layers": 1,
+      "dropout": 0.25102237795745364,
+      "lr": 0.0030000221506422367,
+      "weight_decay": 0.0037088389398181507,
+      "edge_mode": "g0.5_s2"
+    },
+    "run_id": "t015_gh64h8L2_hop1248_lh64ll1_dr0.251_lr3.0e-03_wd3.7e-03_eg05_s2",
+    "result": {
+      "best_val_kl": 0.045070882638193366,
+      "best_epoch": 90,
+      "epochs_run": 90,
+      "wall_sec": 1329.8006579875946,
+      "status": "completed",
+      "params_total": 315408,
+      "epoch_sec_median": 15.7541
+    }
+  },
+  "top8": [
+    {
+      "number": 15,
+      "val_kl": 0.045070882638193366,
+      "params": {
+        "gat_hidden": 64,
+        "gat_heads": 8,
+        "gat_layers": 2,
+        "hop_set": "1-2-4-8",
+        "lstm_hidden": 64,
+        "lstm_layers": 1,
+        "dropout": 0.25102237795745364,
+        "lr": 0.0030000221506422367,
+        "weight_decay": 0.0037088389398181507,
+        "edge_mode": "g0.5_s2"
+      },
+      "run_id": "t015_gh64h8L2_hop1248_lh64ll1_dr0.251_lr3.0e-03_wd3.7e-03_eg05_s2",
+      "result": {
+        "best_val_kl": 0.045070882638193366,
+        "best_epoch": 90,
+        "epochs_run": 90,
+        "wall_sec": 1329.8006579875946,
+        "status": "completed",
+        "params_total": 315408,
+        "epoch_sec_median": 15.7541
+      }
+    },
+    {
+      "number": 21,
+      "val_kl": 0.04555357934007382,
+      "params": {
+        "gat_hidden": 64,
+        "gat_heads": 8,
+        "gat_layers": 1,
+        "hop_set": "1-2-4-8",
+        "lstm_hidden": 64,
+        "lstm_layers": 1,
+        "dropout": 0.19652611782746354,
+        "lr": 0.0020396905838418063,
+        "weight_decay": 0.005695950809889685,
+        "edge_mode": "g0.5_s2"
+      },
+      "run_id": "t021_gh64h8L1_hop1248_lh64ll1_dr0.197_lr2.0e-03_wd5.7e-03_eg05_s2",
+      "result": {
+        "best_val_kl": 0.04555357934007382,
+        "best_epoch": 87,
+        "epochs_run": 90,
+        "wall_sec": 1062.033136844635,
+        "status": "completed",
+        "params_total": 315408,
+        "epoch_sec_median": 11.2388
+      }
+    },
+    {
+      "number": 20,
+      "val_kl": 0.04582681062928427,
+      "params": {
+        "gat_hidden": 64,
+        "gat_heads": 8,
+        "gat_layers": 1,
+        "hop_set": "1-2-4-8",
+        "lstm_hidden": 64,
+        "lstm_layers": 1,
+        "dropout": 0.2703541748961438,
+        "lr": 0.004278647086688327,
+        "weight_decay": 0.00013124110828285364,
+        "edge_mode": "l0.5_s2"
+      },
+      "run_id": "t020_gh64h8L1_hop1248_lh64ll1_dr0.27_lr4.3e-03_wd1.3e-04_el05_s2",
+      "result": {
+        "best_val_kl": 0.04582681062928427,
+        "best_epoch": 66,
+        "epochs_run": 78,
+        "wall_sec": 986.2629609107971,
+        "status": "completed",
+        "params_total": 315408,
+        "epoch_sec_median": 11.4811
+      }
+    },
+    {
+      "number": 14,
+      "val_kl": 0.04647113528097476,
+      "params": {
+        "gat_hidden": 64,
+        "gat_heads": 8,
+        "gat_layers": 1,
+        "hop_set": "1-2-4-8",
+        "lstm_hidden": 64,
+        "lstm_layers": 1,
+        "dropout": 0.2498686717440417,
+        "lr": 0.0014556206553281124,
+        "weight_decay": 0.0006265762272391052,
+        "edge_mode": "g0.5_s2"
+      },
+      "run_id": "t014_gh64h8L1_hop1248_lh64ll1_dr0.25_lr1.5e-03_wd6.3e-04_eg05_s2",
+      "result": {
+        "best_val_kl": 0.04647113528097476,
+        "best_epoch": 89,
+        "epochs_run": 90,
+        "wall_sec": 1604.9596271514893,
+        "status": "completed",
+        "params_total": 315408,
+        "epoch_sec_median": 18.0195
+      }
+    },
+    {
+      "number": 4,
+      "val_kl": 0.046672717958897346,
+      "params": {
+        "gat_hidden": 64,
+        "gat_heads": 8,
+        "gat_layers": 2,
+        "hop_set": "1-2-4-8",
+        "lstm_hidden": 64,
+        "lstm_layers": 1,
+        "dropout": 0.19464867362362148,
+        "lr": 0.0027422276852188997,
+        "weight_decay": 5.0382741828227244e-05,
+        "edge_mode": "g0.5_s2"
+      },
+      "run_id": "t004_gh64h8L2_hop1248_lh64ll1_dr0.195_lr2.7e-03_wd5.0e-05_eg05_s2",
+      "result": {
+        "best_val_kl": 0.046672717958897346,
+        "best_epoch": 67,
+        "epochs_run": 79,
+        "wall_sec": 1258.51811003685,
+        "status": "completed",
+        "params_total": 315408,
+        "epoch_sec_median": 15.804
+      }
+    },
+    {
+      "number": 9,
+      "val_kl": 0.04821837540004264,
+      "params": {
+        "gat_hidden": 16,
+        "gat_heads": 4,
+        "gat_layers": 1,
+        "hop_set": "1-2-4",
+        "lstm_hidden": 32,
+        "lstm_layers": 1,
+        "dropout": 0.13126587029738687,
+        "lr": 0.0036737690547380907,
+        "weight_decay": 0.0019488330888962956,
+        "edge_mode": "g0.5_s2"
+      },
+      "run_id": "t009_gh16h4L1_hop124_lh32ll1_dr0.131_lr3.7e-03_wd1.9e-03_eg05_s2",
+      "result": {
+        "best_val_kl": 0.04821837540004264,
+        "best_epoch": 90,
+        "epochs_run": 90,
+        "wall_sec": 706.2908399105072,
+        "status": "completed",
+        "params_total": 28304,
+        "epoch_sec_median": 7.759
+      }
+    },
+    {
+      "number": 2,
+      "val_kl": 0.04880634399031638,
+      "params": {
+        "gat_hidden": 16,
+        "gat_heads": 2,
+        "gat_layers": 1,
+        "hop_set": "1-2-4",
+        "lstm_hidden": 64,
+        "lstm_layers": 2,
+        "dropout": 0.1,
+        "lr": 0.001,
+        "weight_decay": 1e-06,
+        "edge_mode": "l0.5_s2"
+      },
+      "run_id": "t002_gh16h2L1_hop124_lh64ll2_dr0.1_lr1.0e-03_wd1.0e-06_el05_s2",
+      "result": {
+        "best_val_kl": 0.04880634399031638,
+        "best_epoch": 88,
+        "epochs_run": 90,
+        "wall_sec": 1273.6164572238922,
+        "status": "completed",
+        "params_total": 152656,
+        "epoch_sec_median": 14.1289
+      }
+    },
+    {
+      "number": 22,
+      "val_kl": 0.0488780398813334,
+      "params": {
+        "gat_hidden": 64,
+        "gat_heads": 8,
+        "gat_layers": 1,
+        "hop_set": "1-2-4-8",
+        "lstm_hidden": 32,
+        "lstm_layers": 1,
+        "dropout": 0.2662379422530282,
+        "lr": 0.0022831286552786874,
+        "weight_decay": 0.012824858963040265,
+        "edge_mode": "g0.5_s2"
+      },
+      "run_id": "t022_gh64h8L1_hop1248_lh32ll1_dr0.266_lr2.3e-03_wd1.3e-02_eg05_s2",
+      "result": {
+        "best_val_kl": 0.0488780398813334,
+        "best_epoch": 90,
+        "epochs_run": 90,
+        "wall_sec": 821.4080951213837,
+        "status": "completed",
+        "params_total": 158224,
+        "epoch_sec_median": 10.1981
+      }
+    }
+  ]
+}

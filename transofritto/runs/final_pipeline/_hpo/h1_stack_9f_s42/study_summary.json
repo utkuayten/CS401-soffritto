@@ -1,0 +1,1156 @@
+{
+  "name": "h1_stack_9f_s42",
+  "model": "stack",
+  "protocol": "intra",
+  "cell": "H1",
+  "fold": null,
+  "n_features": 9,
+  "search_space": {
+    "model_type": [
+      "conv",
+      "mlp",
+      "bilstm"
+    ],
+    "context": [
+      0,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "hidden": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "layers": [
+      1,
+      2,
+      3
+    ],
+    "dropout": [
+      0.0,
+      0.1
+    ],
+    "lr": "log[1e-4, 5e-3]",
+    "weight_decay": "log[1e-4, 1e-1]",
+    "lam": "log[1e-3, 3]"
+  },
+  "trial_epoch_cap": 300,
+  "trial_patience": 60,
+  "pruner": "median",
+  "n_trials": 45,
+  "n_complete": 19,
+  "n_pruned": 26,
+  "n_fail": 0,
+  "elapsed_sec": 2281.4691500663757,
+  "test_split_built": false,
+  "best": {
+    "number": 34,
+    "value": 0.03572998566597173,
+    "params": {
+      "model_config": {
+        "model_type": "bilstm",
+        "context": 4,
+        "hidden": 64,
+        "layers": 2,
+        "dropout": 0.0
+      },
+      "lr": 0.0004129306646244419,
+      "weight_decay": 0.0015885793163931549,
+      "lam": 0.008769668637784785
+    },
+    "raw_params": {
+      "model_type": "bilstm",
+      "context": 4,
+      "hidden": 64,
+      "layers": 2,
+      "dropout": 0.0,
+      "lr": 0.0004129306646244419,
+      "weight_decay": 0.0015885793163931549,
+      "lam": 0.008769668637784785
+    },
+    "epochs_run": 117,
+    "best_epoch": 57,
+    "cap_binding": false,
+    "run_dir": "runs/final_pipeline/_hpo/h1_stack_9f_s42/trials/h1_stack_9f_s42_t034"
+  },
+  "trials": [
+    {
+      "number": 34,
+      "state": "COMPLETE",
+      "value": 0.03572998566597173,
+      "best_val_kl_reported": 0.0357299856460805,
+      "epochs_run": 117,
+      "best_epoch": 57,
+      "cap_binding": false,
+      "stop_reason": "early_stop",
+      "duration_seconds": 81.87748503684998,
+      "params_total": 147984,
+      "params": {
+        "model_config": {
+          "model_type": "bilstm",
+          "context": 4,
+          "hidden": 64,
+          "layers": 2,
+          "dropout": 0.0
+        },
+        "lr": 0.0004129306646244419,
+        "weight_decay": 0.0015885793163931549,
+        "lam": 0.008769668637784785
+      },
+      "run_dir": "runs/final_pipeline/_hpo/h1_stack_9f_s42/trials/h1_stack_9f_s42_t034"
+    },
+    {
+      "number": 35,
+      "state": "COMPLETE",
+      "value": 0.035796673979099435,
+      "best_val_kl_reported": 0.03579667395976618,
+      "epochs_run": 117,
+      "best_epoch": 57,
+      "cap_binding": false,
+      "stop_reason": "early_stop",
+      "duration_seconds": 81.61754298210144,
+      "params_total": 147984,
+      "params": {
+        "model_config": {
+          "model_type": "bilstm",
+          "context": 4,
+          "hidden": 64,
+          "layers": 2,
+          "dropout": 0.0
+        },
+        "lr": 0.0004655897913249511,
+        "weight_decay": 0.0018191926221197904,
+        "lam": 0.03796981351980895
+      },
+      "run_dir": "runs/final_pipeline/_hpo/h1_stack_9f_s42/trials/h1_stack_9f_s42_t035"
+    },
+    {
+      "number": 41,
+      "state": "COMPLETE",
+      "value": 0.03580574099168542,
+      "best_val_kl_reported": 0.03580574097442375,
+      "epochs_run": 87,
+      "best_epoch": 27,
+      "cap_binding": false,
+      "stop_reason": "early_stop",
+      "duration_seconds": 26.576035976409912,
+      "params_total": 364304,
+      "params": {
+        "model_config": {
+          "model_type": "conv",
+          "context": 4,
+          "hidden": 256,
+          "layers": 2,
+          "dropout": 0.0
+        },
+        "lr": 0.0004233316258579012,
+        "weight_decay": 0.00029279116853707675,
+        "lam": 0.005683758143625921
+      },
+      "run_dir": "runs/final_pipeline/_hpo/h1_stack_9f_s42/trials/h1_stack_9f_s42_t041"
+    },
+    {
+      "number": 44,
+      "state": "COMPLETE",
+      "value": 0.03582367996445254,
+      "best_val_kl_reported": 0.035823679944871706,
+      "epochs_run": 92,
+      "best_epoch": 32,
+      "cap_binding": false,
+      "stop_reason": "early_stop",
+      "duration_seconds": 62.95545530319214,
+      "params_total": 652048,
+      "params": {
+        "model_config": {
+          "model_type": "conv",
+          "context": 8,
+          "hidden": 256,
+          "layers": 2,
+          "dropout": 0.0
+        },
+        "lr": 0.0005859293543343076,
+        "weight_decay": 0.0007223679536378913,
+        "lam": 0.006958878441393848
+      },
+      "run_dir": "runs/final_pipeline/_hpo/h1_stack_9f_s42/trials/h1_stack_9f_s42_t044"
+    },
+    {
+      "number": 30,
+      "state": "COMPLETE",
+      "value": 0.035887320973317254,
+      "best_val_kl_reported": 0.0358873209552503,
+      "epochs_run": 113,
+      "best_epoch": 53,
+      "cap_binding": false,
+      "stop_reason": "early_stop",
+      "duration_seconds": 162.890234708786,
+      "params_total": 2164752,
+      "params": {
+        "model_config": {
+          "model_type": "bilstm",
+          "context": 4,
+          "hidden": 256,
+          "layers": 2,
+          "dropout": 0.0
+        },
+        "lr": 0.0005935137235582447,
+        "weight_decay": 0.00018664579559248955,
+        "lam": 0.05000511730229471
+      },
+      "run_dir": "runs/final_pipeline/_hpo/h1_stack_9f_s42/trials/h1_stack_9f_s42_t030"
+    },
+    {
+      "number": 43,
+      "state": "COMPLETE",
+      "value": 0.03599302284398646,
+      "best_val_kl_reported": 0.03599302282504478,
+      "epochs_run": 87,
+      "best_epoch": 27,
+      "cap_binding": false,
+      "stop_reason": "early_stop",
+      "duration_seconds": 92.32045888900757,
+      "params_total": 1227536,
+      "params": {
+        "model_config": {
+          "model_type": "conv",
+          "context": 16,
+          "hidden": 256,
+          "layers": 2,
+          "dropout": 0.0
+        },
+        "lr": 0.00016768172701331287,
+        "weight_decay": 0.00010133918115042505,
+        "lam": 0.0018019155791445512
+      },
+      "run_dir": "runs/final_pipeline/_hpo/h1_stack_9f_s42/trials/h1_stack_9f_s42_t043"
+    },
+    {
+      "number": 32,
+      "state": "COMPLETE",
+      "value": 0.03604769601942498,
+      "best_val_kl_reported": 0.036047696001217676,
+      "epochs_run": 87,
+      "best_epoch": 27,
+      "cap_binding": false,
+      "stop_reason": "early_stop",
+      "duration_seconds": 112.61995506286621,
+      "params_total": 2164752,
+      "params": {
+        "model_config": {
+          "model_type": "bilstm",
+          "context": 4,
+          "hidden": 256,
+          "layers": 2,
+          "dropout": 0.0
+        },
+        "lr": 0.00034163131002063764,
+        "weight_decay": 0.0001740544429301105,
+        "lam": 0.028993343202853163
+      },
+      "run_dir": "runs/final_pipeline/_hpo/h1_stack_9f_s42/trials/h1_stack_9f_s42_t032"
+    },
+    {
+      "number": 27,
+      "state": "COMPLETE",
+      "value": 0.03604934547820805,
+      "best_val_kl_reported": 0.03604934546027284,
+      "epochs_run": 125,
+      "best_epoch": 65,
+      "cap_binding": false,
+      "stop_reason": "early_stop",
+      "duration_seconds": 95.54983806610107,
+      "params_total": 587792,
+      "params": {
+        "model_config": {
+          "model_type": "bilstm",
+          "context": 4,
+          "hidden": 256,
+          "layers": 1,
+          "dropout": 0.1
+        },
+        "lr": 0.00021183369770728765,
+        "weight_decay": 0.0001170051099424664,
+        "lam": 0.05428516124618215
+      },
+      "run_dir": "runs/final_pipeline/_hpo/h1_stack_9f_s42/trials/h1_stack_9f_s42_t027"
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 0.03614976526028946,
+      "best_val_kl_reported": 0.036149765242040326,
+      "epochs_run": 107,
+      "best_epoch": 47,
+      "cap_binding": false,
+      "stop_reason": "early_stop",
+      "duration_seconds": 93.44625616073608,
+      "params_total": 587792,
+      "params": {
+        "model_config": {
+          "model_type": "bilstm",
+          "context": 4,
+          "hidden": 256,
+          "layers": 1,
+          "dropout": 0.1
+        },
+        "lr": 0.0005595074635794797,
+        "weight_decay": 0.00023233503515390126,
+        "lam": 0.05269751777340593
+      },
+      "run_dir": "runs/final_pipeline/_hpo/h1_stack_9f_s42/trials/h1_stack_9f_s42_t001"
+    },
+    {
+      "number": 31,
+      "state": "COMPLETE",
+      "value": 0.036179551275085105,
+      "best_val_kl_reported": 0.03617955125690058,
+      "epochs_run": 78,
+      "best_epoch": 18,
+      "cap_binding": false,
+      "stop_reason": "early_stop",
+      "duration_seconds": 153.829576253891,
+      "params_total": 3741712,
+      "params": {
+        "model_config": {
+          "model_type": "bilstm",
+          "context": 4,
+          "hidden": 256,
+          "layers": 3,
+          "dropout": 0.0
+        },
+        "lr": 0.0005171703723698135,
+        "weight_decay": 0.00012492949301415405,
+        "lam": 0.005698197631808603
+      },
+      "run_dir": "runs/final_pipeline/_hpo/h1_stack_9f_s42/trials/h1_stack_9f_s42_t031"
+    },
+    {
+      "number": 33,
+      "state": "PRUNED",
+      "value": 0.03619506386691408,
+      "best_val_kl_reported": 0.03619506386691408,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "bilstm",
+        "context": 16,
+        "hidden": 256,
+        "layers": 2,
+        "dropout": 0.0,
+        "lr": 0.0003658948997810071,
+        "weight_decay": 0.00012774276953388466,
+        "lam": 0.07385498363511264
+      },
+      "run_dir": null
+    },
+    {
+      "number": 21,
+      "state": "COMPLETE",
+      "value": 0.03621111608090225,
+      "best_val_kl_reported": 0.036211116063197234,
+      "epochs_run": 92,
+      "best_epoch": 32,
+      "cap_binding": false,
+      "stop_reason": "early_stop",
+      "duration_seconds": 84.45379304885864,
+      "params_total": 587792,
+      "params": {
+        "model_config": {
+          "model_type": "bilstm",
+          "context": 4,
+          "hidden": 256,
+          "layers": 1,
+          "dropout": 0.1
+        },
+        "lr": 0.0011595759201060683,
+        "weight_decay": 0.0008385534745442004,
+        "lam": 0.011738585316666852
+      },
+      "run_dir": "runs/final_pipeline/_hpo/h1_stack_9f_s42/trials/h1_stack_9f_s42_t021"
+    },
+    {
+      "number": 3,
+      "state": "COMPLETE",
+      "value": 0.036213887129883895,
+      "best_val_kl_reported": 0.03621388711257199,
+      "epochs_run": 87,
+      "best_epoch": 27,
+      "cap_binding": false,
+      "stop_reason": "early_stop",
+      "duration_seconds": 49.81052494049072,
+      "params_total": 48656,
+      "params": {
+        "model_config": {
+          "model_type": "bilstm",
+          "context": 16,
+          "hidden": 64,
+          "layers": 1,
+          "dropout": 0.1
+        },
+        "lr": 0.0011454201562599393,
+        "weight_decay": 0.0009833181933644897,
+        "lam": 0.0016634129977434798
+      },
+      "run_dir": "runs/final_pipeline/_hpo/h1_stack_9f_s42/trials/h1_stack_9f_s42_t003"
+    },
+    {
+      "number": 42,
+      "state": "PRUNED",
+      "value": 0.0362155567631947,
+      "best_val_kl_reported": 0.0362155567631947,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "mlp",
+        "context": 64,
+        "hidden": 256,
+        "layers": 2,
+        "dropout": 0.0,
+        "lr": 0.000510582830018829,
+        "weight_decay": 0.0006989881153926036,
+        "lam": 0.0197481110158122
+      },
+      "run_dir": null
+    },
+    {
+      "number": 38,
+      "state": "PRUNED",
+      "value": 0.03622073171740641,
+      "best_val_kl_reported": 0.03622073171740641,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "bilstm",
+        "context": 4,
+        "hidden": 32,
+        "layers": 2,
+        "dropout": 0.0,
+        "lr": 0.0003618077787723734,
+        "weight_decay": 0.00011815032598368767,
+        "lam": 0.029453899184592035
+      },
+      "run_dir": null
+    },
+    {
+      "number": 12,
+      "state": "COMPLETE",
+      "value": 0.03623277712630836,
+      "best_val_kl_reported": 0.036232777108321935,
+      "epochs_run": 92,
+      "best_epoch": 32,
+      "cap_binding": false,
+      "stop_reason": "early_stop",
+      "duration_seconds": 65.87599992752075,
+      "params_total": 587792,
+      "params": {
+        "model_config": {
+          "model_type": "bilstm",
+          "context": 4,
+          "hidden": 256,
+          "layers": 1,
+          "dropout": 0.1
+        },
+        "lr": 0.0010179287501527563,
+        "weight_decay": 0.0008255790557972286,
+        "lam": 0.008287083948499089
+      },
+      "run_dir": "runs/final_pipeline/_hpo/h1_stack_9f_s42/trials/h1_stack_9f_s42_t012"
+    },
+    {
+      "number": 22,
+      "state": "PRUNED",
+      "value": 0.03624616683607299,
+      "best_val_kl_reported": 0.03624616683607299,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "bilstm",
+        "context": 64,
+        "hidden": 64,
+        "layers": 1,
+        "dropout": 0.0,
+        "lr": 0.0028793740162078936,
+        "weight_decay": 0.0006336642189460679,
+        "lam": 0.003516927822086116
+      },
+      "run_dir": null
+    },
+    {
+      "number": 11,
+      "state": "COMPLETE",
+      "value": 0.036262582216185724,
+      "best_val_kl_reported": 0.03626258219888911,
+      "epochs_run": 92,
+      "best_epoch": 32,
+      "cap_binding": false,
+      "stop_reason": "early_stop",
+      "duration_seconds": 11.087055206298828,
+      "params_total": 19664,
+      "params": {
+        "model_config": {
+          "model_type": "mlp",
+          "context": 4,
+          "hidden": 64,
+          "layers": 2,
+          "dropout": 0.0
+        },
+        "lr": 0.002813438837287213,
+        "weight_decay": 0.0007644457600399752,
+        "lam": 0.02182888220365576
+      },
+      "run_dir": "runs/final_pipeline/_hpo/h1_stack_9f_s42/trials/h1_stack_9f_s42_t011"
+    },
+    {
+      "number": 37,
+      "state": "PRUNED",
+      "value": 0.03628055740072696,
+      "best_val_kl_reported": 0.03628055740072696,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "bilstm",
+        "context": 0,
+        "hidden": 64,
+        "layers": 2,
+        "dropout": 0.0,
+        "lr": 0.0005094581762605782,
+        "weight_decay": 0.0009056153676958434,
+        "lam": 0.0031160656691909786
+      },
+      "run_dir": null
+    },
+    {
+      "number": 18,
+      "state": "PRUNED",
+      "value": 0.03629023327003173,
+      "best_val_kl_reported": 0.03629023327003173,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "conv",
+        "context": 16,
+        "hidden": 64,
+        "layers": 1,
+        "dropout": 0.0,
+        "lr": 0.0006996449807632771,
+        "weight_decay": 0.001422542437405294,
+        "lam": 0.0013720137507706215
+      },
+      "run_dir": null
+    },
+    {
+      "number": 9,
+      "state": "COMPLETE",
+      "value": 0.03631882251598284,
+      "best_val_kl_reported": 0.03631882249924502,
+      "epochs_run": 74,
+      "best_epoch": 14,
+      "cap_binding": false,
+      "stop_reason": "early_stop",
+      "duration_seconds": 44.65810799598694,
+      "params_total": 41232,
+      "params": {
+        "model_config": {
+          "model_type": "bilstm",
+          "context": 0,
+          "hidden": 32,
+          "layers": 2,
+          "dropout": 0.1
+        },
+        "lr": 0.0013405085969289577,
+        "weight_decay": 0.00010355826161899185,
+        "lam": 0.0036236737796861416
+      },
+      "run_dir": "runs/final_pipeline/_hpo/h1_stack_9f_s42/trials/h1_stack_9f_s42_t009"
+    },
+    {
+      "number": 5,
+      "state": "COMPLETE",
+      "value": 0.036326733228557936,
+      "best_val_kl_reported": 0.03632673321076346,
+      "epochs_run": 114,
+      "best_epoch": 54,
+      "cap_binding": false,
+      "stop_reason": "early_stop",
+      "duration_seconds": 62.12533092498779,
+      "params_total": 48656,
+      "params": {
+        "model_config": {
+          "model_type": "bilstm",
+          "context": 32,
+          "hidden": 64,
+          "layers": 1,
+          "dropout": 0.0
+        },
+        "lr": 0.0001538065811598203,
+        "weight_decay": 0.00048284249748183273,
+        "lam": 0.03055663804860475
+      },
+      "run_dir": "runs/final_pipeline/_hpo/h1_stack_9f_s42/trials/h1_stack_9f_s42_t005"
+    },
+    {
+      "number": 17,
+      "state": "PRUNED",
+      "value": 0.03634939679135021,
+      "best_val_kl_reported": 0.03634939679135021,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "bilstm",
+        "context": 16,
+        "hidden": 128,
+        "layers": 1,
+        "dropout": 0.1,
+        "lr": 0.000782109227723703,
+        "weight_decay": 0.00010927640089209197,
+        "lam": 0.0012319591707355933
+      },
+      "run_dir": null
+    },
+    {
+      "number": 39,
+      "state": "PRUNED",
+      "value": 0.03636926392980125,
+      "best_val_kl_reported": 0.03636926392980125,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "conv",
+        "context": 4,
+        "hidden": 64,
+        "layers": 3,
+        "dropout": 0.0,
+        "lr": 0.0002334267132772061,
+        "weight_decay": 0.0018785356175079124,
+        "lam": 0.009407821039842354
+      },
+      "run_dir": null
+    },
+    {
+      "number": 28,
+      "state": "PRUNED",
+      "value": 0.036385034677405406,
+      "best_val_kl_reported": 0.036385034677405406,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "mlp",
+        "context": 4,
+        "hidden": 256,
+        "layers": 1,
+        "dropout": 0.1,
+        "lr": 0.00013616128744311235,
+        "weight_decay": 0.0003403731389349928,
+        "lam": 0.07494061155308786
+      },
+      "run_dir": null
+    },
+    {
+      "number": 24,
+      "state": "PRUNED",
+      "value": 0.03641847915847914,
+      "best_val_kl_reported": 0.03641847915847914,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "bilstm",
+        "context": 8,
+        "hidden": 32,
+        "layers": 1,
+        "dropout": 0.1,
+        "lr": 0.00045488212187664315,
+        "weight_decay": 0.004887358725510738,
+        "lam": 0.008720635926203644
+      },
+      "run_dir": null
+    },
+    {
+      "number": 36,
+      "state": "PRUNED",
+      "value": 0.036471569398967695,
+      "best_val_kl_reported": 0.036471569398967695,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "bilstm",
+        "context": 4,
+        "hidden": 64,
+        "layers": 2,
+        "dropout": 0.0,
+        "lr": 0.00012243730610882536,
+        "weight_decay": 0.0037304121244281993,
+        "lam": 0.02962722954744228
+      },
+      "run_dir": null
+    },
+    {
+      "number": 25,
+      "state": "PRUNED",
+      "value": 0.03651223057186065,
+      "best_val_kl_reported": 0.03651223057186065,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "conv",
+        "context": 8,
+        "hidden": 256,
+        "layers": 1,
+        "dropout": 0.1,
+        "lr": 0.0008931134854150628,
+        "weight_decay": 0.00017225526603365635,
+        "lam": 0.05339238258914771
+      },
+      "run_dir": null
+    },
+    {
+      "number": 29,
+      "state": "PRUNED",
+      "value": 0.036514103492748175,
+      "best_val_kl_reported": 0.036514103492748175,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "bilstm",
+        "context": 64,
+        "hidden": 32,
+        "layers": 1,
+        "dropout": 0.1,
+        "lr": 0.00019865622871318236,
+        "weight_decay": 0.00012217193967544804,
+        "lam": 0.011680777607297917
+      },
+      "run_dir": null
+    },
+    {
+      "number": 15,
+      "state": "PRUNED",
+      "value": 0.03655241647035689,
+      "best_val_kl_reported": 0.03655241647035689,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "bilstm",
+        "context": 4,
+        "hidden": 128,
+        "layers": 1,
+        "dropout": 0.1,
+        "lr": 0.0014487049134851264,
+        "weight_decay": 0.00012387646014785065,
+        "lam": 0.18396308486301635
+      },
+      "run_dir": null
+    },
+    {
+      "number": 14,
+      "state": "PRUNED",
+      "value": 0.03655576068754171,
+      "best_val_kl_reported": 0.03655576068754171,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "mlp",
+        "context": 0,
+        "hidden": 64,
+        "layers": 1,
+        "dropout": 0.1,
+        "lr": 0.00040305972138309214,
+        "weight_decay": 0.0019252906608708854,
+        "lam": 0.001189638883965047
+      },
+      "run_dir": null
+    },
+    {
+      "number": 23,
+      "state": "PRUNED",
+      "value": 0.0365590524358035,
+      "best_val_kl_reported": 0.0365590524358035,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "mlp",
+        "context": 16,
+        "hidden": 64,
+        "layers": 1,
+        "dropout": 0.1,
+        "lr": 0.0023726434338117728,
+        "weight_decay": 0.003190724799877346,
+        "lam": 0.01386738784496724
+      },
+      "run_dir": null
+    },
+    {
+      "number": 40,
+      "state": "PRUNED",
+      "value": 0.03660315990435568,
+      "best_val_kl_reported": 0.03660315990435568,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "bilstm",
+        "context": 4,
+        "hidden": 256,
+        "layers": 2,
+        "dropout": 0.0,
+        "lr": 0.0007000124964857827,
+        "weight_decay": 0.00037707312461951806,
+        "lam": 0.287636213529206
+      },
+      "run_dir": null
+    },
+    {
+      "number": 8,
+      "state": "PRUNED",
+      "value": 0.03660838155720829,
+      "best_val_kl_reported": 0.03660838155720829,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "bilstm",
+        "context": 64,
+        "hidden": 64,
+        "layers": 2,
+        "dropout": 0.1,
+        "lr": 0.002445884838854265,
+        "weight_decay": 0.004630228617122104,
+        "lam": 0.06944792649955496
+      },
+      "run_dir": null
+    },
+    {
+      "number": 6,
+      "state": "PRUNED",
+      "value": 0.0366331586173779,
+      "best_val_kl_reported": 0.0366331586173779,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "mlp",
+        "context": 64,
+        "hidden": 128,
+        "layers": 1,
+        "dropout": 0.0,
+        "lr": 0.00030474420508418105,
+        "weight_decay": 0.0001290211302456716,
+        "lam": 0.13168281495926917
+      },
+      "run_dir": null
+    },
+    {
+      "number": 13,
+      "state": "PRUNED",
+      "value": 0.036672372464880774,
+      "best_val_kl_reported": 0.036672372464880774,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "bilstm",
+        "context": 16,
+        "hidden": 64,
+        "layers": 3,
+        "dropout": 0.1,
+        "lr": 0.0006902103540554899,
+        "weight_decay": 0.001167051952336038,
+        "lam": 0.007149339710206512
+      },
+      "run_dir": null
+    },
+    {
+      "number": 26,
+      "state": "PRUNED",
+      "value": 0.03667514825516855,
+      "best_val_kl_reported": 0.03667514825516855,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "bilstm",
+        "context": 0,
+        "hidden": 256,
+        "layers": 1,
+        "dropout": 0.1,
+        "lr": 0.0014089310338546823,
+        "weight_decay": 0.0016249219478781305,
+        "lam": 0.2502528333335715
+      },
+      "run_dir": null
+    },
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 0.03671465803312696,
+      "best_val_kl_reported": 0.03671465801473785,
+      "epochs_run": 78,
+      "best_epoch": 18,
+      "cap_binding": false,
+      "stop_reason": "early_stop",
+      "duration_seconds": 13.468193054199219,
+      "params_total": 210192,
+      "params": {
+        "model_config": {
+          "model_type": "mlp",
+          "context": 32,
+          "hidden": 128,
+          "layers": 1,
+          "dropout": 0.1
+        },
+        "lr": 0.0005418282319533242,
+        "weight_decay": 0.0007476312062252305,
+        "lam": 0.13411788774467906
+      },
+      "run_dir": "runs/final_pipeline/_hpo/h1_stack_9f_s42/trials/h1_stack_9f_s42_t000"
+    },
+    {
+      "number": 19,
+      "state": "PRUNED",
+      "value": 0.036723723356485875,
+      "best_val_kl_reported": 0.036723723356485875,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "bilstm",
+        "context": 4,
+        "hidden": 256,
+        "layers": 3,
+        "dropout": 0.1,
+        "lr": 0.00045422359874354516,
+        "weight_decay": 0.000757001260379772,
+        "lam": 0.4741527408513284
+      },
+      "run_dir": null
+    },
+    {
+      "number": 7,
+      "state": "PRUNED",
+      "value": 0.036745705263169746,
+      "best_val_kl_reported": 0.036745705263169746,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "conv",
+        "context": 32,
+        "hidden": 64,
+        "layers": 3,
+        "dropout": 0.0,
+        "lr": 0.0026251485534756944,
+        "weight_decay": 0.0009169384722192332,
+        "lam": 0.004451921284966376
+      },
+      "run_dir": null
+    },
+    {
+      "number": 16,
+      "state": "PRUNED",
+      "value": 0.0367904889632259,
+      "best_val_kl_reported": 0.0367904889632259,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "bilstm",
+        "context": 0,
+        "hidden": 256,
+        "layers": 1,
+        "dropout": 0.1,
+        "lr": 0.0001334107770731301,
+        "weight_decay": 0.0001425383958605935,
+        "lam": 0.8540436583368102
+      },
+      "run_dir": null
+    },
+    {
+      "number": 4,
+      "state": "COMPLETE",
+      "value": 0.03679348770210763,
+      "best_val_kl_reported": 0.036793487683781906,
+      "epochs_run": 138,
+      "best_epoch": 78,
+      "cap_binding": false,
+      "stop_reason": "early_stop",
+      "duration_seconds": 65.17882204055786,
+      "params_total": 48656,
+      "params": {
+        "model_config": {
+          "model_type": "bilstm",
+          "context": 4,
+          "hidden": 64,
+          "layers": 1,
+          "dropout": 0.1
+        },
+        "lr": 0.00034204353211648276,
+        "weight_decay": 0.003355151022721484,
+        "lam": 1.4312604696692757
+      },
+      "run_dir": "runs/final_pipeline/_hpo/h1_stack_9f_s42/trials/h1_stack_9f_s42_t004"
+    },
+    {
+      "number": 10,
+      "state": "PRUNED",
+      "value": 0.03684635800121074,
+      "best_val_kl_reported": 0.03684635800121074,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "mlp",
+        "context": 32,
+        "hidden": 32,
+        "layers": 1,
+        "dropout": 0.0,
+        "lr": 0.003277633122023726,
+        "weight_decay": 0.00782376645532971,
+        "lam": 0.5803036163718746
+      },
+      "run_dir": null
+    },
+    {
+      "number": 2,
+      "state": "COMPLETE",
+      "value": 0.03685400420859946,
+      "best_val_kl_reported": 0.03685400419023619,
+      "epochs_run": 63,
+      "best_epoch": 3,
+      "cap_binding": false,
+      "stop_reason": "early_stop",
+      "duration_seconds": 16.820289850234985,
+      "params_total": 207504,
+      "params": {
+        "model_config": {
+          "model_type": "mlp",
+          "context": 64,
+          "hidden": 64,
+          "layers": 1,
+          "dropout": 0.1
+        },
+        "lr": 0.00045745782054754043,
+        "weight_decay": 0.0006516990611177178,
+        "lam": 0.7614139119869378
+      },
+      "run_dir": "runs/final_pipeline/_hpo/h1_stack_9f_s42/trials/h1_stack_9f_s42_t002"
+    },
+    {
+      "number": 20,
+      "state": "PRUNED",
+      "value": 0.037711355276396206,
+      "best_val_kl_reported": 0.037711355276396206,
+      "epochs_run": 0,
+      "best_epoch": null,
+      "cap_binding": null,
+      "stop_reason": null,
+      "duration_seconds": null,
+      "params_total": null,
+      "params": {
+        "model_type": "bilstm",
+        "context": 16,
+        "hidden": 128,
+        "layers": 3,
+        "dropout": 0.1,
+        "lr": 0.004729819356422928,
+        "weight_decay": 0.00540835849744735,
+        "lam": 0.003777508842577733
+      },
+      "run_dir": null
+    }
+  ],
+  "generated_at": "2026-12-28T22:12:51+03:00"
+}

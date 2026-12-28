@@ -1,0 +1,40 @@
+{
+  "I1_zero_init_max_abs_delta": {
+    "mlp": 0.0,
+    "conv": 0.0,
+    "bilstm": 0.0
+  },
+  "I2_target_perturbation_max_abs_diff": 0.0,
+  "I3_coverage_min_max": [
+    1,
+    1
+  ],
+  "I4_segment_vs_full_max_abs_diff": {
+    "conv": 0.0,
+    "mlp": 0.0
+  },
+  "I5_reload_max_abs_diff": 0.0,
+  "I6_10f_is_9f_plus_HiC": {
+    "teacher_logp_same": true,
+    "base_X_same": true,
+    "in_ch_9": 25,
+    "in_ch_10": 26
+  },
+  "I7_determinism_same_seed_diff": 0.0,
+  "I7_seed42_vs_seed43_first_epoch_diff": 3.235398913755544e-05,
+  "I8_head_grad_step1": 0.008810046128928661,
+  "I8_body_grad_step1_max": 0.0,
+  "I8_params_with_nonzero_grad_step2": [
+    6,
+    6
+  ],
+  "I9_teacher_ref_kl": {
+    "val": 0.03686950441705372,
+    "test": 0.03883084619033071,
+    "train_chr1": 0.029899610508605082
+  },
+  "I10_kl_rows_vs_batchmean_abs_diff": 0.0,
+  "device": "mps",
+  "torch": "2.6.0",
+  "ALL_PASS": true
+}

@@ -1,0 +1,23 @@
+[2026-12-28 13:09:09] [t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256] === START t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256 mode=plain nf=10 seed=42 val_only=True device=mps seq_len=32 arch_config={"d_model": 64, "n_heads": 2, "num_layers": 4, "d_ff": 128, "dropout": 0.038, "rt2_concat": false, "norm_first": true} lr=0.004667 wd=1.206e-05 batch=256 ===
+[2026-12-28 13:09:09] [t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256] windows: {"train": 46584, "val": 3310} teacher_hist_cache=null
+[2026-12-28 13:09:10] [t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256] model: GenomicBERTWindow params_total=177744 trainable=177744 arch_config={"d_model": 64, "n_heads": 2, "num_layers": 4, "d_ff": 128, "dropout": 0.038, "rt2_concat": false, "norm_first": true} steps/epoch=181
+[2026-12-28 13:09:32] [t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256] epoch 001 train_kl=0.09547 val_kl=0.07287 best=0.07287@1 21.06s
+[2026-12-28 13:09:52] [t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256] epoch 002 train_kl=0.06312 val_kl=0.06629 best=0.06629@2 20.25s
+[2026-12-28 13:10:15] [t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256] epoch 003 train_kl=0.06130 val_kl=0.06027 best=0.06027@3 21.66s
+[2026-12-28 13:10:42] [t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256] epoch 004 train_kl=0.05802 val_kl=0.06412 best=0.06027@3 26.37s
+[2026-12-28 13:11:09] [t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256] epoch 005 train_kl=0.05717 val_kl=0.06201 best=0.06027@3 26.83s
+[2026-12-28 13:11:36] [t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256] epoch 006 train_kl=0.05511 val_kl=0.06210 best=0.06027@3 26.61s
+[2026-12-28 13:12:03] [t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256] epoch 007 train_kl=0.05425 val_kl=0.05821 best=0.05821@7 26.46s
+[2026-12-28 13:12:30] [t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256] epoch 008 train_kl=0.05272 val_kl=0.06102 best=0.05821@7 26.61s
+[2026-12-28 13:12:58] [t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256] epoch 009 train_kl=0.05214 val_kl=0.06239 best=0.05821@7 26.92s
+[2026-12-28 13:13:25] [t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256] epoch 010 train_kl=0.05079 val_kl=0.06473 best=0.05821@7 26.83s
+[2026-12-28 13:13:52] [t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256] epoch 011 train_kl=0.04996 val_kl=0.06098 best=0.05821@7 26.25s
+[2026-12-28 13:14:19] [t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256] epoch 012 train_kl=0.04962 val_kl=0.06002 best=0.05821@7 26.59s
+[2026-12-28 13:14:46] [t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256] epoch 013 train_kl=0.04815 val_kl=0.06086 best=0.05821@7 26.80s
+[2026-12-28 13:15:14] [t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256] epoch 014 train_kl=0.04685 val_kl=0.05968 best=0.05821@7 26.90s
+[2026-12-28 13:15:41] [t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256] epoch 015 train_kl=0.04584 val_kl=0.06109 best=0.05821@7 26.86s
+[2026-12-28 13:16:09] [t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256] epoch 016 train_kl=0.04473 val_kl=0.06127 best=0.05821@7 27.27s
+[2026-12-28 13:16:36] [t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256] epoch 017 train_kl=0.04447 val_kl=0.06600 best=0.05821@7 27.10s
+[2026-12-28 13:16:36] [t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256] early stop at epoch 17 (val no improvement for 10 epochs)
+[2026-12-28 13:16:39] [t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256] VAL @ep7: KL=0.05821 Sp=0.9254 (reload delta 0.00e+00)
+[2026-12-28 13:16:40] [t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256] === DONE t003_plain_d64e4h2ff128_s32_dr0.038_rt0_nf1_lr4.7e-03_wd1.2e-05_b256 duration=450.2s GenomicBERT[d64_e4_h2_ff128_dr0.038_rt0_nf1][s32][plain] 10f seed 42: best val(chr6) KL 0.05821 @ep7 (run 17/32, cap_binding=False); no test split; reload_delta=0.00e+00 ===

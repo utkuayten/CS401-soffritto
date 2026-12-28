@@ -1,0 +1,15 @@
+[jobs] 13 jobs, concurrency 3, out /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10_hpo/opt10b_ft_trials
+[1/13] ft_base_ep10_lr1e-3: completed val=0.059155669257527646 test=None ep=5/17 mse=None wall=318s
+[2/13] ft_base_ep20_lr1e-3: completed val=0.05850886502325863 test=None ep=5/17 mse=None wall=319s
+[3/13] ft_base_ep40_lr1e-3: completed val=0.05875500391612302 test=None ep=7/19 mse=None wall=355s
+[4/13] ft_base_scratch_lr1e-3: completed val=0.06177704360697954 test=None ep=5/17 mse=None wall=313s
+[5/13] ft_base_ep40_lr3e-3: completed val=0.059857942273081555 test=None ep=5/17 mse=None wall=308s
+[6/13] ft_base_ep40_lr3e-4: completed val=0.05788851686991401 test=None ep=12/24 mse=None wall=436s
+[7/13] ft_p8s4_ep40_lr1e-3: completed val=0.05788943877198264 test=None ep=5/17 mse=None wall=275s
+[8/13] ft_base_scratch_lr3e-4: completed val=0.06121763345128248 test=None ep=10/22 mse=None wall=383s
+[9/13] ft_d128e3_ep40_lr1e-3: completed val=0.05904620987642788 test=None ep=3/15 mse=None wall=356s
+[10/13] ft_p4s2_ep40_lr1e-3: completed val=0.05948125692936994 test=None ep=3/15 mse=None wall=186s
+[11/13] ft_mr03_ep40_lr1e-3: completed val=0.05810825158304992 test=None ep=5/17 mse=None wall=166s
+[12/13] ft_mr06_ep40_lr1e-3: completed val=0.05930345931118742 test=None ep=5/17 mse=None wall=132s
+[13/13] ft_mr05_ep40_lr1e-3: completed val=0.05749482686605911 test=None ep=7/19 mse=None wall=138s
+[jobs done] 13/13 completed in 1262s -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10_hpo/opt10b_ft_trials

@@ -1,0 +1,19 @@
+{
+  "run_id": "mh_itransformer_10f_plain_s44",
+  "arch": "itransformer",
+  "mode": "plain",
+  "seed": 44,
+  "n_features": 10,
+  "hic_col": "HiC",
+  "epochs_run": 62,
+  "best_epoch": 37,
+  "best_val_kl": 0.06900263898682378,
+  "cap_binding": false,
+  "duration_seconds": 1273.9071519374847,
+  "params": {
+    "params_total": 2639537,
+    "params_trainable": 2639537
+  },
+  "device": "mps",
+  "command": "'/Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/multiarch_hic/train_multiarch.py' --arch itransformer --cell H1 --n_features 10 --hic_col HiC --mode plain --seed 44 --device mps --run_id mh_itransformer_10f_plain_s44 --runs_root '/Users/ozgun/ivmeX/Default Project/transofritto/runs/multiarch_hic' --exp_root '/Users/ozgun/ivmeX/Default Project/.ivmex/experiments' --tags multiarch suite seed44"
+}

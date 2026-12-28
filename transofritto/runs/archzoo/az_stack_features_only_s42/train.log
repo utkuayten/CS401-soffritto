@@ -1,0 +1,152 @@
+[2026-12-27 15:32:11] [az_stack_features_only_s42] === START run_id=az_stack_features_only_s42 arch=stack_residual input=features_only type=conv nf=9 hic_col=None device=mps seed=42 val_only=False ===
+[2026-12-27 15:32:11] [az_stack_features_only_s42] config: {"epochs": 200, "patience": 30, "lr": 0.0024490962933945786, "weight_decay": 0.0002726318056463926, "lam": 0.02836913478687428, "context": 8, "hidden": 64, "layers": 3, "dropout": 0.0, "seg_len": 256, "seg_batch": 16, "eval_len": 1024, "model_input": "features_only", "model_type": "conv"}
+[2026-12-27 15:32:14] [az_stack_features_only_s42] data ready in 3.0s; rows={"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {"9": 2204}}
+[2026-12-27 15:32:14] [az_stack_features_only_s42] teacher-only (delta=0) val chr6 KL=0.03687
+[2026-12-27 15:32:14] [az_stack_features_only_s42] teacher-only (delta=0) test chr9 KL=0.03883
+[2026-12-27 15:32:14] [az_stack_features_only_s42] model: input=features_only type=conv in_ch=9 ctx=6 hidden=64 layers=3 dropout=0.0 params=45072 lr=0.0024490962933945786 wd=0.0002726318056463926 lam=0.02836913478687428 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:32:14] [az_stack_features_only_s42] FAILED: ValueError: could not broadcast input array from shape (256,9) into shape (256,16)
+Traceback (most recent call last):
+  File "/Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/archzoo_hic/stack_train.py", line 544, in main
+    res = run_final(cfg, device, log, command, data=data, teacher=teacher, teacher_info=teacher_info)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/archzoo_hic/stack_train.py", line 330, in run_final
+    fit = fit_stack(cfg, device, log, data=data, teacher=teacher)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/archzoo_hic/stack_train.py", line 238, in fit_stack
+    x, y, t, mask = seg.batch(idx, device)
+                    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/archzoo_hic/stack_data.py", line 129, in batch
+    t[b, :tv] = p[s + k:s + k + tv, :N_CLASSES]
+    ~^^^^^^^^
+ValueError: could not broadcast input array from shape (256,9) into shape (256,16)
+
+[2026-12-27 15:32:19] [az_stack_features_only_s42] === START run_id=az_stack_features_only_s42 arch=stack_residual input=features_only type=conv nf=9 hic_col=None device=mps seed=42 val_only=False ===
+[2026-12-27 15:32:19] [az_stack_features_only_s42] config: {"epochs": 200, "patience": 30, "lr": 0.0024490962933945786, "weight_decay": 0.0002726318056463926, "lam": 0.02836913478687428, "context": 8, "hidden": 64, "layers": 3, "dropout": 0.0, "seg_len": 256, "seg_batch": 16, "eval_len": 1024, "model_input": "features_only", "model_type": "conv"}
+[2026-12-27 15:32:22] [az_stack_features_only_s42] data ready in 3.0s; rows={"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {"9": 2204}}
+[2026-12-27 15:32:22] [az_stack_features_only_s42] teacher-only (delta=0) val chr6 KL=0.03687
+[2026-12-27 15:32:22] [az_stack_features_only_s42] teacher-only (delta=0) test chr9 KL=0.03883
+[2026-12-27 15:32:23] [az_stack_features_only_s42] model: input=features_only type=conv in_ch=9 ctx=6 hidden=64 layers=3 dropout=0.0 params=45072 lr=0.0024490962933945786 wd=0.0002726318056463926 lam=0.02836913478687428 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:32:23] [az_stack_features_only_s42] FAILED: ValueError: operands could not be broadcast together with shapes (3342,9) (3342,16) 
+Traceback (most recent call last):
+  File "/Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/archzoo_hic/stack_train.py", line 544, in main
+    res = run_final(cfg, device, log, command, data=data, teacher=teacher, teacher_info=teacher_info)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/archzoo_hic/stack_train.py", line 330, in run_final
+    fit = fit_stack(cfg, device, log, data=data, teacher=teacher)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/archzoo_hic/stack_train.py", line 272, in fit_stack
+    ev = evaluate_stack_chrom(model, val_inp[val_chrom], device, eval_len=eval_len)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/sago/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/archzoo_hic/stack_data.py", line 176, in evaluate_stack_chrom
+    logp = log_softmax_np(t_logp.astype(np.float64) + delta.astype(np.float64))
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (3342,9) (3342,16) 
+
+[2026-12-27 15:32:29] [az_stack_features_only_s42] === START run_id=az_stack_features_only_s42 arch=stack_residual input=features_only type=conv nf=9 hic_col=None device=mps seed=42 val_only=False ===
+[2026-12-27 15:32:29] [az_stack_features_only_s42] config: {"epochs": 200, "patience": 30, "lr": 0.0024490962933945786, "weight_decay": 0.0002726318056463926, "lam": 0.0, "context": 8, "hidden": 64, "layers": 3, "dropout": 0.0, "seg_len": 256, "seg_batch": 16, "eval_len": 1024, "model_input": "features_only", "model_type": "conv"}
+[2026-12-27 15:32:32] [az_stack_features_only_s42] data ready in 3.0s; rows={"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {"9": 2204}}
+[2026-12-27 15:32:32] [az_stack_features_only_s42] teacher-only (delta=0) val chr6 KL=0.03687
+[2026-12-27 15:32:32] [az_stack_features_only_s42] teacher-only (delta=0) test chr9 KL=0.03883
+[2026-12-27 15:32:32] [az_stack_features_only_s42] model: input=features_only type=conv in_ch=9 ctx=6 hidden=64 layers=3 dropout=0.0 params=45072 lr=0.0024490962933945786 wd=0.0002726318056463926 lam=0.0 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:32:33] [az_stack_features_only_s42] epoch 1/200 train_kl=0.44502 reg=0.00000 val_kl=0.24960 best=0.24960@1 ep_sec=0.31 d_rms=1.8468 mps_drv=1238.1MB rss=641.2MB
+[2026-12-27 15:32:33] [az_stack_features_only_s42] epoch 2/200 train_kl=0.17623 reg=0.00000 val_kl=0.16323 best=0.16323@2 ep_sec=0.11 d_rms=2.1683 mps_drv=1238.1MB rss=644.5MB
+[2026-12-27 15:32:33] [az_stack_features_only_s42] epoch 3/200 train_kl=0.14307 reg=0.00000 val_kl=0.13012 best=0.13012@3 ep_sec=0.11 d_rms=2.1168 mps_drv=1238.1MB rss=645.0MB
+[2026-12-27 15:32:33] [az_stack_features_only_s42] epoch 4/200 train_kl=0.10921 reg=0.00000 val_kl=0.10217 best=0.10217@4 ep_sec=0.11 d_rms=2.1369 mps_drv=1238.1MB rss=646.5MB
+[2026-12-27 15:32:33] [az_stack_features_only_s42] epoch 5/200 train_kl=0.07501 reg=0.00000 val_kl=0.07325 best=0.07325@5 ep_sec=0.11 d_rms=2.2609 mps_drv=1238.1MB rss=647.0MB
+[2026-12-27 15:32:33] [az_stack_features_only_s42] epoch 6/200 train_kl=0.06155 reg=0.00000 val_kl=0.07151 best=0.07151@6 ep_sec=0.12 d_rms=2.2163 mps_drv=1238.1MB rss=647.2MB
+[2026-12-27 15:32:33] [az_stack_features_only_s42] epoch 7/200 train_kl=0.05537 reg=0.00000 val_kl=0.07154 best=0.07151@6 ep_sec=0.11 d_rms=2.3710 mps_drv=1238.1MB rss=647.3MB
+[2026-12-27 15:32:34] [az_stack_features_only_s42] epoch 8/200 train_kl=0.05335 reg=0.00000 val_kl=0.06036 best=0.06036@8 ep_sec=0.11 d_rms=2.3090 mps_drv=1238.1MB rss=647.4MB
+[2026-12-27 15:32:34] [az_stack_features_only_s42] epoch 9/200 train_kl=0.04882 reg=0.00000 val_kl=0.05752 best=0.05752@9 ep_sec=0.11 d_rms=2.3170 mps_drv=1238.1MB rss=647.6MB
+[2026-12-27 15:32:34] [az_stack_features_only_s42] epoch 10/200 train_kl=0.04601 reg=0.00000 val_kl=0.05642 best=0.05642@10 ep_sec=0.12 d_rms=2.3923 mps_drv=1238.1MB rss=647.7MB
+[2026-12-27 15:32:34] [az_stack_features_only_s42] epoch 11/200 train_kl=0.04500 reg=0.00000 val_kl=0.05274 best=0.05274@11 ep_sec=0.11 d_rms=2.3808 mps_drv=1238.1MB rss=647.9MB
+[2026-12-27 15:32:34] [az_stack_features_only_s42] epoch 12/200 train_kl=0.04317 reg=0.00000 val_kl=0.04795 best=0.04795@12 ep_sec=0.11 d_rms=2.4648 mps_drv=1238.1MB rss=648.0MB
+[2026-12-27 15:32:34] [az_stack_features_only_s42] epoch 13/200 train_kl=0.04329 reg=0.00000 val_kl=0.04933 best=0.04795@12 ep_sec=0.11 d_rms=2.3945 mps_drv=1238.1MB rss=648.1MB
+[2026-12-27 15:32:34] [az_stack_features_only_s42] epoch 14/200 train_kl=0.04193 reg=0.00000 val_kl=0.04966 best=0.04795@12 ep_sec=0.11 d_rms=2.4808 mps_drv=1238.1MB rss=648.2MB
+[2026-12-27 15:32:34] [az_stack_features_only_s42] epoch 15/200 train_kl=0.04031 reg=0.00000 val_kl=0.04940 best=0.04795@12 ep_sec=0.11 d_rms=2.5171 mps_drv=1238.1MB rss=648.3MB
+[2026-12-27 15:32:35] [az_stack_features_only_s42] epoch 16/200 train_kl=0.03986 reg=0.00000 val_kl=0.04810 best=0.04795@12 ep_sec=0.11 d_rms=2.5050 mps_drv=1238.1MB rss=648.4MB
+[2026-12-27 15:32:35] [az_stack_features_only_s42] epoch 17/200 train_kl=0.03970 reg=0.00000 val_kl=0.04611 best=0.04611@17 ep_sec=0.11 d_rms=2.4576 mps_drv=1238.1MB rss=648.6MB
+[2026-12-27 15:32:35] [az_stack_features_only_s42] epoch 18/200 train_kl=0.03897 reg=0.00000 val_kl=0.05248 best=0.04611@17 ep_sec=0.11 d_rms=2.6010 mps_drv=1190.1MB rss=648.7MB
+[2026-12-27 15:32:35] [az_stack_features_only_s42] epoch 19/200 train_kl=0.04099 reg=0.00000 val_kl=0.04763 best=0.04611@17 ep_sec=0.11 d_rms=2.4555 mps_drv=1190.1MB rss=648.8MB
+[2026-12-27 15:32:35] [az_stack_features_only_s42] epoch 20/200 train_kl=0.03948 reg=0.00000 val_kl=0.04710 best=0.04611@17 ep_sec=0.11 d_rms=2.4695 mps_drv=1190.1MB rss=649.4MB
+[2026-12-27 15:32:35] [az_stack_features_only_s42] epoch 21/200 train_kl=0.03784 reg=0.00000 val_kl=0.05003 best=0.04611@17 ep_sec=0.11 d_rms=2.5230 mps_drv=1190.1MB rss=649.5MB
+[2026-12-27 15:32:35] [az_stack_features_only_s42] epoch 22/200 train_kl=0.03787 reg=0.00000 val_kl=0.05213 best=0.04611@17 ep_sec=0.11 d_rms=2.6149 mps_drv=1190.1MB rss=649.6MB
+[2026-12-27 15:32:35] [az_stack_features_only_s42] epoch 23/200 train_kl=0.03750 reg=0.00000 val_kl=0.04745 best=0.04611@17 ep_sec=0.11 d_rms=2.5741 mps_drv=1170.1MB rss=649.8MB
+[2026-12-27 15:32:36] [az_stack_features_only_s42] epoch 24/200 train_kl=0.03893 reg=0.00000 val_kl=0.04723 best=0.04611@17 ep_sec=0.11 d_rms=2.4985 mps_drv=1170.1MB rss=650.0MB
+[2026-12-27 15:32:36] [az_stack_features_only_s42] epoch 25/200 train_kl=0.03665 reg=0.00000 val_kl=0.04676 best=0.04611@17 ep_sec=0.11 d_rms=2.5113 mps_drv=1170.1MB rss=650.2MB
+[2026-12-27 15:32:36] [az_stack_features_only_s42] epoch 26/200 train_kl=0.03569 reg=0.00000 val_kl=0.04736 best=0.04611@17 ep_sec=0.11 d_rms=2.5979 mps_drv=1170.1MB rss=650.3MB
+[2026-12-27 15:32:36] [az_stack_features_only_s42] epoch 27/200 train_kl=0.03546 reg=0.00000 val_kl=0.05016 best=0.04611@17 ep_sec=0.11 d_rms=2.6230 mps_drv=1170.1MB rss=650.5MB
+[2026-12-27 15:32:36] [az_stack_features_only_s42] epoch 28/200 train_kl=0.03559 reg=0.00000 val_kl=0.04814 best=0.04611@17 ep_sec=0.11 d_rms=2.5140 mps_drv=1170.1MB rss=650.6MB
+[2026-12-27 15:32:36] [az_stack_features_only_s42] epoch 29/200 train_kl=0.03516 reg=0.00000 val_kl=0.04913 best=0.04611@17 ep_sec=0.11 d_rms=2.7023 mps_drv=1170.1MB rss=650.8MB
+[2026-12-27 15:32:36] [az_stack_features_only_s42] epoch 30/200 train_kl=0.03542 reg=0.00000 val_kl=0.04842 best=0.04611@17 ep_sec=0.11 d_rms=2.6011 mps_drv=1170.1MB rss=650.9MB
+[2026-12-27 15:32:36] [az_stack_features_only_s42] epoch 31/200 train_kl=0.03568 reg=0.00000 val_kl=0.05376 best=0.04611@17 ep_sec=0.11 d_rms=2.6508 mps_drv=1170.1MB rss=651.0MB
+[2026-12-27 15:32:36] [az_stack_features_only_s42] epoch 32/200 train_kl=0.03758 reg=0.00000 val_kl=0.04694 best=0.04611@17 ep_sec=0.11 d_rms=2.6528 mps_drv=1170.1MB rss=651.1MB
+[2026-12-27 15:32:37] [az_stack_features_only_s42] epoch 33/200 train_kl=0.03480 reg=0.00000 val_kl=0.04970 best=0.04611@17 ep_sec=0.11 d_rms=2.5739 mps_drv=1156.1MB rss=651.2MB
+[2026-12-27 15:32:37] [az_stack_features_only_s42] epoch 34/200 train_kl=0.03614 reg=0.00000 val_kl=0.05417 best=0.04611@17 ep_sec=0.11 d_rms=2.7070 mps_drv=1156.1MB rss=651.4MB
+[2026-12-27 15:32:37] [az_stack_features_only_s42] epoch 35/200 train_kl=0.03572 reg=0.00000 val_kl=0.04694 best=0.04611@17 ep_sec=0.11 d_rms=2.6349 mps_drv=1152.1MB rss=651.5MB
+[2026-12-27 15:32:37] [az_stack_features_only_s42] epoch 36/200 train_kl=0.03373 reg=0.00000 val_kl=0.04548 best=0.04548@36 ep_sec=0.11 d_rms=2.5640 mps_drv=1132.1MB rss=651.7MB
+[2026-12-27 15:32:37] [az_stack_features_only_s42] epoch 37/200 train_kl=0.03475 reg=0.00000 val_kl=0.04644 best=0.04548@36 ep_sec=0.11 d_rms=2.6878 mps_drv=1096.1MB rss=651.8MB
+[2026-12-27 15:32:37] [az_stack_features_only_s42] epoch 38/200 train_kl=0.03387 reg=0.00000 val_kl=0.04993 best=0.04548@36 ep_sec=0.12 d_rms=2.7729 mps_drv=1096.1MB rss=651.9MB
+[2026-12-27 15:32:37] [az_stack_features_only_s42] epoch 39/200 train_kl=0.03353 reg=0.00000 val_kl=0.04744 best=0.04548@36 ep_sec=0.11 d_rms=2.6149 mps_drv=1096.1MB rss=652.0MB
+[2026-12-27 15:32:37] [az_stack_features_only_s42] epoch 40/200 train_kl=0.03347 reg=0.00000 val_kl=0.04729 best=0.04548@36 ep_sec=0.11 d_rms=2.7408 mps_drv=1096.1MB rss=652.2MB
+[2026-12-27 15:32:38] [az_stack_features_only_s42] epoch 41/200 train_kl=0.03285 reg=0.00000 val_kl=0.04513 best=0.04513@41 ep_sec=0.11 d_rms=2.5990 mps_drv=1096.1MB rss=652.3MB
+[2026-12-27 15:32:38] [az_stack_features_only_s42] epoch 42/200 train_kl=0.03365 reg=0.00000 val_kl=0.05047 best=0.04513@41 ep_sec=0.11 d_rms=2.7361 mps_drv=1096.1MB rss=652.4MB
+[2026-12-27 15:32:38] [az_stack_features_only_s42] epoch 43/200 train_kl=0.03464 reg=0.00000 val_kl=0.05449 best=0.04513@41 ep_sec=0.11 d_rms=2.7945 mps_drv=1096.1MB rss=652.5MB
+[2026-12-27 15:32:38] [az_stack_features_only_s42] epoch 44/200 train_kl=0.03383 reg=0.00000 val_kl=0.05100 best=0.04513@41 ep_sec=0.11 d_rms=2.7629 mps_drv=1096.1MB rss=652.6MB
+[2026-12-27 15:32:38] [az_stack_features_only_s42] epoch 45/200 train_kl=0.03324 reg=0.00000 val_kl=0.05274 best=0.04513@41 ep_sec=0.11 d_rms=2.7817 mps_drv=1096.1MB rss=652.8MB
+[2026-12-27 15:32:38] [az_stack_features_only_s42] epoch 46/200 train_kl=0.03303 reg=0.00000 val_kl=0.05233 best=0.04513@41 ep_sec=0.11 d_rms=2.8514 mps_drv=1096.1MB rss=653.0MB
+[2026-12-27 15:32:38] [az_stack_features_only_s42] epoch 47/200 train_kl=0.03323 reg=0.00000 val_kl=0.04686 best=0.04513@41 ep_sec=0.11 d_rms=2.7648 mps_drv=1096.1MB rss=653.1MB
+[2026-12-27 15:32:38] [az_stack_features_only_s42] epoch 48/200 train_kl=0.03303 reg=0.00000 val_kl=0.04875 best=0.04513@41 ep_sec=0.11 d_rms=2.7414 mps_drv=1096.1MB rss=653.2MB
+[2026-12-27 15:32:38] [az_stack_features_only_s42] epoch 49/200 train_kl=0.03222 reg=0.00000 val_kl=0.04698 best=0.04513@41 ep_sec=0.11 d_rms=2.7633 mps_drv=1096.1MB rss=653.3MB
+[2026-12-27 15:32:39] [az_stack_features_only_s42] epoch 50/200 train_kl=0.03125 reg=0.00000 val_kl=0.04611 best=0.04513@41 ep_sec=0.11 d_rms=2.6817 mps_drv=1096.1MB rss=653.4MB
+[2026-12-27 15:32:39] [az_stack_features_only_s42] epoch 51/200 train_kl=0.03126 reg=0.00000 val_kl=0.04499 best=0.04499@51 ep_sec=0.11 d_rms=2.7301 mps_drv=1096.1MB rss=653.5MB
+[2026-12-27 15:32:39] [az_stack_features_only_s42] epoch 52/200 train_kl=0.03172 reg=0.00000 val_kl=0.05044 best=0.04499@51 ep_sec=0.11 d_rms=2.8246 mps_drv=1096.1MB rss=653.6MB
+[2026-12-27 15:32:39] [az_stack_features_only_s42] epoch 53/200 train_kl=0.03185 reg=0.00000 val_kl=0.04922 best=0.04499@51 ep_sec=0.11 d_rms=2.8780 mps_drv=1096.1MB rss=653.8MB
+[2026-12-27 15:32:39] [az_stack_features_only_s42] epoch 54/200 train_kl=0.03133 reg=0.00000 val_kl=0.04931 best=0.04499@51 ep_sec=0.11 d_rms=2.7590 mps_drv=1096.1MB rss=653.9MB
+[2026-12-27 15:32:39] [az_stack_features_only_s42] epoch 55/200 train_kl=0.03075 reg=0.00000 val_kl=0.04626 best=0.04499@51 ep_sec=0.11 d_rms=2.7633 mps_drv=1096.1MB rss=654.0MB
+[2026-12-27 15:32:39] [az_stack_features_only_s42] epoch 56/200 train_kl=0.03074 reg=0.00000 val_kl=0.04755 best=0.04499@51 ep_sec=0.11 d_rms=2.7493 mps_drv=1096.1MB rss=654.2MB
+[2026-12-27 15:32:39] [az_stack_features_only_s42] epoch 57/200 train_kl=0.03067 reg=0.00000 val_kl=0.04745 best=0.04499@51 ep_sec=0.11 d_rms=2.7866 mps_drv=1096.1MB rss=654.8MB
+[2026-12-27 15:32:40] [az_stack_features_only_s42] epoch 58/200 train_kl=0.03026 reg=0.00000 val_kl=0.04778 best=0.04499@51 ep_sec=0.11 d_rms=2.9348 mps_drv=1096.1MB rss=654.9MB
+[2026-12-27 15:32:40] [az_stack_features_only_s42] epoch 59/200 train_kl=0.03050 reg=0.00000 val_kl=0.04808 best=0.04499@51 ep_sec=0.11 d_rms=2.8967 mps_drv=1096.1MB rss=655.1MB
+[2026-12-27 15:32:40] [az_stack_features_only_s42] epoch 60/200 train_kl=0.02974 reg=0.00000 val_kl=0.05102 best=0.04499@51 ep_sec=0.11 d_rms=2.9288 mps_drv=1096.1MB rss=655.2MB
+[2026-12-27 15:32:40] [az_stack_features_only_s42] epoch 61/200 train_kl=0.03005 reg=0.00000 val_kl=0.04468 best=0.04468@61 ep_sec=0.11 d_rms=2.9099 mps_drv=1096.1MB rss=655.4MB
+[2026-12-27 15:32:40] [az_stack_features_only_s42] epoch 62/200 train_kl=0.02999 reg=0.00000 val_kl=0.04468 best=0.04468@61 ep_sec=0.11 d_rms=2.8747 mps_drv=1096.1MB rss=655.5MB
+[2026-12-27 15:32:40] [az_stack_features_only_s42] epoch 63/200 train_kl=0.03046 reg=0.00000 val_kl=0.05048 best=0.04468@61 ep_sec=0.11 d_rms=3.0900 mps_drv=1096.1MB rss=655.7MB
+[2026-12-27 15:32:40] [az_stack_features_only_s42] epoch 64/200 train_kl=0.03043 reg=0.00000 val_kl=0.04638 best=0.04468@61 ep_sec=0.11 d_rms=2.9485 mps_drv=1096.1MB rss=655.8MB
+[2026-12-27 15:32:40] [az_stack_features_only_s42] epoch 65/200 train_kl=0.02976 reg=0.00000 val_kl=0.04775 best=0.04468@61 ep_sec=0.11 d_rms=2.9015 mps_drv=1096.1MB rss=655.9MB
+[2026-12-27 15:32:40] [az_stack_features_only_s42] epoch 66/200 train_kl=0.03030 reg=0.00000 val_kl=0.04456 best=0.04456@66 ep_sec=0.11 d_rms=2.8163 mps_drv=1096.1MB rss=656.0MB
+[2026-12-27 15:32:41] [az_stack_features_only_s42] epoch 67/200 train_kl=0.03031 reg=0.00000 val_kl=0.04689 best=0.04456@66 ep_sec=0.11 d_rms=2.8591 mps_drv=1096.1MB rss=656.2MB
+[2026-12-27 15:32:41] [az_stack_features_only_s42] epoch 68/200 train_kl=0.02943 reg=0.00000 val_kl=0.04922 best=0.04456@66 ep_sec=0.11 d_rms=2.8166 mps_drv=1096.1MB rss=656.3MB
+[2026-12-27 15:32:41] [az_stack_features_only_s42] epoch 69/200 train_kl=0.03118 reg=0.00000 val_kl=0.04527 best=0.04456@66 ep_sec=0.11 d_rms=2.8097 mps_drv=1096.1MB rss=656.5MB
+[2026-12-27 15:32:41] [az_stack_features_only_s42] epoch 70/200 train_kl=0.03026 reg=0.00000 val_kl=0.04564 best=0.04456@66 ep_sec=0.11 d_rms=2.7858 mps_drv=1096.1MB rss=656.6MB
+[2026-12-27 15:32:41] [az_stack_features_only_s42] epoch 71/200 train_kl=0.03022 reg=0.00000 val_kl=0.04836 best=0.04456@66 ep_sec=0.11 d_rms=2.8623 mps_drv=1096.1MB rss=656.7MB
+[2026-12-27 15:32:41] [az_stack_features_only_s42] epoch 72/200 train_kl=0.02870 reg=0.00000 val_kl=0.04595 best=0.04456@66 ep_sec=0.11 d_rms=2.8585 mps_drv=1096.1MB rss=656.9MB
+[2026-12-27 15:32:41] [az_stack_features_only_s42] epoch 73/200 train_kl=0.02933 reg=0.00000 val_kl=0.04724 best=0.04456@66 ep_sec=0.11 d_rms=2.7907 mps_drv=1096.1MB rss=657.0MB
+[2026-12-27 15:32:41] [az_stack_features_only_s42] epoch 74/200 train_kl=0.02932 reg=0.00000 val_kl=0.05070 best=0.04456@66 ep_sec=0.11 d_rms=2.8933 mps_drv=1096.1MB rss=657.1MB
+[2026-12-27 15:32:42] [az_stack_features_only_s42] epoch 75/200 train_kl=0.02921 reg=0.00000 val_kl=0.04958 best=0.04456@66 ep_sec=0.11 d_rms=2.9543 mps_drv=1096.1MB rss=657.2MB
+[2026-12-27 15:32:42] [az_stack_features_only_s42] epoch 76/200 train_kl=0.02919 reg=0.00000 val_kl=0.05257 best=0.04456@66 ep_sec=0.11 d_rms=2.9820 mps_drv=1096.1MB rss=657.3MB
+[2026-12-27 15:32:42] [az_stack_features_only_s42] epoch 77/200 train_kl=0.02861 reg=0.00000 val_kl=0.04936 best=0.04456@66 ep_sec=0.11 d_rms=2.8675 mps_drv=1096.1MB rss=657.5MB
+[2026-12-27 15:32:42] [az_stack_features_only_s42] epoch 78/200 train_kl=0.02808 reg=0.00000 val_kl=0.04748 best=0.04456@66 ep_sec=0.11 d_rms=2.8065 mps_drv=1096.1MB rss=657.6MB
+[2026-12-27 15:32:42] [az_stack_features_only_s42] epoch 79/200 train_kl=0.02876 reg=0.00000 val_kl=0.04930 best=0.04456@66 ep_sec=0.11 d_rms=2.8030 mps_drv=1096.1MB rss=657.8MB
+[2026-12-27 15:32:42] [az_stack_features_only_s42] epoch 80/200 train_kl=0.02976 reg=0.00000 val_kl=0.05195 best=0.04456@66 ep_sec=0.11 d_rms=2.8507 mps_drv=1096.1MB rss=657.9MB
+[2026-12-27 15:32:42] [az_stack_features_only_s42] epoch 81/200 train_kl=0.02888 reg=0.00000 val_kl=0.05174 best=0.04456@66 ep_sec=0.11 d_rms=2.9800 mps_drv=1096.1MB rss=658.0MB
+[2026-12-27 15:32:42] [az_stack_features_only_s42] epoch 82/200 train_kl=0.02827 reg=0.00000 val_kl=0.04702 best=0.04456@66 ep_sec=0.11 d_rms=2.9216 mps_drv=1096.1MB rss=658.1MB
+[2026-12-27 15:32:42] [az_stack_features_only_s42] epoch 83/200 train_kl=0.02833 reg=0.00000 val_kl=0.04869 best=0.04456@66 ep_sec=0.11 d_rms=2.9135 mps_drv=1096.1MB rss=658.2MB
+[2026-12-27 15:32:43] [az_stack_features_only_s42] epoch 84/200 train_kl=0.03033 reg=0.00000 val_kl=0.05706 best=0.04456@66 ep_sec=0.11 d_rms=2.9305 mps_drv=1096.1MB rss=658.4MB
+[2026-12-27 15:32:43] [az_stack_features_only_s42] epoch 85/200 train_kl=0.03146 reg=0.00000 val_kl=0.04854 best=0.04456@66 ep_sec=0.11 d_rms=2.6517 mps_drv=1096.1MB rss=658.5MB
+[2026-12-27 15:32:43] [az_stack_features_only_s42] epoch 86/200 train_kl=0.02926 reg=0.00000 val_kl=0.04802 best=0.04456@66 ep_sec=0.11 d_rms=2.9804 mps_drv=1096.1MB rss=658.6MB
+[2026-12-27 15:32:43] [az_stack_features_only_s42] epoch 87/200 train_kl=0.02939 reg=0.00000 val_kl=0.04563 best=0.04456@66 ep_sec=0.12 d_rms=2.9730 mps_drv=1096.1MB rss=658.7MB
+[2026-12-27 15:32:43] [az_stack_features_only_s42] epoch 88/200 train_kl=0.02872 reg=0.00000 val_kl=0.05095 best=0.04456@66 ep_sec=0.11 d_rms=2.9539 mps_drv=1096.1MB rss=658.9MB
+[2026-12-27 15:32:43] [az_stack_features_only_s42] epoch 89/200 train_kl=0.02795 reg=0.00000 val_kl=0.04677 best=0.04456@66 ep_sec=0.11 d_rms=2.9694 mps_drv=1096.1MB rss=659.0MB
+[2026-12-27 15:32:43] [az_stack_features_only_s42] epoch 90/200 train_kl=0.02711 reg=0.00000 val_kl=0.04913 best=0.04456@66 ep_sec=0.11 d_rms=2.8727 mps_drv=1096.1MB rss=659.1MB
+[2026-12-27 15:32:43] [az_stack_features_only_s42] epoch 91/200 train_kl=0.02737 reg=0.00000 val_kl=0.04587 best=0.04456@66 ep_sec=0.11 d_rms=2.9604 mps_drv=1096.1MB rss=659.2MB
+[2026-12-27 15:32:44] [az_stack_features_only_s42] epoch 92/200 train_kl=0.02707 reg=0.00000 val_kl=0.04768 best=0.04456@66 ep_sec=0.11 d_rms=3.0618 mps_drv=1096.1MB rss=659.3MB
+[2026-12-27 15:32:44] [az_stack_features_only_s42] epoch 93/200 train_kl=0.02744 reg=0.00000 val_kl=0.05080 best=0.04456@66 ep_sec=0.11 d_rms=3.1737 mps_drv=1096.1MB rss=659.4MB
+[2026-12-27 15:32:44] [az_stack_features_only_s42] epoch 94/200 train_kl=0.02816 reg=0.00000 val_kl=0.04753 best=0.04456@66 ep_sec=0.11 d_rms=2.8374 mps_drv=1096.1MB rss=659.5MB
+[2026-12-27 15:32:44] [az_stack_features_only_s42] epoch 95/200 train_kl=0.02959 reg=0.00000 val_kl=0.05075 best=0.04456@66 ep_sec=0.11 d_rms=2.9709 mps_drv=1096.1MB rss=659.7MB
+[2026-12-27 15:32:44] [az_stack_features_only_s42] epoch 96/200 train_kl=0.02806 reg=0.00000 val_kl=0.05131 best=0.04456@66 ep_sec=0.11 d_rms=3.0208 mps_drv=1096.1MB rss=659.8MB
+[2026-12-27 15:32:44] [az_stack_features_only_s42] early stop at epoch 96 (no val improvement > 1e-05 for 30 epochs)
+[2026-12-27 15:32:49] [az_stack_features_only_s42] TEST (once, best@66): KL=0.04294 Sp=0.9242 MAE=0.01029 | per-chrom KL={"9": 0.04294}
+[2026-12-27 15:32:50] [az_stack_features_only_s42] done: val KL 0.04456 (best 0.04456 @ep66, 96 ep, cap_binding=False); duration 17.2s

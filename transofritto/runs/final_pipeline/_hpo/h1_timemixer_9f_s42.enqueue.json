@@ -1,0 +1,80 @@
+[
+ {
+  "d_model": 64,
+  "e_layers": 4,
+  "n_scales": 3,
+  "seg_len": 512,
+  "moving_avg": 7,
+  "d_ff_factor": 4,
+  "head_mode": "finest",
+  "residual": true,
+  "dropout": 0.1,
+  "lr": 0.001799428504645618,
+  "weight_decay": 0.09390203547622014
+ },
+ {
+  "d_model": 64,
+  "e_layers": 3,
+  "n_scales": 3,
+  "seg_len": 512,
+  "moving_avg": 7,
+  "d_ff_factor": 4,
+  "head_mode": "finest",
+  "residual": true,
+  "dropout": 0.1,
+  "lr": 0.001799428504645618,
+  "weight_decay": 0.09390203547622014
+ },
+ {
+  "d_model": 64,
+  "e_layers": 4,
+  "n_scales": 4,
+  "seg_len": 512,
+  "moving_avg": 7,
+  "d_ff_factor": 4,
+  "head_mode": "finest",
+  "residual": true,
+  "dropout": 0.1,
+  "lr": 0.001799428504645618,
+  "weight_decay": 0.09390203547622014
+ },
+ {
+  "d_model": 96,
+  "e_layers": 4,
+  "n_scales": 3,
+  "seg_len": 512,
+  "moving_avg": 7,
+  "d_ff_factor": 2,
+  "head_mode": "finest",
+  "residual": true,
+  "dropout": 0.1,
+  "lr": 0.001799428504645618,
+  "weight_decay": 0.09390203547622014
+ },
+ {
+  "d_model": 64,
+  "e_layers": 3,
+  "n_scales": 4,
+  "seg_len": 512,
+  "moving_avg": 7,
+  "d_ff_factor": 4,
+  "head_mode": "finest",
+  "residual": true,
+  "dropout": 0.1,
+  "lr": 0.001799428504645618,
+  "weight_decay": 0.09390203547622014
+ },
+ {
+  "d_model": 64,
+  "e_layers": 4,
+  "n_scales": 3,
+  "seg_len": 512,
+  "moving_avg": 15,
+  "d_ff_factor": 4,
+  "head_mode": "finest",
+  "residual": true,
+  "dropout": 0.0,
+  "lr": 0.001799428504645618,
+  "weight_decay": 0.09390203547622014
+ }
+]

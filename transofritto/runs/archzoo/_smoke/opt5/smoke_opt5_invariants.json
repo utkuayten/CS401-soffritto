@@ -1,0 +1,144 @@
+{
+  "created_at": "2026-12-28T08:11:48",
+  "n_checks": 23,
+  "n_pass": 23,
+  "all_pass": true,
+  "checks": [
+    {
+      "check": "M1_shape_norm_finite_determinism",
+      "ok": true,
+      "detail": "shape=(1, 300, 16)"
+    },
+    {
+      "check": "M2_variable_length_full_chrom_forward",
+      "ok": true,
+      "detail": {
+        "682": [
+          1,
+          682,
+          16
+        ],
+        "300": [
+          1,
+          300,
+          16
+        ],
+        "2048": [
+          1,
+          2048,
+          16
+        ],
+        "129": [
+          1,
+          129,
+          16
+        ]
+      }
+    },
+    {
+      "check": "M3_dense_stem_stride1",
+      "ok": true,
+      "detail": "stride=(1,) k=(8,) out_ch=16"
+    },
+    {
+      "check": "M4_block_structure",
+      "ok": true,
+      "detail": "dw_groups=160 ffn1_groups=10 ffn2_groups=16"
+    },
+    {
+      "check": "M5_multiscale_fusion_len_and_no_ms_variant",
+      "ok": true,
+      "detail": "shape=(1, 200, 16)"
+    },
+    {
+      "check": "M6_gradient_flow",
+      "ok": true,
+      "detail": "params_without_grad=[]"
+    },
+    {
+      "check": "M7_padded_mask_zeroes_masked_logits",
+      "ok": true,
+      "detail": "masked_max=0.0"
+    },
+    {
+      "check": "M8_checkpoint_reload_delta_zero",
+      "ok": true,
+      "detail": "max_abs_diff=0.0"
+    },
+    {
+      "check": "M9_no_target_leakage_signature",
+      "ok": true,
+      "detail": "params=['self', 'x', 'valid_mask']"
+    },
+    {
+      "check": "S1_shape_norm_finite_determinism",
+      "ok": true,
+      "detail": "shape=(2, 64, 16)"
+    },
+    {
+      "check": "S2_block_formula_parity",
+      "ok": true,
+      "detail": "max_abs_diff=0.00e+00"
+    },
+    {
+      "check": "S3_batch_independence",
+      "ok": true,
+      "detail": "max_abs_diff=9.54e-07 order_flip_diff=0.00e+00 (fp32 tolerance)"
+    },
+    {
+      "check": "S4_layer_norm_variant_grad_reload",
+      "ok": true,
+      "detail": "params_without_grad=[] reload_delta=0.0"
+    },
+    {
+      "check": "S5_tiling_full_coverage_and_exact",
+      "ok": true,
+      "detail": "min_cover=1 single_cover_rows=282 delta=9.54e-07"
+    },
+    {
+      "check": "S6_short_chrom_pad_first_L",
+      "ok": true,
+      "detail": "shape=(20, 16)"
+    },
+    {
+      "check": "D1_shape_norm_finite_determinism",
+      "ok": true,
+      "detail": "shape=(2, 64, 16)"
+    },
+    {
+      "check": "D2_decomposition_parity",
+      "ok": true,
+      "detail": "trend_diff=0.00e+00 sum_diff=1.19e-07"
+    },
+    {
+      "check": "D3_forward_parity",
+      "ok": true,
+      "detail": "max_abs_diff=0.00e+00"
+    },
+    {
+      "check": "D4_individual_variant_grad_reload",
+      "ok": true,
+      "detail": "params_without_grad=[] reload_delta=0.0"
+    },
+    {
+      "check": "D5_tiling_full_coverage_and_short",
+      "ok": true,
+      "detail": "delta=0.00e+00"
+    },
+    {
+      "check": "X1_10f_is_9f_plus_hic",
+      "ok": true,
+      "detail": "max_abs_diff_first9=0.0"
+    },
+    {
+      "check": "X2_ema_shadow_semantics",
+      "ok": true,
+      "detail": "shadow=2.561000 expect=2.561000"
+    },
+    {
+      "check": "X3_build_model_dispatch",
+      "ok": true,
+      "detail": "{'moderntcn': 'd16-32_b1-1_k15-15_ps8_dr0', 'tsmixer': 'd128_e4_S256_dr0.1_nnone', 'dlinear': 'S256_ma25_ind0'} {'moderntcn': 'ModernTCNHiCModel', 'tsmixer': 'TSMixerHiCModel', 'dlinear': 'DLinearHiCModel'}"
+    }
+  ]
+}

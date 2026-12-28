@@ -1,0 +1,149 @@
+{
+  "final": {
+    "best_val_kl": 0.07605433305584772,
+    "best_epoch": 2,
+    "epochs_run": 2,
+    "epochs_cap": 2,
+    "cap_binding": true,
+    "best_epoch_is_last": true,
+    "val": {
+      "KL": 0.07605424791114446,
+      "MAE": 0.014793791148800748,
+      "MSE": 0.0005069881347331026,
+      "RMSE": 0.02251639701935242,
+      "SpearmanR": 0.9059157111855534,
+      "Wasserstein": 0.6330662431288141,
+      "KSstat": 0.3101208459214502,
+      "KL_batchmean_rows": 0.07605433305584772
+    },
+    "val_reload_check_abs_delta": 0.0,
+    "val_windows": 3310
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_kl": 0.2257650064304471,
+      "val_kl": 0.09098700483039787,
+      "best_val_kl": 0.09098700483039787,
+      "best_epoch": 1,
+      "epoch_sec": 13.15851378440857,
+      "ms_per_step": 164.48142230510712,
+      "steps": 80,
+      "grad_norm": 0.4581209123134613,
+      "mem_rss_mb": 461.4,
+      "mem_peak_rss_mb": 470.7,
+      "mem_mps_driver_mb": 1244.8,
+      "mem_mps_driver_peak_mb": 1245.4
+    },
+    {
+      "epoch": 2,
+      "train_kl": 0.08448596270754934,
+      "val_kl": 0.07605433305584772,
+      "best_val_kl": 0.07605433305584772,
+      "best_epoch": 2,
+      "epoch_sec": 8.643197059631348,
+      "ms_per_step": 108.03996324539185,
+      "steps": 80,
+      "grad_norm": 0.9008596539497375,
+      "mem_rss_mb": 409.6,
+      "mem_peak_rss_mb": 551.8,
+      "mem_mps_driver_mb": 1245.4,
+      "mem_mps_driver_peak_mb": 1245.4
+    }
+  ],
+  "duration_seconds": 28.913201093673706,
+  "hardware": {
+    "device": "mps",
+    "gpu_count": 1,
+    "peak_memory": "peak RSS 552 MB; peak mps_driver_allocated 1245 MB",
+    "system_memory": {
+      "total_gb": 16.0,
+      "available_gb": 2.71,
+      "used_gb": 7.61,
+      "percent": 83.1
+    },
+    "epoch_sec_median": 13.15851378440857,
+    "steps_per_epoch": 80
+  },
+  "model": {
+    "name": "MSWindowTransformer[teacher_history](enc_in=10)",
+    "params_total": 567232,
+    "params_trainable": 228784,
+    "arch_hparams": {
+      "fine_mode": "patch",
+      "pos_enc": "alibi",
+      "fusion": "gate",
+      "d_model": 64,
+      "n_heads": 4,
+      "e_layers": 2,
+      "d_ff": 128,
+      "patch_len": 8,
+      "patch_stride": 4,
+      "scales": [
+        [
+          10,
+          8
+        ],
+        [
+          100,
+          8
+        ]
+      ],
+      "dropout": 0.1
+    },
+    "teacher": {
+      "cell": "H1",
+      "frozen": true
+    }
+  },
+  "run_id": "t_patch_alibi_gate",
+  "arch": "ms_window",
+  "fine_mode": "patch",
+  "mode": "teacher_history",
+  "n_features": 10,
+  "hic_col": "HiC",
+  "seed": 42,
+  "cell": "H1",
+  "data_csv": "/Users/ozgun/ivmeX/Default Project/transofritto/data/H1_genomic_hic.csv",
+  "csv_sha256": "5caffa8f691bb129b04ca7b7a821901e25c4fcf3ffdd1ac4fb3a332f8fdcf4ab",
+  "tag": "patch_alibi_gate_d64_e2_h4_pl8s4_sc10x8-100x8_dr0.1",
+  "arch_config": {
+    "fine_mode": "patch",
+    "pos_enc": "alibi",
+    "fusion": "gate",
+    "d_model": 64,
+    "n_heads": 4,
+    "e_layers": 2,
+    "d_ff": 128,
+    "patch_len": 8,
+    "patch_stride": 4,
+    "scales": [
+      [
+        10,
+        8
+      ],
+      [
+        100,
+        8
+      ]
+    ],
+    "dropout": 0.1
+  },
+  "scales": [
+    [
+      10,
+      8
+    ],
+    [
+      100,
+      8
+    ]
+  ],
+  "num_windows": {
+    "train": 46584,
+    "val": 3310
+  },
+  "val_only": true,
+  "lr": 0.001,
+  "weight_decay": 0.01
+}

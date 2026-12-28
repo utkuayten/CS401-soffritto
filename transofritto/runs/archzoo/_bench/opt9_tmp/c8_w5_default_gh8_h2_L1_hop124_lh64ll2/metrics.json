@@ -1,0 +1,103 @@
+{
+  "final": {
+    "best_epoch": 5,
+    "epochs_run": 5,
+    "selection_split": "val",
+    "best_sel_kl": 0.5407217144966125,
+    "val": {
+      "KL": 0.5407216502152039,
+      "MAE": 0.05324929339693371,
+      "MSE": 0.0037024608161667803,
+      "RMSE": 0.06084784972508708,
+      "SpearmanR": 0.4890511777542482,
+      "Wasserstein": 3.228316687091177,
+      "KSstat": 0.5444531717534411,
+      "KL_batchmean_rows": 0.5407216502217865
+    },
+    "test": null,
+    "test_reload_check_abs_delta": 1.0278318196554892e-09
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_kl": 0.6382693231105805,
+      "val_kl": 0.5969215631484985,
+      "sel_kl": 0.5969215631484985,
+      "sel_split": "val",
+      "best_sel_kl": 0.5969215631484985,
+      "best_epoch": 1,
+      "improved": true,
+      "train_sec": 15.0866,
+      "eval_sec": 0.3402,
+      "epoch_sec": 15.6268,
+      "mem_rss_mb": 679.4
+    },
+    {
+      "epoch": 2,
+      "train_kl": 0.6258847028017044,
+      "val_kl": 0.5845133662223816,
+      "sel_kl": 0.5845133662223816,
+      "sel_split": "val",
+      "best_sel_kl": 0.5845133662223816,
+      "best_epoch": 2,
+      "improved": true,
+      "train_sec": 13.5317,
+      "eval_sec": 0.457,
+      "epoch_sec": 14.2078,
+      "mem_rss_mb": 728.7
+    },
+    {
+      "epoch": 3,
+      "train_kl": 0.6135657757520676,
+      "val_kl": 0.5714004635810852,
+      "sel_kl": 0.5714004635810852,
+      "sel_split": "val",
+      "best_sel_kl": 0.5714004635810852,
+      "best_epoch": 3,
+      "improved": true,
+      "train_sec": 14.0169,
+      "eval_sec": 0.4678,
+      "epoch_sec": 14.6893,
+      "mem_rss_mb": 661.2
+    },
+    {
+      "epoch": 4,
+      "train_kl": 0.6005443125963211,
+      "val_kl": 0.5569788217544556,
+      "sel_kl": 0.5569788217544556,
+      "sel_split": "val",
+      "best_sel_kl": 0.5569788217544556,
+      "best_epoch": 4,
+      "improved": true,
+      "train_sec": 14.0968,
+      "eval_sec": 0.4118,
+      "epoch_sec": 14.7207,
+      "mem_rss_mb": 732.6
+    },
+    {
+      "epoch": 5,
+      "train_kl": 0.586259126663208,
+      "val_kl": 0.5407217144966125,
+      "sel_kl": 0.5407217144966125,
+      "sel_split": "val",
+      "best_sel_kl": 0.5407217144966125,
+      "best_epoch": 5,
+      "improved": true,
+      "train_sec": 13.3193,
+      "eval_sec": 0.3154,
+      "epoch_sec": 13.8185,
+      "mem_rss_mb": 804.2
+    }
+  ],
+  "duration_seconds": 79.79905104637146,
+  "train_duration_seconds": 73.27063393592834,
+  "hardware": {
+    "device": "mps",
+    "peak_memory": "peak RSS 804.2 MB; mps driver allocated at end 209.6 MB"
+  },
+  "model": {
+    "name": "GATxSoffritto",
+    "params_total": 143920,
+    "gat_impl": "pyg:GATv2Conv"
+  }
+}

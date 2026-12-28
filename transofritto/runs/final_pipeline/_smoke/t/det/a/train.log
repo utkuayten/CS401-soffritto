@@ -1,0 +1,6 @@
+[2026-12-28 21:31:40] [a] === START a family=stack protocol=intra_H9 nf=9 seed=42 val_only=True device=mps model_config={"model_type": "conv", "context": 4, "hidden": 8, "layers": 1, "dropout": 0.0} lr=0.001 wd=0.01 epochs=2 patience=5 ema=[] swa=[] ===
+[2026-12-28 21:31:40] [a] data rows: {"train": {"H9:1": 4511, "H9:2": 4631, "H9:3": 3794, "H9:4": 3716, "H9:5": 3451, "H9:7": 3074, "H9:8": 2803, "H9:10": 2615, "H9:11": 2607, "H9:12": 2588, "H9:13": 1921, "H9:14": 1715, "H9:15": 1531, "H9:16": 1569, "H9:17": 1552, "H9:18": 1478, "H9:19": 1082, "H9:20": 1219, "H9:21": 687, "H9:22": 683}, "val": {"H9:6": 3342}, "test": {}} scaler_fit_rows=47227 data_id=3fc15ede7020d6df
+[2026-12-28 21:31:43] [a] model: StackResidual params=1952 config={"model_type": "conv", "context": 4, "hidden": 8, "layers": 1, "dropout": 0.0} steps/epoch~13 ema_warmup_steps=0
+[2026-12-28 21:31:43] [a] stack segments: 195 (seg_len=256, halo k=4, seg_batch=16, steps/epoch=13, lam=0.01)
+[2026-12-28 21:31:47] [a] VAL [raw] @ep1: KL=0.04354 Sp=0.9385 (reload delta 0.00e+00)
+[2026-12-28 21:31:47] [a] === DONE a duration=7.0s stack[conv_c4_h8_l1_do0] intra_H9 9f seed 42: raw val 0.04354@ep1 | run 2/2 ep, stop=cap, cap_binding=True, primary=raw ===

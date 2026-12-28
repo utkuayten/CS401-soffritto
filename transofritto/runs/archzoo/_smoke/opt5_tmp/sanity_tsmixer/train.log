@@ -1,0 +1,16 @@
+[2026-12-28 05:05:18] [sanity_tsmixer] === START sanity_tsmixer arch=tsmixer nf=10 seed=42 val_only=True device=mps threads=4 arch_config={"seg_len": 256, "d_model": 128, "e_layers": 4, "dropout": 0.1} lr=0.001 wd=0.01 ===
+[2026-12-28 05:05:19] [sanity_tsmixer] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {}}
+[2026-12-28 05:05:19] [sanity_tsmixer] model: TSMixerHiCModel params=274648 arch_config={"seg_len": 256, "d_model": 128, "e_layers": 4, "dropout": 0.1} steps/epoch~24 batch_size=8 ema_decay=0.0
+[2026-12-28 05:05:20] [sanity_tsmixer] epoch 1/60 loss=0.67348 train_kl=0.67348 val_kl=0.47600 best=0.47600@1 ep_sec=0.81 rss=572.6MB
+[2026-12-28 05:05:21] [sanity_tsmixer] epoch 6/60 loss=0.15910 train_kl=0.15910 val_kl=0.11082 best=0.11082@6 ep_sec=0.33 rss=576.2MB
+[2026-12-28 05:05:24] [sanity_tsmixer] epoch 12/60 loss=0.09634 train_kl=0.09634 val_kl=0.07050 best=0.07050@12 ep_sec=0.33 rss=578.0MB
+[2026-12-28 05:05:26] [sanity_tsmixer] epoch 18/60 loss=0.08234 train_kl=0.08234 val_kl=0.06594 best=0.06538@16 ep_sec=0.31 rss=579.9MB
+[2026-12-28 05:05:27] [sanity_tsmixer] epoch 24/60 loss=0.07467 train_kl=0.07467 val_kl=0.05987 best=0.05987@24 ep_sec=0.32 rss=581.5MB
+[2026-12-28 05:05:29] [sanity_tsmixer] epoch 30/60 loss=0.07160 train_kl=0.07160 val_kl=0.06002 best=0.05971@27 ep_sec=0.32 rss=583.3MB
+[2026-12-28 05:05:31] [sanity_tsmixer] epoch 36/60 loss=0.07217 train_kl=0.07217 val_kl=0.05861 best=0.05852@34 ep_sec=0.31 rss=585.0MB
+[2026-12-28 05:05:33] [sanity_tsmixer] epoch 42/60 loss=0.06772 train_kl=0.06772 val_kl=0.05750 best=0.05750@42 ep_sec=0.32 rss=586.8MB
+[2026-12-28 05:05:35] [sanity_tsmixer] epoch 48/60 loss=0.06456 train_kl=0.06456 val_kl=0.05552 best=0.05552@48 ep_sec=0.32 rss=588.5MB
+[2026-12-28 05:05:37] [sanity_tsmixer] epoch 54/60 loss=0.06399 train_kl=0.06399 val_kl=0.05623 best=0.05540@53 ep_sec=0.32 rss=590.2MB
+[2026-12-28 05:05:39] [sanity_tsmixer] epoch 60/60 loss=0.06407 train_kl=0.06407 val_kl=0.05603 best=0.05454@57 ep_sec=0.33 rss=591.9MB
+[2026-12-28 05:05:42] [sanity_tsmixer] VAL [raw] @ep57: KL=0.05454 Sp=0.9206 (reload delta 0.00e+00)
+[2026-12-28 05:05:43] [sanity_tsmixer] === DONE sanity_tsmixer duration=24.0s tsmixer[d128_e4_S256_dr0.1_nnone] 10f seed 42: raw best val 0.05454@ep57 (run 60/60 epochs, cap_binding=True) ===

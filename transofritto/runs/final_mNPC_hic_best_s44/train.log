@@ -1,0 +1,54 @@
+[2026-12-22 05:10:57] [final_mNPC_hic_best_s44] === START run_id=final_mNPC_hic_best_s44 cell=mNPC device=mps ===
+[2026-12-22 05:10:57] [final_mNPC_hic_best_s44] data_csv=/Users/ozgun/ivmeX/Default Project/transofritto/data/mNPC_genomic_hic.csv teacher_ckpt=/Users/ozgun/Downloads/Soffritto-main 2/trained_models/mNPC_intra_cell_line_model.pth decoding_mode=lstm-teacher
+[2026-12-22 05:10:57] [final_mNPC_hic_best_s44] config: seq_len=32 label_len=16 pred_len=1 enc_in=10 d_model=256 n_heads=2 e_layers=1 d_layers=1 d_ff=2048 dropout=0.027276656148897557 attn=full lr=5.353079234673615e-05 wd=0.0004399859474086945 batch=128 epochs=15 patience=3 seed=44 sched=constant
+[2026-12-22 05:10:57] [final_mNPC_hic_best_s44] system memory: {'total_gb': 16.0, 'available_gb': 8.03, 'used_gb': 6.42, 'percent': 49.8}
+[2026-12-22 05:10:58] [final_mNPC_hic_best_s44] data: {"train": {"rows": 38398, "windows": 37854}, "val": {"rows": 2655, "windows": 2623}, "test": {"rows": 2070, "windows": 2038}}
+[2026-12-22 05:10:58] [final_mNPC_hic_best_s44] data: selected_cols=['H3K27ac', 'H3K27me3', 'H3K36me3', 'H3K4me1', 'H3K4me3', 'H3K9me3', 'GC_content', 'gene_density', '2-stage', 'HiC'] rt2_idx=8 teacher_scaling=standard
+[2026-12-22 05:10:58] [final_mNPC_hic_best_s44] teacher loaded: hidden=16 layers=4 params=23184 ckpt=/Users/ozgun/Downloads/Soffritto-main 2/trained_models/mNPC_intra_cell_line_model.pth
+[2026-12-22 05:10:58] [final_mNPC_hic_best_s44] model: HiCHybrid(Informer+lstm-teacher) total_params=2944160 trainable=2920976 enc_in=10 dec_in=16 c_out=16
+[2026-12-22 05:10:58] [final_mNPC_hic_best_s44]   epoch 1 step 1/295 loss=0.78571 lr=5.353e-05 grad_norm=3.004 484.3 ms/step rss=592MB mps_alloc=64.5MB mps_drv=1222.6MB
+[2026-12-22 05:11:02] [final_mNPC_hic_best_s44]   epoch 1 step 50/295 loss=0.22670 lr=5.353e-05 grad_norm=0.355 76.6 ms/step rss=608MB mps_alloc=60.1MB mps_drv=1230.6MB
+[2026-12-22 05:11:06] [final_mNPC_hic_best_s44]   epoch 1 step 100/295 loss=0.12380 lr=5.353e-05 grad_norm=0.272 76.8 ms/step rss=610MB mps_alloc=60.1MB mps_drv=1230.6MB
+[2026-12-22 05:11:10] [final_mNPC_hic_best_s44]   epoch 1 step 150/295 loss=0.13786 lr=5.353e-05 grad_norm=1.063 76.9 ms/step rss=611MB mps_alloc=60.1MB mps_drv=1230.6MB
+[2026-12-22 05:11:14] [final_mNPC_hic_best_s44]   epoch 1 step 200/295 loss=0.10648 lr=5.353e-05 grad_norm=0.371 77.0 ms/step rss=612MB mps_alloc=60.1MB mps_drv=1230.6MB
+[2026-12-22 05:11:18] [final_mNPC_hic_best_s44]   epoch 1 step 250/295 loss=0.11878 lr=5.353e-05 grad_norm=0.354 77.5 ms/step rss=614MB mps_alloc=60.1MB mps_drv=1230.6MB
+[2026-12-22 05:11:23] [final_mNPC_hic_best_s44] [epoch 1/15] train_kl=0.16520 val_kl=0.09592 val_spearman=0.8888 best=0.09592@1 time=23.2s (78.7 ms/step, 295 steps) lr=5.35e-05 mem={'rss_mb': 658.8, 'peak_rss_mb': 658.8, 'mps_allocated_mb': 58.5, 'mps_driver_mb': 1230.9} improved=True
+[2026-12-22 05:11:23] [final_mNPC_hic_best_s44]   epoch 2 step 1/295 loss=0.09864 lr=5.353e-05 grad_norm=0.311 121.2 ms/step rss=661MB mps_alloc=60.0MB mps_drv=1230.9MB
+[2026-12-22 05:11:27] [final_mNPC_hic_best_s44]   epoch 2 step 50/295 loss=0.10533 lr=5.353e-05 grad_norm=0.345 75.6 ms/step rss=665MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:11:31] [final_mNPC_hic_best_s44]   epoch 2 step 100/295 loss=0.08744 lr=5.353e-05 grad_norm=0.530 77.3 ms/step rss=666MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:11:35] [final_mNPC_hic_best_s44]   epoch 2 step 150/295 loss=0.10403 lr=5.353e-05 grad_norm=0.641 77.3 ms/step rss=668MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:11:39] [final_mNPC_hic_best_s44]   epoch 2 step 200/295 loss=0.10796 lr=5.353e-05 grad_norm=0.471 77.4 ms/step rss=669MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:11:42] [final_mNPC_hic_best_s44]   epoch 2 step 250/295 loss=0.10158 lr=5.353e-05 grad_norm=0.419 77.4 ms/step rss=671MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:11:48] [final_mNPC_hic_best_s44] [epoch 2/15] train_kl=0.09195 val_kl=0.08772 val_spearman=0.8982 best=0.08772@2 time=22.9s (77.5 ms/step, 295 steps) lr=5.35e-05 mem={'rss_mb': 709.2, 'peak_rss_mb': 709.2, 'mps_allocated_mb': 58.5, 'mps_driver_mb': 1230.9} improved=True
+[2026-12-22 05:11:48] [final_mNPC_hic_best_s44]   epoch 3 step 1/295 loss=0.08826 lr=5.353e-05 grad_norm=0.457 99.9 ms/step rss=709MB mps_alloc=60.0MB mps_drv=1230.9MB
+[2026-12-22 05:11:52] [final_mNPC_hic_best_s44]   epoch 3 step 50/295 loss=0.08068 lr=5.353e-05 grad_norm=0.407 75.7 ms/step rss=712MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:11:55] [final_mNPC_hic_best_s44]   epoch 3 step 100/295 loss=0.07125 lr=5.353e-05 grad_norm=0.523 77.5 ms/step rss=713MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:11:59] [final_mNPC_hic_best_s44]   epoch 3 step 150/295 loss=0.07664 lr=5.353e-05 grad_norm=0.416 77.5 ms/step rss=714MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:12:03] [final_mNPC_hic_best_s44]   epoch 3 step 200/295 loss=0.06420 lr=5.353e-05 grad_norm=0.422 77.5 ms/step rss=716MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:12:07] [final_mNPC_hic_best_s44]   epoch 3 step 250/295 loss=0.08475 lr=5.353e-05 grad_norm=0.539 77.4 ms/step rss=717MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:12:12] [final_mNPC_hic_best_s44] [epoch 3/15] train_kl=0.08412 val_kl=0.07875 val_spearman=0.9071 best=0.07875@3 time=22.9s (77.5 ms/step, 295 steps) lr=5.35e-05 mem={'rss_mb': 721.0, 'peak_rss_mb': 721.0, 'mps_allocated_mb': 58.5, 'mps_driver_mb': 1230.9} improved=True
+[2026-12-22 05:12:12] [final_mNPC_hic_best_s44]   epoch 4 step 1/295 loss=0.06771 lr=5.353e-05 grad_norm=0.517 108.8 ms/step rss=721MB mps_alloc=60.0MB mps_drv=1230.9MB
+[2026-12-22 05:12:16] [final_mNPC_hic_best_s44]   epoch 4 step 50/295 loss=0.09097 lr=5.353e-05 grad_norm=0.464 76.0 ms/step rss=723MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:12:20] [final_mNPC_hic_best_s44]   epoch 4 step 100/295 loss=0.07649 lr=5.353e-05 grad_norm=0.586 77.3 ms/step rss=724MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:12:24] [final_mNPC_hic_best_s44]   epoch 4 step 150/295 loss=0.06762 lr=5.353e-05 grad_norm=0.262 77.4 ms/step rss=726MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:12:28] [final_mNPC_hic_best_s44]   epoch 4 step 200/295 loss=0.07205 lr=5.353e-05 grad_norm=0.472 77.4 ms/step rss=727MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:12:32] [final_mNPC_hic_best_s44]   epoch 4 step 250/295 loss=0.07134 lr=5.353e-05 grad_norm=0.323 77.5 ms/step rss=728MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:12:37] [final_mNPC_hic_best_s44] [epoch 4/15] train_kl=0.07914 val_kl=0.08186 val_spearman=0.9023 best=0.07875@3 time=22.9s (77.6 ms/step, 295 steps) lr=5.35e-05 mem={'rss_mb': 732.0, 'peak_rss_mb': 732.0, 'mps_allocated_mb': 58.5, 'mps_driver_mb': 1230.9} improved=False
+[2026-12-22 05:12:37] [final_mNPC_hic_best_s44]   epoch 5 step 1/295 loss=0.07414 lr=5.353e-05 grad_norm=0.224 105.1 ms/step rss=732MB mps_alloc=60.0MB mps_drv=1230.9MB
+[2026-12-22 05:12:41] [final_mNPC_hic_best_s44]   epoch 5 step 50/295 loss=0.07566 lr=5.353e-05 grad_norm=0.316 76.1 ms/step rss=734MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:12:45] [final_mNPC_hic_best_s44]   epoch 5 step 100/295 loss=0.07768 lr=5.353e-05 grad_norm=0.337 77.6 ms/step rss=735MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:12:49] [final_mNPC_hic_best_s44]   epoch 5 step 150/295 loss=0.07874 lr=5.353e-05 grad_norm=0.278 77.6 ms/step rss=736MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:12:53] [final_mNPC_hic_best_s44]   epoch 5 step 200/295 loss=0.07356 lr=5.353e-05 grad_norm=0.231 77.7 ms/step rss=738MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:12:56] [final_mNPC_hic_best_s44]   epoch 5 step 250/295 loss=0.07239 lr=5.353e-05 grad_norm=0.502 77.7 ms/step rss=739MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:13:02] [final_mNPC_hic_best_s44] [epoch 5/15] train_kl=0.07621 val_kl=0.09686 val_spearman=0.8906 best=0.07875@3 time=22.9s (77.8 ms/step, 295 steps) lr=5.35e-05 mem={'rss_mb': 741.3, 'peak_rss_mb': 741.3, 'mps_allocated_mb': 58.5, 'mps_driver_mb': 1230.9} improved=False
+[2026-12-22 05:13:02] [final_mNPC_hic_best_s44]   epoch 6 step 1/295 loss=0.08340 lr=5.353e-05 grad_norm=0.663 110.5 ms/step rss=741MB mps_alloc=60.0MB mps_drv=1230.9MB
+[2026-12-22 05:13:06] [final_mNPC_hic_best_s44]   epoch 6 step 50/295 loss=0.07983 lr=5.353e-05 grad_norm=0.396 76.3 ms/step rss=743MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:13:10] [final_mNPC_hic_best_s44]   epoch 6 step 100/295 loss=0.06559 lr=5.353e-05 grad_norm=0.440 77.9 ms/step rss=744MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:13:13] [final_mNPC_hic_best_s44]   epoch 6 step 150/295 loss=0.07277 lr=5.353e-05 grad_norm=0.311 77.8 ms/step rss=746MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:13:17] [final_mNPC_hic_best_s44]   epoch 6 step 200/295 loss=0.07482 lr=5.353e-05 grad_norm=0.409 77.6 ms/step rss=747MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:13:21] [final_mNPC_hic_best_s44]   epoch 6 step 250/295 loss=0.06904 lr=5.353e-05 grad_norm=0.613 77.8 ms/step rss=748MB mps_alloc=60.1MB mps_drv=1230.9MB
+[2026-12-22 05:13:27] [final_mNPC_hic_best_s44] [epoch 6/15] train_kl=0.07390 val_kl=0.09330 val_spearman=0.8941 best=0.07875@3 time=23.0s (77.9 ms/step, 295 steps) lr=5.35e-05 mem={'rss_mb': 750.1, 'peak_rss_mb': 750.1, 'mps_allocated_mb': 58.5, 'mps_driver_mb': 1230.9} improved=False
+[2026-12-22 05:13:27] [final_mNPC_hic_best_s44] early stopping: no val improvement for 3 epochs (patience=3)
+[2026-12-22 05:13:27] [final_mNPC_hic_best_s44] loading best checkpoint /Users/ozgun/ivmeX/Default Project/transofritto/runs/final_mNPC_hic_best_s44/best_model.pth (epoch 3, val_kl=0.07875) for final eval
+[2026-12-22 05:13:30] [final_mNPC_hic_best_s44] FINAL best_val_kl=0.07875@epoch3 val_spearman=0.9071 | TEST KL=0.08073 MAE=0.01504 Spearman=0.9083 Wasserstein=0.6482 KS=0.3389
+[2026-12-22 05:13:30] [final_mNPC_hic_best_s44] === DONE run_id=final_mNPC_hic_best_s44 status=completed duration=152.6s ===

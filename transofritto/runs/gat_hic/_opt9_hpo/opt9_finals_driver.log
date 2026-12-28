@@ -1,0 +1,7 @@
+[1/6] gat_hic_h1_9f_opt9_gh64h8L2_hop1248_lh64ll1_dr0.251_eg05_s2_e240_s42: completed val=0.041313830287626134 test=0.04273232997900521 ep=202/240 wall=2768s
+[2/6] gat_hic_h1_9f_opt9_gh64h8L2_hop1248_lh64ll1_dr0.251_eg05_s2_e240_s43: completed val=0.04333940992912185 test=0.04476193611299912 ep=108/148 wall=1719s
+[3/6] gat_hic_h1_9f_opt9_gh64h8L2_hop1248_lh64ll1_dr0.251_eg05_s2_e240_s44: completed val=0.04191063494941762 test=0.044011525414583655 ep=205/240 wall=2784s
+[4/6] gat_hic_h1_10f_opt9_gh64h8L2_hop1248_lh64ll1_dr0.251_enone_e240_s42: completed val=0.0394074981143735 test=0.04109187621176871 ep=199/239 wall=2634s
+[5/6] gat_hic_h1_10f_opt9_gh64h8L2_hop1248_lh64ll1_dr0.251_enone_e240_s43: completed val=0.03992713926509322 test=0.04446818536511153 ep=234/240 wall=1926s
+[6/6] gat_hic_h1_10f_opt9_gh64h8L2_hop1248_lh64ll1_dr0.251_enone_e240_s44: completed val=0.04132265957838671 test=0.04329491977581572 ep=216/240 wall=1339s
+[fixed done] {"n_complete": 6, "best": "gat_hic_h1_10f_opt9_gh64h8L2_hop1248_lh64ll1_dr0.251_enone_e240_s42"}

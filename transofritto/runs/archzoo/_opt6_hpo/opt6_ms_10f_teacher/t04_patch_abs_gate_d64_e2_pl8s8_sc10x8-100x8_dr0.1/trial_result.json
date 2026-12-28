@@ -1,0 +1,84 @@
+{
+  "run_id": "t04_patch_abs_gate_d64_e2_pl8s8_sc10x8-100x8_dr0.1",
+  "config": {
+    "arch_config": {
+      "fine_mode": "patch",
+      "d_model": 64,
+      "e_layers": 2,
+      "n_heads": 4,
+      "d_ff": 128,
+      "dropout": 0.1,
+      "scales": [
+        [
+          10,
+          8
+        ],
+        [
+          100,
+          8
+        ]
+      ],
+      "seq_len": 32,
+      "pos_enc": "abs",
+      "fusion": "gate",
+      "patch_len": 8,
+      "patch_stride": 8
+    },
+    "lr": 0.003860064457848423,
+    "weight_decay": 0.027311080824059333,
+    "tag_params": {
+      "pos_enc": "abs",
+      "fusion": "gate",
+      "patch_cfg": "8x8",
+      "scales_key": "10x8,100x8",
+      "d_ff_factor": 2.0
+    }
+  },
+  "mode": "teacher_history",
+  "n_features": 10,
+  "seed": 42,
+  "epochs_cap": 70,
+  "patience": 18,
+  "returncode": 0,
+  "wall_sec": 469.93212604522705,
+  "command": "/opt/anaconda3/envs/sago/bin/python repo/transofritto/archzoo_hic/train_ms_window.py --arch_config {\"fine_mode\": \"patch\", \"d_model\": 64, \"e_layers\": 2, \"n_heads\": 4, \"d_ff\": 128, \"dropout\": 0.1, \"scales\": [[10, 8], [100, 8]], \"seq_len\": 32, \"pos_enc\": \"abs\", \"fusion\": \"gate\", \"patch_len\": 8, \"patch_stride\": 8} --mode teacher_history --n_features 10 --lr 0.003860064457848423 --weight_decay 0.027311080824059333 --epochs 70 --patience 18 --seed 42 --val_only --no_record --device mps --batch_size 128 --run_id t04_patch_abs_gate_d64_e2_pl8s8_sc10x8-100x8_dr0.1 --runs_root /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ms_10f_teacher",
+  "status": "completed",
+  "best_val_kl": 0.06092639142292864,
+  "best_epoch": 7,
+  "epochs_run": 25,
+  "cap_binding": false,
+  "val_spearman": 0.9199686062242163,
+  "val_reload_delta": 0.0,
+  "epoch_sec_median": 18.343510150909424,
+  "peak_memory": "peak RSS 1256 MB; peak mps_driver_allocated 141 MB",
+  "duration_seconds": 467.49984908103943,
+  "params_total": 230048,
+  "params_trainable": 230048,
+  "val_trajectory": [
+    0.085793,
+    0.069133,
+    0.069908,
+    0.067422,
+    0.063962,
+    0.068223,
+    0.060926,
+    0.064221,
+    0.061679,
+    0.061071,
+    0.063883,
+    0.065236,
+    0.065913,
+    0.063212,
+    0.064223,
+    0.062647,
+    0.063176,
+    0.063953,
+    0.062889,
+    0.067329,
+    0.063173,
+    0.068052,
+    0.066496,
+    0.067876,
+    0.06758
+  ]
+}

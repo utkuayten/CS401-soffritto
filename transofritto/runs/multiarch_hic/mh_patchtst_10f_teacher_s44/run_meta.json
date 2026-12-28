@@ -1,0 +1,19 @@
+{
+  "run_id": "mh_patchtst_10f_teacher_s44",
+  "arch": "patchtst",
+  "mode": "teacher_history",
+  "seed": 44,
+  "n_features": 10,
+  "hic_col": "HiC",
+  "epochs_run": 72,
+  "best_epoch": 52,
+  "best_val_kl": 0.05867328744640523,
+  "cap_binding": false,
+  "duration_seconds": 5628.710644245148,
+  "params": {
+    "params_total": 1100358,
+    "params_trainable": 761906
+  },
+  "device": "mps",
+  "command": "'/Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/multiarch_hic/train_multiarch.py' --arch patchtst --cell H1 --n_features 10 --hic_col HiC --mode teacher_history --seed 44 --device mps --run_id mh_patchtst_10f_teacher_s44 --runs_root '/Users/ozgun/ivmeX/Default Project/transofritto/runs/multiarch_hic' --exp_root '/Users/ozgun/ivmeX/Default Project/.ivmex/experiments' --tags multiarch suite seed44"
+}

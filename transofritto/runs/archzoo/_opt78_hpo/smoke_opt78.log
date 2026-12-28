@@ -1,0 +1,30 @@
+[PASS] L1 none==kl_loss: 0.0
+[PASS] L2 lam0/eps0 == kl_loss: 0.0
+[PASS] L3 smoothed targets valid distributions: {'label_uniform_0.01': [1.1920928955078125e-07, 0.0006283125840127468], 'label_uniform_0.03': [1.1920928955078125e-07, 0.001878245617263019], 'label_uniform_0.05': [1.1920928955078125e-07, 0.003128178883343935], 'label_uniform_0.1': [1.1920928955078125e-07, 0.006253011524677277], 'label_ordinal_0.01': [1.1920928955078125e-07, 3.481029580143513e-06], 'label_ordinal_0.03': [1.1920928955078125e-07, 3.7510267247853335e-06], 'label_ordinal_0.05': [1.1920928955078125e-07, 4.021023869427154e-06], 'label_ordinal_0.1': [1.1920928955078125e-07, 4.696017185779056e-06]}
+[PASS] L4 W1 == scipy(CDF)/15: {'ours': 0.19622747600078583, 'scipy_div15': 0.19622746446080452}
+[PASS] L5 Sinkhorn -> W1 as tau shrinks (positive entropic bias): {'W1': 0.19622747600078583, 'ot': {'0.5': 0.2898062765598297, '0.2': 0.23899279534816742, '0.1': 0.2127518504858017, '0.05': 0.2006317526102066}}
+[PASS] L6 finite loss + gradients for all variants: {'none': [1.724258542060852, 0.07604916393756866], 'label_uniform': [1.5908565521240234, 0.07293926179409027], 'label_ordinal': [1.6031174659729004, 0.07289178669452667], 'cdf_bce': [1.7801847457885742, 0.07665840536355972], 'wasserstein': [1.743881344795227, 0.07633766531944275], 'sinkhorn': [1.7455329895019531, 0.07632434368133545], 'entropy': [1.9601136445999146, 0.07480689883232117], 'tv': [1.7921087741851807, 0.0769408643245697]}
+[PASS] L6b entropy / TV reference: {'H': 2.358551263809204, 'TV': 0.6785027384757996}
+[PASS] G2a edge weights: row-stochastic, masked isolated, local window only: {'gauss': {'rowsum_min': 0.9999998807907104, 'rowsum_max': 1.0000001192092896, 'masked_rows_abs': 0.0, 'outside_window_abs': 0.0}, 'laplace': {'rowsum_min': 0.9999998211860657, 'rowsum_max': 1.0000001192092896, 'masked_rows_abs': 0.0, 'outside_window_abs': 0.0}, 'cosine3': {'rowsum_min': 0.9999998807907104, 'rowsum_max': 1.0000001192092896, 'masked_rows_abs': 0.0, 'outside_window_abs': 0.0}}
+[PASS] G2b masked eig does not affect valid rows; K=0 -> zero adjacency: {'diff': 0.0, 'K0_abs': 0.0}
+[PASS] G1/G5 gate=0 graph model == SoffrittoBiLSTM (same init stream): 0.0
+[PASS] G5b loaded weights gate=0 == baseline: None
+[PASS] G1b gate=0.5 differs from baseline: 0.04606127738952637
+[PASS] G4 gradients finite; reach graph W/b: {'W': 0.008801407180726528, 'b': 0.013245812617242336}
+[PASS] G4b learnable gate grad finite: 0.00018236228788737208
+[PASS] G3 input diffusion: gate=0 identity; masked rows untouched: {'g0': 0.0, 'masked': 0.0}
+[PASS] G6 forward signature has no target argument: ['self', 'x', 'eig', 'valid']
+[PASS] G4c MPS forward/backward finite: {'loss': 0.394220232963562}
+[PASS] T2 same-seed determinism (identical val trajectory): [0.2571837902069092, 0.11940985172986984]
+[PASS] T3 s_w1_lam0 == baseline trajectory: [0.2571837902069092, 0.11940985172986984]
+[PASS] T3 s_lu_eps0 == baseline trajectory: [0.2571837902069092, 0.11940985172986984]
+[PASS] T3 s_g_hidden_g0 == baseline trajectory: [0.2571837902069092, 0.11940985172986984]
+[PASS] T3 s_g_hidden_K0 == baseline trajectory: [0.2571837902069092, 0.11940985172986984]
+[PASS] T3 s_g_input_g0 == baseline trajectory: [0.2571837902069092, 0.11940985172986984]
+[PASS] T4 reload delta == 0 for all tiny runs: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+[PASS] T5 hidden graph K=8 gate=0.5: finite val KL, differs from baseline: {'graph': [0.23489727079868317, 0.11368408054113388], 'base': [0.2571837902069092, 0.11940985172986984], 'graph_params': 16512}
+[PASS] T5b wasserstein lam=0.1: finite val KL, differs from baseline: {'w1': [0.2601550221443176, 0.13500283658504486], 'base': [0.2571837902069092, 0.11940985172986984]}
+[PASS] T5c EMA arm tracked with aux loss: {'ema_best_val': 0.12045919895172119, 'raw': 0.12045919895172119}
+[PASS] T1 baseline trajectory reproduced (val KL epochs 1-3 == multiarch baseline): {'ref_val': [0.06901534646749496, 0.07539303600788116, 0.059383902698755264], 'got_val': [0.06901534646749496, 0.07539303600788116, 0.059383902698755264], 'ref_train': [0.0947956386260948, 0.05367281291882581, 0.04936774469842472], 'got_train': [0.09479555487632751, 0.05367279797792435, 0.04936772957444191]}
+[PASS] T6 baseline ckpt -> SoffrittoHiCGraph(gate=0) == baseline val KL (0.03821); gate=0.5 signal active: {'kl_baseline': 0.038209229707717896, 'recorded': 0.038209229707717896, 'kl_graph_gate0': 0.038209229707717896, 'kl_graph_gate0.5': 0.08694691956043243}
+[summary] 29/29 invariants PASS -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_smoke/opt78/smoke_opt78_invariants.json

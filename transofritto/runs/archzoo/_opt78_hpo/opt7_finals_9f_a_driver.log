@@ -1,0 +1,2 @@
+[1/2] az_opt7_entropy_0.002_9f_s42: completed val=0.03753716126084328 test=0.041053817437136 ep=17/47 wall=2153s elapsed=2153s
+[2/2] az_opt7_w1_0.1_9f_s42: completed val=0.03754156082868576 test=0.04123871437291296 ep=17/47 wall=2182s elapsed=2182s

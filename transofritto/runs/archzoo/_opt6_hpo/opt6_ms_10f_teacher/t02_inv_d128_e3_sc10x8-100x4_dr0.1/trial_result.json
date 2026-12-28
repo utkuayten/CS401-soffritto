@@ -1,0 +1,82 @@
+{
+  "run_id": "t02_inv_d128_e3_sc10x8-100x4_dr0.1",
+  "config": {
+    "arch_config": {
+      "fine_mode": "inv",
+      "d_model": 128,
+      "e_layers": 3,
+      "n_heads": 4,
+      "d_ff": 256,
+      "dropout": 0.1,
+      "scales": [
+        [
+          10,
+          8
+        ],
+        [
+          100,
+          4
+        ]
+      ],
+      "seq_len": 32,
+      "pos_enc": "abs",
+      "fusion": "concat"
+    },
+    "lr": 0.0008062104829167276,
+    "weight_decay": 0.0010935945575789485,
+    "tag_params": {
+      "pos_enc": "rope",
+      "fusion": "concat",
+      "patch_cfg": "8x8",
+      "scales_key": "10x8,100x4",
+      "d_ff_factor": 2.0
+    }
+  },
+  "mode": "teacher_history",
+  "n_features": 10,
+  "seed": 42,
+  "epochs_cap": 70,
+  "patience": 18,
+  "returncode": 0,
+  "wall_sec": 333.2562139034271,
+  "command": "/opt/anaconda3/envs/sago/bin/python repo/transofritto/archzoo_hic/train_ms_window.py --arch_config {\"fine_mode\": \"inv\", \"d_model\": 128, \"e_layers\": 3, \"n_heads\": 4, \"d_ff\": 256, \"dropout\": 0.1, \"scales\": [[10, 8], [100, 4]], \"seq_len\": 32, \"pos_enc\": \"abs\", \"fusion\": \"concat\"} --mode teacher_history --n_features 10 --lr 0.0008062104829167276 --weight_decay 0.0010935945575789485 --epochs 70 --patience 18 --seed 42 --val_only --no_record --device mps --batch_size 128 --run_id t02_inv_d128_e3_sc10x8-100x4_dr0.1 --runs_root /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ms_10f_teacher",
+  "status": "completed",
+  "best_val_kl": 0.059723343229726,
+  "best_epoch": 7,
+  "epochs_run": 25,
+  "cap_binding": false,
+  "val_spearman": 0.9241933825662201,
+  "val_reload_delta": 0.0,
+  "epoch_sec_median": 12.915398120880127,
+  "peak_memory": "peak RSS 1085 MB; peak mps_driver_allocated 133 MB",
+  "duration_seconds": 330.86940121650696,
+  "params_total": 633568,
+  "params_trainable": 633568,
+  "val_trajectory": [
+    0.06953,
+    0.064049,
+    0.061305,
+    0.061479,
+    0.062241,
+    0.061032,
+    0.059723,
+    0.064209,
+    0.06168,
+    0.066545,
+    0.06675,
+    0.066077,
+    0.066463,
+    0.069873,
+    0.067536,
+    0.066902,
+    0.070577,
+    0.073286,
+    0.070797,
+    0.072283,
+    0.071113,
+    0.072342,
+    0.073568,
+    0.073731,
+    0.077274
+  ]
+}

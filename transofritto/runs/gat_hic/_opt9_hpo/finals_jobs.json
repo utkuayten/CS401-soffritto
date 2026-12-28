@@ -1,0 +1,134 @@
+[
+ {
+  "run_id": "gat_hic_h1_9f_opt9_gh64h8L2_hop1248_lh64ll1_dr0.251_eg05_s2_e240_s42",
+  "n_features": 9,
+  "seed": 42,
+  "val_only": false,
+  "config": {
+   "gat_hidden": 64,
+   "gat_heads": 8,
+   "gat_layers": 2,
+   "hop_set": "1-2-4-8",
+   "lstm_hidden": 64,
+   "lstm_layers": 1,
+   "dropout": 0.25102237795745364,
+   "lr": 0.0030000221506422367,
+   "weight_decay": 0.0037088389398181507,
+   "edge_mode": "g0.5_s2"
+  },
+  "tags": [
+   "opt9"
+  ],
+  "objective": "Option 9 honest final: GATxSoffritto 9f, HPO+confirm chosen config (cf9f_A_gh64h8L2_e_g05), budget 240 epochs / patience 40, seed 42"
+ },
+ {
+  "run_id": "gat_hic_h1_9f_opt9_gh64h8L2_hop1248_lh64ll1_dr0.251_eg05_s2_e240_s43",
+  "n_features": 9,
+  "seed": 43,
+  "val_only": false,
+  "config": {
+   "gat_hidden": 64,
+   "gat_heads": 8,
+   "gat_layers": 2,
+   "hop_set": "1-2-4-8",
+   "lstm_hidden": 64,
+   "lstm_layers": 1,
+   "dropout": 0.25102237795745364,
+   "lr": 0.0030000221506422367,
+   "weight_decay": 0.0037088389398181507,
+   "edge_mode": "g0.5_s2"
+  },
+  "tags": [
+   "opt9"
+  ],
+  "objective": "Option 9 honest final: GATxSoffritto 9f, HPO+confirm chosen config (cf9f_A_gh64h8L2_e_g05), budget 240 epochs / patience 40, seed 43"
+ },
+ {
+  "run_id": "gat_hic_h1_9f_opt9_gh64h8L2_hop1248_lh64ll1_dr0.251_eg05_s2_e240_s44",
+  "n_features": 9,
+  "seed": 44,
+  "val_only": false,
+  "config": {
+   "gat_hidden": 64,
+   "gat_heads": 8,
+   "gat_layers": 2,
+   "hop_set": "1-2-4-8",
+   "lstm_hidden": 64,
+   "lstm_layers": 1,
+   "dropout": 0.25102237795745364,
+   "lr": 0.0030000221506422367,
+   "weight_decay": 0.0037088389398181507,
+   "edge_mode": "g0.5_s2"
+  },
+  "tags": [
+   "opt9"
+  ],
+  "objective": "Option 9 honest final: GATxSoffritto 9f, HPO+confirm chosen config (cf9f_A_gh64h8L2_e_g05), budget 240 epochs / patience 40, seed 44"
+ },
+ {
+  "run_id": "gat_hic_h1_10f_opt9_gh64h8L2_hop1248_lh64ll1_dr0.251_enone_e240_s42",
+  "n_features": 10,
+  "seed": 42,
+  "val_only": false,
+  "config": {
+   "gat_hidden": 64,
+   "gat_heads": 8,
+   "gat_layers": 2,
+   "hop_set": "1-2-4-8",
+   "lstm_hidden": 64,
+   "lstm_layers": 1,
+   "dropout": 0.25102237795745364,
+   "lr": 0.0030000221506422367,
+   "weight_decay": 0.0037088389398181507,
+   "edge_mode": "none"
+  },
+  "tags": [
+   "opt9"
+  ],
+  "objective": "Option 9 honest final: GATxSoffritto 10f, HPO+confirm chosen config (cf10f_D_gh64h8L2_e_none), budget 240 epochs / patience 40, seed 42"
+ },
+ {
+  "run_id": "gat_hic_h1_10f_opt9_gh64h8L2_hop1248_lh64ll1_dr0.251_enone_e240_s43",
+  "n_features": 10,
+  "seed": 43,
+  "val_only": false,
+  "config": {
+   "gat_hidden": 64,
+   "gat_heads": 8,
+   "gat_layers": 2,
+   "hop_set": "1-2-4-8",
+   "lstm_hidden": 64,
+   "lstm_layers": 1,
+   "dropout": 0.25102237795745364,
+   "lr": 0.0030000221506422367,
+   "weight_decay": 0.0037088389398181507,
+   "edge_mode": "none"
+  },
+  "tags": [
+   "opt9"
+  ],
+  "objective": "Option 9 honest final: GATxSoffritto 10f, HPO+confirm chosen config (cf10f_D_gh64h8L2_e_none), budget 240 epochs / patience 40, seed 43"
+ },
+ {
+  "run_id": "gat_hic_h1_10f_opt9_gh64h8L2_hop1248_lh64ll1_dr0.251_enone_e240_s44",
+  "n_features": 10,
+  "seed": 44,
+  "val_only": false,
+  "config": {
+   "gat_hidden": 64,
+   "gat_heads": 8,
+   "gat_layers": 2,
+   "hop_set": "1-2-4-8",
+   "lstm_hidden": 64,
+   "lstm_layers": 1,
+   "dropout": 0.25102237795745364,
+   "lr": 0.0030000221506422367,
+   "weight_decay": 0.0037088389398181507,
+   "edge_mode": "none"
+  },
+  "tags": [
+   "opt9"
+  ],
+  "objective": "Option 9 honest final: GATxSoffritto 10f, HPO+confirm chosen config (cf10f_D_gh64h8L2_e_none), budget 240 epochs / patience 40, seed 44"
+ }
+]

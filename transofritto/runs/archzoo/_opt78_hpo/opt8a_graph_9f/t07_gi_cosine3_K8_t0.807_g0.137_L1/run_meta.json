@@ -1,0 +1,44 @@
+{
+  "run_id": "t07_gi_cosine3_K8_t0.807_g0.137_L1",
+  "arch": "soffritto_ext",
+  "seed": 42,
+  "n_features": 9,
+  "hic_col": null,
+  "epochs_run": 29,
+  "best_epoch_raw": 17,
+  "best_val_kl_raw": 0.03877600282430649,
+  "cap_binding": false,
+  "arms": {
+    "raw": {
+      "val": 0.03877600282430649,
+      "epoch": 17
+    }
+  },
+  "duration_seconds": 1208.927759885788,
+  "params": {
+    "params_total": 338448,
+    "params_trainable": 338448,
+    "params_graph": 0
+  },
+  "device": "mps",
+  "command": "repo/transofritto/archzoo_hic/train_soffritto_ext.py --n_features 9 --graph_mode input --K 8 --graph_kernel cosine3 --graph_tau 0.8074 --gate 0.1366 --graph_layers 1 --seed 42 --epochs 60 --patience 12 --val_only --no_record --device mps --run_id t07_gi_cosine3_K8_t0.807_g0.137_L1 --runs_root '/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt78_hpo/opt8a_graph_9f'",
+  "tag": "gi_cosine3_K8_t0.8074_g0.1366_L1",
+  "loss": {
+    "variant": "none",
+    "eps": 0.0,
+    "lam": 0.0,
+    "sinkhorn_tau": 0.1,
+    "sinkhorn_iters": 40
+  },
+  "graph": {
+    "mode": "input",
+    "K": 8,
+    "kernel": "cosine3",
+    "tau": 0.8074,
+    "gate": 0.1366,
+    "layers": 1,
+    "learn_gate": false,
+    "topo_hic_col": "HiC"
+  },
+  "val_only": true
+}

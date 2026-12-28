@@ -1,0 +1,26 @@
+{
+  "run_id": "t09_d64_L3_h4_ffn2_bi0_ck64_dr0",
+  "arch": "xlstm",
+  "config": {
+    "arch_config": {
+      "d_model": 64,
+      "num_blocks": 3,
+      "num_heads": 4,
+      "ffn_factor": 2.0,
+      "dropout": 0.0,
+      "chunk_len": 64
+    },
+    "lr": 0.0013710842033283976,
+    "weight_decay": 0.0021062124605334505
+  },
+  "n_features": 9,
+  "seed": 42,
+  "epochs_cap": 40,
+  "patience": 12,
+  "returncode": 1,
+  "wall_sec": 322.93325328826904,
+  "command": "/opt/anaconda3/envs/sago/bin/python repo/transofritto/archzoo_hic/train_fullchrom_seq.py --arch xlstm --arch_config {\"d_model\": 64, \"num_blocks\": 3, \"num_heads\": 4, \"ffn_factor\": 2.0, \"dropout\": 0.0, \"chunk_len\": 64} --n_features 9 --lr 0.0013710842033283976 --weight_decay 0.0021062124605334505 --epochs 40 --patience 12 --seed 42 --val_only --no_record --device cpu --cpu_threads 1 --run_id t09_d64_L3_h4_ffn2_bi0_ck64_dr0 --runs_root /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt34_hpo/xlstm_9f",
+  "status": "failed",
+  "best_val_kl": null,
+  "error_tail": "roject/transofritto/repo/transofritto/archzoo_hic/train_fullchrom_seq.py\", line 609, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/archzoo_hic/train_fullchrom_seq.py\", line 473, in main\n    tr = train_epoch_xlstm(model, train_t, opt, device, tcfg[\"grad_clip\"], cfg[\"seed\"], epoch,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/archzoo_hic/train_fullchrom_seq.py\", line 255, in train_epoch_xlstm\n    raise TrainingDiverged(f\"non-finite loss ({lv}) epoch {epoch+1} chrom {chrom} chunk {s}\")\ntransofritto.multiarch_hic.run_common.TrainingDiverged: non-finite loss (nan) epoch 21 chrom 16 chunk 1408\n"
+}

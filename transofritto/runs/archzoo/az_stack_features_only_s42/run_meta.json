@@ -1,0 +1,19 @@
+{
+  "run_id": "az_stack_features_only_s42",
+  "arch": "stack_residual",
+  "model_input": "features_only",
+  "seed": 42,
+  "n_features": 9,
+  "hic_col": null,
+  "epochs_run": 96,
+  "best_epoch": 66,
+  "best_val_kl": 0.044557277010932955,
+  "cap_binding": false,
+  "duration_seconds": 17.20961904525757,
+  "params": {
+    "params_total": 45072,
+    "params_trainable": 45072
+  },
+  "device": "mps",
+  "command": "repo/transofritto/archzoo_hic/stack_train.py --n_features 9 --hic_col HiC --model_input features_only --model_type conv --context 8 --hidden 64 --layers 3 --dropout 0.0 --lr 0.0024490962933945786 --weight_decay 0.0002726318056463926 --lam 0.0 --epochs 200 --patience 30 --min_delta 1e-5 --seg_len 256 --seg_batch 16 --eval_len 1024 --seed 42 --device mps --runs_root runs/archzoo --run_id az_stack_features_only_s42 --tags h1 stack_residual option1 ablation --objective 'Ablation: residual model WITHOUT the teacher (inputs = 9 features only; logits = model output; lam=0)' --notes 'features_only ablation: input = 9 base features only, no teacher log-probs, logits = model output, lam=0.'"
+}

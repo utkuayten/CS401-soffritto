@@ -1,0 +1,9 @@
+[jobs] 7 jobs, concurrency 3, out /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10_hpo/pretrain
+[1/7] opt10b_pre_10f_p8s4N7_d64e2_h4ff256_mr0.4_nf1_lr1.0e-03_s42: completed_pretrain val=None test=None ep=None/40 mse=0.2961899405190958 wall=258s
+[2/7] opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.4_nf1_lr1.0e-03_s42: completed_pretrain val=None test=None ep=None/40 mse=0.15699495934979033 wall=317s
+[3/7] opt10b_pre_10f_p8s2N13_d128e3_h4ff512_mr0.4_nf1_lr1.0e-03_s42: completed_pretrain val=None test=None ep=None/40 mse=0.08896706277988234 wall=736s
+[4/7] opt10b_pre_10f_p4s2N15_d64e2_h4ff256_mr0.4_nf1_lr1.0e-03_s42: completed_pretrain val=None test=None ep=None/40 mse=0.22731974531603122 wall=703s
+[5/7] opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.3_nf1_lr1.0e-03_s42: completed_pretrain val=None test=None ep=None/40 mse=0.14233048214932173 wall=670s
+[6/7] opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.6_nf1_lr1.0e-03_s42: completed_pretrain val=None test=None ep=None/40 mse=0.24735456408716697 wall=610s
+[7/7] opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.5_nf1_lr1.0e-03_s42: completed_pretrain val=None test=None ep=None/40 mse=0.17555211072797933 wall=560s
+[jobs done] 7/7 completed in 1522s -> /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10_hpo/pretrain

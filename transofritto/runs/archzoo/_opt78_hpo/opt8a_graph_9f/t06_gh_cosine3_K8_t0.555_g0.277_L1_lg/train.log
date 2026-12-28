@@ -1,0 +1,35 @@
+[2026-12-28 00:21:08] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] === START t06_gh_cosine3_K8_t0.555_g0.277_L1_lg soffritto_ext nf=9 seed=42 val_only=True loss={'variant': 'none', 'eps': 0.0, 'lam': 0.0, 'sinkhorn_tau': 0.1, 'sinkhorn_iters': 40} graph={'mode': 'hidden', 'K': 8, 'kernel': 'cosine3', 'tau': 0.5551, 'gate': 0.2773, 'layers': 1, 'learn_gate': True, 'topo_hic_col': 'HiC'} ema=None ===
+[2026-12-28 00:21:08] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] topology: {'topo_col': 'HiC', 'rows': 52770, 'masked_bins': 1109}
+[2026-12-28 00:21:08] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {}}
+[2026-12-28 00:21:09] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] model: SoffrittoHiCGraph hidden=64 layers=4 params=354961 (graph 16513) chunk=32 steps/epoch~1466
+[2026-12-28 00:22:02] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 1/60 loss=0.09550 train_kl=0.09550 aux=nan val_kl=0.06660 best=0.06660@1 ep_sec=52.3
+[2026-12-28 00:22:50] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 2/60 loss=0.05482 train_kl=0.05482 aux=nan val_kl=0.08762 best=0.06660@1 ep_sec=47.0
+[2026-12-28 00:23:37] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 3/60 loss=0.05052 train_kl=0.05052 aux=nan val_kl=0.05587 best=0.05587@3 ep_sec=46.7
+[2026-12-28 00:24:24] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 4/60 loss=0.04536 train_kl=0.04536 aux=nan val_kl=0.05042 best=0.05042@4 ep_sec=46.8
+[2026-12-28 00:25:11] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 5/60 loss=0.04247 train_kl=0.04247 aux=nan val_kl=0.04548 best=0.04548@5 ep_sec=46.6
+[2026-12-28 00:25:58] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 6/60 loss=0.04048 train_kl=0.04048 aux=nan val_kl=0.05064 best=0.04548@5 ep_sec=46.7
+[2026-12-28 00:26:45] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 7/60 loss=0.03947 train_kl=0.03947 aux=nan val_kl=0.05216 best=0.04548@5 ep_sec=47.3
+[2026-12-28 00:27:34] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 8/60 loss=0.03777 train_kl=0.03777 aux=nan val_kl=0.05076 best=0.04548@5 ep_sec=48.1
+[2026-12-28 00:28:23] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 9/60 loss=0.03602 train_kl=0.03602 aux=nan val_kl=0.05274 best=0.04548@5 ep_sec=49.1
+[2026-12-28 00:29:14] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 10/60 loss=0.03512 train_kl=0.03512 aux=nan val_kl=0.04292 best=0.04292@10 ep_sec=49.7
+[2026-12-28 00:30:04] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 11/60 loss=0.03384 train_kl=0.03384 aux=nan val_kl=0.04999 best=0.04292@10 ep_sec=49.5
+[2026-12-28 00:30:54] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 12/60 loss=0.03200 train_kl=0.03200 aux=nan val_kl=0.04553 best=0.04292@10 ep_sec=49.9
+[2026-12-28 00:31:43] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 13/60 loss=0.03156 train_kl=0.03156 aux=nan val_kl=0.04352 best=0.04292@10 ep_sec=48.5
+[2026-12-28 00:32:29] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 14/60 loss=0.02992 train_kl=0.02992 aux=nan val_kl=0.04667 best=0.04292@10 ep_sec=45.8
+[2026-12-28 00:33:15] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 15/60 loss=0.02923 train_kl=0.02923 aux=nan val_kl=0.04249 best=0.04249@15 ep_sec=46.2
+[2026-12-28 00:34:02] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 16/60 loss=0.02819 train_kl=0.02819 aux=nan val_kl=0.05062 best=0.04249@15 ep_sec=46.6
+[2026-12-28 00:34:50] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 17/60 loss=0.02686 train_kl=0.02686 aux=nan val_kl=0.04068 best=0.04068@17 ep_sec=47.4
+[2026-12-28 00:35:39] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 18/60 loss=0.02610 train_kl=0.02610 aux=nan val_kl=0.04543 best=0.04068@17 ep_sec=47.9
+[2026-12-28 00:36:28] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 19/60 loss=0.02476 train_kl=0.02476 aux=nan val_kl=0.04394 best=0.04068@17 ep_sec=48.5
+[2026-12-28 00:37:16] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 20/60 loss=0.02424 train_kl=0.02424 aux=nan val_kl=0.04686 best=0.04068@17 ep_sec=48.2
+[2026-12-28 00:38:05] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 21/60 loss=0.02279 train_kl=0.02279 aux=nan val_kl=0.05606 best=0.04068@17 ep_sec=48.1
+[2026-12-28 00:38:54] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 22/60 loss=0.02210 train_kl=0.02210 aux=nan val_kl=0.05635 best=0.04068@17 ep_sec=49.0
+[2026-12-28 00:39:43] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 23/60 loss=0.02060 train_kl=0.02060 aux=nan val_kl=0.05108 best=0.04068@17 ep_sec=49.0
+[2026-12-28 00:40:33] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 24/60 loss=0.01929 train_kl=0.01929 aux=nan val_kl=0.04498 best=0.04068@17 ep_sec=49.6
+[2026-12-28 00:41:23] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 25/60 loss=0.01924 train_kl=0.01924 aux=nan val_kl=0.04531 best=0.04068@17 ep_sec=49.4
+[2026-12-28 00:42:07] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 26/60 loss=0.01861 train_kl=0.01861 aux=nan val_kl=0.04786 best=0.04068@17 ep_sec=43.7
+[2026-12-28 00:42:48] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 27/60 loss=0.01732 train_kl=0.01732 aux=nan val_kl=0.05510 best=0.04068@17 ep_sec=40.8
+[2026-12-28 00:43:22] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 28/60 loss=0.01742 train_kl=0.01742 aux=nan val_kl=0.04424 best=0.04068@17 ep_sec=33.7
+[2026-12-28 00:43:56] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] epoch 29/60 loss=0.01649 train_kl=0.01649 aux=nan val_kl=0.04666 best=0.04068@17 ep_sec=33.5
+[2026-12-28 00:43:56] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] early stop at epoch 29 (raw val no improvement for 12 epochs)
+[2026-12-28 00:44:03] [t06_gh_cosine3_K8_t0.555_g0.277_L1_lg] VAL arm raw @ep17: KL=0.04068 (reload delta 0.00e+00)

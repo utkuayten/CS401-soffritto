@@ -1,0 +1,7 @@
+[2026-12-28 05:10:06] [smoke_ms_patch] === START smoke_ms_patch mode=teacher_history nf=10 seed=42 val_only=True device=cpu arch_config={"fine_mode": "patch", "pos_enc": "rope", "fusion": "concat", "d_model": 16, "n_heads": 2, "e_layers": 1, "d_ff": 32, "patch_len": 8, "patch_stride": 4, "scales": [[10, 4], [100, 2]], "dropout": 0.0} lr=0.001 wd=0.01 ===
+[2026-12-28 05:10:06] [smoke_ms_patch] windows: {"train": 46584, "val": 3310}
+[2026-12-28 05:10:07] [smoke_ms_patch] model: MSWindowTransformer params_total=397872 trainable=59424 arch_config={"fine_mode": "patch", "pos_enc": "rope", "fusion": "concat", "d_model": 16, "n_heads": 2, "e_layers": 1, "d_ff": 32, "patch_len": 8, "patch_stride": 4, "scales": [[10, 4], [100, 2]], "dropout": 0.0} steps/epoch=363
+[2026-12-28 05:10:09] [smoke_ms_patch] epoch 1/2 train_kl=0.66922 val_kl=0.58255 best=0.58255@1 ep_sec=0.30 ms/step=100.8 rss=445.6MB
+[2026-12-28 05:10:11] [smoke_ms_patch] epoch 2/2 train_kl=0.57287 val_kl=0.50996 best=0.50996@2 ep_sec=0.26 ms/step=88.3 rss=236.5MB
+[2026-12-28 05:10:15] [smoke_ms_patch] VAL @ep2: KL=0.50996 Sp=0.3182 (reload delta 0.00e+00)
+[2026-12-28 05:10:16] [smoke_ms_patch] === DONE smoke_ms_patch duration=9.3s MSWindowTransformer[patch_rope_concat_d16_e1_h2_pl8s4_sc10x4-100x2_dr0][teacher_history] 10f seed 42: best val(chr6) KL 0.50996 @ep2 (run 2/2, cap_binding=True); no test split; reload_delta=0.00e+00 ===

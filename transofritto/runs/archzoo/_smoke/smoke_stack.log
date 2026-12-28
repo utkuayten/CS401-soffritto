@@ -1,0 +1,30 @@
+[2026-12-27 14:46:16] [smoke_stack] I1 zero-init delta max abs: {'mlp': 0.0, 'conv': 0.0, 'bilstm': 0.0} -> PASS
+[2026-12-27 14:46:16] [smoke_stack] I2 target perturbation delta: 0.0 -> PASS
+[2026-12-27 14:46:16] [smoke_stack] I3 coverage min/max = [1, 1] -> PASS
+[2026-12-27 14:46:24] [smoke_stack] I1 zero-init delta max abs: {'mlp': 0.0, 'conv': 0.0, 'bilstm': 0.0} -> PASS
+[2026-12-27 14:46:24] [smoke_stack] I2 target perturbation delta: 0.0 -> PASS
+[2026-12-27 14:46:24] [smoke_stack] I3 coverage min/max = [1, 1] -> PASS
+[2026-12-27 14:46:57] [smoke_stack] I1 zero-init delta max abs: {'mlp': 0.0, 'conv': 0.0, 'bilstm': 0.0} -> PASS
+[2026-12-27 14:46:57] [smoke_stack] I2 target perturbation delta: 0.0 -> PASS
+[2026-12-27 14:46:57] [smoke_stack] I3 coverage min/max = [1, 1] -> PASS
+[2026-12-27 14:46:57] [smoke_stack] I4 segment vs full max abs diff: {'conv': 0.0, 'mlp': 0.0} -> PASS
+[2026-12-27 14:46:57] [smoke_stack] I5 reload diff: 0.0 -> PASS
+[2026-12-27 14:46:57] [smoke_stack] I6 10f vs 9f: {'teacher_logp_same': True, 'base_X_same': True, 'in_ch_9': 25, 'in_ch_10': 26} -> PASS
+[2026-12-27 14:46:57] [smoke_stack] model: input=stack type=conv in_ch=26 ctx=8 hidden=32 layers=1 dropout=0.0 params=14704 lr=0.001 wd=0.01 lam=0.05 seg_len=128 seg_batch=16 segments=381 steps/epoch=24
+[2026-12-27 14:46:58] [smoke_stack] model: input=stack type=conv in_ch=26 ctx=8 hidden=32 layers=1 dropout=0.0 params=14704 lr=0.001 wd=0.01 lam=0.05 seg_len=128 seg_batch=16 segments=381 steps/epoch=24
+[2026-12-27 14:46:59] [smoke_stack] model: input=stack type=conv in_ch=26 ctx=8 hidden=32 layers=1 dropout=0.0 params=14704 lr=0.001 wd=0.01 lam=0.05 seg_len=128 seg_batch=16 segments=381 steps/epoch=24
+[2026-12-27 14:46:59] [smoke_stack] I7 same-seed val trajectory diff: 0.000e+00; seed42 vs seed43 ep1 diff 3.235e-05
+[2026-12-27 14:47:12] [smoke_stack] I1 zero-init delta max abs: {'mlp': 0.0, 'conv': 0.0, 'bilstm': 0.0} -> PASS
+[2026-12-27 14:47:12] [smoke_stack] I2 target perturbation delta: 0.0 -> PASS
+[2026-12-27 14:47:12] [smoke_stack] I3 coverage min/max = [1, 1] -> PASS
+[2026-12-27 14:47:12] [smoke_stack] I4 segment vs full max abs diff: {'conv': 0.0, 'mlp': 0.0} -> PASS
+[2026-12-27 14:47:12] [smoke_stack] I5 reload diff: 0.0 -> PASS
+[2026-12-27 14:47:12] [smoke_stack] I6 10f vs 9f: {'teacher_logp_same': True, 'base_X_same': True, 'in_ch_9': 25, 'in_ch_10': 26} -> PASS
+[2026-12-27 14:47:12] [smoke_stack] model: input=stack type=conv in_ch=26 ctx=8 hidden=32 layers=1 dropout=0.0 params=14704 lr=0.001 wd=0.01 lam=0.05 seg_len=128 seg_batch=16 segments=381 steps/epoch=24
+[2026-12-27 14:47:13] [smoke_stack] model: input=stack type=conv in_ch=26 ctx=8 hidden=32 layers=1 dropout=0.0 params=14704 lr=0.001 wd=0.01 lam=0.05 seg_len=128 seg_batch=16 segments=381 steps/epoch=24
+[2026-12-27 14:47:14] [smoke_stack] model: input=stack type=conv in_ch=26 ctx=8 hidden=32 layers=1 dropout=0.0 params=14704 lr=0.001 wd=0.01 lam=0.05 seg_len=128 seg_batch=16 segments=381 steps/epoch=24
+[2026-12-27 14:47:14] [smoke_stack] I7 same-seed val trajectory diff: 0.000e+00; seed42 vs seed43 ep1 diff 3.235e-05
+[2026-12-27 14:47:14] [smoke_stack] I8 grads: step1 head |g|max 8.810e-03, body |g|max 0.0 (zero-init head -> body learns from step 2); step2 6/6 params non-zero -> PASS
+[2026-12-27 14:47:14] [smoke_stack] I9 teacher ref KL: val chr6 0.03687 (ref 0.03687), test chr9 0.03883 (ref 0.03883), train chr1 0.02990 -> PASS
+[2026-12-27 14:47:14] [smoke_stack] I10 kl_rows mean 0.0396126 vs F.kl_div batchmean 0.0396126 diff 0.00e+00 -> PASS
+[2026-12-27 14:47:14] [smoke_stack] ALL INVARIANTS PASS

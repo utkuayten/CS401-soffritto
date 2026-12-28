@@ -1,0 +1,344 @@
+{
+  "run_id": "smoke_stack_hpo_t001",
+  "family": "stack",
+  "protocol_tag": "intra_mESC",
+  "protocol": "intra",
+  "cell": "mESC",
+  "fold": null,
+  "n_features": 9,
+  "hic_col": null,
+  "seed": 42,
+  "final": {
+    "best_epoch": 1,
+    "epochs_run": 2,
+    "epochs_cap": 2,
+    "cap_binding": true,
+    "stop_reason": "cap",
+    "primary_arm": "raw",
+    "arms": {
+      "raw": {
+        "best_val_kl": 0.04661721474242054,
+        "best_epoch": 1,
+        "val": {
+          "KL": 0.04661721491209128,
+          "MAE": 0.010787927966575312,
+          "MSE": 0.0003309598910981898,
+          "RMSE": 0.0181923030729534,
+          "SpearmanR": 0.9387392992481335,
+          "Wasserstein": 0.4506369127815963,
+          "KSstat": 0.33081450094161957,
+          "KL_batchmean_rows": 0.04661721474242054
+        },
+        "val_per_key": {
+          "mESC:6": {
+            "rows": 2655,
+            "metrics": {
+              "KL": 0.04661721491209128,
+              "MAE": 0.010787927966575312,
+              "MSE": 0.0003309598910981898,
+              "RMSE": 0.0181923030729534,
+              "SpearmanR": 0.9387392992481335,
+              "Wasserstein": 0.4506369127815963,
+              "KSstat": 0.33081450094161957,
+              "KL_batchmean_rows": 0.04661721474242054
+            },
+            "teacher_kl": 0.04705644569664916
+          }
+        },
+        "val_reload_check_abs_delta": 0.0
+      }
+    },
+    "arm_best_epochs": {
+      "raw": 1
+    },
+    "arm_best_val": {
+      "raw": 0.04661721474242054
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_kl": 0.03675221184384827,
+      "val_kl": 0.04661721474242054,
+      "best_val_kl": 0.04661721474242054,
+      "best_epoch": 1,
+      "epoch_sec": 0.501223087310791,
+      "ms_per_step": 50.1223087310791,
+      "steps": 10,
+      "rows": 38396,
+      "mem_rss_mb": 732.3,
+      "mem_peak_rss_mb": 732.3,
+      "mem_mps_driver_mb": 1248.3,
+      "train_reg": 0.009271074944140222
+    },
+    {
+      "epoch": 2,
+      "train_kl": 0.036599654713258455,
+      "val_kl": 0.04666982365793821,
+      "best_val_kl": 0.04661721474242054,
+      "best_epoch": 1,
+      "epoch_sec": 0.39728713035583496,
+      "ms_per_step": 39.728713035583496,
+      "steps": 10,
+      "rows": 38396,
+      "mem_rss_mb": 733.9,
+      "mem_peak_rss_mb": 733.9,
+      "mem_mps_driver_mb": 1248.3,
+      "train_reg": 0.004934997716883417
+    }
+  ],
+  "duration_seconds": 3.7682371139526367,
+  "hardware": {
+    "device": "mps",
+    "peak_memory": "peak RSS 734 MB; peak mps_driver 1248 MB",
+    "system_memory": {
+      "total_gb": 16.0,
+      "available_gb": 6.13,
+      "used_gb": 8.71,
+      "percent": 61.7
+    },
+    "epoch_sec_median": 0.501223087310791,
+    "steps_per_epoch": 10,
+    "peak_rss_mb": 733.9,
+    "peak_mps_driver_mb": 1248.3
+  },
+  "model": {
+    "name": "StackResidual(nf=9)",
+    "params_total": 587792,
+    "params_trainable": 587792,
+    "family": "stack",
+    "model_config": {
+      "model_type": "bilstm",
+      "context": 4,
+      "hidden": 256,
+      "layers": 1,
+      "dropout": 0.1
+    },
+    "teacher": {
+      "kind": "official_intra",
+      "registry": "intra",
+      "cell": "mESC",
+      "ckpt": "/Users/ozgun/ivmeX/Default Project/transofritto/data/teachers/official/mESC_intra_cell_line_model.pth",
+      "hidden": 32,
+      "layers": 4,
+      "fold": null,
+      "sha256": "50d194f6e75dcc126e57ee8ef5aa4b89409a0b6446cf969a844eadd7284e321d",
+      "params": 87312,
+      "strict_load": true,
+      "frozen": true
+    },
+    "averaging": null
+  },
+  "teacher": {
+    "kind": "official_intra",
+    "registry": "intra",
+    "cell": "mESC",
+    "ckpt": "/Users/ozgun/ivmeX/Default Project/transofritto/data/teachers/official/mESC_intra_cell_line_model.pth",
+    "hidden": 32,
+    "layers": 4,
+    "fold": null,
+    "sha256": "50d194f6e75dcc126e57ee8ef5aa4b89409a0b6446cf969a844eadd7284e321d",
+    "params": 87312,
+    "strict_load": true,
+    "frozen": true
+  },
+  "config": {
+    "run_id": "smoke_stack_hpo_t001",
+    "family": "stack",
+    "protocol": "intra",
+    "protocol_tag": "intra_mESC",
+    "cell": "mESC",
+    "fold": null,
+    "n_features": 9,
+    "hic_col": null,
+    "model_config": {
+      "model_type": "bilstm",
+      "context": 4,
+      "hidden": 256,
+      "layers": 1,
+      "dropout": 0.1
+    },
+    "tag": "bilstm_c4_h256_l1_do0.1",
+    "lr": 0.0005595074635794797,
+    "weight_decay": 0.00023233503515390126,
+    "grad_clip": 1.0,
+    "optimizer": "AdamW",
+    "lr_schedule": "constant",
+    "epochs": 2,
+    "patience": 2,
+    "min_delta": 1e-05,
+    "batch_size": null,
+    "seg_len": 256,
+    "seg_batch": 16,
+    "eval_len": 1024,
+    "lam": 0.05269751777340593,
+    "ema_decays": [],
+    "ema_warmup_epochs": 1.0,
+    "swa_windows": [],
+    "early_stop_criterion": "raw-arm patience",
+    "seed": 42,
+    "device": "auto",
+    "val_only": true,
+    "log_every": 0,
+    "max_chunks_per_epoch": null,
+    "max_train_rows": null,
+    "save_checkpoints": false,
+    "primary_arm": null,
+    "run_dir": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/_smoke/t/hpo/trials/smoke_stack_hpo_t001",
+    "runs_root": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/final_pipeline/_smoke/t/hpo/trials",
+    "exp_dir": "/Users/ozgun/ivmeX/Default Project/.ivmex/experiments/smoke_stack_hpo_t001",
+    "exp_root": "/Users/ozgun/ivmeX/Default Project/.ivmex/experiments",
+    "write_record": false,
+    "objective": null,
+    "notes": "",
+    "tags": [],
+    "protocol_description": "train chroms excl. val/test; protocol scalers fit on training rows only; select/early-stop on val split full-coverage KL; test evaluated once at the end with the best-val checkpoint (final mode only); intra: train all cell chroms \\ {6,9}, val chr6, test chr9; loclo: pooled 4-cell train rows + one global scaler, val = chr6 of the 4 training cells (aggregate), test = held-out cell chr9; loco: fold t, val = chr6 (or chr5 if t==6), train = all \\ {t, v(t)}, test = t"
+  },
+  "data": {
+    "protocol": "intra",
+    "cell": "mESC",
+    "held_out": "mESC",
+    "fold": null,
+    "tag": "intra_mESC",
+    "n_features": 9,
+    "hic_col": null,
+    "selected_cols": [
+      "H3K27ac",
+      "H3K27me3",
+      "H3K36me3",
+      "H3K4me1",
+      "H3K4me3",
+      "H3K9me3",
+      "GC_content",
+      "gene_density",
+      "2-stage"
+    ],
+    "train_cells": [
+      "mESC"
+    ],
+    "val_chrom": 6,
+    "test_chrom": 9,
+    "train_keys": [
+      "mESC:1",
+      "mESC:2",
+      "mESC:3",
+      "mESC:4",
+      "mESC:5",
+      "mESC:7",
+      "mESC:8",
+      "mESC:10",
+      "mESC:11",
+      "mESC:12",
+      "mESC:13",
+      "mESC:14",
+      "mESC:15",
+      "mESC:16",
+      "mESC:17",
+      "mESC:18",
+      "mESC:19"
+    ],
+    "val_keys": [
+      "mESC:6"
+    ],
+    "test_keys": [],
+    "train_chroms": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "scaler_x": {
+      "mean": [
+        0.48737755338198624,
+        0.533063923875258,
+        0.5123568300518176,
+        0.6270216999542032,
+        0.5623299476514665,
+        0.6463211460600439,
+        0.42020531722054455,
+        1.3950151057401812,
+        -0.525578773912338
+      ],
+      "scale": [
+        0.38202818299237595,
+        0.19418124937853776,
+        0.49867059749490666,
+        0.2609850962998543,
+        0.36399273463319093,
+        0.11814733117197308,
+        0.041383659274643644,
+        1.5189346127563779,
+        2.6065426466316106
+      ]
+    },
+    "scaler_t": {
+      "mean": [
+        0.48737755338198624,
+        0.533063923875258,
+        0.5123568300518176,
+        0.6270216999542032,
+        0.5623299476514665,
+        0.6463211460600439,
+        0.42020531722054455,
+        1.3950151057401812,
+        -0.525578773912338
+      ],
+      "scale": [
+        0.38202818299237595,
+        0.19418124937853776,
+        0.49867059749490666,
+        0.2609850962998543,
+        0.36399273463319093,
+        0.11814733117197308,
+        0.041383659274643644,
+        1.5189346127563779,
+        2.6065426466316106
+      ]
+    },
+    "scaler_fit_rows": 38396,
+    "scaler_fit_rule": "per-cell StandardScaler fit on the cell's train chroms (all \\ {6,9})",
+    "rows": {
+      "train": {
+        "mESC:1": 3753,
+        "mESC:2": 2961,
+        "mESC:3": 2645,
+        "mESC:4": 2969,
+        "mESC:5": 2936,
+        "mESC:7": 2484,
+        "mESC:8": 2471,
+        "mESC:10": 2149,
+        "mESC:11": 2163,
+        "mESC:12": 2032,
+        "mESC:13": 2204,
+        "mESC:14": 2035,
+        "mESC:15": 1664,
+        "mESC:16": 1692,
+        "mESC:17": 1759,
+        "mESC:18": 1472,
+        "mESC:19": 1007
+      },
+      "val": {
+        "mESC:6": 2655
+      },
+      "test": {}
+    },
+    "csv_sha256": {
+      "mESC": "c808ce1798cdd025c66ca73c4b87552321954bdbdc5aff382af44069dde81f03"
+    },
+    "data_id": "0828f45c9e70a85b"
+  },
+  "val_only": true
+}

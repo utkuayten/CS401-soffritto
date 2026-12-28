@@ -1,0 +1,25 @@
+[2026-12-28 03:41:15] [pilot_tm_d64e2S512] === START pilot_tm_d64e2S512 arch=timemixer nf=9 seed=42 val_only=True device=mps threads=4 arch_config={"d_model": 64, "e_layers": 2, "n_scales": 3, "moving_avg": 25, "seg_len": 512, "d_ff_factor": 2.0, "head_mode": "sum"} lr=0.001 wd=0.01 ===
+[2026-12-28 03:41:15] [pilot_tm_d64e2S512] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {}}
+[2026-12-28 03:41:15] [pilot_tm_d64e2S512] model: TimeMixerHiCModel params=1516080 arch_config={"d_model": 64, "e_layers": 2, "n_scales": 3, "moving_avg": 25, "seg_len": 512, "d_ff_factor": 2.0, "head_mode": "sum"} steps/epoch~12 batch_size=8
+[2026-12-28 03:41:17] [pilot_tm_d64e2S512] epoch 1/120 loss=0.51961 train_kl=0.51961 val_kl=0.34547 best=0.34547@1 ep_sec=1.19 rss=736.6MB
+[2026-12-28 03:41:18] [pilot_tm_d64e2S512] epoch 5/120 loss=0.08358 train_kl=0.08358 val_kl=0.08497 best=0.08497@5 ep_sec=0.37 rss=743.5MB
+[2026-12-28 03:41:20] [pilot_tm_d64e2S512] epoch 10/120 loss=0.07115 train_kl=0.07115 val_kl=0.07457 best=0.07279@9 ep_sec=0.38 rss=747.9MB
+[2026-12-28 03:41:22] [pilot_tm_d64e2S512] epoch 15/120 loss=0.06771 train_kl=0.06771 val_kl=0.07115 best=0.07102@14 ep_sec=0.37 rss=751.4MB
+[2026-12-28 03:41:24] [pilot_tm_d64e2S512] epoch 20/120 loss=0.06564 train_kl=0.06564 val_kl=0.07069 best=0.06943@18 ep_sec=0.38 rss=753.3MB
+[2026-12-28 03:41:26] [pilot_tm_d64e2S512] epoch 25/120 loss=0.06157 train_kl=0.06157 val_kl=0.06710 best=0.06710@25 ep_sec=0.37 rss=754.5MB
+[2026-12-28 03:41:28] [pilot_tm_d64e2S512] epoch 30/120 loss=0.06263 train_kl=0.06263 val_kl=0.06537 best=0.06537@30 ep_sec=0.37 rss=756.1MB
+[2026-12-28 03:41:30] [pilot_tm_d64e2S512] epoch 35/120 loss=0.06119 train_kl=0.06119 val_kl=0.06720 best=0.06537@30 ep_sec=0.38 rss=757.4MB
+[2026-12-28 03:41:32] [pilot_tm_d64e2S512] epoch 40/120 loss=0.06081 train_kl=0.06081 val_kl=0.06779 best=0.06476@39 ep_sec=0.37 rss=758.8MB
+[2026-12-28 03:41:34] [pilot_tm_d64e2S512] epoch 45/120 loss=0.05898 train_kl=0.05898 val_kl=0.06513 best=0.06476@39 ep_sec=0.38 rss=760.2MB
+[2026-12-28 03:41:36] [pilot_tm_d64e2S512] epoch 50/120 loss=0.05708 train_kl=0.05708 val_kl=0.06254 best=0.06254@50 ep_sec=0.38 rss=761.5MB
+[2026-12-28 03:41:38] [pilot_tm_d64e2S512] epoch 55/120 loss=0.05628 train_kl=0.05628 val_kl=0.06427 best=0.06198@52 ep_sec=0.39 rss=763.2MB
+[2026-12-28 03:41:40] [pilot_tm_d64e2S512] epoch 60/120 loss=0.05931 train_kl=0.05931 val_kl=0.06321 best=0.06176@57 ep_sec=0.40 rss=764.6MB
+[2026-12-28 03:41:42] [pilot_tm_d64e2S512] epoch 65/120 loss=0.05702 train_kl=0.05702 val_kl=0.06545 best=0.06176@57 ep_sec=0.40 rss=765.8MB
+[2026-12-28 03:41:44] [pilot_tm_d64e2S512] epoch 70/120 loss=0.05585 train_kl=0.05585 val_kl=0.06441 best=0.06176@57 ep_sec=0.39 rss=767.2MB
+[2026-12-28 03:41:46] [pilot_tm_d64e2S512] epoch 75/120 loss=0.05713 train_kl=0.05713 val_kl=0.06091 best=0.06091@75 ep_sec=0.40 rss=768.6MB
+[2026-12-28 03:41:48] [pilot_tm_d64e2S512] epoch 80/120 loss=0.05343 train_kl=0.05343 val_kl=0.05893 best=0.05893@80 ep_sec=0.40 rss=771.0MB
+[2026-12-28 03:41:50] [pilot_tm_d64e2S512] epoch 85/120 loss=0.05392 train_kl=0.05392 val_kl=0.06121 best=0.05893@80 ep_sec=0.40 rss=772.3MB
+[2026-12-28 03:41:52] [pilot_tm_d64e2S512] epoch 90/120 loss=0.05175 train_kl=0.05175 val_kl=0.05874 best=0.05874@90 ep_sec=0.39 rss=773.7MB
+[2026-12-28 03:41:54] [pilot_tm_d64e2S512] epoch 95/120 loss=0.05427 train_kl=0.05427 val_kl=0.05721 best=0.05699@92 ep_sec=0.40 rss=775.1MB
+[2026-12-28 03:41:56] [pilot_tm_d64e2S512] epoch 100/120 loss=0.05033 train_kl=0.05033 val_kl=0.05911 best=0.05699@92 ep_sec=0.39 rss=776.4MB
+[2026-12-28 03:41:58] [pilot_tm_d64e2S512] epoch 105/120 loss=0.05016 train_kl=0.05016 val_kl=0.05753 best=0.05699@92 ep_sec=0.40 rss=777.7MB

@@ -1,0 +1,5 @@
+[2026-12-28 05:34:17] [t00_S512_ma15_ind0] === START t00_S512_ma15_ind0 arch=dlinear nf=10 seed=42 val_only=True device=mps threads=4 arch_config={"seg_len": 512, "moving_avg": 15, "individual": false} lr=0.004757920796246295 wd=6.734872487225836e-05 ===
+[2026-12-28 05:34:18] [t00_S512_ma15_ind0] data rows: {"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {}}
+[2026-12-28 05:34:18] [t00_S512_ma15_ind0] model: DLinearHiCModel params=525488 arch_config={"seg_len": 512, "moving_avg": 15, "individual": false} steps/epoch~12 batch_size=8 ema_decay=0.0
+[2026-12-28 05:34:50] [t00_S512_ma15_ind0] VAL [raw] @ep223: KL=0.08448 Sp=0.8793 (reload delta 0.00e+00)
+[2026-12-28 05:34:50] [t00_S512_ma15_ind0] === DONE t00_S512_ma15_ind0 duration=32.6s dlinear[S512_ma15_ind0] 10f seed 42: raw best val 0.08448@ep223 (run 250/250 epochs, cap_binding=True) ===

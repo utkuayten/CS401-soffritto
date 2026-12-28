@@ -1,0 +1,12 @@
+# Option 9 GATxSoffritto — opt9_finals (fixed configs, 240 ep / patience 40)
+
+Updated 2026-12-28 12:47:45 by `tune_gat_honest.py`.
+
+| rank | run_id | nf | seed | val chr6 KL | best ep | epochs run | cap | ep s | wall s | params | config |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | gat_hic_h1_10f_opt9_gh64h8L2_hop1248_lh64ll1_dr0.251_enone_e240_s42 | 10f | 42 | 0.03941 | 199 | 239 | False | 10.91 | 2634 | 316944 | `{"dropout": 0.25102237795745364, "edge_mode": "none", "gat_heads": 8, "gat_hidden": 64, "gat_layers": 2, "hop_set": "1-2-4-8", "lr": 0.0030000221506422367, "lstm_hidden": 64, "lstm_layers": 1, "weight_decay": 0.0037088389398181507}` |
+| 2 | gat_hic_h1_10f_opt9_gh64h8L2_hop1248_lh64ll1_dr0.251_enone_e240_s43 | 10f | 43 | 0.03993 | 234 | 240 | True | 6.25 | 1926 | 316944 | `{"dropout": 0.25102237795745364, "edge_mode": "none", "gat_heads": 8, "gat_hidden": 64, "gat_layers": 2, "hop_set": "1-2-4-8", "lr": 0.0030000221506422367, "lstm_hidden": 64, "lstm_layers": 1, "weight_decay": 0.0037088389398181507}` |
+| 3 | gat_hic_h1_9f_opt9_gh64h8L2_hop1248_lh64ll1_dr0.251_eg05_s2_e240_s42 | 9f | 42 | 0.04131 | 202 | 240 | True | 11.45 | 2768 | 315408 | `{"dropout": 0.25102237795745364, "edge_mode": "g0.5_s2", "gat_heads": 8, "gat_hidden": 64, "gat_layers": 2, "hop_set": "1-2-4-8", "lr": 0.0030000221506422367, "lstm_hidden": 64, "lstm_layers": 1, "weight_decay": 0.0037088389398181507}` |
+| 4 | gat_hic_h1_10f_opt9_gh64h8L2_hop1248_lh64ll1_dr0.251_enone_e240_s44 | 10f | 44 | 0.04132 | 216 | 240 | True | 5.83 | 1339 | 316944 | `{"dropout": 0.25102237795745364, "edge_mode": "none", "gat_heads": 8, "gat_hidden": 64, "gat_layers": 2, "hop_set": "1-2-4-8", "lr": 0.0030000221506422367, "lstm_hidden": 64, "lstm_layers": 1, "weight_decay": 0.0037088389398181507}` |
+| 5 | gat_hic_h1_9f_opt9_gh64h8L2_hop1248_lh64ll1_dr0.251_eg05_s2_e240_s44 | 9f | 44 | 0.04191 | 205 | 240 | True | 11.56 | 2784 | 315408 | `{"dropout": 0.25102237795745364, "edge_mode": "g0.5_s2", "gat_heads": 8, "gat_hidden": 64, "gat_layers": 2, "hop_set": "1-2-4-8", "lr": 0.0030000221506422367, "lstm_hidden": 64, "lstm_layers": 1, "weight_decay": 0.0037088389398181507}` |
+| 6 | gat_hic_h1_9f_opt9_gh64h8L2_hop1248_lh64ll1_dr0.251_eg05_s2_e240_s43 | 9f | 43 | 0.04334 | 108 | 148 | False | 11.52 | 1719 | 315408 | `{"dropout": 0.25102237795745364, "edge_mode": "g0.5_s2", "gat_heads": 8, "gat_hidden": 64, "gat_layers": 2, "hop_set": "1-2-4-8", "lr": 0.0030000221506422367, "lstm_hidden": 64, "lstm_layers": 1, "weight_decay": 0.0037088389398181507}` |

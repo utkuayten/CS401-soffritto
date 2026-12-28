@@ -1,0 +1,14 @@
+[2026-12-23 08:44:00] [multiarch_smoke_autoformer_10f_plain_s42] === START run_id=multiarch_smoke_autoformer_10f_plain_s42 arch=autoformer mode=plain n_features=10 hic_col=HiC cell=H1 device=mps seed=42 ===
+[2026-12-23 08:44:00] [multiarch_smoke_autoformer_10f_plain_s42] config: {"epochs": 2, "patience": 35, "batch_size": 128, "lr": 0.0004894470598, "weight_decay": 0.00555477304, "grad_clip": 1.0, "lr_schedule": "constant", "seq_len": 32, "label_len": 16, "pred_len": 1}
+[2026-12-23 08:44:00] [multiarch_smoke_autoformer_10f_plain_s42] arch_hparams={'d_model': 64, 'n_heads': 8, 'e_layers': 2, 'd_layers': 1, 'd_ff': 1024, 'moving_avg': 25, 'factor': 5, 'dropout': 0.2474417505, 'embed_type': 1, 'embed': 'timeF', 'freq': 'w', 'activation': 'gelu'} cond_hparams=None
+[2026-12-23 08:44:00] [multiarch_smoke_autoformer_10f_plain_s42] data: {"train": {"rows": 47224, "windows": 46584}, "val": {"rows": 3342, "windows": 3310}, "test": {"rows": 2204, "windows": 2172}}
+[2026-12-23 08:44:00] [multiarch_smoke_autoformer_10f_plain_s42] model: arch=autoformer mode=plain enc_in=10 params_total=469552 trainable=469552 arch_hparams={'d_model': 64, 'n_heads': 8, 'e_layers': 2, 'd_layers': 1, 'd_ff': 1024, 'moving_avg': 25, 'factor': 5, 'dropout': 0.2474417505, 'embed_type': 1, 'embed': 'timeF', 'freq': 'w', 'activation': 'gelu'}
+[2026-12-23 08:44:01] [multiarch_smoke_autoformer_10f_plain_s42]   epoch 1 step 1/363 loss=0.85351 lr=4.894e-04 grad_norm=3.114 610.4 ms/step rss=724MB mps_alloc=46MB
+[2026-12-23 08:44:01] [multiarch_smoke_autoformer_10f_plain_s42]   epoch 1 step 2/363 loss=0.81727 lr=4.894e-04 grad_norm=2.628 45.3 ms/step rss=731MB mps_alloc=40MB
+[2026-12-23 08:44:02] [multiarch_smoke_autoformer_10f_plain_s42]   epoch 1 step 4/363 loss=0.78008 lr=4.894e-04 grad_norm=2.085 66.8 ms/step rss=736MB mps_alloc=40MB
+[2026-12-23 08:44:02] [multiarch_smoke_autoformer_10f_plain_s42] epoch 1/2 train_kl=0.82522 val_kl=0.61399 best=0.61399@1 epoch_sec=0.8 ms/step=209.0 rss=736.5MB mps_drv=1198.8MB
+[2026-12-23 08:44:02] [multiarch_smoke_autoformer_10f_plain_s42]   epoch 2 step 1/363 loss=0.77788 lr=4.894e-04 grad_norm=1.141 69.5 ms/step rss=755MB mps_alloc=40MB
+[2026-12-23 08:44:02] [multiarch_smoke_autoformer_10f_plain_s42]   epoch 2 step 2/363 loss=0.80871 lr=4.894e-04 grad_norm=1.318 33.8 ms/step rss=756MB mps_alloc=40MB
+[2026-12-23 08:44:02] [multiarch_smoke_autoformer_10f_plain_s42]   epoch 2 step 4/363 loss=0.71636 lr=4.894e-04 grad_norm=1.472 66.9 ms/step rss=758MB mps_alloc=40MB
+[2026-12-23 08:44:02] [multiarch_smoke_autoformer_10f_plain_s42] epoch 2/2 train_kl=0.77020 val_kl=0.60728 best=0.60728@2 epoch_sec=0.3 ms/step=68.1 rss=758.5MB mps_drv=1228.9MB
+[2026-12-23 08:44:02] [multiarch_smoke_autoformer_10f_plain_s42] TEST (once, best@2): KL=0.66897 Sp=0.0801 MAE=0.05546 Wass=3.2017 KS=0.4150

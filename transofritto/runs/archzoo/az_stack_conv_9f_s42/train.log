@@ -1,0 +1,66 @@
+[2026-12-27 15:29:48] [az_stack_conv_9f_s42] === START run_id=az_stack_conv_9f_s42 arch=stack_residual input=stack type=conv nf=9 hic_col=None device=mps seed=42 val_only=False ===
+[2026-12-27 15:29:48] [az_stack_conv_9f_s42] config: {"epochs": 200, "patience": 30, "lr": 0.0024490962933945786, "weight_decay": 0.0002726318056463926, "lam": 0.02836913478687428, "context": 8, "hidden": 64, "layers": 3, "dropout": 0.0, "seg_len": 256, "seg_batch": 16, "eval_len": 1024, "model_input": "stack", "model_type": "conv"}
+[2026-12-27 15:29:51] [az_stack_conv_9f_s42] data ready in 3.0s; rows={"train": {"1": 4509, "2": 4631, "3": 3794, "4": 3716, "5": 3451, "7": 3074, "8": 2803, "10": 2615, "11": 2607, "12": 2588, "13": 1921, "14": 1715, "15": 1531, "16": 1569, "17": 1552, "18": 1478, "19": 1082, "20": 1219, "21": 687, "22": 682}, "val": {"6": 3342}, "test": {"9": 2204}}
+[2026-12-27 15:29:51] [az_stack_conv_9f_s42] teacher-only (delta=0) val chr6 KL=0.03687
+[2026-12-27 15:29:51] [az_stack_conv_9f_s42] teacher-only (delta=0) test chr9 KL=0.03883
+[2026-12-27 15:29:52] [az_stack_conv_9f_s42] model: input=stack type=conv in_ch=25 ctx=6 hidden=64 layers=3 dropout=0.0 params=50192 lr=0.0024490962933945786 wd=0.0002726318056463926 lam=0.02836913478687428 seg_len=256 seg_batch=16 segments=195 steps/epoch=13
+[2026-12-27 15:29:52] [az_stack_conv_9f_s42] epoch 1/200 train_kl=0.02791 reg=0.00464 val_kl=0.03679 best=0.03679@1 ep_sec=0.34 d_rms=0.0159 mps_drv=1246.1MB rss=644.1MB
+[2026-12-27 15:29:52] [az_stack_conv_9f_s42] epoch 2/200 train_kl=0.02761 reg=0.00665 val_kl=0.03655 best=0.03655@2 ep_sec=0.11 d_rms=0.0191 mps_drv=1246.1MB rss=646.6MB
+[2026-12-27 15:29:52] [az_stack_conv_9f_s42] epoch 3/200 train_kl=0.02731 reg=0.00953 val_kl=0.03676 best=0.03655@2 ep_sec=0.12 d_rms=0.0257 mps_drv=1246.1MB rss=647.7MB
+[2026-12-27 15:29:52] [az_stack_conv_9f_s42] epoch 4/200 train_kl=0.02734 reg=0.00938 val_kl=0.03692 best=0.03655@2 ep_sec=0.13 d_rms=0.0243 mps_drv=1246.1MB rss=647.8MB
+[2026-12-27 15:29:53] [az_stack_conv_9f_s42] epoch 5/200 train_kl=0.02725 reg=0.01004 val_kl=0.03651 best=0.03651@5 ep_sec=0.12 d_rms=0.0265 mps_drv=1246.1MB rss=648.2MB
+[2026-12-27 15:29:53] [az_stack_conv_9f_s42] epoch 6/200 train_kl=0.02715 reg=0.01142 val_kl=0.03652 best=0.03651@5 ep_sec=0.12 d_rms=0.0266 mps_drv=1246.1MB rss=648.3MB
+[2026-12-27 15:29:53] [az_stack_conv_9f_s42] epoch 7/200 train_kl=0.02703 reg=0.01271 val_kl=0.03699 best=0.03651@5 ep_sec=0.12 d_rms=0.0308 mps_drv=1246.1MB rss=648.5MB
+[2026-12-27 15:29:53] [az_stack_conv_9f_s42] epoch 8/200 train_kl=0.02713 reg=0.01175 val_kl=0.03680 best=0.03651@5 ep_sec=0.12 d_rms=0.0282 mps_drv=1246.1MB rss=648.5MB
+[2026-12-27 15:29:53] [az_stack_conv_9f_s42] epoch 9/200 train_kl=0.02698 reg=0.01465 val_kl=0.03658 best=0.03651@5 ep_sec=0.13 d_rms=0.0239 mps_drv=1246.1MB rss=648.7MB
+[2026-12-27 15:29:53] [az_stack_conv_9f_s42] epoch 10/200 train_kl=0.02710 reg=0.01081 val_kl=0.03719 best=0.03651@5 ep_sec=0.12 d_rms=0.0326 mps_drv=1246.1MB rss=648.8MB
+[2026-12-27 15:29:53] [az_stack_conv_9f_s42] epoch 11/200 train_kl=0.02702 reg=0.01364 val_kl=0.03650 best=0.03650@11 ep_sec=0.12 d_rms=0.0330 mps_drv=1246.1MB rss=648.9MB
+[2026-12-27 15:29:54] [az_stack_conv_9f_s42] epoch 12/200 train_kl=0.02681 reg=0.01560 val_kl=0.03644 best=0.03644@12 ep_sec=0.13 d_rms=0.0245 mps_drv=1246.1MB rss=649.0MB
+[2026-12-27 15:29:54] [az_stack_conv_9f_s42] epoch 13/200 train_kl=0.02685 reg=0.01492 val_kl=0.03643 best=0.03643@13 ep_sec=0.13 d_rms=0.0307 mps_drv=1246.1MB rss=649.2MB
+[2026-12-27 15:29:54] [az_stack_conv_9f_s42] epoch 14/200 train_kl=0.02680 reg=0.01628 val_kl=0.03666 best=0.03643@13 ep_sec=0.12 d_rms=0.0257 mps_drv=1246.1MB rss=649.4MB
+[2026-12-27 15:29:54] [az_stack_conv_9f_s42] epoch 15/200 train_kl=0.02682 reg=0.01455 val_kl=0.03657 best=0.03643@13 ep_sec=0.13 d_rms=0.0299 mps_drv=1246.1MB rss=649.5MB
+[2026-12-27 15:29:54] [az_stack_conv_9f_s42] epoch 16/200 train_kl=0.02674 reg=0.01609 val_kl=0.03647 best=0.03643@13 ep_sec=0.13 d_rms=0.0256 mps_drv=1246.1MB rss=649.6MB
+[2026-12-27 15:29:54] [az_stack_conv_9f_s42] epoch 17/200 train_kl=0.02671 reg=0.01687 val_kl=0.03656 best=0.03643@13 ep_sec=0.13 d_rms=0.0282 mps_drv=1198.1MB rss=649.8MB
+[2026-12-27 15:29:54] [az_stack_conv_9f_s42] epoch 18/200 train_kl=0.02671 reg=0.01643 val_kl=0.03625 best=0.03625@18 ep_sec=0.13 d_rms=0.0316 mps_drv=1198.1MB rss=649.9MB
+[2026-12-27 15:29:54] [az_stack_conv_9f_s42] epoch 19/200 train_kl=0.02671 reg=0.01706 val_kl=0.03637 best=0.03625@18 ep_sec=0.13 d_rms=0.0304 mps_drv=1198.1MB rss=650.4MB
+[2026-12-27 15:29:55] [az_stack_conv_9f_s42] epoch 20/200 train_kl=0.02671 reg=0.01621 val_kl=0.03652 best=0.03625@18 ep_sec=0.13 d_rms=0.0308 mps_drv=1198.1MB rss=650.7MB
+[2026-12-27 15:29:55] [az_stack_conv_9f_s42] epoch 21/200 train_kl=0.02677 reg=0.01455 val_kl=0.03657 best=0.03625@18 ep_sec=0.12 d_rms=0.0359 mps_drv=1178.1MB rss=650.8MB
+[2026-12-27 15:29:55] [az_stack_conv_9f_s42] epoch 22/200 train_kl=0.02669 reg=0.01536 val_kl=0.03649 best=0.03625@18 ep_sec=0.12 d_rms=0.0334 mps_drv=1178.1MB rss=650.9MB
+[2026-12-27 15:29:55] [az_stack_conv_9f_s42] epoch 23/200 train_kl=0.02660 reg=0.01896 val_kl=0.03681 best=0.03625@18 ep_sec=0.12 d_rms=0.0281 mps_drv=1178.1MB rss=651.1MB
+[2026-12-27 15:29:55] [az_stack_conv_9f_s42] epoch 24/200 train_kl=0.02669 reg=0.01594 val_kl=0.03648 best=0.03625@18 ep_sec=0.12 d_rms=0.0279 mps_drv=1178.1MB rss=651.2MB
+[2026-12-27 15:29:55] [az_stack_conv_9f_s42] epoch 25/200 train_kl=0.02656 reg=0.01757 val_kl=0.03635 best=0.03625@18 ep_sec=0.12 d_rms=0.0332 mps_drv=1178.1MB rss=651.3MB
+[2026-12-27 15:29:55] [az_stack_conv_9f_s42] epoch 26/200 train_kl=0.02647 reg=0.01862 val_kl=0.03642 best=0.03625@18 ep_sec=0.12 d_rms=0.0324 mps_drv=1178.1MB rss=651.5MB
+[2026-12-27 15:29:55] [az_stack_conv_9f_s42] epoch 27/200 train_kl=0.02645 reg=0.01951 val_kl=0.03603 best=0.03603@27 ep_sec=0.12 d_rms=0.0353 mps_drv=1178.1MB rss=651.6MB
+[2026-12-27 15:29:56] [az_stack_conv_9f_s42] epoch 28/200 train_kl=0.02649 reg=0.01862 val_kl=0.03621 best=0.03603@27 ep_sec=0.12 d_rms=0.0340 mps_drv=1178.1MB rss=651.7MB
+[2026-12-27 15:29:56] [az_stack_conv_9f_s42] epoch 29/200 train_kl=0.02649 reg=0.01855 val_kl=0.03656 best=0.03603@27 ep_sec=0.13 d_rms=0.0358 mps_drv=1178.1MB rss=651.8MB
+[2026-12-27 15:29:56] [az_stack_conv_9f_s42] epoch 30/200 train_kl=0.02642 reg=0.01975 val_kl=0.03655 best=0.03603@27 ep_sec=0.12 d_rms=0.0385 mps_drv=1164.1MB rss=652.0MB
+[2026-12-27 15:29:56] [az_stack_conv_9f_s42] epoch 31/200 train_kl=0.02634 reg=0.02196 val_kl=0.03631 best=0.03603@27 ep_sec=0.12 d_rms=0.0385 mps_drv=1162.1MB rss=652.1MB
+[2026-12-27 15:29:56] [az_stack_conv_9f_s42] epoch 32/200 train_kl=0.02632 reg=0.02036 val_kl=0.03621 best=0.03603@27 ep_sec=0.12 d_rms=0.0378 mps_drv=1160.1MB rss=652.2MB
+[2026-12-27 15:29:56] [az_stack_conv_9f_s42] epoch 33/200 train_kl=0.02619 reg=0.02178 val_kl=0.03630 best=0.03603@27 ep_sec=0.12 d_rms=0.0369 mps_drv=1140.1MB rss=652.4MB
+[2026-12-27 15:29:56] [az_stack_conv_9f_s42] epoch 34/200 train_kl=0.02612 reg=0.02360 val_kl=0.03639 best=0.03603@27 ep_sec=0.12 d_rms=0.0367 mps_drv=1104.1MB rss=652.5MB
+[2026-12-27 15:29:57] [az_stack_conv_9f_s42] epoch 35/200 train_kl=0.02616 reg=0.02193 val_kl=0.03675 best=0.03603@27 ep_sec=0.12 d_rms=0.0371 mps_drv=1104.1MB rss=652.6MB
+[2026-12-27 15:29:57] [az_stack_conv_9f_s42] epoch 36/200 train_kl=0.02620 reg=0.02139 val_kl=0.03650 best=0.03603@27 ep_sec=0.12 d_rms=0.0403 mps_drv=1104.1MB rss=652.7MB
+[2026-12-27 15:29:57] [az_stack_conv_9f_s42] epoch 37/200 train_kl=0.02606 reg=0.02448 val_kl=0.03643 best=0.03603@27 ep_sec=0.12 d_rms=0.0366 mps_drv=1104.1MB rss=652.8MB
+[2026-12-27 15:29:57] [az_stack_conv_9f_s42] epoch 38/200 train_kl=0.02607 reg=0.02368 val_kl=0.03673 best=0.03603@27 ep_sec=0.12 d_rms=0.0382 mps_drv=1104.1MB rss=653.0MB
+[2026-12-27 15:29:57] [az_stack_conv_9f_s42] epoch 39/200 train_kl=0.02612 reg=0.02186 val_kl=0.03620 best=0.03603@27 ep_sec=0.12 d_rms=0.0399 mps_drv=1104.1MB rss=653.5MB
+[2026-12-27 15:29:57] [az_stack_conv_9f_s42] epoch 40/200 train_kl=0.02603 reg=0.02506 val_kl=0.03622 best=0.03603@27 ep_sec=0.12 d_rms=0.0419 mps_drv=1104.1MB rss=653.7MB
+[2026-12-27 15:29:57] [az_stack_conv_9f_s42] epoch 41/200 train_kl=0.02603 reg=0.02462 val_kl=0.03633 best=0.03603@27 ep_sec=0.12 d_rms=0.0409 mps_drv=1104.1MB rss=653.8MB
+[2026-12-27 15:29:57] [az_stack_conv_9f_s42] epoch 42/200 train_kl=0.02636 reg=0.02210 val_kl=0.03657 best=0.03603@27 ep_sec=0.12 d_rms=0.0401 mps_drv=1104.1MB rss=653.9MB
+[2026-12-27 15:29:58] [az_stack_conv_9f_s42] epoch 43/200 train_kl=0.02622 reg=0.02224 val_kl=0.03675 best=0.03603@27 ep_sec=0.12 d_rms=0.0409 mps_drv=1104.1MB rss=654.0MB
+[2026-12-27 15:29:58] [az_stack_conv_9f_s42] epoch 44/200 train_kl=0.02600 reg=0.02555 val_kl=0.03696 best=0.03603@27 ep_sec=0.12 d_rms=0.0345 mps_drv=1104.1MB rss=654.2MB
+[2026-12-27 15:29:58] [az_stack_conv_9f_s42] epoch 45/200 train_kl=0.02625 reg=0.02034 val_kl=0.03659 best=0.03603@27 ep_sec=0.12 d_rms=0.0399 mps_drv=1104.1MB rss=654.3MB
+[2026-12-27 15:29:58] [az_stack_conv_9f_s42] epoch 46/200 train_kl=0.02603 reg=0.02497 val_kl=0.03658 best=0.03603@27 ep_sec=0.12 d_rms=0.0404 mps_drv=1104.1MB rss=654.4MB
+[2026-12-27 15:29:58] [az_stack_conv_9f_s42] epoch 47/200 train_kl=0.02592 reg=0.02434 val_kl=0.03653 best=0.03603@27 ep_sec=0.13 d_rms=0.0452 mps_drv=1104.1MB rss=654.6MB
+[2026-12-27 15:29:58] [az_stack_conv_9f_s42] epoch 48/200 train_kl=0.02572 reg=0.02864 val_kl=0.03663 best=0.03603@27 ep_sec=0.12 d_rms=0.0347 mps_drv=1104.1MB rss=654.7MB
+[2026-12-27 15:29:58] [az_stack_conv_9f_s42] epoch 49/200 train_kl=0.02588 reg=0.02509 val_kl=0.03645 best=0.03603@27 ep_sec=0.12 d_rms=0.0460 mps_drv=1104.1MB rss=654.9MB
+[2026-12-27 15:29:58] [az_stack_conv_9f_s42] epoch 50/200 train_kl=0.02570 reg=0.02701 val_kl=0.03657 best=0.03603@27 ep_sec=0.12 d_rms=0.0404 mps_drv=1104.1MB rss=655.0MB
+[2026-12-27 15:29:59] [az_stack_conv_9f_s42] epoch 51/200 train_kl=0.02564 reg=0.02847 val_kl=0.03654 best=0.03603@27 ep_sec=0.12 d_rms=0.0421 mps_drv=1104.1MB rss=655.2MB
+[2026-12-27 15:29:59] [az_stack_conv_9f_s42] epoch 52/200 train_kl=0.02563 reg=0.02884 val_kl=0.03638 best=0.03603@27 ep_sec=0.12 d_rms=0.0373 mps_drv=1104.1MB rss=655.3MB
+[2026-12-27 15:29:59] [az_stack_conv_9f_s42] epoch 53/200 train_kl=0.02558 reg=0.02835 val_kl=0.03626 best=0.03603@27 ep_sec=0.12 d_rms=0.0403 mps_drv=1104.1MB rss=655.5MB
+[2026-12-27 15:29:59] [az_stack_conv_9f_s42] epoch 54/200 train_kl=0.02552 reg=0.02930 val_kl=0.03666 best=0.03603@27 ep_sec=0.13 d_rms=0.0489 mps_drv=1104.1MB rss=655.6MB
+[2026-12-27 15:29:59] [az_stack_conv_9f_s42] epoch 55/200 train_kl=0.02545 reg=0.03191 val_kl=0.03657 best=0.03603@27 ep_sec=0.12 d_rms=0.0418 mps_drv=1104.1MB rss=655.8MB
+[2026-12-27 15:29:59] [az_stack_conv_9f_s42] epoch 56/200 train_kl=0.02548 reg=0.02880 val_kl=0.03666 best=0.03603@27 ep_sec=0.12 d_rms=0.0493 mps_drv=1104.1MB rss=655.9MB
+[2026-12-27 15:29:59] [az_stack_conv_9f_s42] epoch 57/200 train_kl=0.02552 reg=0.02948 val_kl=0.03660 best=0.03603@27 ep_sec=0.12 d_rms=0.0475 mps_drv=1104.1MB rss=656.0MB
+[2026-12-27 15:29:59] [az_stack_conv_9f_s42] early stop at epoch 57 (no val improvement > 1e-05 for 30 epochs)
+[2026-12-27 15:30:05] [az_stack_conv_9f_s42] TEST (once, best@27): KL=0.03763 Sp=0.9317 MAE=0.00949 | per-chrom KL={"9": 0.03763}
+[2026-12-27 15:30:05] [az_stack_conv_9f_s42] done: val KL 0.03603 (best 0.03603 @ep27, 57 ep, cap_binding=False); duration 13.2s

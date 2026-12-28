@@ -1,0 +1,17 @@
+[2026-12-27 14:47:41] [bench_stack] conv   ctx=16->16 h= 64 l=2 bs= 16 steps/ep=13 ms/step=   10.2 rows/s=  403272 ep_est= 0.13s val_ev=   36ms mps_drv=1246.0MB alloc=5.5MB rss=629.2MB
+[2026-12-27 14:47:41] [bench_stack] conv   ctx=16->16 h= 64 l=2 bs= 32 steps/ep= 7 ms/step=    5.7 rows/s= 1426497 ep_est= 0.04s val_ev=    4ms mps_drv=1286.1MB alloc=10.5MB rss=653.5MB
+[2026-12-27 14:47:42] [bench_stack] conv   ctx=16->16 h= 64 l=2 bs= 64 steps/ep= 4 ms/step=   11.1 rows/s= 1474435 ep_est= 0.04s val_ev=    5ms mps_drv=1318.3MB alloc=15.0MB rss=674.6MB
+[2026-12-27 14:47:42] [bench_stack] conv   ctx=16->16 h= 64 l=2 bs=128 steps/ep= 2 ms/step=   19.8 rows/s= 1654911 ep_est= 0.04s val_ev=    6ms mps_drv=1350.4MB alloc=17.1MB rss=706.8MB
+[2026-12-27 14:47:42] [bench_stack] conv   ctx=16->16 h=128 l=2 bs= 16 steps/ep=13 ms/step=    9.0 rows/s=  453476 ep_est= 0.12s val_ev=   36ms mps_drv=1310.5MB alloc=13.6MB rss=743.6MB
+[2026-12-27 14:47:43] [bench_stack] conv   ctx=16->16 h=128 l=2 bs= 64 steps/ep= 4 ms/step=   29.5 rows/s=  554504 ep_est= 0.12s val_ev=   10ms mps_drv=1350.5MB alloc=33.7MB rss=757.3MB
+[2026-12-27 14:47:45] [bench_stack] conv   ctx=16->16 h=256 l=2 bs= 64 steps/ep= 4 ms/step=   99.7 rows/s=  164373 ep_est= 0.40s val_ev=   31ms mps_drv=2260.7MB alloc=75.2MB rss=794.0MB
+[2026-12-27 14:47:46] [bench_stack] conv   ctx=32->32 h=128 l=2 bs= 32 steps/ep= 7 ms/step=   30.4 rows/s=  269157 ep_est= 0.21s val_ev=   62ms mps_drv=2252.8MB alloc=33.9MB rss=820.4MB
+[2026-12-27 14:47:46] [bench_stack] conv   ctx=16->16 h= 64 l=1 bs= 16 steps/ep=13 ms/step=    3.6 rows/s= 1145564 ep_est= 0.05s val_ev=   14ms mps_drv=1220.8MB alloc=5.4MB rss=830.5MB
+[2026-12-27 14:47:46] [bench_stack] mlp    ctx= 8-> 8 h= 64 l=2 bs= 16 steps/ep=13 ms/step=    3.7 rows/s= 1117463 ep_est= 0.05s val_ev=   34ms mps_drv=1188.9MB alloc=4.4MB rss=859.1MB
+[2026-12-27 14:47:46] [bench_stack] mlp    ctx=16->16 h=128 l=2 bs= 32 steps/ep= 7 ms/step=    6.1 rows/s= 1336684 ep_est= 0.04s val_ev=   73ms mps_drv=1228.9MB alloc=9.5MB rss=885.7MB
+[2026-12-27 14:47:46] [bench_stack] mlp    ctx=16->16 h=128 l=2 bs= 64 steps/ep= 4 ms/step=   12.2 rows/s= 1342826 ep_est= 0.05s val_ev=    6ms mps_drv=2221.0MB alloc=15.1MB rss=892.1MB
+[2026-12-27 14:47:47] [bench_stack] mlp    ctx=16->16 h=256 l=2 bs= 64 steps/ep= 4 ms/step=   17.9 rows/s=  917543 ep_est= 0.07s val_ev=   41ms mps_drv=2221.0MB alloc=13.7MB rss=913.6MB
+[2026-12-27 14:47:48] [bench_stack] bilstm ctx=16->16 h= 64 l=1 bs= 16 steps/ep=13 ms/step=   22.8 rows/s=  179643 ep_est= 0.30s val_ev=  118ms mps_drv=1209.4MB alloc=9.0MB rss=935.0MB
+[2026-12-27 14:47:48] [bench_stack] bilstm ctx=16->16 h= 64 l=1 bs= 32 steps/ep= 7 ms/step=   23.5 rows/s=  348899 ep_est= 0.16s val_ev=   94ms mps_drv=1285.6MB alloc=11.3MB rss=938.0MB
+[2026-12-27 14:47:49] [bench_stack] bilstm ctx=32->32 h= 64 l=2 bs= 16 steps/ep=13 ms/step=   34.3 rows/s=  119297 ep_est= 0.45s val_ev=  183ms mps_drv=1352.0MB alloc=8.2MB rss=956.0MB
+[2026-12-27 14:47:50] [bench_stack] bilstm ctx=16->16 h=128 l=2 bs= 16 steps/ep=13 ms/step=   41.5 rows/s=   98680 ep_est= 0.54s val_ev=  340ms mps_drv=2438.5MB alloc=13.2MB rss=958.6MB

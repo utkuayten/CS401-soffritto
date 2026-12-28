@@ -1,0 +1,2 @@
+[parent] all workers done in 1450s
+[summary] {"study": "opt8a_graph_9f", "n_trials": 2, "n_complete": 2, "n_pruned": 0, "wall_sec_total": 2775.8962688446045, "best": {"number": 0, "val_kl": 0.04061019420623779, "params": {"graph_mode": "hidden", "K": 8, "kernel": "gauss", "log10_tau": -0.30103, "gate": 0.5, "graph_layers": 1, "learn_gate": false}, "run_id": "t00_gh_gauss_K8_t0.5_g0.5_L1"}}

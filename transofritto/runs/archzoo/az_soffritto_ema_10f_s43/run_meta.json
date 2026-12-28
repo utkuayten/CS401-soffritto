@@ -1,0 +1,33 @@
+{
+  "run_id": "az_soffritto_ema_10f_s43",
+  "arch": "soffritto_ema_swa",
+  "seed": 43,
+  "n_features": 10,
+  "hic_col": "HiC",
+  "epochs_run": 45,
+  "best_epoch_raw": 15,
+  "best_val_kl_raw": 0.03774629533290863,
+  "cap_binding": false,
+  "arms": {
+    "raw": {
+      "val": 0.03774629533290863,
+      "epoch": 15
+    },
+    "ema0.9999": {
+      "val": 0.03672971576452255,
+      "epoch": 20
+    },
+    "swa5": {
+      "val": 0.037208374589681625,
+      "epoch": 16
+    }
+  },
+  "duration_seconds": 1540.1141102313995,
+  "params": {
+    "params_total": 338960,
+    "params_trainable": 338960
+  },
+  "device": "mps",
+  "command": "repo/transofritto/archzoo_hic/train_ema_soffritto.py --n_features 10 --seed 43 --epochs 200 --patience 30 --fixed_ema 0.9999 --fixed_swa 5 --run_id az_soffritto_ema_10f_s43 --device mps --tags h1 soffritto ema swa option2 final --objective 'Soffritto full-chrom BiLSTM + EMA(0.9999)/SWA(W=5) weight averaging (10f incl. HiC, seed 43)' --notes 'EMA decay 0.9999 and SWA window 5 transferred from the val-chr6-only 9f tuning run (not re-tuned on 10f). Raw arm reproduces the multiarch Soffritto 10f baseline for the same seed.'",
+  "primary_arm": "ema0.9999"
+}
