@@ -1,0 +1,24 @@
+# Repository hygiene: ignore OS/IDE/Python junk, local-only raw data, checkpoints and scratch caches.
+# OS / IDE / Python junk
+.DS_Store
+.idea/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+*.pyo
+
+# Large raw / temporary data (kept local only)
+transofritto/data/hic/raw/
+transofritto/data/tmp/
+
+# Checkpoints: only the curated best-model set is tracked (force-added)
+*.pt
+*.pth
+
+# Derived caches
+transofritto/runs/archzoo/_opt10_cache/
+transofritto/runs/archzoo/_opt6_cache/
+transofritto/runs/final_pipeline/_teacher_cache/
+
+# In-flight HPO scratch
+transofritto/runs/final_pipeline/_hpo/h1_timemixer_*/
