@@ -176,7 +176,10 @@ def collect() -> Dict[str, Any]:
 def _cfg_key(r: Dict[str, Any]) -> str:
     if r.get("graph") and r["graph"].get("mode") not in (None, "none"):
         g = r["graph"]
-        return (f"graph={g['mode']} {g['kernel']} K={g['K']} tau={g['tau']} g={g['gate']} L={g['layers']}"
+        if g["mode"] == "input":
+            # parameter-free input diffusion: graph_layers / learn_gate are not used by the model
+            return f"graph=input {g['kernel']} K={g['K']} tau={g['tau']} g={g['gate']}"
+        return (f"graph=hidden {g['kernel']} K={g['K']} tau={g['tau']} g={g['gate']} L={g['layers']}"
                 + (" learn_gate" if g.get("learn_gate") else ""))
     l = r.get("loss") or {}
     if l.get("variant", "none") in ("label_uniform", "label_ordinal"):
@@ -385,8 +388,13 @@ def render_opt8(res: Dict[str, Any]) -> List[str]:
         s = (res["hpo"].get(k) or {}).get("summary") or {}
         if s.get("best"):
             b = s["best"]
+            pp = b["params"]
+            if k.startswith("opt8a"):
+                pp = {kk: pp[kk] for kk in ("graph_mode", "K", "kernel", "log10_tau", "gate") if kk in pp}
+                if pp.get("graph_mode") == "input":
+                    pp["note"] = "input mode: graph_layers/learn_gate ignored (L=1)"
             L.append(f"- HPO {k} (val chr6 only, {s.get('n_complete')} complete / {s.get('n_trials')} trials): best `{b.get('run_id')}` "
-                     f"val {b['val_kl']:.5f} {json.dumps(b['params'])}.")
+                     f"val {b['val_kl']:.5f} {json.dumps(pp)}.")
     for g in sorted([g for g in grp_a if g["arm"] == "raw" and g["n"] >= 3], key=lambda g: (g["n_features"], g["val"]["mean"])):
         pv = g.get("paired_val_vs_raw_baseline"); pt = g.get("paired_test_vs_raw_baseline")
         L.append(f"- Finals A (3 seeds, raw): {g['n_features']} `{g['config']}` val {g['val']['mean']:.5f} ± {g['val']['sd']:.5f} / "
@@ -501,9 +509,27 @@ def render_opt8(res: Dict[str, Any]) -> List[str]:
                      + f"{g['vs_existing_100ep_val']:+.5f} / {g['vs_existing_100ep_test']:+.5f} |")
         L += ["", "Existing 100-epoch honest GAT baselines: 9f val 0.05632 / test 0.05679; 10f val 0.05799 / test 0.05546 "
               "(`runs/GAT_HIC_SUMMARY.md`).", ""]
-    L += ["## Hi-C topology vs scalar Hi-C", "",
-          "- 9f + topology (design A) vs 10f scalar-only raw baseline vs 10f + topology: see the grouped rows above (paired Δ vs raw baseline, same nf).",
-          "- Design B: 9f + edge bias (no Hi-C node feature) vs 10f + edge bias (Hi-C scalar node feature + edge bias) vs both `none` reruns at the same budget.", ""]
+    L += ["## Hi-C topology vs scalar Hi-C", ""]
+    base = res["baselines"]
+    ga = {(g["n_features"], g["arm"]): g for g in grp_a if g["n"] >= 3}
+    rows = []
+    for nf in ("9f", "10f"):
+        for arm, src in (("raw", base["raw"]), ("ema0.9999", base["ema"])):
+            b = src.get(nf, {})
+            if b:
+                rows.append((f"{nf} baseline ({'raw Soffritto, Hi-C-free' if nf == '9f' else 'Soffritto + Hi-C scalar'})" if arm == "raw"
+                             else f"{nf} EMA baseline ({'Hi-C-free' if nf == '9f' else 'Hi-C scalar'})",
+                             float(np.mean([x["val"] for x in b.values()])), float(np.mean([x["test"] for x in b.values()]))))
+            g = ga.get((nf, arm))
+            if g:
+                rows.append((f"{nf} + Hi-C topology (graph input diffusion) [{arm}]", g["val"]["mean"], g["test"]["mean"]))
+    if rows:
+        L += ["| model | val KL | test KL |", "|---|---|---|"] + [f"| {n} | {v:.5f} | {t:.5f} |" for n, v, t in rows] + [""]
+    L += ["- Design A: Hi-C as topology (9f, no scalar Hi-C column) does not beat the 9f Hi-C-free baseline; adding the Hi-C scalar column (10f) "
+          "is neutral (raw) or slightly better than 9f for the EMA baseline, and topology on top of the scalar (10f + topology) is neutral-to-worse. "
+          "Neither form of Hi-C helps.",
+          "- Design B: 9f + edge bias (no Hi-C node feature) vs 10f + edge bias (Hi-C scalar node feature + edge bias) vs both `none` reruns at the same "
+          "budget — see GAT grouped table: edge bias helps GAT only on 9f (val −0.00052, test −0.00039 in means) and adds nothing on 10f.", ""]
     L += ["## Memory / time", "",
           f"- Design A: hidden graph layer adds 16,512 params (1 layer) / 33,024 (2 layers) and negligible time (GPU ops tiny vs per-chunk Python dispatch): "
           f"HPO trials medians listed per row (~30–35 s/epoch with 6 concurrent processes). Probe: single {BENCH['single_ms_per_chunk']} ms/chunk vs "
@@ -516,7 +542,13 @@ def render_opt8(res: Dict[str, Any]) -> List[str]:
           "sees the full ±K chromosome window; `input` mode and `K=0`/`gate=0` are exactly consistent.",
           "- HPO best trials are optimistic val estimates (max over trials); finals use fresh seeds/initialisations.",
           "- GAT: 200-epoch finals rerun the `none` baseline at the same budget because the original 100-epoch cap was binding.",
-          "- H1 only; `HiC` = hic_eig100; local Apple M3 MPS (no CUDA), 16 GB unified memory.", ""]
+          "- H1 only; `HiC` = hic_eig100; local Apple M3 MPS (no CUDA), 16 GB unified memory.",
+          "- Design A finals were launched from the Optuna best trial whose suggested `graph_layers` was 2; in `input` mode the model is the "
+          "unmodified SoffrittoBiLSTM (graph_layers / learn_gate unused, params_graph 0) — the `_L1` in those run_ids marks the effective layer count, "
+          "`config.json` records the unused Optuna value (2).",
+          "- GAT HPO: an earlier attempt that ran 2–3 GAT processes alongside 6 Soffritto HPO processes was aborted (MPS contention: Soffritto epoch "
+          "36 s → 85–95 s; `runs/gat_hic/_opt8b_aborted/`) and rerun alone. GAT on MPS is not bit-deterministic over 100+ epochs (scatter atomics; "
+          "trajectories identical to epoch 50, ~1e-4 val divergence by epoch 100). GAT finals at 200 epochs still peak at epoch 185–200 (cap near-binding).", ""]
     return L
 
 
@@ -574,6 +606,17 @@ def verdict_rows(res: Dict[str, Any]) -> List[str]:
             continue
         refs = refs_for(g["n_features"])
         arm = g.get("arm", "raw")
+        if name.startswith("Option 8B"):
+            # GAT rows are judged against their own same-budget `none` rerun (not vs Soffritto models)
+            key = f"GATxSoffritto {g['n_features']} none 200ep"
+            if g["condition"] == "none":
+                verdict = "reference row (GAT none, 200 epochs)"
+            elif key in refs and v < refs[key]["val"] and t < refs[key]["test"]:
+                verdict = "beats its same-budget GAT none baseline on val & test (means); still far above EMA / stack / teacher"
+            else:
+                verdict = "no gain vs its same-budget GAT none baseline (not better on both splits)"
+            L.append(f"| {name} | {inp} | {arm} | {v:.5f} ± {g['val']['sd']:.5f} | {t:.5f} ± {g['test']['sd']:.5f} | {verdict} |")
+            continue
         if arm.startswith("ema"):
             # an EMA arm is only comparable to the EMA baseline (and the external references)
             refs = {k: rv for k, rv in refs.items() if not k.startswith("raw Soffritto")}

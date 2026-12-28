@@ -115,6 +115,26 @@ alpha_ij = softmax_j( LeakyReLU(a^T [W_r x_i + W_l x_j]) + b_ij )      (BiasGATv
   because the existing 100-epoch cap is binding: best epoch 97–100 in every run).
 * Results: `transofritto/runs/archzoo/OPT8_HIC_TOPOLOGY_REPORT.md` (Design B) and
   `transofritto/runs/gat_hic/_opt8b_hpo/`, `_opt8b_finals/`.
+* **HPO (val chr6 only, seed 42, 100 ep / patience 20, 11 trials, 9f).** `none` 0.05422; every edge
+  config beat it: best `laplace τ=0.5 s=2` **0.05149** (−0.00273), `laplace τ=0.5 s=4` 0.05178,
+  `gauss τ=0.5 s=2` 0.05187, `gauss τ=1.0 s=2` 0.05213, `laplace τ=1.0 s=2` 0.05246,
+  `gauss τ=0.5 s=4` 0.05276, `gauss τ=0.5 s=1` 0.05301, `laplace τ=0.5 s=0.5` 0.05309,
+  `gauss τ=0.5 s=0.5` 0.05335, `laplace τ=0.5 s=1` 0.05355. Larger scale (2–4) and smaller τ help.
+* **Finals (3 seeds, 200 ep / patience 30 — the existing 100-epoch cap was binding; paired `none`
+  rerun at the same budget).**
+
+  | nf | condition | val KL | test KL | paired Δ val vs none | paired Δ test vs none | Δ val / test vs 100-ep baseline |
+  |---|---|---|---|---|---|---|
+  | 9f | none (200 ep) | 0.04614 ± 0.00048 | 0.04624 ± 0.00101 | reference | | −0.01018 / −0.01055 |
+  | 9f | edge laplace τ=0.5 s=2 | 0.04563 ± 0.00071 | 0.04586 ± 0.00125 | **−0.00052 ± 0.00023 (3/3)** | −0.00039 ± 0.00046 (2/3) | −0.01069 / −0.01093 |
+  | 10f | none (200 ep, Hi-C scalar only) | 0.04775 ± 0.00147 | 0.04470 ± 0.00155 | reference | | −0.01024 / −0.01076 |
+  | 10f | edge laplace τ=0.5 s=2 (+ scalar) | 0.04766 ± 0.00130 | 0.04495 ± 0.00111 | −0.00009 ± 0.00045 (2/3) | +0.00025 ± 0.00045 (1/3) | −0.01033 / −0.01051 |
+
+  **Verdict:** the Hi-C attention edge bias gives a small, consistent val gain **for the Hi-C-free
+  9f GAT** (3/3 seeds, ~1.1%) and a small test gain in 2/3 seeds, but adds **nothing** on top of
+  the Hi-C scalar node feature (10f). The epoch budget matters far more than Hi-C (200 vs 100
+  epochs: −0.010 val / −0.011 test for both arms). GAT remains far behind Soffritto (0.0393 raw)
+  and EMA/stack/teacher (~0.036–0.037): best GAT 0.04563 / 0.04586.
 
 ```bash
 cd "/Users/ozgun/ivmeX/Default Project/transofritto"; PY=/opt/anaconda3/envs/sago/bin/python
