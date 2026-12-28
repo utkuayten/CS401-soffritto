@@ -205,6 +205,19 @@ def main() -> int:
     except Exception as _e:  # noqa: BLE001
         _o78 = None
         print(f"[opt78] skipped: {_e!r}")
+    # ---- Options 3 & 4 (xLSTM / TimeMixer full-chromosome backbones); optional, read from saved JSONs ----
+    try:
+        from transofritto.archzoo_hic.summarize_opt34 import collect as _collect34, render_tables as _render34
+        _o34 = _collect34()
+        res["opt3"] = {"hpo": {k: v["summary"] for k, v in _o34["hpo"].items() if k.startswith("xlstm")},
+                       "finals": _o34["finals"]["xlstm"], "groups": _o34["groups"]["xlstm"]}
+        res["opt4"] = {"hpo": {k: v["summary"] for k, v in _o34["hpo"].items() if k.startswith("timemixer")},
+                       "finals": _o34["finals"]["timemixer"], "groups": _o34["groups"]["timemixer"]}
+        res["opt34_bench"] = _o34.get("bench")
+        res["opt34_smoke"] = _o34.get("smoke")
+    except Exception as _e:  # noqa: BLE001
+        _o34 = None
+        print(f"[opt34] skipped: {_e!r}")
     write_json(os.path.join(str(ARCHZOO_RUNS_DIR), "RESULTS.json"), jsonable(res))
 
     L: List[str] = ["# archzoo_hic — auto-generated tables (from saved metrics JSONs)", "",
@@ -340,6 +353,8 @@ def main() -> int:
 
     if _o78 is not None:
         L += ["", "---", ""] + _render78(_o78)
+    if _o34 is not None and (_o34["finals"]["xlstm"] or _o34["finals"]["timemixer"] or _o34["hpo"]):
+        L += ["", "---", ""] + _render34(_o34)
     with open(os.path.join(str(ARCHZOO_RUNS_DIR), "TABLES.md"), "w") as f:
         f.write("\n".join(L) + "\n")
     print(f"wrote RESULTS.json and TABLES.md ({len(L)} lines); stack runs={len(sf)}, ema finals={len(ef)}, "
