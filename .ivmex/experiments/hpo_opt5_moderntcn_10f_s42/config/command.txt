@@ -1,0 +1,1 @@
+/opt/anaconda3/envs/sago/bin/python /Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/archzoo_hic/tune_opt5.py --arch moderntcn --study opt5_moderntcn_10f --nf 10 --workers 3 --trials_per_worker 6 --epochs 70 --patience 20 --device mps

@@ -1,0 +1,18 @@
+# run_id|cell|data_csv (relative to project dir)|mode (hic|nohic)|train_chroms ("-" = default 1-22 except 6,9)
+# Phase 2 A: H1 with HiC (best Optuna trial 15 config)
+final_h1_hic_best|H1|data/H1_genomic_hic.csv|hic|-
+# Phase 2 B: H1 without HiC (paired ablation, same config/seed)
+final_h1_nohic_best|H1|repo/transofritto/data/H1_genomic.csv|nohic|-
+# Phase 2 C: other cells with HiC (H1 best hyperparameters)
+final_H9_hic_best|H9|data/H9_genomic_hic.csv|hic|-
+final_HCT116_hic_best|HCT116|data/HCT116_genomic_hic.csv|hic|-
+final_mESC_hic_best|mESC|data/mESC_genomic_hic.csv|hic|1 2 3 4 5 7 8 10 11 12 13 14 15 16 17 18 19
+final_mNPC_hic_best|mNPC|data/mNPC_genomic_hic.csv|hic|1 2 3 4 5 7 8 10 11 12 13 14 15 16 17 18 19
+# Phase 2 D: other cells without HiC (paired ablations)
+final_H9_nohic_best|H9|repo/transofritto/data/H9_genomic.csv|nohic|-
+final_HCT116_nohic_best|HCT116|repo/transofritto/data/HCT116_genomic.csv|nohic|-
+final_mESC_nohic_best|mESC|repo/transofritto/data/mESC_genomic.csv|nohic|1 2 3 4 5 7 8 10 11 12 13 14 15 16 17 18 19
+final_mNPC_nohic_best|mNPC|repo/transofritto/data/mNPC_genomic.csv|nohic|1 2 3 4 5 7 8 10 11 12 13 14 15 16 17 18 19
+# Phase 2 E: H1 alternative Hi-C channels (10th feature = HiC_eig250 / HiC_locoe50)
+final_h1_hic_eig250|H1|data/tmp/H1_genomic_hic_alt_eig250.csv|hic|-
+final_h1_hic_locoe50|H1|data/tmp/H1_genomic_hic_alt_locoe50.csv|hic|-

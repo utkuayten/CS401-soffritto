@@ -1,0 +1,38 @@
+{
+  "arch": "moderntcn",
+  "arch_config": {
+    "dims": [
+      26,
+      52
+    ],
+    "num_blocks": [
+      1,
+      1
+    ],
+    "large_size": [
+      15,
+      15
+    ],
+    "ffn_ratio": 4.0,
+    "dropout": 0.0,
+    "head_dropout": 0.1,
+    "patch_size": 16,
+    "small_size": 5,
+    "use_multi_scale": true,
+    "downsample_ratio": 2
+  },
+  "lr": 0.0010353642180133491,
+  "weight_decay": 0.03349546261225178,
+  "grad_clip": 1.0,
+  "lr_schedule": "constant",
+  "optimizer": "AdamW",
+  "batch_size": 8,
+  "epochs": 350,
+  "patience": 40,
+  "min_delta": 1e-05,
+  "tag": "d26-52_b1-1_k15-15_ps16_dr0",
+  "n_features": 10,
+  "hic_col": "HiC",
+  "ema_decay": 0.0,
+  "ema_warmup_epochs": 1.0
+}

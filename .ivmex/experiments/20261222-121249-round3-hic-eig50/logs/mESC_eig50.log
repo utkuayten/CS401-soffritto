@@ -1,0 +1,59 @@
+[mESC] rows=43121 chroms=19 kind=mcool norm=weight res=[1000, 2000, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000, 2500000, 5000000, 10000000] norms=['KR', 'VC', 'VC_SQRT', 'weight'] bin_alignment=OK
+[mESC] chr1: keep=3825/3910 valid_rows=3742/3753 r2stage=0.901 rGD=0.473 flip=False norm=weight eig1=609.9193215539766 (12.0s, total 12s)
+[mESC] chr2: keep=3492/3643 valid_rows=2956/2961 r2stage=0.928 rGD=0.414 flip=True norm=weight eig1=983.049511403046 (9.1s, total 21s)
+[mESC] chr3: keep=3110/3201 valid_rows=2642/2645 r2stage=0.893 rGD=0.536 flip=False norm=weight eig1=487.2624457506837 (6.3s, total 27s)
+[mESC] chr4: keep=2921/3131 valid_rows=2860/2969 r2stage=0.922 rGD=0.533 flip=True norm=weight eig1=877.5660902618034 (5.4s, total 33s)
+[mESC] chr5: keep=2876/3037 valid_rows=2848/2936 r2stage=0.931 rGD=0.477 flip=True norm=weight eig1=946.5894156847352 (5.1s, total 38s)
+[mESC] chr6: keep=2900/2995 valid_rows=2634/2655 r2stage=0.905 rGD=0.314 flip=True norm=weight eig1=711.1047107906181 (5.2s, total 43s)
+[mESC] chr7: keep=2551/2909 valid_rows=2380/2484 r2stage=0.902 rGD=0.435 flip=True norm=weight eig1=778.6994922884753 (3.7s, total 47s)
+[mESC] chr8: keep=2473/2589 valid_rows=2445/2471 r2stage=0.912 rGD=0.524 flip=False norm=weight eig1=805.8900704103694 (3.3s, total 50s)
+[mESC] chr9: keep=2406/2492 valid_rows=2062/2070 r2stage=0.922 rGD=0.432 flip=True norm=weight eig1=704.6299500901077 (3.0s, total 53s)
+[mESC] chr10: keep=2525/2614 valid_rows=2145/2149 r2stage=0.902 rGD=0.475 flip=True norm=weight eig1=641.7140433845872 (3.5s, total 57s)
+[mESC] chr11: keep=2365/2442 valid_rows=2159/2163 r2stage=0.901 rGD=0.524 flip=False norm=weight eig1=959.9602176605218 (2.9s, total 60s)
+[mESC] chr12: keep=2208/2403 valid_rows=1977/2032 r2stage=0.917 rGD=0.301 flip=False norm=weight eig1=659.4178206492888 (2.4s, total 62s)
+[mESC] chr13: keep=2271/2409 valid_rows=2165/2204 r2stage=0.829 rGD=0.371 flip=False norm=weight eig1=476.105830599664 (2.6s, total 65s)
+[mESC] chr14: keep=2247/2499 valid_rows=2008/2035 r2stage=0.918 rGD=0.415 flip=False norm=weight eig1=584.5811388494137 (2.6s, total 67s)
+[mESC] chr15: keep=2011/2081 valid_rows=1660/1664 r2stage=0.926 rGD=0.584 flip=False norm=weight eig1=713.6960387970813 (1.9s, total 69s)
+[mESC] chr16: keep=1894/1965 valid_rows=1690/1692 r2stage=0.919 rGD=0.494 flip=False norm=weight eig1=607.9967365383155 (1.5s, total 71s)
+[mESC] chr17: keep=1794/1900 valid_rows=1739/1759 r2stage=0.917 rGD=0.499 flip=False norm=weight eig1=631.9986237136557 (1.3s, total 72s)
+[mESC] chr18: keep=1745/1815 valid_rows=1467/1472 r2stage=0.896 rGD=0.345 flip=True norm=weight eig1=490.22420699319554 (1.2s, total 73s)
+[mESC] chr19: keep=1153/1229 valid_rows=1003/1007 r2stage=0.879 rGD=0.405 flip=True norm=weight eig1=505.74585757491786 (0.4s, total 73s)
+[mESC] updated /Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/mESC_hic50kb.csv (+3 cols at end, 20 cols total)
+[mESC] updated /Users/ozgun/ivmeX/Default Project/transofritto/data/mESC_genomic_hic.csv (+HiC_eig50 at end, 33 cols total)
+[mESC] wrote /Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/mESC_qc.eig50.json
+[mESC] summary: {
+ "n_valid_rows": 42582,
+ "frac_valid_rows": 0.98750028988196,
+ "mean": 0.024333930668353366,
+ "sd": 1.0066097773032459,
+ "min": -1.6008816366053689,
+ "max": 2.028848155644983,
+ "n_zero_valid_rows": 0,
+ "r_2stage": 0.8911584362034228,
+ "pearson_n_2stage": 42582,
+ "r_gene_density": 0.43711592068822863,
+ "pearson_n_gene_density": 42582,
+ "r_eig100": 0.9903703222620927,
+ "pearson_n_eig100": 42517,
+ "r_eig250": 0.9437077464272411
+}
+[mESC] checks: {'valid_rows_nonzero_feature': 42582, 'valid_rows_zero_feature': 0, 'invalid_rows_nonzero_feature': 0, 'n_nan_feature': 0, 'n_inf_feature': 0}
+[mESC] runtime 73.6 s
+       74.21 real       145.75 user         1.37 sys
+          1455521792  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              267113  page reclaims
+                   2  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               27865  voluntary context switches
+                 242  involuntary context switches
+       1891827083999  instructions retired
+        545781590738  cycles elapsed
+           887834280  peak memory footprint

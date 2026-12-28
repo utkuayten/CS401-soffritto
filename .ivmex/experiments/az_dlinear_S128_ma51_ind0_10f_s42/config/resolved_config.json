@@ -1,0 +1,22 @@
+{
+  "arch": "dlinear",
+  "arch_config": {
+    "seg_len": 128,
+    "moving_avg": 51,
+    "individual": false
+  },
+  "lr": 0.000563703939073907,
+  "weight_decay": 4.544704141904794e-05,
+  "grad_clip": 1.0,
+  "lr_schedule": "constant",
+  "optimizer": "AdamW",
+  "batch_size": 8,
+  "epochs": 800,
+  "patience": 80,
+  "min_delta": 1e-05,
+  "tag": "S128_ma51_ind0",
+  "n_features": 10,
+  "hic_col": "HiC",
+  "ema_decay": 0.0,
+  "ema_warmup_epochs": 1.0
+}

@@ -1,0 +1,26 @@
+{
+  "arch_config": {
+    "d_model": 64,
+    "n_heads": 4,
+    "num_layers": 2,
+    "d_ff": 256,
+    "dropout": 0.1,
+    "rt2_concat": false,
+    "norm_first": false
+  },
+  "mode": "teacher_history",
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "grad_clip": 1.0,
+  "lr_schedule": "constant",
+  "optimizer": "AdamW",
+  "batch_size": 256,
+  "epochs": 100,
+  "patience": 16,
+  "min_delta": 1e-05,
+  "tag": "d64_e2_h4_ff256_dr0.1_rt0_nf0",
+  "n_features": 9,
+  "hic_col": null,
+  "seq_len": 32,
+  "label_len": 16
+}

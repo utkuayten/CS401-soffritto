@@ -1,0 +1,1 @@
+PYTHONPATH=repo /opt/anaconda3/envs/sago/bin/python repo/transofritto/archzoo_hic/tune_opt34.py --arch timemixer --study timemixer_9f_confirm --nf 9 --workers 3 --epochs 300 --patience 60 --seed 42 --device mps --fixed_configs runs/archzoo/_opt34_hpo/timemixer_9f/confirm_configs.json

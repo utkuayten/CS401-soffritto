@@ -1,0 +1,456 @@
+{
+ "cell": "mESC",
+ "comp_bw": "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/raw/mESC/4DNFI92FVZRB.compartments.bw",
+ "insul_bw": "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/raw/mESC/4DNFIMVJ2YV3.insulation.bw",
+ "per_chrom": {
+  "chr1": {
+   "r_2stage": 0.9127744133707609,
+   "n_2stage": 767,
+   "flipped": false,
+   "r_gene_density": 0.6387095662259092,
+   "n_valid_rows": 3752,
+   "n_rows": 3753,
+   "record_widths": [
+    250000
+   ],
+   "insul": {
+    "n_valid_rows": 3704,
+    "n_rows": 3753,
+    "rec_widths": [
+     5000
+    ],
+    "partial_bins_lt10rec": 81,
+    "full_bins": 3623,
+    "r_2stage_rows": 0.2209795966649412,
+    "r_gene_density_rows": 0.05378390720169624
+   }
+  },
+  "chr2": {
+   "r_2stage": 0.926800375108809,
+   "n_2stage": 700,
+   "flipped": false,
+   "r_gene_density": 0.5475586578996334,
+   "n_valid_rows": 2958,
+   "n_rows": 2961,
+   "record_widths": [
+    250000
+   ],
+   "insul": {
+    "n_valid_rows": 2944,
+    "n_rows": 2961,
+    "rec_widths": [
+     5000
+    ],
+    "partial_bins_lt10rec": 21,
+    "full_bins": 2923,
+    "r_2stage_rows": 0.288999825439249,
+    "r_gene_density_rows": 0.06875914820406646
+   }
+  },
+  "chr3": {
+   "r_2stage": 0.9142495865072334,
+   "n_2stage": 624,
+   "flipped": false,
+   "r_gene_density": 0.643010238028287,
+   "n_valid_rows": 2644,
+   "n_rows": 2645,
+   "record_widths": [
+    250000
+   ],
+   "insul": {
+    "n_valid_rows": 2626,
+    "n_rows": 2645,
+    "rec_widths": [
+     5000
+    ],
+    "partial_bins_lt10rec": 30,
+    "full_bins": 2596,
+    "r_2stage_rows": 0.1975148301417844,
+    "r_gene_density_rows": 0.019167477547295343
+   }
+  },
+  "chr4": {
+   "r_2stage": 0.9043798594945741,
+   "n_2stage": 579,
+   "flipped": false,
+   "r_gene_density": 0.6809269611825326,
+   "n_valid_rows": 2857,
+   "n_rows": 2969,
+   "record_widths": [
+    250000
+   ],
+   "insul": {
+    "n_valid_rows": 2800,
+    "n_rows": 2969,
+    "rec_widths": [
+     5000
+    ],
+    "partial_bins_lt10rec": 63,
+    "full_bins": 2737,
+    "r_2stage_rows": 0.38895185734621934,
+    "r_gene_density_rows": 0.13751146459895638
+   }
+  },
+  "chr5": {
+   "r_2stage": 0.9309774738018525,
+   "n_2stage": 578,
+   "flipped": false,
+   "r_gene_density": 0.6499524855108438,
+   "n_valid_rows": 2865,
+   "n_rows": 2936,
+   "record_widths": [
+    250000
+   ],
+   "insul": {
+    "n_valid_rows": 2803,
+    "n_rows": 2936,
+    "rec_widths": [
+     5000
+    ],
+    "partial_bins_lt10rec": 53,
+    "full_bins": 2750,
+    "r_2stage_rows": 0.2666080985493297,
+    "r_gene_density_rows": 0.08419480697235819
+   }
+  },
+  "chr6": {
+   "r_2stage": 0.9146676092046472,
+   "n_2stage": 581,
+   "flipped": false,
+   "r_gene_density": 0.42866416195288237,
+   "n_valid_rows": 2644,
+   "n_rows": 2655,
+   "record_widths": [
+    250000
+   ],
+   "insul": {
+    "n_valid_rows": 2595,
+    "n_rows": 2655,
+    "rec_widths": [
+     5000
+    ],
+    "partial_bins_lt10rec": 58,
+    "full_bins": 2537,
+    "r_2stage_rows": 0.19239883675750533,
+    "r_gene_density_rows": 0.05991331095946393
+   }
+  },
+  "chr7": {
+   "r_2stage": 0.9036785215861436,
+   "n_2stage": 511,
+   "flipped": false,
+   "r_gene_density": 0.5877022279564414,
+   "n_valid_rows": 2371,
+   "n_rows": 2484,
+   "record_widths": [
+    250000
+   ],
+   "insul": {
+    "n_valid_rows": 2302,
+    "n_rows": 2484,
+    "rec_widths": [
+     5000
+    ],
+    "partial_bins_lt10rec": 96,
+    "full_bins": 2206,
+    "r_2stage_rows": 0.2224373109270664,
+    "r_gene_density_rows": 0.15983056648841543
+   }
+  },
+  "chr8": {
+   "r_2stage": 0.9284773456056282,
+   "n_2stage": 495,
+   "flipped": false,
+   "r_gene_density": 0.7026401612595375,
+   "n_valid_rows": 2451,
+   "n_rows": 2471,
+   "record_widths": [
+    250000
+   ],
+   "insul": {
+    "n_valid_rows": 2416,
+    "n_rows": 2471,
+    "rec_widths": [
+     5000
+    ],
+    "partial_bins_lt10rec": 45,
+    "full_bins": 2371,
+    "r_2stage_rows": 0.1577241988417483,
+    "r_gene_density_rows": 0.060701843210596275
+   }
+  },
+  "chr9": {
+   "r_2stage": 0.9171801114072461,
+   "n_2stage": 482,
+   "flipped": false,
+   "r_gene_density": 0.5999471934501478,
+   "n_valid_rows": 2062,
+   "n_rows": 2070,
+   "record_widths": [
+    250000
+   ],
+   "insul": {
+    "n_valid_rows": 2054,
+    "n_rows": 2070,
+    "rec_widths": [
+     5000
+    ],
+    "partial_bins_lt10rec": 26,
+    "full_bins": 2028,
+    "r_2stage_rows": 0.17359076785027355,
+    "r_gene_density_rows": 0.0003767573379344157
+   }
+  },
+  "chr10": {
+   "r_2stage": 0.9070524948614618,
+   "n_2stage": 505,
+   "flipped": false,
+   "r_gene_density": 0.5628900976203033,
+   "n_valid_rows": 2148,
+   "n_rows": 2149,
+   "record_widths": [
+    250000
+   ],
+   "insul": {
+    "n_valid_rows": 2135,
+    "n_rows": 2149,
+    "rec_widths": [
+     5000
+    ],
+    "partial_bins_lt10rec": 17,
+    "full_bins": 2118,
+    "r_2stage_rows": 0.16775972086519295,
+    "r_gene_density_rows": 0.10324594263151116
+   }
+  },
+  "chr11": {
+   "r_2stage": 0.9060852523241315,
+   "n_2stage": 474,
+   "flipped": false,
+   "r_gene_density": 0.6762602475064846,
+   "n_valid_rows": 2162,
+   "n_rows": 2163,
+   "record_widths": [
+    250000
+   ],
+   "insul": {
+    "n_valid_rows": 2147,
+    "n_rows": 2163,
+    "rec_widths": [
+     5000
+    ],
+    "partial_bins_lt10rec": 19,
+    "full_bins": 2128,
+    "r_2stage_rows": 0.27237443346362994,
+    "r_gene_density_rows": 0.06539782373074134
+   }
+  },
+  "chr12": {
+   "r_2stage": 0.9227653125158837,
+   "n_2stage": 441,
+   "flipped": false,
+   "r_gene_density": 0.33700292871542664,
+   "n_valid_rows": 1973,
+   "n_rows": 2032,
+   "record_widths": [
+    250000
+   ],
+   "insul": {
+    "n_valid_rows": 1937,
+    "n_rows": 2032,
+    "rec_widths": [
+     5000
+    ],
+    "partial_bins_lt10rec": 24,
+    "full_bins": 1913,
+    "r_2stage_rows": 0.15809331856602235,
+    "r_gene_density_rows": 0.01538575885796877
+   }
+  },
+  "chr13": {
+   "r_2stage": 0.8257412879339212,
+   "n_2stage": 455,
+   "flipped": false,
+   "r_gene_density": 0.47630369256204297,
+   "n_valid_rows": 2170,
+   "n_rows": 2204,
+   "record_widths": [
+    250000
+   ],
+   "insul": {
+    "n_valid_rows": 2124,
+    "n_rows": 2204,
+    "rec_widths": [
+     5000
+    ],
+    "partial_bins_lt10rec": 49,
+    "full_bins": 2075,
+    "r_2stage_rows": 0.05560120155979999,
+    "r_gene_density_rows": -0.044609534445428894
+   }
+  },
+  "chr14": {
+   "r_2stage": 0.9268600124701794,
+   "n_2stage": 450,
+   "flipped": false,
+   "r_gene_density": 0.5079051629147405,
+   "n_valid_rows": 2010,
+   "n_rows": 2035,
+   "record_widths": [
+    250000
+   ],
+   "insul": {
+    "n_valid_rows": 1979,
+    "n_rows": 2035,
+    "rec_widths": [
+     5000
+    ],
+    "partial_bins_lt10rec": 25,
+    "full_bins": 1954,
+    "r_2stage_rows": 0.21812315560458512,
+    "r_gene_density_rows": 0.0847606777541377
+   }
+  },
+  "chr15": {
+   "r_2stage": 0.9202847603155362,
+   "n_2stage": 403,
+   "flipped": false,
+   "r_gene_density": 0.7418863394345443,
+   "n_valid_rows": 1663,
+   "n_rows": 1664,
+   "record_widths": [
+    250000
+   ],
+   "insul": {
+    "n_valid_rows": 1655,
+    "n_rows": 1664,
+    "rec_widths": [
+     5000
+    ],
+    "partial_bins_lt10rec": 14,
+    "full_bins": 1641,
+    "r_2stage_rows": 0.2782851574881493,
+    "r_gene_density_rows": 0.12936862688255593
+   }
+  },
+  "chr16": {
+   "r_2stage": 0.9291028012180715,
+   "n_2stage": 378,
+   "flipped": false,
+   "r_gene_density": 0.6039832059387348,
+   "n_valid_rows": 1692,
+   "n_rows": 1692,
+   "record_widths": [
+    250000
+   ],
+   "insul": {
+    "n_valid_rows": 1686,
+    "n_rows": 1692,
+    "rec_widths": [
+     5000
+    ],
+    "partial_bins_lt10rec": 16,
+    "full_bins": 1670,
+    "r_2stage_rows": 0.25666599658737005,
+    "r_gene_density_rows": 0.056268177663094845
+   }
+  },
+  "chr17": {
+   "r_2stage": 0.9107992371167742,
+   "n_2stage": 362,
+   "flipped": false,
+   "r_gene_density": 0.6064747824462051,
+   "n_valid_rows": 1749,
+   "n_rows": 1759,
+   "record_widths": [
+    250000
+   ],
+   "insul": {
+    "n_valid_rows": 1710,
+    "n_rows": 1759,
+    "rec_widths": [
+     5000
+    ],
+    "partial_bins_lt10rec": 39,
+    "full_bins": 1671,
+    "r_2stage_rows": 0.3067006695594437,
+    "r_gene_density_rows": 0.15038410571891053
+   }
+  },
+  "chr18": {
+   "r_2stage": 0.9112011364826814,
+   "n_2stage": 351,
+   "flipped": false,
+   "r_gene_density": 0.38358306252731916,
+   "n_valid_rows": 1472,
+   "n_rows": 1472,
+   "record_widths": [
+    250000
+   ],
+   "insul": {
+    "n_valid_rows": 1461,
+    "n_rows": 1472,
+    "rec_widths": [
+     5000
+    ],
+    "partial_bins_lt10rec": 22,
+    "full_bins": 1439,
+    "r_2stage_rows": 0.08978943122237651,
+    "r_gene_density_rows": 0.06498856623472107
+   }
+  },
+  "chr19": {
+   "r_2stage": 0.8989812428029166,
+   "n_2stage": 230,
+   "flipped": false,
+   "r_gene_density": 0.48769840287099553,
+   "n_valid_rows": 1003,
+   "n_rows": 1007,
+   "record_widths": [
+    250000
+   ],
+   "insul": {
+    "n_valid_rows": 996,
+    "n_rows": 1007,
+    "rec_widths": [
+     5000
+    ],
+    "partial_bins_lt10rec": 12,
+    "full_bins": 984,
+    "r_2stage_rows": 0.15509106259506117,
+    "r_gene_density_rows": 0.023530216147030686
+   }
+  }
+ },
+ "comp": {
+  "r_2stage_rows": 0.8826923996668516,
+  "r_gene_density_rows": 0.43733619458041073,
+  "n_valid_rows": 42646,
+  "mean": 0.058525350353330195,
+  "sd": 0.5588370352639123,
+  "min": -1.1740633249282837,
+  "max": 1.6438515186309814,
+  "z_score": {
+   "over": "unique finite 250 kb bins (genome-wide, ddof=0), same convention as H1",
+   "n_bins": 9366,
+   "mean_before": 0.04595043442171981,
+   "sd_before": 0.5562732690407005
+  },
+  "mean_z": 0.0226056448017365,
+  "sd_z": 1.004608825137311,
+  "min_z": -2.1931914174586304,
+  "max_z": 2.872511000454648,
+  "r_2stage_rows_after_z": 0.8826923996659736
+ },
+ "insul": {
+  "n_valid_rows": 42074,
+  "r_2stage_rows": 0.221468122904004,
+  "r_gene_density_rows": 0.07085499934202392,
+  "mean": -0.011226160423725212,
+  "sd": 0.24003413674923668,
+  "min": -1.5613725900650024,
+  "max": 1.3262081742286682,
+  "bins_lt10_records": 710
+ },
+ "runtime_sec": 0.5
+}

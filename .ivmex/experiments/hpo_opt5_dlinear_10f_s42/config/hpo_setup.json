@@ -1,0 +1,48 @@
+{
+  "created_at": "2026-12-28T05:34:14",
+  "arch": "dlinear",
+  "study": "opt5_dlinear_10f",
+  "n_features": 10,
+  "epochs_cap": 250,
+  "patience": 50,
+  "seed": 42,
+  "device": "mps",
+  "cpu_threads": null,
+  "workers": 2,
+  "trials_per_worker": 8,
+  "search_space": {
+    "seg_len": [
+      128,
+      256,
+      512
+    ],
+    "moving_avg": [
+      7,
+      15,
+      25,
+      51
+    ],
+    "individual": [
+      false,
+      true
+    ],
+    "lr": "log-uniform [3e-4, 8e-3]",
+    "weight_decay": "log-uniform [1e-5, 1e-1]",
+    "fixed": {
+      "batch_size": 8
+    }
+  },
+  "optimizer": "AdamW, constant lr, grad_clip 1.0",
+  "data": {
+    "train_chroms": "1..22 except 6,9",
+    "val_chroms": [
+      6
+    ],
+    "test_chroms": [],
+    "note": "val chr6 only; test chr9 split never built during HPO"
+  },
+  "objective": "best val chr6 full-chromosome KL within the trial epoch cap",
+  "pruning": "none during a trial; early stopping patience on val chr6 inside each trial",
+  "command": "/opt/anaconda3/envs/sago/bin/python /Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/archzoo_hic/tune_opt5.py --arch dlinear --study opt5_dlinear_10f --nf 10 --workers 2 --trials_per_worker 8 --epochs 250 --patience 50 --device mps",
+  "elapsed_sec": 589.9897499084473
+}

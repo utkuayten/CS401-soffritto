@@ -1,0 +1,216 @@
+{
+  "run_id": "az_hpo_timemixer_9f_confirm",
+  "created_at": "2026-12-28T04:45:13+03:00",
+  "owner_agent": "ml-trainer",
+  "objective": "Optuna TPE HPO (val chr6 only) for the timemixer full-chromosome backbone, 9f",
+  "status": "completed",
+  "model": {
+    "name": "timemixer search",
+    "search_space": "fixed list confirm_configs.json: top HPO configs (val chr6) re-run at a longer epoch budget"
+  },
+  "dataset": {
+    "name": "H1_genomic_hic.csv",
+    "split": "train=chr1..22\\{6,9} val=[6] test=[] (test never built)"
+  },
+  "seed": 42,
+  "code": {
+    "git_commit": "6517a73da3a8a3b4053aa4ac2bdb49f69892f95e",
+    "branch": "hic-integration",
+    "dirty": true,
+    "entrypoint": "transofritto/archzoo_hic/tune_opt34.py"
+  },
+  "environment": {
+    "created_at": ""
+  },
+  "hyperparameters": {
+    "setup": {
+      "created_at": "",
+      "arch": "timemixer",
+      "study": "timemixer_9f_confirm",
+      "n_features": 9,
+      "epochs_cap": 300,
+      "patience": 60,
+      "seed": 42,
+      "device": "mps",
+      "cpu_threads": null,
+      "workers": 3,
+      "mode": "fixed_configs",
+      "search_space": "fixed list confirm_configs.json: top HPO configs (val chr6) re-run at a longer epoch budget",
+      "optimizer": "AdamW, constant lr, grad_clip 1.0",
+      "data": {
+        "train_chroms": "1..22 except 6,9",
+        "val_chroms": [
+          6
+        ],
+        "test_chroms": [],
+        "note": "val chr6 only; test chr9 split never built during HPO/confirm"
+      },
+      "objective": "best val chr6 full-chromosome KL at the confirmation epoch budget",
+      "command": "PYTHONPATH=repo /opt/anaconda3/envs/sago/bin/python repo/transofritto/archzoo_hic/tune_opt34.py --arch timemixer --study timemixer_9f_confirm --nf 9 --workers 3 --epochs 300 --patience 60 --seed 42 --device mps --fixed_configs runs/archzoo/_opt34_hpo/timemixer_9f/confirm_configs.json"
+    },
+    "best": {
+      "run_id": "f02_d64_e4_sc3_ma7_S512_ff4_res1_hdfinest_dr0.1",
+      "best_val_kl": 0.03762159124016762,
+      "config": {
+        "arch_config": {
+          "d_model": 64,
+          "e_layers": 4,
+          "n_scales": 3,
+          "moving_avg": 7,
+          "seg_len": 512,
+          "d_ff_factor": 4.0,
+          "head_mode": "finest",
+          "residual": true,
+          "dropout": 0.1
+        },
+        "lr": 0.001799428504645618,
+        "weight_decay": 0.09390203547622014,
+        "src_run": "t13_d64_e4_sc3_ma7_S512_ff4_res1_hdfinest_dr0.1",
+        "hpo_val": 0.04044194892048836
+      },
+      "best_epoch": 278,
+      "epochs_run": 300,
+      "cap_binding": true,
+      "params_total": 3224720
+    },
+    "top5": [
+      {
+        "run_id": "f02_d64_e4_sc3_ma7_S512_ff4_res1_hdfinest_dr0.1",
+        "best_val_kl": 0.03762159124016762,
+        "config": {
+          "arch_config": {
+            "d_model": 64,
+            "e_layers": 4,
+            "n_scales": 3,
+            "moving_avg": 7,
+            "seg_len": 512,
+            "d_ff_factor": 4.0,
+            "head_mode": "finest",
+            "residual": true,
+            "dropout": 0.1
+          },
+          "lr": 0.001799428504645618,
+          "weight_decay": 0.09390203547622014,
+          "src_run": "t13_d64_e4_sc3_ma7_S512_ff4_res1_hdfinest_dr0.1",
+          "hpo_val": 0.04044194892048836
+        },
+        "best_epoch": 278,
+        "epochs_run": 300,
+        "cap_binding": true,
+        "params_total": 3224720
+      },
+      {
+        "run_id": "f00_d64_e4_sc2_ma7_S512_ff4_res1_hdfinest_dr0.1",
+        "best_val_kl": 0.03813935071229935,
+        "config": {
+          "arch_config": {
+            "d_model": 64,
+            "e_layers": 4,
+            "n_scales": 2,
+            "moving_avg": 7,
+            "seg_len": 512,
+            "d_ff_factor": 4.0,
+            "head_mode": "finest",
+            "residual": true,
+            "dropout": 0.1
+          },
+          "lr": 0.0017223593899425252,
+          "weight_decay": 0.019082043649223147,
+          "src_run": "t03_d64_e4_sc2_ma7_S512_ff4_res1_hdfinest_dr0.1",
+          "hpo_val": 0.04003358259797096
+        },
+        "best_epoch": 263,
+        "epochs_run": 300,
+        "cap_binding": true,
+        "params_total": 2631824
+      },
+      {
+        "run_id": "f01_d64_e4_sc3_ma7_S256_ff1_res1_hdfinest_dr0",
+        "best_val_kl": 0.03896864503622055,
+        "config": {
+          "arch_config": {
+            "d_model": 64,
+            "e_layers": 4,
+            "n_scales": 3,
+            "moving_avg": 7,
+            "seg_len": 256,
+            "d_ff_factor": 1.0,
+            "head_mode": "finest",
+            "residual": true,
+            "dropout": 0.0
+          },
+          "lr": 0.0011017264915185057,
+          "weight_decay": 0.006212020370565872,
+          "src_run": "t11_d64_e4_sc3_ma7_S256_ff1_res1_hdfinest_dr0",
+          "hpo_val": 0.04027978703379631
+        },
+        "best_epoch": 157,
+        "epochs_run": 217,
+        "cap_binding": false,
+        "params_total": 810128
+      },
+      {
+        "run_id": "f03_d64_e3_sc4_ma7_S512_ff4_res0_hdsum_dr0",
+        "best_val_kl": 0.04198038950562477,
+        "config": {
+          "arch_config": {
+            "d_model": 64,
+            "e_layers": 3,
+            "n_scales": 4,
+            "moving_avg": 7,
+            "seg_len": 512,
+            "d_ff_factor": 4.0,
+            "head_mode": "sum",
+            "residual": false,
+            "dropout": 0.0
+          },
+          "lr": 0.0035921101910620814,
+          "weight_decay": 0.003579193210566742,
+          "src_run": "t16_d64_e3_sc4_ma7_S512_ff4_res0_hdsum_dr0",
+          "hpo_val": 0.04198038950562477
+        },
+        "best_epoch": 95,
+        "epochs_run": 155,
+        "cap_binding": false,
+        "params_total": 2434560
+      }
+    ]
+  },
+  "metrics": {
+    "hpo": {
+      "n_trials": 4,
+      "n_complete": 4,
+      "n_pruned": 0,
+      "n_fail": 0,
+      "states": null,
+      "n_completed_trial_runs": null
+    }
+  },
+  "eval_protocol": "VAL chr6 only: every trial runs train_fullchrom_seq.py --val_only (test_chroms=[]) so the test chr9 split is never built or evaluated; objective = best val chr6 full-chromosome KL within the trial epoch cap; early stopping patience on val chr6 inside each trial; TPE sampler (multivariate, n_startup_trials=10), fresh seeds 42; test chr9 is evaluated ONCE per final run at the end.",
+  "artifacts": {
+    "trials_md": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt34_hpo/timemixer_9f_confirm/TRIALS.md",
+    "trials_csv": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt34_hpo/timemixer_9f_confirm/trials.csv",
+    "trials_json": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt34_hpo/timemixer_9f_confirm/trials.json",
+    "study_db": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt34_hpo/timemixer_9f_confirm/study.db",
+    "hpo_setup": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt34_hpo/timemixer_9f_confirm/hpo_setup.json",
+    "best_config": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt34_hpo/timemixer_9f_confirm/best_config.json",
+    "trial_run_dirs": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt34_hpo/timemixer_9f_confirm"
+  },
+  "hardware": {
+    "device": "mps",
+    "workers": 3,
+    "cpu_threads": null,
+    "note": "one subprocess per trial; see runs/archzoo/_bench/BENCH_OPT34.md"
+  },
+  "duration_seconds": 530.7510979175568,
+  "cost_note": "local Apple M3 16 GB; no cloud cost",
+  "parent_run": null,
+  "tags": [
+    "H1",
+    "timemixer",
+    "hpo",
+    "val_only",
+    "9f"
+  ],
+  "conclusion": "4 Optuna trials (None); best val chr6 0.03762 @ep278 `{\"arch_config\": {\"d_model\": 64, \"e_layers\": 4, \"n_scales\": 3, \"moving_avg\": 7, \"seg_len\": 512, \"d_ff_factor\": 4.0, \"head_mode\": \"finest\", \"residual\": true, \"dropout\": 0.1}, \"lr\": 0.001799428504645618, \"weight_decay\": 0.09390203547622014, \"src_run\": \"t13_d64_e4_sc3_ma7_S512_ff4_res1_hdfinest_dr0.1\", \"hpo_val\": 0.04044194892048836}`"
+}

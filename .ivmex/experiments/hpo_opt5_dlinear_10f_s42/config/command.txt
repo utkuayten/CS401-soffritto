@@ -1,0 +1,1 @@
+/opt/anaconda3/envs/sago/bin/python /Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/archzoo_hic/tune_opt5.py --arch dlinear --study opt5_dlinear_10f --nf 10 --workers 2 --trials_per_worker 8 --epochs 250 --patience 50 --device mps

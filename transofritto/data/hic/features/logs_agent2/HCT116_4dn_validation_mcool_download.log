@@ -1,0 +1,6 @@
+[dl] url=https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/e2c09ba7-3f8a-439c-b4c4-d5f857467856/4DNFIP8RKGDG.mcool
+[dl] content-length=458093667 accept-ranges='bytes' out=/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/raw/HCT116/4DNFIP8RKGDG_4DN_HCT116.mcool
+[dl] 10/19 chunks, 252 MB in 8s = 31.6 MB/s
+[dl] 19/19 chunks, 458 MB in 13s = 34.5 MB/s
+[dl] finished 19/19 new chunks in 13s (34.4 MB/s), size=458093667
+[dl] md5=4b6ee037b7ffdf9b9618c1c2f610001d

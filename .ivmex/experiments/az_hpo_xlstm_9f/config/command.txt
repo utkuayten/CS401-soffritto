@@ -1,0 +1,1 @@
+/opt/anaconda3/envs/sago/bin/python /Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/archzoo_hic/tune_opt34.py --arch xlstm --study xlstm_9f --nf 9 --workers 4 --trials_per_worker 5 --epochs 40 --patience 12 --seed 42 --device cpu --cpu_threads 1

@@ -1,0 +1,43 @@
+{
+  "arch_config": {
+    "fine_mode": "patch",
+    "pos_enc": "alibi",
+    "fusion": "concat",
+    "d_model": 128,
+    "e_layers": 3,
+    "n_heads": 4,
+    "d_ff": 512,
+    "patch_len": 8,
+    "patch_stride": 8,
+    "scales": [
+      [
+        10,
+        8
+      ]
+    ],
+    "seq_len": 32,
+    "dropout": 0.1
+  },
+  "mode": "teacher_history",
+  "scales": [
+    [
+      10,
+      8
+    ]
+  ],
+  "lr": 0.000888761547323652,
+  "weight_decay": 0.0021188670092819975,
+  "grad_clip": 1.0,
+  "lr_schedule": "constant",
+  "optimizer": "AdamW",
+  "batch_size": 128,
+  "epochs": 100,
+  "patience": 20,
+  "min_delta": 1e-05,
+  "tag": "patch_alibi_concat_d128_e3_h4_pl8s8_sc10x8_dr0.1",
+  "n_features": 9,
+  "hic_col": null,
+  "seq_len": 32,
+  "label_len": 16,
+  "pred_len": 1
+}

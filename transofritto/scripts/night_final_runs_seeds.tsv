@@ -1,0 +1,16 @@
+# Stage-2 seed repeats (same best trial-15 config, same protocol; only the seed changes).
+# run_id|cell|data_csv|mode|train_chroms|seed
+final_h1_hic_best_s43|H1|data/H1_genomic_hic.csv|hic|-|43
+final_h1_nohic_best_s43|H1|repo/transofritto/data/H1_genomic.csv|nohic|-|43
+final_h1_hic_best_s44|H1|data/H1_genomic_hic.csv|hic|-|44
+final_h1_nohic_best_s44|H1|repo/transofritto/data/H1_genomic.csv|nohic|-|44
+final_H9_hic_best_s43|H9|data/H9_genomic_hic.csv|hic|-|43
+final_H9_nohic_best_s43|H9|repo/transofritto/data/H9_genomic.csv|nohic|-|43
+final_HCT116_hic_best_s43|HCT116|data/HCT116_genomic_hic.csv|hic|-|43
+final_HCT116_nohic_best_s43|HCT116|repo/transofritto/data/HCT116_genomic.csv|nohic|-|43
+final_mESC_hic_best_s43|mESC|data/mESC_genomic_hic.csv|hic|1 2 3 4 5 7 8 10 11 12 13 14 15 16 17 18 19|43
+final_mESC_nohic_best_s43|mESC|repo/transofritto/data/mESC_genomic.csv|nohic|1 2 3 4 5 7 8 10 11 12 13 14 15 16 17 18 19|43
+final_mNPC_hic_best_s43|mNPC|data/mNPC_genomic_hic.csv|hic|1 2 3 4 5 7 8 10 11 12 13 14 15 16 17 18 19|43
+final_mNPC_nohic_best_s43|mNPC|repo/transofritto/data/mNPC_genomic.csv|nohic|1 2 3 4 5 7 8 10 11 12 13 14 15 16 17 18 19|43
+final_h1_hic_eig250_s43|H1|data/tmp/H1_genomic_hic_alt_eig250.csv|hic|-|43
+final_h1_hic_locoe50_s43|H1|data/tmp/H1_genomic_hic_alt_locoe50.csv|hic|-|43

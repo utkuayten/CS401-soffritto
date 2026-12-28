@@ -1,0 +1,201 @@
+{
+ "run_id": "20261222-000300-h9-hct116-mesc-mnpc-hic-eig100-features",
+ "created_at": "2026-12-22T00:03:00+03:00",
+ "owner_agent": "data-scientist (round-2 agent 2)",
+ "objective": "Round-2 Hi-C download + preprocessing for H9, HCT116, mESC, mNPC: choose/verify datasets, download, compute hic_eig100 (primary) + hic_locoe50 / hic_eig250 (+ hic_insul50 for 4DN-primary cells), write features/{cell}_hic50kb.csv and data/{cell}_genomic_hic.csv in repo row order, verify, QC.",
+ "status": "completed",
+ "model": {
+  "name": "none (feature extraction)",
+  "size": "",
+  "revision": ""
+ },
+ "dataset": {
+  "H9": {
+   "name": "GEO GSE210524 (GSM6431769 + GSM6431770, WT undifferentiated H9 hESC, in situ Hi-C DpnII, HiC-Pro 2.10.0 -> Juicebox .hic, hg38; author-merged reps 2+3)",
+   "accession": "GSE210524",
+   "file": "GSE210524_H9.rep2rep3_allValidPairs.shuf522269193.hic",
+   "md5": "429bf71d6e32098eb519c9628fa6051f",
+   "rows": 52773
+  },
+  "HCT116": {
+   "name": "GEO GSE310051 (GSM9287304-GSM9287307, WT HCT116 untreated control 0 h, in situ Hi-C, megaMap merged reps, hg38 (GRCh38))",
+   "accession": "GSE310051",
+   "file": "GSE310051_STRS_HCT116_WT_control_0h_megaMap_inter_30.hic",
+   "md5": "6521e736e07d7e800741befe04651da3",
+   "rows": 52591
+  },
+  "mESC": {
+   "name": "4DN 4DNESDXUWBD9 (Cavalli lab, Oct4-GFP mESC Oct4GiP 129Ola, GFP+ and G0/G1 FACS-sorted pools, in situ Hi-C DpnII, GRCm38)",
+   "accession": "4DNFIC21MG3U",
+   "file": "4DNFIC21MG3U.mcool",
+   "md5": "dda4ed67a1179f917721fb81b1adebe0",
+   "rows": 43121
+  },
+  "mNPC": {
+   "name": "4DN 4DNESJ9SIAV5 (Cavalli lab, 46C Sox1-GFP in-vitro differentiated mouse neural progenitors, GFP+ and G0/G1 FACS-sorted, in situ Hi-C DpnII, GRCm38)",
+   "accession": "4DNFIKK3QG34",
+   "file": "4DNFIKK3QG34.mcool",
+   "md5": "e009b474c6e80015593d531eaddc4742",
+   "rows": 43123
+  }
+ },
+ "seed": null,
+ "code": {
+  "git_commit": "n/a",
+  "dirty": null,
+  "entrypoint": "transofritto/data/hic/scripts/hic_features.py (+ hic_download.py, bw_features.py, finalize_cell.py, qc_assemble.py, qc_md_cells.py, qc_figure.py)"
+ },
+ "environment": {
+  "os": "Darwin 25.6.0 arm64",
+  "python": "3.11.12",
+  "gpu": "none (CPU)",
+  "key_packages": {
+   "hictkpy": "1.4.0",
+   "cooler": "0.12.1",
+   "h5py": "3.14.0",
+   "pybigtools": "0.3.0",
+   "numpy": "1.26.4",
+   "pandas": "2.2.3",
+   "scipy": "1.13.1"
+  },
+  "notes": "OPENBLAS_NUM_THREADS=1 required: default 8-thread OpenBLAS eigh spun for minutes under CPU contention (H1 agent's extraction running concurrently)."
+ },
+ "hyperparameters": {
+  "res_primary_bp": 100000,
+  "ignore_diags": 2,
+  "coverage_frac": 0.1,
+  "locoe_max_d": 20,
+  "locoe_floor": 0.001,
+  "normalization": {
+   "H9": "KR (.hic)",
+   "HCT116": "KR (.hic)",
+   "mESC": "weight (4DN mcool)",
+   "mNPC": "weight (4DN mcool)"
+  },
+  "zscore_eig100": "per chromosome over kept 100 kb bins",
+  "sign_orientation_eig100": "corr(eig, 2-stage 100 kb mean) > 0 per chromosome (gene_density correlation recorded as QC)",
+  "map_50kb": "eig[(date // 100000) * 100000]; invalid -> 0.0 + hic_eig100_valid=0",
+  "eig250": "H9/HCT116: matrix eigenvector at 250 kb (same algorithm); mESC/mNPC: 4DN 250 kb compartments bigWig, z-scored genome-wide across finite 250 kb bins (H1 convention), + matrix 250 kb eigenvector as hic_eig250m",
+  "insul50": "mESC/mNPC only: mean of 5 kb 4DN insulation-score-diamond records with start in [date, date+50000)"
+ },
+ "metrics": {
+  "H9": {
+   "rows": 52773,
+   "HiC_valid_rows": 52736,
+   "HiC_r_2stage": 0.7131656811196189,
+   "HiC_r_gene_density": 0.3314326356463423,
+   "HiC_eig250_r_2stage": 0.7236890750825472,
+   "HiC_locoe50_r_2stage": -0.2240594853364218,
+   "min_per_chrom_HiC_r_2stage": 0.054687113037394874,
+   "download_sec": 78,
+   "extraction_sec": 20.9,
+   "verify_all_pass": true
+  },
+  "HCT116": {
+   "rows": 52591,
+   "HiC_valid_rows": 52494,
+   "HiC_r_2stage": 0.813698438318446,
+   "HiC_r_gene_density": 0.33806591524809365,
+   "HiC_eig250_r_2stage": 0.8112262344877563,
+   "HiC_locoe50_r_2stage": -0.1831838025137335,
+   "min_per_chrom_HiC_r_2stage": 0.6300089097461072,
+   "download_sec": 207,
+   "extraction_sec": 135.3,
+   "verify_all_pass": true
+  },
+  "mESC": {
+   "rows": 43121,
+   "HiC_valid_rows": 42617,
+   "HiC_r_2stage": 0.8872244532198299,
+   "HiC_r_gene_density": 0.4215081823563382,
+   "HiC_eig250_r_2stage": 0.8797561221321633,
+   "HiC_locoe50_r_2stage": -0.38589169918082217,
+   "min_per_chrom_HiC_r_2stage": 0.8243957463857754,
+   "download_sec": 246,
+   "extraction_sec": 28.1,
+   "verify_all_pass": true,
+   "HiC_eig250m_r_2stage": 0.8784253134432946,
+   "HiC_insul50_r_2stage": 0.21919863796638245
+  },
+  "mNPC": {
+   "rows": 43123,
+   "HiC_valid_rows": 42524,
+   "HiC_r_2stage": 0.8413996767604014,
+   "HiC_r_gene_density": 0.3202662036903724,
+   "HiC_eig250_r_2stage": 0.7908362230266099,
+   "HiC_locoe50_r_2stage": -0.2596033579726685,
+   "min_per_chrom_HiC_r_2stage": 0.712913289475486,
+   "download_sec": 385,
+   "extraction_sec": 28.1,
+   "verify_all_pass": true,
+   "HiC_eig250m_r_2stage": 0.834287528127358,
+   "HiC_insul50_r_2stage": 0.09140948446151984
+  }
+ },
+ "eval_protocol": "No model fit. QC = Pearson r of each candidate vs repo input columns 2-stage (RT) and gene_density over valid rows (genome-wide + per chromosome); row-alignment/byte-identity verification of the augmented CSVs (finalize_cell.py). Pipeline validated against round-1 anchor on 4DN HCT116 mcool: chr1 100 kb kept 2181/2490, r(2-stage)=0.8523, r(gene_density)=0.4610, eig250 r=0.8766 (DISCOVERY.md: 2181/2490, 0.852, 0.461, 0.877).",
+ "artifacts": {
+  "checkpoints": [],
+  "figures": [
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/qc_round2_agent2_eig100.png"
+  ],
+  "reports": [
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/QC.md",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/QC.json",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/H9_QC.json",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/HCT116_QC.json",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/mESC_QC.json",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/mNPC_QC.json",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/H9_verify.json",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/HCT116_verify.json",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/mESC_verify.json",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/mNPC_verify.json"
+  ],
+  "data": [
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/H9_genomic_hic.csv",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/HCT116_genomic_hic.csv",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/mESC_genomic_hic.csv",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/mNPC_genomic_hic.csv",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/H9_hic50kb.csv",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/HCT116_hic50kb.csv",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/mESC_hic50kb.csv",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/mNPC_hic50kb.csv",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/raw/H9/",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/raw/HCT116/",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/raw/mESC/",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/raw/mNPC/",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/STATUS.json"
+  ]
+ },
+ "hardware": {
+  "device": "CPU",
+  "gpu_count": 0,
+  "peak_memory": "<2 GB RSS (dense 50 kb chr1 matrix ~200 MB)"
+ },
+ "duration_seconds": 1800,
+ "cost_note": "local machine; ~41.4 GB downloaded (H9 2.13 + HCT116 6.04 + 4DN HCT116 validation 0.46 + mESC 12.55 + mNPC 21.12 GB); raw files kept (~40 GB)",
+ "parent_run": null,
+ "tags": [
+  "hic",
+  "H9",
+  "HCT116",
+  "mESC",
+  "mNPC",
+  "preprocessing",
+  "GEO",
+  "4DN",
+  "4DNESDXUWBD9",
+  "4DNESJ9SIAV5",
+  "round2"
+ ],
+ "conclusion": "All four cells done: HiC (=hic_eig100) genome-wide r(2-stage) H9 0.713, HCT116 0.813, mESC 0.884, mNPC 0.836; valid rows 98.6-99.9%; row alignment verified (byte-identical repo prefix, 0 NaN/Inf). Caveats: H9 chr21 eig100 unreliable (r=0.055), HCT116 chr15 locoe50 from SCALE fallback, mNPC bigWig eig250 weaker than matrix eig250m.",
+ "sha256": {
+  "H9_genomic_hic.csv": "be297734740ab63b52189822fbef0e2c0858aa7bea565b90a0ed82f9b0de3064",
+  "HCT116_genomic_hic.csv": "9cd39321ed0cfbb191457cd59ebd86555b875b09be28f9ecb6c53169e41f6387",
+  "mESC_genomic_hic.csv": "56c3d226675c9c55b9931e37e4099be67fba52c8776d0722a5406fcf5a02d9e2",
+  "mNPC_genomic_hic.csv": "c17b07d1836339e4c8373469e3829a7733784cd578d8b10fe1451361652394db",
+  "H9_hic50kb.csv": "36802e1ffec23b43973c45161da639cff07243d1aa4fb893c9a0d0812a9d914f",
+  "HCT116_hic50kb.csv": "19abf2520f9e1425ef845c5ee06a879e20930dbdbe94aa91967ab14898b05898",
+  "mESC_hic50kb.csv": "5239f66e46fa7eea9300b31d564f5485b2244d54bfb85dee5c6b85ccbc2aef2d",
+  "mNPC_hic50kb.csv": "7b4058ada5f4ca478ff292fb416c031e4fd4ac17ef28ce5548bb45c08e6a3b41"
+ }
+}

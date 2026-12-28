@@ -1,0 +1,31 @@
+[00:15:28] CSV rows: 52770, columns: ['chrom', 'date', 'H3K27ac', 'H3K27me3', 'H3K36me3', 'H3K4me1', 'H3K4me3', 'H3K9me3', 'GC_content', 'gene_density', '2-stage', 'target_1', 'target_2', 'target_3', 'target_4', 'target_5', 'target_6', 'target_7', 'target_8', 'target_9', 'target_10', 'target_11', 'target_12', 'target_13', 'target_14', 'target_15', 'target_16']
+[00:15:28] mcool resolutions: ['1000', '2000', '5000', '10000', '25000', '50000', '100000', '250000', '500000', '1000000', '2500000', '5000000', '10000000']
+[00:15:28] 100kb bins cols: ['chrom', 'start', 'end', 'KR', 'VC', 'VC_SQRT', 'weight']; 50kb bins cols: ['chrom', 'start', 'end', 'KR', 'VC', 'VC_SQRT', 'weight']
+[00:18:48] chr1: 100kb n=2490 kept=2173 lam=641.8 varfrac=0.295 | 50kb n=4980 csv_rows=4509 locoe_valid=4331 | 199.8s
+[00:20:01] chr2: 100kb n=2422 kept=2318 lam=520.4 varfrac=0.225 | 50kb n=4844 csv_rows=4631 locoe_valid=4590 | 72.9s
+[00:20:27] chr3: 100kb n=1983 kept=1944 lam=439.0 varfrac=0.226 | 50kb n=3966 csv_rows=3794 locoe_valid=3781 | 26.3s
+[00:20:54] chr4: 100kb n=1903 kept=1866 lam=228.4 varfrac=0.122 | 50kb n=3805 csv_rows=3716 locoe_valid=3707 | 27.2s
+[00:21:15] chr5: 100kb n=1816 kept=1737 lam=295.4 varfrac=0.170 | 50kb n=3631 csv_rows=3451 locoe_valid=3415 | 20.5s
+[00:21:33] chr6: 100kb n=1709 kept=1665 lam=333.8 varfrac=0.200 | 50kb n=3417 csv_rows=3342 locoe_valid=3299 | 17.8s
+[00:21:47] chr7: 100kb n=1594 kept=1493 lam=391.6 varfrac=0.262 | 50kb n=3187 csv_rows=3074 locoe_valid=2971 | 14.6s
+[00:21:59] chr8: 100kb n=1452 kept=1401 lam=250.6 varfrac=0.179 | 50kb n=2903 csv_rows=2803 locoe_valid=2776 | 11.5s
+[00:22:06] chr9: 100kb n=1384 kept=1084 lam=288.4 varfrac=0.266 | 50kb n=2768 csv_rows=2204 locoe_valid=2148 | 7.7s
+[00:22:14] chr10: 100kb n=1338 kept=1268 lam=281.5 varfrac=0.222 | 50kb n=2676 csv_rows=2615 locoe_valid=2532 | 8.2s
+[00:22:16] chr11: 100kb n=1351 kept=1278 lam=342.0 varfrac=0.268 | 50kb n=2702 csv_rows=2607 locoe_valid=2538 | 1.7s
+[00:22:18] chr12: 100kb n=1333 kept=1293 lam=342.1 varfrac=0.265 | 50kb n=2666 csv_rows=2588 locoe_valid=2561 | 1.6s
+[00:22:19] chr13: 100kb n=1144 kept=947 lam=221.8 varfrac=0.234 | 50kb n=2288 csv_rows=1921 locoe_valid=1893 | 0.9s
+[00:22:19] chr14: 100kb n=1071 kept=865 lam=237.4 varfrac=0.274 | 50kb n=2141 csv_rows=1715 locoe_valid=1700 | 0.8s
+[00:22:20] chr15: 100kb n=1020 kept=768 lam=183.7 varfrac=0.239 | 50kb n=2040 csv_rows=1531 locoe_valid=1514 | 0.7s
+[00:22:21] chr16: 100kb n=904 kept=719 lam=205.1 varfrac=0.285 | 50kb n=1807 csv_rows=1569 locoe_valid=1433 | 0.6s
+[00:22:21] chr17: 100kb n=833 kept=753 lam=201.6 varfrac=0.268 | 50kb n=1666 csv_rows=1552 locoe_valid=1491 | 0.6s
+[00:22:22] chr18: 100kb n=804 kept=735 lam=218.4 varfrac=0.297 | 50kb n=1608 csv_rows=1478 locoe_valid=1455 | 0.4s
+[00:22:22] chr19: 100kb n=587 kept=535 lam=185.4 varfrac=0.347 | 50kb n=1173 csv_rows=1082 locoe_valid=1053 | 0.3s
+[00:22:22] chr20: 100kb n=645 kept=584 lam=183.5 varfrac=0.314 | 50kb n=1289 csv_rows=1219 locoe_valid=1173 | 0.3s
+[00:22:22] chr21: 100kb n=468 kept=324 lam=85.0 varfrac=0.262 | 50kb n=935 csv_rows=687 locoe_valid=642 | 0.1s
+[00:22:22] chr22: 100kb n=509 kept=327 lam=56.2 varfrac=0.172 | 50kb n=1017 csv_rows=682 locoe_valid=647 | 0.1s
+[00:22:22] valid eig100 rows: 51661/52770; valid locoe50 rows: 51650/52770
+[00:22:22] eig250: finite rows 51720/52770
+[00:22:23] insul50: finite rows 51382/52770
+[00:22:23] wrote /Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/H1_hic50kb.csv (52770 rows)
+[00:22:23] wrote /Users/ozgun/ivmeX/Default Project/transofritto/data/H1_genomic_hic.csv (52770 rows, appended cols: ['HiC', 'HiC_locoe50', 'HiC_eig250', 'HiC_insul50'])
+[00:22:23] wrote /Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/QC.json, /Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/eig100_per_chrom.json; runtime 415.1s

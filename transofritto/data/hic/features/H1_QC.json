@@ -1,0 +1,2390 @@
+{
+ "generated": "2026-12-22 00:22:23",
+ "cell_line": "H1",
+ "inputs": {
+  "mcool": "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/raw/H1/4DNFI82R42AD.mcool",
+  "accession": "4DNFI82R42AD",
+  "experiment_set": "4DNESX75DD7R",
+  "genome_assembly": "GRCh38",
+  "size_bytes": 10869863989,
+  "md5_expected": "2ef8497e29532d31df16a787b13e9d0e",
+  "bw_compartments": "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/raw/H1/4DNFI4C2O47L.bw",
+  "bw_insulation": "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/raw/H1/4DNFIUK3UVZX.bw",
+  "repo_csv": "/Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/data/H1_genomic.csv"
+ },
+ "parameters": {
+  "ignore_diags": 2,
+  "coverage_frac": 0.1,
+  "locoe_max_d": 20,
+  "locoe_floor": 0.001,
+  "sign_fallback_abs_r": 0.05
+ },
+ "resolutions_info": {
+  "resolutions_bp": [
+   1000,
+   2000,
+   5000,
+   10000,
+   25000,
+   50000,
+   100000,
+   250000,
+   500000,
+   1000000,
+   2500000,
+   5000000,
+   10000000
+  ],
+  "bins_cols_100kb": [
+   "chrom",
+   "start",
+   "end",
+   "KR",
+   "VC",
+   "VC_SQRT",
+   "weight"
+  ],
+  "bins_cols_50kb": [
+   "chrom",
+   "start",
+   "end",
+   "KR",
+   "VC",
+   "VC_SQRT",
+   "weight"
+  ]
+ },
+ "z_scores": {
+  "z_mean_all_valid_100kb_bins": -0.0018040947190685846,
+  "z_std_all_valid_100kb_bins": 0.02898966316974013,
+  "n_valid_100kb_bins_total": 26077
+ },
+ "hic_eig100": {
+  "per_chrom": {
+   "1": {
+    "status": "ok",
+    "n_valid_100kb_bins": 2173,
+    "n_csv_rows_with_value": 4339,
+    "r_gene_density_raw": -0.3749706235312578,
+    "r_2stage_raw": -0.7417409555289806,
+    "sign": -1,
+    "orientation_method": "gene_density",
+    "r_gene_density_oriented": 0.3749706235312577,
+    "r_2stage_oriented": 0.7417409555289805,
+    "n_bins": 2490,
+    "n_cov_pass": 2173,
+    "n_dropped_zero_var": 0,
+    "n_kept": 2173,
+    "chosen_eigenvalue": 641.8490069547219,
+    "variance_explained_frac": 0.29537460053139525,
+    "n_weight_nan_100kb": 317
+   },
+   "2": {
+    "status": "ok",
+    "n_valid_100kb_bins": 2318,
+    "n_csv_rows_with_value": 4594,
+    "r_gene_density_raw": -0.36861397563987475,
+    "r_2stage_raw": -0.6981095459407269,
+    "sign": -1,
+    "orientation_method": "gene_density",
+    "r_gene_density_oriented": 0.3686139756398747,
+    "r_2stage_oriented": 0.6981095459407269,
+    "n_bins": 2422,
+    "n_cov_pass": 2318,
+    "n_dropped_zero_var": 0,
+    "n_kept": 2318,
+    "chosen_eigenvalue": 520.4485365032283,
+    "variance_explained_frac": 0.2245248216148526,
+    "n_weight_nan_100kb": 104
+   },
+   "3": {
+    "status": "ok",
+    "n_valid_100kb_bins": 1944,
+    "n_csv_rows_with_value": 3782,
+    "r_gene_density_raw": 0.39879450622328705,
+    "r_2stage_raw": 0.7591635965127214,
+    "sign": 1,
+    "orientation_method": "gene_density",
+    "r_gene_density_oriented": 0.39879450622328705,
+    "r_2stage_oriented": 0.7591635965127213,
+    "n_bins": 1983,
+    "n_cov_pass": 1944,
+    "n_dropped_zero_var": 0,
+    "n_kept": 1944,
+    "chosen_eigenvalue": 438.99231066333243,
+    "variance_explained_frac": 0.22581908984739324,
+    "n_weight_nan_100kb": 39
+   },
+   "4": {
+    "status": "ok",
+    "n_valid_100kb_bins": 1866,
+    "n_csv_rows_with_value": 3709,
+    "r_gene_density_raw": -0.37563434117007427,
+    "r_2stage_raw": -0.8424430238579959,
+    "sign": -1,
+    "orientation_method": "gene_density",
+    "r_gene_density_oriented": 0.3756343411700744,
+    "r_2stage_oriented": 0.8424430238579961,
+    "n_bins": 1903,
+    "n_cov_pass": 1866,
+    "n_dropped_zero_var": 0,
+    "n_kept": 1866,
+    "chosen_eigenvalue": 228.38481900613488,
+    "variance_explained_frac": 0.12239272186823949,
+    "n_weight_nan_100kb": 37
+   },
+   "5": {
+    "status": "ok",
+    "n_valid_100kb_bins": 1737,
+    "n_csv_rows_with_value": 3418,
+    "r_gene_density_raw": -0.36334251026747355,
+    "r_2stage_raw": -0.7230406928918092,
+    "sign": -1,
+    "orientation_method": "gene_density",
+    "r_gene_density_oriented": 0.3633425102674735,
+    "r_2stage_oriented": 0.7230406928918092,
+    "n_bins": 1816,
+    "n_cov_pass": 1737,
+    "n_dropped_zero_var": 0,
+    "n_kept": 1737,
+    "chosen_eigenvalue": 295.36882074483077,
+    "variance_explained_frac": 0.17004537751573448,
+    "n_weight_nan_100kb": 79
+   },
+   "6": {
+    "status": "ok",
+    "n_valid_100kb_bins": 1665,
+    "n_csv_rows_with_value": 3300,
+    "r_gene_density_raw": -0.42435994452829756,
+    "r_2stage_raw": -0.7983315905381037,
+    "sign": -1,
+    "orientation_method": "gene_density",
+    "r_gene_density_oriented": 0.4243599445282976,
+    "r_2stage_oriented": 0.7983315905381037,
+    "n_bins": 1709,
+    "n_cov_pass": 1665,
+    "n_dropped_zero_var": 0,
+    "n_kept": 1665,
+    "chosen_eigenvalue": 333.80468487163677,
+    "variance_explained_frac": 0.20048329421719926,
+    "n_weight_nan_100kb": 44
+   },
+   "7": {
+    "status": "ok",
+    "n_valid_100kb_bins": 1493,
+    "n_csv_rows_with_value": 2965,
+    "r_gene_density_raw": -0.2780993775087455,
+    "r_2stage_raw": -0.648154137997339,
+    "sign": -1,
+    "orientation_method": "gene_density",
+    "r_gene_density_oriented": 0.2780993775087456,
+    "r_2stage_oriented": 0.6481541379973392,
+    "n_bins": 1594,
+    "n_cov_pass": 1493,
+    "n_dropped_zero_var": 0,
+    "n_kept": 1493,
+    "chosen_eigenvalue": 391.6364121270891,
+    "variance_explained_frac": 0.26231507845082996,
+    "n_weight_nan_100kb": 101
+   },
+   "8": {
+    "status": "ok",
+    "n_valid_100kb_bins": 1401,
+    "n_csv_rows_with_value": 2777,
+    "r_gene_density_raw": -0.376041261524003,
+    "r_2stage_raw": -0.7606680354088847,
+    "sign": -1,
+    "orientation_method": "gene_density",
+    "r_gene_density_oriented": 0.37604126152400297,
+    "r_2stage_oriented": 0.7606680354088848,
+    "n_bins": 1452,
+    "n_cov_pass": 1401,
+    "n_dropped_zero_var": 0,
+    "n_kept": 1401,
+    "chosen_eigenvalue": 250.61543055211862,
+    "variance_explained_frac": 0.17888324807431735,
+    "n_weight_nan_100kb": 51
+   },
+   "9": {
+    "status": "ok",
+    "n_valid_100kb_bins": 1084,
+    "n_csv_rows_with_value": 2151,
+    "r_gene_density_raw": 0.4250525828584382,
+    "r_2stage_raw": 0.7748814365899235,
+    "sign": 1,
+    "orientation_method": "gene_density",
+    "r_gene_density_oriented": 0.4250525828584382,
+    "r_2stage_oriented": 0.7748814365899234,
+    "n_bins": 1384,
+    "n_cov_pass": 1084,
+    "n_dropped_zero_var": 0,
+    "n_kept": 1084,
+    "chosen_eigenvalue": 288.3858922728585,
+    "variance_explained_frac": 0.266038646008172,
+    "n_weight_nan_100kb": 300
+   },
+   "10": {
+    "status": "ok",
+    "n_valid_100kb_bins": 1268,
+    "n_csv_rows_with_value": 2534,
+    "r_gene_density_raw": -0.34716771288373055,
+    "r_2stage_raw": -0.6947716402609241,
+    "sign": -1,
+    "orientation_method": "gene_density",
+    "r_gene_density_oriented": 0.3471677128837305,
+    "r_2stage_oriented": 0.694771640260924,
+    "n_bins": 1338,
+    "n_cov_pass": 1268,
+    "n_dropped_zero_var": 0,
+    "n_kept": 1268,
+    "chosen_eigenvalue": 281.48485809287166,
+    "variance_explained_frac": 0.2219912130069966,
+    "n_weight_nan_100kb": 70
+   },
+   "11": {
+    "status": "ok",
+    "n_valid_100kb_bins": 1278,
+    "n_csv_rows_with_value": 2537,
+    "r_gene_density_raw": -0.3509974423080762,
+    "r_2stage_raw": -0.7860293462544147,
+    "sign": -1,
+    "orientation_method": "gene_density",
+    "r_gene_density_oriented": 0.35099744230807617,
+    "r_2stage_oriented": 0.7860293462544145,
+    "n_bins": 1351,
+    "n_cov_pass": 1278,
+    "n_dropped_zero_var": 0,
+    "n_kept": 1278,
+    "chosen_eigenvalue": 342.0397201118595,
+    "variance_explained_frac": 0.26763671370255043,
+    "n_weight_nan_100kb": 73
+   },
+   "12": {
+    "status": "ok",
+    "n_valid_100kb_bins": 1293,
+    "n_csv_rows_with_value": 2560,
+    "r_gene_density_raw": -0.40995318697241756,
+    "r_2stage_raw": -0.7317025652271046,
+    "sign": -1,
+    "orientation_method": "gene_density",
+    "r_gene_density_oriented": 0.4099531869724175,
+    "r_2stage_oriented": 0.7317025652271049,
+    "n_bins": 1333,
+    "n_cov_pass": 1293,
+    "n_dropped_zero_var": 0,
+    "n_kept": 1293,
+    "chosen_eigenvalue": 342.1338255118075,
+    "variance_explained_frac": 0.2646046601019393,
+    "n_weight_nan_100kb": 40
+   },
+   "13": {
+    "status": "ok",
+    "n_valid_100kb_bins": 947,
+    "n_csv_rows_with_value": 1890,
+    "r_gene_density_raw": -0.42659736921324354,
+    "r_2stage_raw": -0.7806152973169508,
+    "sign": -1,
+    "orientation_method": "gene_density",
+    "r_gene_density_oriented": 0.4265973692132434,
+    "r_2stage_oriented": 0.7806152973169509,
+    "n_bins": 1144,
+    "n_cov_pass": 947,
+    "n_dropped_zero_var": 0,
+    "n_kept": 947,
+    "chosen_eigenvalue": 221.77739623427263,
+    "variance_explained_frac": 0.23418943636142833,
+    "n_weight_nan_100kb": 197
+   },
+   "14": {
+    "status": "ok",
+    "n_valid_100kb_bins": 865,
+    "n_csv_rows_with_value": 1701,
+    "r_gene_density_raw": 0.33137503539069163,
+    "r_2stage_raw": 0.7679418945105178,
+    "sign": 1,
+    "orientation_method": "gene_density",
+    "r_gene_density_oriented": 0.3313750353906916,
+    "r_2stage_oriented": 0.7679418945105176,
+    "n_bins": 1071,
+    "n_cov_pass": 865,
+    "n_dropped_zero_var": 0,
+    "n_kept": 865,
+    "chosen_eigenvalue": 237.38421533083644,
+    "variance_explained_frac": 0.2744326188795797,
+    "n_weight_nan_100kb": 206
+   },
+   "15": {
+    "status": "ok",
+    "n_valid_100kb_bins": 768,
+    "n_csv_rows_with_value": 1515,
+    "r_gene_density_raw": -0.2828606444794077,
+    "r_2stage_raw": -0.809967658323783,
+    "sign": -1,
+    "orientation_method": "gene_density",
+    "r_gene_density_oriented": 0.28286064447940773,
+    "r_2stage_oriented": 0.809967658323783,
+    "n_bins": 1020,
+    "n_cov_pass": 768,
+    "n_dropped_zero_var": 0,
+    "n_kept": 768,
+    "chosen_eigenvalue": 183.7262837337377,
+    "variance_explained_frac": 0.23922693194497094,
+    "n_weight_nan_100kb": 252
+   },
+   "16": {
+    "status": "ok",
+    "n_valid_100kb_bins": 719,
+    "n_csv_rows_with_value": 1433,
+    "r_gene_density_raw": -0.48752605325544657,
+    "r_2stage_raw": -0.8493475174512647,
+    "sign": -1,
+    "orientation_method": "gene_density",
+    "r_gene_density_oriented": 0.4875260532554466,
+    "r_2stage_oriented": 0.8493475174512645,
+    "n_bins": 904,
+    "n_cov_pass": 719,
+    "n_dropped_zero_var": 0,
+    "n_kept": 719,
+    "chosen_eigenvalue": 205.0780539425847,
+    "variance_explained_frac": 0.28522677877967273,
+    "n_weight_nan_100kb": 185
+   },
+   "17": {
+    "status": "ok",
+    "n_valid_100kb_bins": 753,
+    "n_csv_rows_with_value": 1492,
+    "r_gene_density_raw": 0.43203175816881234,
+    "r_2stage_raw": 0.7881479493920511,
+    "sign": 1,
+    "orientation_method": "gene_density",
+    "r_gene_density_oriented": 0.4320317581688124,
+    "r_2stage_oriented": 0.7881479493920511,
+    "n_bins": 833,
+    "n_cov_pass": 753,
+    "n_dropped_zero_var": 0,
+    "n_kept": 753,
+    "chosen_eigenvalue": 201.63862308029803,
+    "variance_explained_frac": 0.26778037593665077,
+    "n_weight_nan_100kb": 80
+   },
+   "18": {
+    "status": "ok",
+    "n_valid_100kb_bins": 735,
+    "n_csv_rows_with_value": 1456,
+    "r_gene_density_raw": -0.40088573684626405,
+    "r_2stage_raw": -0.7823088687856704,
+    "sign": -1,
+    "orientation_method": "gene_density",
+    "r_gene_density_oriented": 0.40088573684626405,
+    "r_2stage_oriented": 0.7823088687856703,
+    "n_bins": 804,
+    "n_cov_pass": 735,
+    "n_dropped_zero_var": 0,
+    "n_kept": 735,
+    "chosen_eigenvalue": 218.37517972195855,
+    "variance_explained_frac": 0.29710908805708647,
+    "n_weight_nan_100kb": 69
+   },
+   "19": {
+    "status": "ok",
+    "n_valid_100kb_bins": 535,
+    "n_csv_rows_with_value": 1053,
+    "r_gene_density_raw": -0.1605873249259882,
+    "r_2stage_raw": -0.7939136128077555,
+    "sign": -1,
+    "orientation_method": "gene_density",
+    "r_gene_density_oriented": 0.1605873249259882,
+    "r_2stage_oriented": 0.7939136128077554,
+    "n_bins": 587,
+    "n_cov_pass": 535,
+    "n_dropped_zero_var": 0,
+    "n_kept": 535,
+    "chosen_eigenvalue": 185.38325914720653,
+    "variance_explained_frac": 0.3465107647611337,
+    "n_weight_nan_100kb": 52
+   },
+   "20": {
+    "status": "ok",
+    "n_valid_100kb_bins": 584,
+    "n_csv_rows_with_value": 1166,
+    "r_gene_density_raw": -0.3892262565918874,
+    "r_2stage_raw": -0.7540908286805172,
+    "sign": -1,
+    "orientation_method": "gene_density",
+    "r_gene_density_oriented": 0.3892262565918874,
+    "r_2stage_oriented": 0.754090828680517,
+    "n_bins": 645,
+    "n_cov_pass": 584,
+    "n_dropped_zero_var": 0,
+    "n_kept": 584,
+    "chosen_eigenvalue": 183.48463332984903,
+    "variance_explained_frac": 0.3141860159757689,
+    "n_weight_nan_100kb": 61
+   },
+   "21": {
+    "status": "ok",
+    "n_valid_100kb_bins": 324,
+    "n_csv_rows_with_value": 641,
+    "r_gene_density_raw": -0.4459531263528634,
+    "r_2stage_raw": -0.8878535932394057,
+    "sign": -1,
+    "orientation_method": "gene_density",
+    "r_gene_density_oriented": 0.44595312635286355,
+    "r_2stage_oriented": 0.8878535932394058,
+    "n_bins": 468,
+    "n_cov_pass": 324,
+    "n_dropped_zero_var": 0,
+    "n_kept": 324,
+    "chosen_eigenvalue": 85.0434363604338,
+    "variance_explained_frac": 0.26247974185319073,
+    "n_weight_nan_100kb": 144
+   },
+   "22": {
+    "status": "ok",
+    "n_valid_100kb_bins": 327,
+    "n_csv_rows_with_value": 648,
+    "r_gene_density_raw": -0.15670272445575353,
+    "r_2stage_raw": -0.7068518580237123,
+    "sign": -1,
+    "orientation_method": "gene_density",
+    "r_gene_density_oriented": 0.15670272445575356,
+    "r_2stage_oriented": 0.7068518580237124,
+    "n_bins": 509,
+    "n_cov_pass": 327,
+    "n_dropped_zero_var": 0,
+    "n_kept": 327,
+    "chosen_eigenvalue": 56.20757182412046,
+    "variance_explained_frac": 0.17188859885052127,
+    "n_weight_nan_100kb": 182
+   }
+  },
+  "valid_rows": 51661,
+  "masked_rows": 1109,
+  "masked_rows_per_chrom": {
+   "1": 170,
+   "2": 37,
+   "3": 12,
+   "4": 7,
+   "5": 33,
+   "6": 42,
+   "7": 109,
+   "8": 26,
+   "9": 53,
+   "10": 81,
+   "11": 70,
+   "12": 28,
+   "13": 31,
+   "14": 14,
+   "15": 16,
+   "16": 136,
+   "17": 60,
+   "18": 22,
+   "19": 29,
+   "20": 53,
+   "21": 46,
+   "22": 34
+  },
+  "valid_100kb_bins_total": 26077,
+  "eig100_per_chrom_detail": {
+   "1": {
+    "n_bins": 2490,
+    "E_finite": 2481,
+    "n_cov_pass": 2173,
+    "n_dropped_zero_var": 0,
+    "eig_candidates": [
+     132.55723416892187,
+     641.8490069547219,
+     -2.6739939959134076e-14,
+     1.3933832528328232e-08
+    ],
+    "chosen_eigenvalue": 641.8490069547219,
+    "chosen_is_largest_abs": true,
+    "n_kept": 2173,
+    "variance_explained_frac": 0.29537460053139525,
+    "trace": 2173.0,
+    "status": "ok",
+    "n_weight_nan_100kb": 317,
+    "n_inf_100kb": 0,
+    "n_valid_bins": 2173
+   },
+   "2": {
+    "n_bins": 2422,
+    "E_finite": 2421,
+    "n_cov_pass": 2318,
+    "n_dropped_zero_var": 0,
+    "eig_candidates": [
+     97.34952164924928,
+     520.4485365032283,
+     -2.3848053373020746e-14,
+     1.6107493376406554e-07
+    ],
+    "chosen_eigenvalue": 520.4485365032283,
+    "chosen_is_largest_abs": true,
+    "n_kept": 2318,
+    "variance_explained_frac": 0.2245248216148526,
+    "trace": 2318.0,
+    "status": "ok",
+    "n_weight_nan_100kb": 104,
+    "n_inf_100kb": 0,
+    "n_valid_bins": 2318
+   },
+   "3": {
+    "n_bins": 1983,
+    "E_finite": 1981,
+    "n_cov_pass": 1944,
+    "n_dropped_zero_var": 0,
+    "eig_candidates": [
+     138.842565164022,
+     438.99231066333243,
+     1.9802021571922797e-14,
+     1.282393470024212e-07
+    ],
+    "chosen_eigenvalue": 438.99231066333243,
+    "chosen_is_largest_abs": true,
+    "n_kept": 1944,
+    "variance_explained_frac": 0.22581908984739324,
+    "trace": 1944.0,
+    "status": "ok",
+    "n_weight_nan_100kb": 39,
+    "n_inf_100kb": 0,
+    "n_valid_bins": 1944
+   },
+   "4": {
+    "n_bins": 1903,
+    "E_finite": 1899,
+    "n_cov_pass": 1866,
+    "n_dropped_zero_var": 0,
+    "eig_candidates": [
+     53.87768128121158,
+     228.38481900613488,
+     -1.501987647583908e-14,
+     1.3808822365875848e-06
+    ],
+    "chosen_eigenvalue": 228.38481900613488,
+    "chosen_is_largest_abs": true,
+    "n_kept": 1866,
+    "variance_explained_frac": 0.12239272186823949,
+    "trace": 1866.0,
+    "status": "ok",
+    "n_weight_nan_100kb": 37,
+    "n_inf_100kb": 0,
+    "n_valid_bins": 1866
+   },
+   "5": {
+    "n_bins": 1816,
+    "E_finite": 1813,
+    "n_cov_pass": 1737,
+    "n_dropped_zero_var": 0,
+    "eig_candidates": [
+     63.594319593483405,
+     295.36882074483077,
+     1.9926454769419764e-14,
+     4.4533917526447506e-09
+    ],
+    "chosen_eigenvalue": 295.36882074483077,
+    "chosen_is_largest_abs": true,
+    "n_kept": 1737,
+    "variance_explained_frac": 0.17004537751573448,
+    "trace": 1737.0,
+    "status": "ok",
+    "n_weight_nan_100kb": 79,
+    "n_inf_100kb": 0,
+    "n_valid_bins": 1737
+   },
+   "6": {
+    "n_bins": 1709,
+    "E_finite": 1705,
+    "n_cov_pass": 1665,
+    "n_dropped_zero_var": 0,
+    "eig_candidates": [
+     103.84697757369358,
+     333.80468487163677,
+     -9.639454562160864e-15,
+     1.1547163394427591e-07
+    ],
+    "chosen_eigenvalue": 333.80468487163677,
+    "chosen_is_largest_abs": true,
+    "n_kept": 1665,
+    "variance_explained_frac": 0.20048329421719926,
+    "trace": 1665.0,
+    "status": "ok",
+    "n_weight_nan_100kb": 44,
+    "n_inf_100kb": 0,
+    "n_valid_bins": 1665
+   },
+   "7": {
+    "n_bins": 1594,
+    "E_finite": 1593,
+    "n_cov_pass": 1493,
+    "n_dropped_zero_var": 0,
+    "eig_candidates": [
+     61.4113731676989,
+     391.6364121270891,
+     1.1488885103278256e-14,
+     5.9543511903298e-08
+    ],
+    "chosen_eigenvalue": 391.6364121270891,
+    "chosen_is_largest_abs": true,
+    "n_kept": 1493,
+    "variance_explained_frac": 0.26231507845082996,
+    "trace": 1493.0,
+    "status": "ok",
+    "n_weight_nan_100kb": 101,
+    "n_inf_100kb": 0,
+    "n_valid_bins": 1493
+   },
+   "8": {
+    "n_bins": 1452,
+    "E_finite": 1449,
+    "n_cov_pass": 1401,
+    "n_dropped_zero_var": 0,
+    "eig_candidates": [
+     53.248860363883125,
+     250.61543055211862,
+     -2.5844910851498666e-14,
+     2.5126377481504953e-06
+    ],
+    "chosen_eigenvalue": 250.61543055211862,
+    "chosen_is_largest_abs": true,
+    "n_kept": 1401,
+    "variance_explained_frac": 0.17888324807431735,
+    "trace": 1401.0,
+    "status": "ok",
+    "n_weight_nan_100kb": 51,
+    "n_inf_100kb": 0,
+    "n_valid_bins": 1401
+   },
+   "9": {
+    "n_bins": 1384,
+    "E_finite": 1380,
+    "n_cov_pass": 1084,
+    "n_dropped_zero_var": 0,
+    "eig_candidates": [
+     56.447488056697864,
+     288.3858922728585,
+     2.460453832200983e-14,
+     1.1694560398887134e-07
+    ],
+    "chosen_eigenvalue": 288.3858922728585,
+    "chosen_is_largest_abs": true,
+    "n_kept": 1084,
+    "variance_explained_frac": 0.266038646008172,
+    "trace": 1084.0,
+    "status": "ok",
+    "n_weight_nan_100kb": 300,
+    "n_inf_100kb": 0,
+    "n_valid_bins": 1084
+   },
+   "10": {
+    "n_bins": 1338,
+    "E_finite": 1335,
+    "n_cov_pass": 1268,
+    "n_dropped_zero_var": 0,
+    "eig_candidates": [
+     41.787540201897265,
+     281.48485809287166,
+     1.3829760129361057e-14,
+     7.487456060831699e-07
+    ],
+    "chosen_eigenvalue": 281.48485809287166,
+    "chosen_is_largest_abs": true,
+    "n_kept": 1268,
+    "variance_explained_frac": 0.2219912130069966,
+    "trace": 1268.0,
+    "status": "ok",
+    "n_weight_nan_100kb": 70,
+    "n_inf_100kb": 0,
+    "n_valid_bins": 1268
+   },
+   "11": {
+    "n_bins": 1351,
+    "E_finite": 1349,
+    "n_cov_pass": 1278,
+    "n_dropped_zero_var": 0,
+    "eig_candidates": [
+     100.37558322926819,
+     342.0397201118595,
+     -1.3833683112848994e-14,
+     6.20816520621922e-08
+    ],
+    "chosen_eigenvalue": 342.0397201118595,
+    "chosen_is_largest_abs": true,
+    "n_kept": 1278,
+    "variance_explained_frac": 0.26763671370255043,
+    "trace": 1278.0,
+    "status": "ok",
+    "n_weight_nan_100kb": 73,
+    "n_inf_100kb": 0,
+    "n_valid_bins": 1278
+   },
+   "12": {
+    "n_bins": 1333,
+    "E_finite": 1333,
+    "n_cov_pass": 1293,
+    "n_dropped_zero_var": 0,
+    "eig_candidates": [
+     75.68696588062897,
+     342.1338255118075,
+     1.1266745880426409e-14,
+     1.8350140514952e-09
+    ],
+    "chosen_eigenvalue": 342.1338255118075,
+    "chosen_is_largest_abs": true,
+    "n_kept": 1293,
+    "variance_explained_frac": 0.2646046601019393,
+    "trace": 1293.0,
+    "status": "ok",
+    "n_weight_nan_100kb": 40,
+    "n_inf_100kb": 0,
+    "n_valid_bins": 1293
+   },
+   "13": {
+    "n_bins": 1144,
+    "E_finite": 954,
+    "n_cov_pass": 947,
+    "n_dropped_zero_var": 0,
+    "eig_candidates": [
+     85.35176424534379,
+     221.77739623427263,
+     -1.55052276600289e-14,
+     2.8707145136187374e-08
+    ],
+    "chosen_eigenvalue": 221.77739623427263,
+    "chosen_is_largest_abs": true,
+    "n_kept": 947,
+    "variance_explained_frac": 0.23418943636142833,
+    "trace": 947.0,
+    "status": "ok",
+    "n_weight_nan_100kb": 197,
+    "n_inf_100kb": 0,
+    "n_valid_bins": 947
+   },
+   "14": {
+    "n_bins": 1071,
+    "E_finite": 867,
+    "n_cov_pass": 865,
+    "n_dropped_zero_var": 0,
+    "eig_candidates": [
+     43.95593721127348,
+     237.38421533083644,
+     1.2957949459517828e-14,
+     5.71876903986378e-06
+    ],
+    "chosen_eigenvalue": 237.38421533083644,
+    "chosen_is_largest_abs": true,
+    "n_kept": 865,
+    "variance_explained_frac": 0.2744326188795797,
+    "trace": 865.0,
+    "status": "ok",
+    "n_weight_nan_100kb": 206,
+    "n_inf_100kb": 0,
+    "n_valid_bins": 865
+   },
+   "15": {
+    "n_bins": 1020,
+    "E_finite": 792,
+    "n_cov_pass": 768,
+    "n_dropped_zero_var": 0,
+    "eig_candidates": [
+     39.153071758078276,
+     183.7262837337377,
+     -7.739572709948626e-17,
+     1.9232640341025824e-07
+    ],
+    "chosen_eigenvalue": 183.7262837337377,
+    "chosen_is_largest_abs": true,
+    "n_kept": 768,
+    "variance_explained_frac": 0.23922693194497094,
+    "trace": 768.0,
+    "status": "ok",
+    "n_weight_nan_100kb": 252,
+    "n_inf_100kb": 0,
+    "n_valid_bins": 768
+   },
+   "16": {
+    "n_bins": 904,
+    "E_finite": 901,
+    "n_cov_pass": 719,
+    "n_dropped_zero_var": 0,
+    "eig_candidates": [
+     37.56748666082567,
+     205.0780539425847,
+     -1.1431001334413171e-14,
+     1.4971466492192018e-08
+    ],
+    "chosen_eigenvalue": 205.0780539425847,
+    "chosen_is_largest_abs": true,
+    "n_kept": 719,
+    "variance_explained_frac": 0.28522677877967273,
+    "trace": 719.0,
+    "status": "ok",
+    "n_weight_nan_100kb": 185,
+    "n_inf_100kb": 0,
+    "n_valid_bins": 719
+   },
+   "17": {
+    "n_bins": 833,
+    "E_finite": 831,
+    "n_cov_pass": 753,
+    "n_dropped_zero_var": 0,
+    "eig_candidates": [
+     64.58528741213047,
+     201.63862308029803,
+     -1.02682272322829e-14,
+     6.800924392593492e-10
+    ],
+    "chosen_eigenvalue": 201.63862308029803,
+    "chosen_is_largest_abs": true,
+    "n_kept": 753,
+    "variance_explained_frac": 0.26778037593665077,
+    "trace": 753.0,
+    "status": "ok",
+    "n_weight_nan_100kb": 80,
+    "n_inf_100kb": 0,
+    "n_valid_bins": 753
+   },
+   "18": {
+    "n_bins": 804,
+    "E_finite": 802,
+    "n_cov_pass": 735,
+    "n_dropped_zero_var": 0,
+    "eig_candidates": [
+     35.97142838928524,
+     218.37517972195855,
+     -9.36356441576239e-15,
+     1.772552168389059e-06
+    ],
+    "chosen_eigenvalue": 218.37517972195855,
+    "chosen_is_largest_abs": true,
+    "n_kept": 735,
+    "variance_explained_frac": 0.29710908805708647,
+    "trace": 735.0,
+    "status": "ok",
+    "n_weight_nan_100kb": 69,
+    "n_inf_100kb": 0,
+    "n_valid_bins": 735
+   },
+   "19": {
+    "n_bins": 587,
+    "E_finite": 583,
+    "n_cov_pass": 535,
+    "n_dropped_zero_var": 0,
+    "eig_candidates": [
+     66.36416178269495,
+     185.38325914720653,
+     -6.888182484391759e-15,
+     7.379084249443035e-07
+    ],
+    "chosen_eigenvalue": 185.38325914720653,
+    "chosen_is_largest_abs": true,
+    "n_kept": 535,
+    "variance_explained_frac": 0.3465107647611337,
+    "trace": 535.0,
+    "status": "ok",
+    "n_weight_nan_100kb": 52,
+    "n_inf_100kb": 0,
+    "n_valid_bins": 535
+   },
+   "20": {
+    "n_bins": 645,
+    "E_finite": 641,
+    "n_cov_pass": 584,
+    "n_dropped_zero_var": 0,
+    "eig_candidates": [
+     67.81131656863735,
+     183.48463332984903,
+     -4.753024142442298e-15,
+     2.1665520590943244e-07
+    ],
+    "chosen_eigenvalue": 183.48463332984903,
+    "chosen_is_largest_abs": true,
+    "n_kept": 584,
+    "variance_explained_frac": 0.3141860159757689,
+    "trace": 584.0,
+    "status": "ok",
+    "n_weight_nan_100kb": 61,
+    "n_inf_100kb": 0,
+    "n_valid_bins": 584
+   },
+   "21": {
+    "n_bins": 468,
+    "E_finite": 363,
+    "n_cov_pass": 324,
+    "n_dropped_zero_var": 0,
+    "eig_candidates": [
+     54.02882710051282,
+     85.0434363604338,
+     7.172423989918627e-17,
+     2.1672137732960584e-07
+    ],
+    "chosen_eigenvalue": 85.0434363604338,
+    "chosen_is_largest_abs": true,
+    "n_kept": 324,
+    "variance_explained_frac": 0.26247974185319073,
+    "trace": 324.0,
+    "status": "ok",
+    "n_weight_nan_100kb": 144,
+    "n_inf_100kb": 0,
+    "n_valid_bins": 324
+   },
+   "22": {
+    "n_bins": 509,
+    "E_finite": 339,
+    "n_cov_pass": 327,
+    "n_dropped_zero_var": 0,
+    "eig_candidates": [
+     37.40767711991757,
+     56.20757182412046,
+     -5.947657847236602e-15,
+     5.79339462547524e-06
+    ],
+    "chosen_eigenvalue": 56.20757182412046,
+    "chosen_is_largest_abs": true,
+    "n_kept": 327,
+    "variance_explained_frac": 0.17188859885052127,
+    "trace": 327.0,
+    "status": "ok",
+    "n_weight_nan_100kb": 182,
+    "n_inf_100kb": 0,
+    "n_valid_bins": 327
+   }
+  },
+  "stats_valid_rows": {
+   "n": 51661,
+   "mean": -0.0038925556713337987,
+   "std": 0.9999140458641449,
+   "min": -3.215700106282592,
+   "max": 3.5143596427174493,
+   "p1": -1.961803886726105,
+   "p99": 1.9077068222010936,
+   "median": -0.13760036956334504
+  },
+  "stats_all_rows_after_fill": {
+   "n": 52770,
+   "mean": -0.003810750777653516,
+   "std": 0.9893514516303566,
+   "min": -3.215700106282592,
+   "max": 3.5143596427174493,
+   "p1": -1.958980328005548,
+   "p99": 1.900765911273752,
+   "median": -0.08908303704350864
+  }
+ },
+ "hic_locoe50": {
+  "per_chrom": {
+   "1": {
+    "n_bins_50kb": 4980,
+    "n_csv_rows": 4509,
+    "n_csv_rows_present_in_50kb_cooler": 4509,
+    "n_weight_nan_50kb": 639,
+    "n_valid_locoe_bins": 4337,
+    "n_inf_50kb": 0,
+    "n_csv_rows_valid_locoe": 4331
+   },
+   "2": {
+    "n_bins_50kb": 4844,
+    "n_csv_rows": 4631,
+    "n_csv_rows_present_in_50kb_cooler": 4631,
+    "n_weight_nan_50kb": 209,
+    "n_valid_locoe_bins": 4631,
+    "n_inf_50kb": 0,
+    "n_csv_rows_valid_locoe": 4590
+   },
+   "3": {
+    "n_bins_50kb": 3966,
+    "n_csv_rows": 3794,
+    "n_csv_rows_present_in_50kb_cooler": 3794,
+    "n_weight_nan_50kb": 77,
+    "n_valid_locoe_bins": 3887,
+    "n_inf_50kb": 0,
+    "n_csv_rows_valid_locoe": 3781
+   },
+   "4": {
+    "n_bins_50kb": 3805,
+    "n_csv_rows": 3716,
+    "n_csv_rows_present_in_50kb_cooler": 3716,
+    "n_weight_nan_50kb": 72,
+    "n_valid_locoe_bins": 3731,
+    "n_inf_50kb": 0,
+    "n_csv_rows_valid_locoe": 3707
+   },
+   "5": {
+    "n_bins_50kb": 3631,
+    "n_csv_rows": 3451,
+    "n_csv_rows_present_in_50kb_cooler": 3451,
+    "n_weight_nan_50kb": 160,
+    "n_valid_locoe_bins": 3468,
+    "n_inf_50kb": 0,
+    "n_csv_rows_valid_locoe": 3415
+   },
+   "6": {
+    "n_bins_50kb": 3417,
+    "n_csv_rows": 3342,
+    "n_csv_rows_present_in_50kb_cooler": 3342,
+    "n_weight_nan_50kb": 88,
+    "n_valid_locoe_bins": 3327,
+    "n_inf_50kb": 0,
+    "n_csv_rows_valid_locoe": 3299
+   },
+   "7": {
+    "n_bins_50kb": 3187,
+    "n_csv_rows": 3074,
+    "n_csv_rows_present_in_50kb_cooler": 3074,
+    "n_weight_nan_50kb": 194,
+    "n_valid_locoe_bins": 2991,
+    "n_inf_50kb": 0,
+    "n_csv_rows_valid_locoe": 2971
+   },
+   "8": {
+    "n_bins_50kb": 2903,
+    "n_csv_rows": 2803,
+    "n_csv_rows_present_in_50kb_cooler": 2803,
+    "n_weight_nan_50kb": 99,
+    "n_valid_locoe_bins": 2801,
+    "n_inf_50kb": 0,
+    "n_csv_rows_valid_locoe": 2776
+   },
+   "9": {
+    "n_bins_50kb": 2768,
+    "n_csv_rows": 2204,
+    "n_csv_rows_present_in_50kb_cooler": 2204,
+    "n_weight_nan_50kb": 602,
+    "n_valid_locoe_bins": 2162,
+    "n_inf_50kb": 0,
+    "n_csv_rows_valid_locoe": 2148
+   },
+   "10": {
+    "n_bins_50kb": 2676,
+    "n_csv_rows": 2615,
+    "n_csv_rows_present_in_50kb_cooler": 2615,
+    "n_weight_nan_50kb": 139,
+    "n_valid_locoe_bins": 2534,
+    "n_inf_50kb": 0,
+    "n_csv_rows_valid_locoe": 2532
+   },
+   "11": {
+    "n_bins_50kb": 2702,
+    "n_csv_rows": 2607,
+    "n_csv_rows_present_in_50kb_cooler": 2607,
+    "n_weight_nan_50kb": 144,
+    "n_valid_locoe_bins": 2556,
+    "n_inf_50kb": 0,
+    "n_csv_rows_valid_locoe": 2538
+   },
+   "12": {
+    "n_bins_50kb": 2666,
+    "n_csv_rows": 2588,
+    "n_csv_rows_present_in_50kb_cooler": 2588,
+    "n_weight_nan_50kb": 79,
+    "n_valid_locoe_bins": 2585,
+    "n_inf_50kb": 0,
+    "n_csv_rows_valid_locoe": 2561
+   },
+   "13": {
+    "n_bins_50kb": 2288,
+    "n_csv_rows": 1921,
+    "n_csv_rows_present_in_50kb_cooler": 1921,
+    "n_weight_nan_50kb": 390,
+    "n_valid_locoe_bins": 1897,
+    "n_inf_50kb": 0,
+    "n_csv_rows_valid_locoe": 1893
+   },
+   "14": {
+    "n_bins_50kb": 2141,
+    "n_csv_rows": 1715,
+    "n_csv_rows_present_in_50kb_cooler": 1715,
+    "n_weight_nan_50kb": 412,
+    "n_valid_locoe_bins": 1728,
+    "n_inf_50kb": 0,
+    "n_csv_rows_valid_locoe": 1700
+   },
+   "15": {
+    "n_bins_50kb": 2040,
+    "n_csv_rows": 1531,
+    "n_csv_rows_present_in_50kb_cooler": 1531,
+    "n_weight_nan_50kb": 506,
+    "n_valid_locoe_bins": 1532,
+    "n_inf_50kb": 0,
+    "n_csv_rows_valid_locoe": 1514
+   },
+   "16": {
+    "n_bins_50kb": 1807,
+    "n_csv_rows": 1569,
+    "n_csv_rows_present_in_50kb_cooler": 1569,
+    "n_weight_nan_50kb": 369,
+    "n_valid_locoe_bins": 1435,
+    "n_inf_50kb": 0,
+    "n_csv_rows_valid_locoe": 1433
+   },
+   "17": {
+    "n_bins_50kb": 1666,
+    "n_csv_rows": 1552,
+    "n_csv_rows_present_in_50kb_cooler": 1552,
+    "n_weight_nan_50kb": 161,
+    "n_valid_locoe_bins": 1503,
+    "n_inf_50kb": 0,
+    "n_csv_rows_valid_locoe": 1491
+   },
+   "18": {
+    "n_bins_50kb": 1608,
+    "n_csv_rows": 1478,
+    "n_csv_rows_present_in_50kb_cooler": 1478,
+    "n_weight_nan_50kb": 138,
+    "n_valid_locoe_bins": 1468,
+    "n_inf_50kb": 0,
+    "n_csv_rows_valid_locoe": 1455
+   },
+   "19": {
+    "n_bins_50kb": 1173,
+    "n_csv_rows": 1082,
+    "n_csv_rows_present_in_50kb_cooler": 1082,
+    "n_weight_nan_50kb": 103,
+    "n_valid_locoe_bins": 1068,
+    "n_inf_50kb": 0,
+    "n_csv_rows_valid_locoe": 1053
+   },
+   "20": {
+    "n_bins_50kb": 1289,
+    "n_csv_rows": 1219,
+    "n_csv_rows_present_in_50kb_cooler": 1219,
+    "n_weight_nan_50kb": 111,
+    "n_valid_locoe_bins": 1175,
+    "n_inf_50kb": 0,
+    "n_csv_rows_valid_locoe": 1173
+   },
+   "21": {
+    "n_bins_50kb": 935,
+    "n_csv_rows": 687,
+    "n_csv_rows_present_in_50kb_cooler": 687,
+    "n_weight_nan_50kb": 286,
+    "n_valid_locoe_bins": 647,
+    "n_inf_50kb": 0,
+    "n_csv_rows_valid_locoe": 642
+   },
+   "22": {
+    "n_bins_50kb": 1017,
+    "n_csv_rows": 682,
+    "n_csv_rows_present_in_50kb_cooler": 682,
+    "n_weight_nan_50kb": 364,
+    "n_valid_locoe_bins": 651,
+    "n_inf_50kb": 0,
+    "n_csv_rows_valid_locoe": 647
+   }
+  },
+  "valid_rows": 51650,
+  "masked_rows": 1120,
+  "masked_rows_per_chrom": {
+   "1": 178,
+   "2": 41,
+   "3": 13,
+   "4": 9,
+   "5": 36,
+   "6": 43,
+   "7": 103,
+   "8": 27,
+   "9": 56,
+   "10": 83,
+   "11": 69,
+   "12": 27,
+   "13": 28,
+   "14": 15,
+   "15": 17,
+   "16": 136,
+   "17": 61,
+   "18": 23,
+   "19": 29,
+   "20": 46,
+   "21": 45,
+   "22": 35
+  },
+  "stats_valid_rows": {
+   "n": 51650,
+   "mean": -0.09019792678620984,
+   "std": 0.5329997879006562,
+   "min": -4.646274669706238,
+   "max": 2.8086433837659928,
+   "p1": -1.2997098043609492,
+   "p99": 1.10481695194709,
+   "median": -0.08748427370442322
+  },
+  "stats_all_rows_after_fill": {
+   "n": 52770,
+   "mean": -0.08828354971589424,
+   "std": 0.5274734405796377,
+   "min": -4.646274669706238,
+   "max": 2.8086433837659928,
+   "p1": -1.2954782442281592,
+   "p99": 1.1005905815139831,
+   "median": -0.07131747845494074
+  }
+ },
+ "csv_bin_check_50kb": {
+  "1": {
+   "n_csv_rows": 4509,
+   "all_present_50kb": true,
+   "n_present": 4509
+  },
+  "2": {
+   "n_csv_rows": 4631,
+   "all_present_50kb": true,
+   "n_present": 4631
+  },
+  "3": {
+   "n_csv_rows": 3794,
+   "all_present_50kb": true,
+   "n_present": 3794
+  },
+  "4": {
+   "n_csv_rows": 3716,
+   "all_present_50kb": true,
+   "n_present": 3716
+  },
+  "5": {
+   "n_csv_rows": 3451,
+   "all_present_50kb": true,
+   "n_present": 3451
+  },
+  "6": {
+   "n_csv_rows": 3342,
+   "all_present_50kb": true,
+   "n_present": 3342
+  },
+  "7": {
+   "n_csv_rows": 3074,
+   "all_present_50kb": true,
+   "n_present": 3074
+  },
+  "8": {
+   "n_csv_rows": 2803,
+   "all_present_50kb": true,
+   "n_present": 2803
+  },
+  "9": {
+   "n_csv_rows": 2204,
+   "all_present_50kb": true,
+   "n_present": 2204
+  },
+  "10": {
+   "n_csv_rows": 2615,
+   "all_present_50kb": true,
+   "n_present": 2615
+  },
+  "11": {
+   "n_csv_rows": 2607,
+   "all_present_50kb": true,
+   "n_present": 2607
+  },
+  "12": {
+   "n_csv_rows": 2588,
+   "all_present_50kb": true,
+   "n_present": 2588
+  },
+  "13": {
+   "n_csv_rows": 1921,
+   "all_present_50kb": true,
+   "n_present": 1921
+  },
+  "14": {
+   "n_csv_rows": 1715,
+   "all_present_50kb": true,
+   "n_present": 1715
+  },
+  "15": {
+   "n_csv_rows": 1531,
+   "all_present_50kb": true,
+   "n_present": 1531
+  },
+  "16": {
+   "n_csv_rows": 1569,
+   "all_present_50kb": true,
+   "n_present": 1569
+  },
+  "17": {
+   "n_csv_rows": 1552,
+   "all_present_50kb": true,
+   "n_present": 1552
+  },
+  "18": {
+   "n_csv_rows": 1478,
+   "all_present_50kb": true,
+   "n_present": 1478
+  },
+  "19": {
+   "n_csv_rows": 1082,
+   "all_present_50kb": true,
+   "n_present": 1082
+  },
+  "20": {
+   "n_csv_rows": 1219,
+   "all_present_50kb": true,
+   "n_present": 1219
+  },
+  "21": {
+   "n_csv_rows": 687,
+   "all_present_50kb": true,
+   "n_present": 687
+  },
+  "22": {
+   "n_csv_rows": 682,
+   "all_present_50kb": true,
+   "n_present": 682
+  }
+ },
+ "bin_check_all_present_50kb": true,
+ "bigwig": {
+  "eig250": {
+   "bw": "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/raw/H1/4DNFI4C2O47L.bw",
+   "accession": "4DNFI4C2O47L",
+   "z_mean": 0.08192201088533071,
+   "z_std": 0.534567395752127,
+   "n_finite_250kb_bins": 10452,
+   "per_chrom": {
+    "1": {
+     "sign": 1,
+     "orientation_method": "gene_density",
+     "r_gene_density_raw": 0.41833535040145486,
+     "r_2stage_raw": 0.7603799256060049,
+     "r_gene_density_oriented": 0.4183353504014548,
+     "r_2stage_oriented": 0.7603799256060049
+    },
+    "2": {
+     "sign": 1,
+     "orientation_method": "gene_density",
+     "r_gene_density_raw": 0.3760529523113828,
+     "r_2stage_raw": 0.729248371156745,
+     "r_gene_density_oriented": 0.37605295231138275,
+     "r_2stage_oriented": 0.7292483711567452
+    },
+    "3": {
+     "sign": 1,
+     "orientation_method": "gene_density",
+     "r_gene_density_raw": 0.4028574222195715,
+     "r_2stage_raw": 0.760720796634546,
+     "r_gene_density_oriented": 0.4028574222195715,
+     "r_2stage_oriented": 0.7607207966345461
+    },
+    "4": {
+     "sign": 1,
+     "orientation_method": "gene_density",
+     "r_gene_density_raw": 0.3683425813257777,
+     "r_2stage_raw": 0.8394562198692218,
+     "r_gene_density_oriented": 0.36834258132577774,
+     "r_2stage_oriented": 0.839456219869222
+    },
+    "5": {
+     "sign": 1,
+     "orientation_method": "gene_density",
+     "r_gene_density_raw": 0.37440928039897664,
+     "r_2stage_raw": 0.7334143406606248,
+     "r_gene_density_oriented": 0.3744092803989767,
+     "r_2stage_oriented": 0.7334143406606246
+    },
+    "6": {
+     "sign": 1,
+     "orientation_method": "gene_density",
+     "r_gene_density_raw": 0.3978069705063264,
+     "r_2stage_raw": 0.8017163905887684,
+     "r_gene_density_oriented": 0.3978069705063264,
+     "r_2stage_oriented": 0.8017163905887683
+    },
+    "7": {
+     "sign": 1,
+     "orientation_method": "gene_density",
+     "r_gene_density_raw": 0.30185934064726894,
+     "r_2stage_raw": 0.6545410160360201,
+     "r_gene_density_oriented": 0.301859340647269,
+     "r_2stage_oriented": 0.6545410160360201
+    },
+    "8": {
+     "sign": 1,
+     "orientation_method": "gene_density",
+     "r_gene_density_raw": 0.37442268442571336,
+     "r_2stage_raw": 0.7662034544358995,
+     "r_gene_density_oriented": 0.3744226844257135,
+     "r_2stage_oriented": 0.7662034544358999
+    },
+    "9": {
+     "sign": 1,
+     "orientation_method": "gene_density",
+     "r_gene_density_raw": 0.45258409124473414,
+     "r_2stage_raw": 0.7517227941542031,
+     "r_gene_density_oriented": 0.4525840912447341,
+     "r_2stage_oriented": 0.7517227941542031
+    },
+    "10": {
+     "sign": 1,
+     "orientation_method": "gene_density",
+     "r_gene_density_raw": 0.3511061750110492,
+     "r_2stage_raw": 0.721787428965391,
+     "r_gene_density_oriented": 0.3511061750110491,
+     "r_2stage_oriented": 0.7217874289653912
+    },
+    "11": {
+     "sign": 1,
+     "orientation_method": "gene_density",
+     "r_gene_density_raw": 0.35788715528718207,
+     "r_2stage_raw": 0.7821827730297745,
+     "r_gene_density_oriented": 0.35788715528718207,
+     "r_2stage_oriented": 0.7821827730297747
+    },
+    "12": {
+     "sign": 1,
+     "orientation_method": "gene_density",
+     "r_gene_density_raw": 0.45834217084042383,
+     "r_2stage_raw": 0.7587353238536841,
+     "r_gene_density_oriented": 0.4583421708404237,
+     "r_2stage_oriented": 0.758735323853684
+    },
+    "13": {
+     "sign": 1,
+     "orientation_method": "gene_density",
+     "r_gene_density_raw": 0.38411160113902565,
+     "r_2stage_raw": 0.7371602535659861,
+     "r_gene_density_oriented": 0.38411160113902576,
+     "r_2stage_oriented": 0.7371602535659861
+    },
+    "14": {
+     "sign": 1,
+     "orientation_method": "gene_density",
+     "r_gene_density_raw": 0.3356123307630917,
+     "r_2stage_raw": 0.790516751802122,
+     "r_gene_density_oriented": 0.33561233076309177,
+     "r_2stage_oriented": 0.790516751802122
+    },
+    "15": {
+     "sign": 1,
+     "orientation_method": "gene_density",
+     "r_gene_density_raw": 0.29137568486603255,
+     "r_2stage_raw": 0.8220559178042071,
+     "r_gene_density_oriented": 0.29137568486603255,
+     "r_2stage_oriented": 0.8220559178042071
+    },
+    "16": {
+     "sign": 1,
+     "orientation_method": "gene_density",
+     "r_gene_density_raw": 0.4837948068083322,
+     "r_2stage_raw": 0.8456431175556077,
+     "r_gene_density_oriented": 0.48379480680833226,
+     "r_2stage_oriented": 0.8456431175556078
+    },
+    "17": {
+     "sign": 1,
+     "orientation_method": "gene_density",
+     "r_gene_density_raw": 0.45207289762550446,
+     "r_2stage_raw": 0.7988104260306388,
+     "r_gene_density_oriented": 0.45207289762550446,
+     "r_2stage_oriented": 0.7988104260306387
+    },
+    "18": {
+     "sign": 1,
+     "orientation_method": "gene_density",
+     "r_gene_density_raw": 0.4038275626982124,
+     "r_2stage_raw": 0.7861501826069419,
+     "r_gene_density_oriented": 0.4038275626982123,
+     "r_2stage_oriented": 0.7861501826069418
+    },
+    "19": {
+     "sign": 1,
+     "orientation_method": "gene_density",
+     "r_gene_density_raw": 0.13892806469212934,
+     "r_2stage_raw": 0.7887468492152331,
+     "r_gene_density_oriented": 0.13892806469212934,
+     "r_2stage_oriented": 0.7887468492152331
+    },
+    "20": {
+     "sign": 1,
+     "orientation_method": "gene_density",
+     "r_gene_density_raw": 0.36477338134135484,
+     "r_2stage_raw": 0.7040550832004834,
+     "r_gene_density_oriented": 0.36477338134135473,
+     "r_2stage_oriented": 0.7040550832004833
+    },
+    "21": {
+     "sign": 1,
+     "orientation_method": "gene_density",
+     "r_gene_density_raw": 0.39773023384878475,
+     "r_2stage_raw": 0.7915067036952507,
+     "r_gene_density_oriented": 0.39773023384878475,
+     "r_2stage_oriented": 0.7915067036952509
+    },
+    "22": {
+     "sign": 1,
+     "orientation_method": "gene_density",
+     "r_gene_density_raw": 0.279232510146068,
+     "r_2stage_raw": 0.6009299898755548,
+     "r_gene_density_oriented": 0.279232510146068,
+     "r_2stage_oriented": 0.6009299898755549
+    }
+   },
+   "diag": {
+    "1": {
+     "n_records": 996,
+     "n_finite_records": 869
+    },
+    "2": {
+     "n_records": 969,
+     "n_finite_records": 933
+    },
+    "3": {
+     "n_records": 794,
+     "n_finite_records": 778
+    },
+    "4": {
+     "n_records": 761,
+     "n_finite_records": 748
+    },
+    "5": {
+     "n_records": 727,
+     "n_finite_records": 699
+    },
+    "6": {
+     "n_records": 684,
+     "n_finite_records": 669
+    },
+    "7": {
+     "n_records": 638,
+     "n_finite_records": 599
+    },
+    "8": {
+     "n_records": 581,
+     "n_finite_records": 557
+    },
+    "9": {
+     "n_records": 554,
+     "n_finite_records": 433
+    },
+    "10": {
+     "n_records": 536,
+     "n_finite_records": 510
+    },
+    "11": {
+     "n_records": 541,
+     "n_finite_records": 510
+    },
+    "12": {
+     "n_records": 534,
+     "n_finite_records": 518
+    },
+    "13": {
+     "n_records": 458,
+     "n_finite_records": 380
+    },
+    "14": {
+     "n_records": 429,
+     "n_finite_records": 345
+    },
+    "15": {
+     "n_records": 408,
+     "n_finite_records": 307
+    },
+    "16": {
+     "n_records": 362,
+     "n_finite_records": 293
+    },
+    "17": {
+     "n_records": 334,
+     "n_finite_records": 302
+    },
+    "18": {
+     "n_records": 322,
+     "n_finite_records": 294
+    },
+    "19": {
+     "n_records": 235,
+     "n_finite_records": 212
+    },
+    "20": {
+     "n_records": 258,
+     "n_finite_records": 234
+    },
+    "21": {
+     "n_records": 187,
+     "n_finite_records": 131
+    },
+    "22": {
+     "n_records": 204,
+     "n_finite_records": 131
+    }
+   }
+  },
+  "insul50": {
+   "bw": "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/raw/H1/4DNFIUK3UVZX.bw",
+   "accession": "4DNFIUK3UVZX",
+   "per_chrom": {
+    "1": {
+     "n_records": 42764,
+     "n_finite_records": 42764,
+     "n_csv_rows_valid": 4295
+    },
+    "2": {
+     "n_records": 45811,
+     "n_finite_records": 45811,
+     "n_csv_rows_valid": 4567
+    },
+    "3": {
+     "n_records": 38794,
+     "n_finite_records": 38794,
+     "n_csv_rows_valid": 3780
+    },
+    "4": {
+     "n_records": 37122,
+     "n_finite_records": 37122,
+     "n_csv_rows_valid": 3699
+    },
+    "5": {
+     "n_records": 34384,
+     "n_finite_records": 34384,
+     "n_csv_rows_valid": 3409
+    },
+    "6": {
+     "n_records": 32968,
+     "n_finite_records": 32968,
+     "n_csv_rows_valid": 3282
+    },
+    "7": {
+     "n_records": 29480,
+     "n_finite_records": 29480,
+     "n_csv_rows_valid": 2951
+    },
+    "8": {
+     "n_records": 27814,
+     "n_finite_records": 27814,
+     "n_csv_rows_valid": 2770
+    },
+    "9": {
+     "n_records": 21557,
+     "n_finite_records": 21557,
+     "n_csv_rows_valid": 2149
+    },
+    "10": {
+     "n_records": 25087,
+     "n_finite_records": 25087,
+     "n_csv_rows_valid": 2517
+    },
+    "11": {
+     "n_records": 25275,
+     "n_finite_records": 25275,
+     "n_csv_rows_valid": 2520
+    },
+    "12": {
+     "n_records": 25750,
+     "n_finite_records": 25750,
+     "n_csv_rows_valid": 2557
+    },
+    "13": {
+     "n_records": 18731,
+     "n_finite_records": 18731,
+     "n_csv_rows_valid": 1882
+    },
+    "14": {
+     "n_records": 17167,
+     "n_finite_records": 17167,
+     "n_csv_rows_valid": 1696
+    },
+    "15": {
+     "n_records": 14926,
+     "n_finite_records": 14926,
+     "n_csv_rows_valid": 1495
+    },
+    "16": {
+     "n_records": 13828,
+     "n_finite_records": 13828,
+     "n_csv_rows_valid": 1403
+    },
+    "17": {
+     "n_records": 14533,
+     "n_finite_records": 14533,
+     "n_csv_rows_valid": 1462
+    },
+    "18": {
+     "n_records": 14593,
+     "n_finite_records": 14593,
+     "n_csv_rows_valid": 1452
+    },
+    "19": {
+     "n_records": 10490,
+     "n_finite_records": 10490,
+     "n_csv_rows_valid": 1054
+    },
+    "20": {
+     "n_records": 11693,
+     "n_finite_records": 11693,
+     "n_csv_rows_valid": 1169
+    },
+    "21": {
+     "n_records": 6272,
+     "n_finite_records": 6272,
+     "n_csv_rows_valid": 631
+    },
+    "22": {
+     "n_records": 6414,
+     "n_finite_records": 6414,
+     "n_csv_rows_valid": 642
+    }
+   }
+  }
+ },
+ "correlations_with_inputs": {
+  "hic_eig100": {
+   "genome_wide": {
+    "pearson_2stage": 0.708647426695319,
+    "spearman_2stage": 0.7174252497161111,
+    "pearson_gene_density": 0.3465031151122913,
+    "spearman_gene_density": 0.379870466429214,
+    "n_rows": 51661
+   },
+   "per_chrom": {
+    "1": {
+     "n_rows": 4339,
+     "pearson_2stage": 0.7417409555289805,
+     "spearman_2stage": 0.7753131445637375,
+     "pearson_gene_density": 0.3749706235312577,
+     "spearman_gene_density": 0.3874911389875368
+    },
+    "2": {
+     "n_rows": 4594,
+     "pearson_2stage": 0.6981095459407269,
+     "spearman_2stage": 0.6982692799532676,
+     "pearson_gene_density": 0.3686139756398747,
+     "spearman_gene_density": 0.37940834552950325
+    },
+    "3": {
+     "n_rows": 3782,
+     "pearson_2stage": 0.7591635965127213,
+     "spearman_2stage": 0.7652818667065054,
+     "pearson_gene_density": 0.39879450622328705,
+     "spearman_gene_density": 0.3901769678570706
+    },
+    "4": {
+     "n_rows": 3709,
+     "pearson_2stage": 0.8424430238579961,
+     "spearman_2stage": 0.8212413474579072,
+     "pearson_gene_density": 0.3756343411700744,
+     "spearman_gene_density": 0.3658218376226203
+    },
+    "5": {
+     "n_rows": 3418,
+     "pearson_2stage": 0.7230406928918092,
+     "spearman_2stage": 0.7193930988495292,
+     "pearson_gene_density": 0.3633425102674735,
+     "spearman_gene_density": 0.39389242817962644
+    },
+    "6": {
+     "n_rows": 3300,
+     "pearson_2stage": 0.7983315905381037,
+     "spearman_2stage": 0.8022424895079946,
+     "pearson_gene_density": 0.4243599445282976,
+     "spearman_gene_density": 0.4480984587873723
+    },
+    "7": {
+     "n_rows": 2965,
+     "pearson_2stage": 0.6481541379973392,
+     "spearman_2stage": 0.675405931216955,
+     "pearson_gene_density": 0.2780993775087456,
+     "spearman_gene_density": 0.3119804688730949
+    },
+    "8": {
+     "n_rows": 2777,
+     "pearson_2stage": 0.7606680354088848,
+     "spearman_2stage": 0.7456247089398695,
+     "pearson_gene_density": 0.37604126152400297,
+     "spearman_gene_density": 0.3566165214135956
+    },
+    "9": {
+     "n_rows": 2151,
+     "pearson_2stage": 0.7748814365899234,
+     "spearman_2stage": 0.7852502663721634,
+     "pearson_gene_density": 0.4250525828584382,
+     "spearman_gene_density": 0.47271093003525794
+    },
+    "10": {
+     "n_rows": 2534,
+     "pearson_2stage": 0.694771640260924,
+     "spearman_2stage": 0.7030200684045419,
+     "pearson_gene_density": 0.3471677128837305,
+     "spearman_gene_density": 0.36674904407426306
+    },
+    "11": {
+     "n_rows": 2537,
+     "pearson_2stage": 0.7860293462544145,
+     "spearman_2stage": 0.7914654295228328,
+     "pearson_gene_density": 0.35099744230807617,
+     "spearman_gene_density": 0.39227360241146797
+    },
+    "12": {
+     "n_rows": 2560,
+     "pearson_2stage": 0.7317025652271049,
+     "spearman_2stage": 0.7366972971471996,
+     "pearson_gene_density": 0.4099531869724175,
+     "spearman_gene_density": 0.41431059329916076
+    },
+    "13": {
+     "n_rows": 1890,
+     "pearson_2stage": 0.7806152973169509,
+     "spearman_2stage": 0.799547078603982,
+     "pearson_gene_density": 0.4265973692132434,
+     "spearman_gene_density": 0.4445781076158402
+    },
+    "14": {
+     "n_rows": 1701,
+     "pearson_2stage": 0.7679418945105176,
+     "spearman_2stage": 0.7739020931568183,
+     "pearson_gene_density": 0.3313750353906916,
+     "spearman_gene_density": 0.48728686038142527
+    },
+    "15": {
+     "n_rows": 1515,
+     "pearson_2stage": 0.809967658323783,
+     "spearman_2stage": 0.8289481165597353,
+     "pearson_gene_density": 0.28286064447940773,
+     "spearman_gene_density": 0.3569628165567382
+    },
+    "16": {
+     "n_rows": 1433,
+     "pearson_2stage": 0.8493475174512645,
+     "spearman_2stage": 0.8489552418080267,
+     "pearson_gene_density": 0.4875260532554466,
+     "spearman_gene_density": 0.5261755177654323
+    },
+    "17": {
+     "n_rows": 1492,
+     "pearson_2stage": 0.7881479493920511,
+     "spearman_2stage": 0.7942658066203537,
+     "pearson_gene_density": 0.4320317581688124,
+     "spearman_gene_density": 0.4762728823969648
+    },
+    "18": {
+     "n_rows": 1456,
+     "pearson_2stage": 0.7823088687856703,
+     "spearman_2stage": 0.7980224718884553,
+     "pearson_gene_density": 0.40088573684626405,
+     "spearman_gene_density": 0.43580541691555114
+    },
+    "19": {
+     "n_rows": 1053,
+     "pearson_2stage": 0.7939136128077554,
+     "spearman_2stage": 0.8047059742969772,
+     "pearson_gene_density": 0.1605873249259882,
+     "spearman_gene_density": 0.14646260817441223
+    },
+    "20": {
+     "n_rows": 1166,
+     "pearson_2stage": 0.754090828680517,
+     "spearman_2stage": 0.7672540751798128,
+     "pearson_gene_density": 0.3892262565918874,
+     "spearman_gene_density": 0.4097755048902798
+    },
+    "21": {
+     "n_rows": 641,
+     "pearson_2stage": 0.8878535932394058,
+     "spearman_2stage": 0.8768014894333895,
+     "pearson_gene_density": 0.44595312635286355,
+     "spearman_gene_density": 0.4709804234108414
+    },
+    "22": {
+     "n_rows": 648,
+     "pearson_2stage": 0.7068518580237124,
+     "spearman_2stage": 0.6819277488656347,
+     "pearson_gene_density": 0.15670272445575356,
+     "spearman_gene_density": 0.23900437769515795
+    }
+   }
+  },
+  "hic_locoe50": {
+   "genome_wide": {
+    "pearson_2stage": -0.34551523493863756,
+    "spearman_2stage": -0.36087487802936546,
+    "pearson_gene_density": -0.14784581482536585,
+    "spearman_gene_density": -0.18704323149823845,
+    "n_rows": 51650
+   },
+   "per_chrom": {
+    "1": {
+     "n_rows": 4331,
+     "pearson_2stage": -0.4101112868581862,
+     "spearman_2stage": -0.42714431394089564,
+     "pearson_gene_density": -0.19757821414339727,
+     "spearman_gene_density": -0.2351209102433586
+    },
+    "2": {
+     "n_rows": 4590,
+     "pearson_2stage": -0.3579229535577707,
+     "spearman_2stage": -0.37104863777340447,
+     "pearson_gene_density": -0.15867934222219798,
+     "spearman_gene_density": -0.18065414725889353
+    },
+    "3": {
+     "n_rows": 3781,
+     "pearson_2stage": -0.3697652334169673,
+     "spearman_2stage": -0.3798665045430693,
+     "pearson_gene_density": -0.21791042046279094,
+     "spearman_gene_density": -0.24154987119418822
+    },
+    "4": {
+     "n_rows": 3707,
+     "pearson_2stage": -0.32697630674362294,
+     "spearman_2stage": -0.32636513088229047,
+     "pearson_gene_density": -0.14920362677253377,
+     "spearman_gene_density": -0.1657266840602129
+    },
+    "5": {
+     "n_rows": 3415,
+     "pearson_2stage": -0.34397118861629433,
+     "spearman_2stage": -0.35327902814390183,
+     "pearson_gene_density": -0.19695748591101767,
+     "spearman_gene_density": -0.20726525023103043
+    },
+    "6": {
+     "n_rows": 3299,
+     "pearson_2stage": -0.2818574111643239,
+     "spearman_2stage": -0.29116535788322756,
+     "pearson_gene_density": -0.16188118349930714,
+     "spearman_gene_density": -0.1806051914248971
+    },
+    "7": {
+     "n_rows": 2971,
+     "pearson_2stage": -0.35939571839657364,
+     "spearman_2stage": -0.35465308146214636,
+     "pearson_gene_density": -0.09784533255607085,
+     "spearman_gene_density": -0.14876075734121114
+    },
+    "8": {
+     "n_rows": 2776,
+     "pearson_2stage": -0.3064697586369172,
+     "spearman_2stage": -0.30587657853495853,
+     "pearson_gene_density": -0.12804295790250392,
+     "spearman_gene_density": -0.15308038903180282
+    },
+    "9": {
+     "n_rows": 2148,
+     "pearson_2stage": -0.3822011453877812,
+     "spearman_2stage": -0.40587574439099694,
+     "pearson_gene_density": -0.16721100965892094,
+     "spearman_gene_density": -0.21210607491635877
+    },
+    "10": {
+     "n_rows": 2532,
+     "pearson_2stage": -0.3701798527196884,
+     "spearman_2stage": -0.3850370046987662,
+     "pearson_gene_density": -0.13854162173649104,
+     "spearman_gene_density": -0.16155777479813416
+    },
+    "11": {
+     "n_rows": 2538,
+     "pearson_2stage": -0.3993818765866043,
+     "spearman_2stage": -0.4201611909471073,
+     "pearson_gene_density": -0.17997257832029545,
+     "spearman_gene_density": -0.21445257157453695
+    },
+    "12": {
+     "n_rows": 2561,
+     "pearson_2stage": -0.3466452745237147,
+     "spearman_2stage": -0.36116573101571336,
+     "pearson_gene_density": -0.18968462831796998,
+     "spearman_gene_density": -0.20040685280622855
+    },
+    "13": {
+     "n_rows": 1893,
+     "pearson_2stage": -0.277930121161165,
+     "spearman_2stage": -0.28376415396863586,
+     "pearson_gene_density": -0.15378990360052602,
+     "spearman_gene_density": -0.183437989064614
+    },
+    "14": {
+     "n_rows": 1700,
+     "pearson_2stage": -0.41073084495338075,
+     "spearman_2stage": -0.4408883100716683,
+     "pearson_gene_density": -0.0645027446828526,
+     "spearman_gene_density": -0.223302390768794
+    },
+    "15": {
+     "n_rows": 1514,
+     "pearson_2stage": -0.39275484947535844,
+     "spearman_2stage": -0.4083821982540718,
+     "pearson_gene_density": -0.1433462890741513,
+     "spearman_gene_density": -0.1717566301002104
+    },
+    "16": {
+     "n_rows": 1433,
+     "pearson_2stage": -0.34799812557592036,
+     "spearman_2stage": -0.3536366449682902,
+     "pearson_gene_density": -0.1336827569771683,
+     "spearman_gene_density": -0.15366436920117144
+    },
+    "17": {
+     "n_rows": 1491,
+     "pearson_2stage": -0.38231768123600324,
+     "spearman_2stage": -0.34163426750734155,
+     "pearson_gene_density": -0.20260340519504857,
+     "spearman_gene_density": -0.23414860170180218
+    },
+    "18": {
+     "n_rows": 1455,
+     "pearson_2stage": -0.2696833749243222,
+     "spearman_2stage": -0.293968698134039,
+     "pearson_gene_density": -0.07992314722585213,
+     "spearman_gene_density": -0.11928445667951475
+    },
+    "19": {
+     "n_rows": 1053,
+     "pearson_2stage": -0.5034467606289008,
+     "spearman_2stage": -0.4780561641982215,
+     "pearson_gene_density": -0.10928875147629065,
+     "spearman_gene_density": -0.07022642334528524
+    },
+    "20": {
+     "n_rows": 1173,
+     "pearson_2stage": -0.362235601681707,
+     "spearman_2stage": -0.36049797132683536,
+     "pearson_gene_density": -0.11594464869731458,
+     "spearman_gene_density": -0.12416163375931887
+    },
+    "21": {
+     "n_rows": 642,
+     "pearson_2stage": -0.3136416539823155,
+     "spearman_2stage": -0.3392298113080868,
+     "pearson_gene_density": -0.0871825334033353,
+     "spearman_gene_density": -0.12225815913503864
+    },
+    "22": {
+     "n_rows": 647,
+     "pearson_2stage": -0.3591586318702583,
+     "spearman_2stage": -0.30103107907165255,
+     "pearson_gene_density": -0.01650483094493038,
+     "spearman_gene_density": -0.06141494014814868
+    }
+   }
+  },
+  "hic_eig250": {
+   "genome_wide": {
+    "pearson_2stage": 0.7380001359900015,
+    "spearman_2stage": 0.7468422196207387,
+    "pearson_gene_density": 0.3685202488210148,
+    "spearman_gene_density": 0.39747128174576024,
+    "n_rows": 51720
+   },
+   "per_chrom": {
+    "1": {
+     "n_rows": 4335,
+     "pearson_2stage": 0.7603799256060049,
+     "spearman_2stage": 0.7880586416575226,
+     "pearson_gene_density": 0.4183353504014548,
+     "spearman_gene_density": 0.41404902972313373
+    },
+    "2": {
+     "n_rows": 4606,
+     "pearson_2stage": 0.7292483711567452,
+     "spearman_2stage": 0.7342378321495436,
+     "pearson_gene_density": 0.37605295231138275,
+     "spearman_gene_density": 0.3863048197332968
+    },
+    "3": {
+     "n_rows": 3781,
+     "pearson_2stage": 0.7607207966345461,
+     "spearman_2stage": 0.7827905996453489,
+     "pearson_gene_density": 0.4028574222195715,
+     "spearman_gene_density": 0.3996348986406871
+    },
+    "4": {
+     "n_rows": 3713,
+     "pearson_2stage": 0.839456219869222,
+     "spearman_2stage": 0.8434679662789175,
+     "pearson_gene_density": 0.36834258132577774,
+     "spearman_gene_density": 0.3733852828032342
+    },
+    "5": {
+     "n_rows": 3436,
+     "pearson_2stage": 0.7334143406606246,
+     "spearman_2stage": 0.7366760331444584,
+     "pearson_gene_density": 0.3744092803989767,
+     "spearman_gene_density": 0.39202553965908643
+    },
+    "6": {
+     "n_rows": 3313,
+     "pearson_2stage": 0.8017163905887683,
+     "spearman_2stage": 0.815359568883328,
+     "pearson_gene_density": 0.3978069705063264,
+     "spearman_gene_density": 0.43408429384777714
+    },
+    "7": {
+     "n_rows": 2969,
+     "pearson_2stage": 0.6545410160360201,
+     "spearman_2stage": 0.675362095084706,
+     "pearson_gene_density": 0.301859340647269,
+     "spearman_gene_density": 0.31000961775507135
+    },
+    "8": {
+     "n_rows": 2758,
+     "pearson_2stage": 0.7662034544358999,
+     "spearman_2stage": 0.7554144248108414,
+     "pearson_gene_density": 0.3744226844257135,
+     "spearman_gene_density": 0.34888707002595093
+    },
+    "9": {
+     "n_rows": 2151,
+     "pearson_2stage": 0.7517227941542031,
+     "spearman_2stage": 0.7773629786521292,
+     "pearson_gene_density": 0.4525840912447341,
+     "spearman_gene_density": 0.4827232195439045
+    },
+    "10": {
+     "n_rows": 2547,
+     "pearson_2stage": 0.7217874289653912,
+     "spearman_2stage": 0.7243950234160571,
+     "pearson_gene_density": 0.3511061750110491,
+     "spearman_gene_density": 0.3733300369551238
+    },
+    "11": {
+     "n_rows": 2532,
+     "pearson_2stage": 0.7821827730297747,
+     "spearman_2stage": 0.8017211914178817,
+     "pearson_gene_density": 0.35788715528718207,
+     "spearman_gene_density": 0.39511446214186696
+    },
+    "12": {
+     "n_rows": 2565,
+     "pearson_2stage": 0.758735323853684,
+     "spearman_2stage": 0.7709858627186084,
+     "pearson_gene_density": 0.4583421708404237,
+     "spearman_gene_density": 0.42996071733336366
+    },
+    "13": {
+     "n_rows": 1894,
+     "pearson_2stage": 0.7371602535659861,
+     "spearman_2stage": 0.752239169039004,
+     "pearson_gene_density": 0.38411160113902576,
+     "spearman_gene_density": 0.38810946509212024
+    },
+    "14": {
+     "n_rows": 1698,
+     "pearson_2stage": 0.790516751802122,
+     "spearman_2stage": 0.7968957646280207,
+     "pearson_gene_density": 0.33561233076309177,
+     "spearman_gene_density": 0.48694839183608984
+    },
+    "15": {
+     "n_rows": 1512,
+     "pearson_2stage": 0.8220559178042071,
+     "spearman_2stage": 0.8215631881642615,
+     "pearson_gene_density": 0.29137568486603255,
+     "spearman_gene_density": 0.3652387647194382
+    },
+    "16": {
+     "n_rows": 1454,
+     "pearson_2stage": 0.8456431175556078,
+     "spearman_2stage": 0.8322775638425044,
+     "pearson_gene_density": 0.48379480680833226,
+     "spearman_gene_density": 0.5166937343781476
+    },
+    "17": {
+     "n_rows": 1496,
+     "pearson_2stage": 0.7988104260306387,
+     "spearman_2stage": 0.7786772088011497,
+     "pearson_gene_density": 0.45207289762550446,
+     "spearman_gene_density": 0.48352199929578404
+    },
+    "18": {
+     "n_rows": 1455,
+     "pearson_2stage": 0.7861501826069418,
+     "spearman_2stage": 0.8041154875326183,
+     "pearson_gene_density": 0.4038275626982123,
+     "spearman_gene_density": 0.42979615452832887
+    },
+    "19": {
+     "n_rows": 1042,
+     "pearson_2stage": 0.7887468492152331,
+     "spearman_2stage": 0.8231950007436849,
+     "pearson_gene_density": 0.13892806469212934,
+     "spearman_gene_density": 0.14752630933354077
+    },
+    "20": {
+     "n_rows": 1168,
+     "pearson_2stage": 0.7040550832004833,
+     "spearman_2stage": 0.6915667209299892,
+     "pearson_gene_density": 0.36477338134135473,
+     "spearman_gene_density": 0.3900889773295441
+    },
+    "21": {
+     "n_rows": 647,
+     "pearson_2stage": 0.7915067036952509,
+     "spearman_2stage": 0.7759186858877529,
+     "pearson_gene_density": 0.39773023384878475,
+     "spearman_gene_density": 0.3647083936134987
+    },
+    "22": {
+     "n_rows": 648,
+     "pearson_2stage": 0.6009299898755549,
+     "spearman_2stage": 0.5482277672777129,
+     "pearson_gene_density": 0.279232510146068,
+     "spearman_gene_density": 0.33376968031965226
+    }
+   }
+  },
+  "hic_insul50": {
+   "genome_wide": {
+    "pearson_2stage": 0.154425463739767,
+    "spearman_2stage": 0.18172224045302732,
+    "pearson_gene_density": 0.032709173002323955,
+    "spearman_gene_density": 0.05409703688977252,
+    "n_rows": 51382
+   },
+   "per_chrom": {
+    "1": {
+     "n_rows": 4295,
+     "pearson_2stage": 0.1900233142449268,
+     "spearman_2stage": 0.21175546488521116,
+     "pearson_gene_density": 0.03713343454605839,
+     "spearman_gene_density": 0.05802221157785534
+    },
+    "2": {
+     "n_rows": 4567,
+     "pearson_2stage": 0.14463314912843023,
+     "spearman_2stage": 0.1702316980992932,
+     "pearson_gene_density": 0.028620812474177505,
+     "spearman_gene_density": 0.03098844456229398
+    },
+    "3": {
+     "n_rows": 3780,
+     "pearson_2stage": 0.1842778533531232,
+     "spearman_2stage": 0.21229170701826175,
+     "pearson_gene_density": 0.04030570261394558,
+     "spearman_gene_density": 0.08604424865562268
+    },
+    "4": {
+     "n_rows": 3699,
+     "pearson_2stage": 0.15595028639382943,
+     "spearman_2stage": 0.1946920966791268,
+     "pearson_gene_density": 0.0424686312615101,
+     "spearman_gene_density": 0.07870567048698425
+    },
+    "5": {
+     "n_rows": 3409,
+     "pearson_2stage": 0.1367691856946179,
+     "spearman_2stage": 0.16347976117757665,
+     "pearson_gene_density": 0.03408175360998398,
+     "spearman_gene_density": 0.033335506491339026
+    },
+    "6": {
+     "n_rows": 3282,
+     "pearson_2stage": 0.17140115857158042,
+     "spearman_2stage": 0.20448500165613065,
+     "pearson_gene_density": 0.07881308652456917,
+     "spearman_gene_density": 0.07216357763521006
+    },
+    "7": {
+     "n_rows": 2951,
+     "pearson_2stage": 0.13967048888869488,
+     "spearman_2stage": 0.17748548777545228,
+     "pearson_gene_density": 0.054096180346435256,
+     "spearman_gene_density": 0.056285175105339924
+    },
+    "8": {
+     "n_rows": 2770,
+     "pearson_2stage": 0.11005074126421309,
+     "spearman_2stage": 0.12592139519889173,
+     "pearson_gene_density": 0.03798692898030908,
+     "spearman_gene_density": 0.05818862095254656
+    },
+    "9": {
+     "n_rows": 2149,
+     "pearson_2stage": 0.2172588868752977,
+     "spearman_2stage": 0.24643416951828756,
+     "pearson_gene_density": 0.08690424317181307,
+     "spearman_gene_density": 0.11917461244409204
+    },
+    "10": {
+     "n_rows": 2517,
+     "pearson_2stage": 0.13040460480894844,
+     "spearman_2stage": 0.16168775668019503,
+     "pearson_gene_density": -0.012498598434349098,
+     "spearman_gene_density": -0.00688069706542488
+    },
+    "11": {
+     "n_rows": 2520,
+     "pearson_2stage": 0.21060032705796577,
+     "spearman_2stage": 0.23591491346448465,
+     "pearson_gene_density": 0.08286750075795933,
+     "spearman_gene_density": 0.1096976970539244
+    },
+    "12": {
+     "n_rows": 2557,
+     "pearson_2stage": 0.1490705453465398,
+     "spearman_2stage": 0.18579596758617786,
+     "pearson_gene_density": 0.061858543675253536,
+     "spearman_gene_density": 0.05968367848487194
+    },
+    "13": {
+     "n_rows": 1882,
+     "pearson_2stage": 0.16779087366950327,
+     "spearman_2stage": 0.2038546442763358,
+     "pearson_gene_density": 0.07195305246199035,
+     "spearman_gene_density": 0.10360051751012288
+    },
+    "14": {
+     "n_rows": 1696,
+     "pearson_2stage": 0.18056172380122046,
+     "spearman_2stage": 0.21127073085623635,
+     "pearson_gene_density": 0.09855382813349188,
+     "spearman_gene_density": 0.12671140126212735
+    },
+    "15": {
+     "n_rows": 1495,
+     "pearson_2stage": 0.10623337040948357,
+     "spearman_2stage": 0.13019887869937782,
+     "pearson_gene_density": -0.07890011983690194,
+     "spearman_gene_density": -0.07549740003765401
+    },
+    "16": {
+     "n_rows": 1403,
+     "pearson_2stage": 0.26385097913839967,
+     "spearman_2stage": 0.28425106576570663,
+     "pearson_gene_density": 0.08886266588243534,
+     "spearman_gene_density": 0.1042398018374987
+    },
+    "17": {
+     "n_rows": 1462,
+     "pearson_2stage": 0.21009033837518296,
+     "spearman_2stage": 0.20424972481806003,
+     "pearson_gene_density": -0.0022084947670994765,
+     "spearman_gene_density": 0.04857881371961402
+    },
+    "18": {
+     "n_rows": 1452,
+     "pearson_2stage": 0.1646296633497111,
+     "spearman_2stage": 0.20706845797892626,
+     "pearson_gene_density": 0.006640277350718729,
+     "spearman_gene_density": 0.08538245972408337
+    },
+    "19": {
+     "n_rows": 1054,
+     "pearson_2stage": 0.05286203615059396,
+     "spearman_2stage": 0.07892016616827459,
+     "pearson_gene_density": -0.10001889215355521,
+     "spearman_gene_density": -0.10597030355701675
+    },
+    "20": {
+     "n_rows": 1169,
+     "pearson_2stage": 0.15352942554842347,
+     "spearman_2stage": 0.17693919868507751,
+     "pearson_gene_density": -0.022537039514290893,
+     "spearman_gene_density": -0.015380864684688243
+    },
+    "21": {
+     "n_rows": 631,
+     "pearson_2stage": 0.32873285272111236,
+     "spearman_2stage": 0.3495231915691292,
+     "pearson_gene_density": 0.13379569143317754,
+     "spearman_gene_density": 0.16590843791473373
+    },
+    "22": {
+     "n_rows": 642,
+     "pearson_2stage": -0.012126425260892536,
+     "spearman_2stage": -0.027293644545249445,
+     "pearson_gene_density": -0.04308729650098962,
+     "spearman_gene_density": -0.07594093292215116
+    }
+   }
+  }
+ },
+ "runtime_sec": 415.0587730407715
+}

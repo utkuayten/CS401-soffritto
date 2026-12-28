@@ -1,0 +1,33 @@
+{
+  "cell": "H9",
+  "add_col": "HiC",
+  "out_path": "/Users/ozgun/ivmeX/Default Project/transofritto/data/gat_hic/H9_features_hic.npz",
+  "chrom_date_sequence_equal_base_vs_genomic_hic": true,
+  "chrom_date_sequence_equal_base_vs_hic50kb": true,
+  "chrom_key_order_matches_csv": true,
+  "npz_rows_match_csv_per_chrom": true,
+  "labels_rows_match_features": true,
+  "n_chroms": 22,
+  "total_rows": 52773,
+  "max_abs_diff_npz_vs_base_genomic_csv_9cols": 3.552713678800501e-15,
+  "add_col_finite": true,
+  "add_col_mean": 0.00926340707783498,
+  "add_col_std": 1.0028537153588428,
+  "add_col_min": -2.729404563,
+  "add_col_max": 2.631384891,
+  "primary_vs_hic50kb_hic_eig100_max_abs_diff": 0.0,
+  "primary_vs_hic50kb_n_valid": 52736,
+  "primary_vs_hic50kb_n_invalid": 37,
+  "primary_invalid_bins_max_abs_value": 0.0,
+  "saved_max_abs_diff_first9_vs_original_npz": 0.0,
+  "saved_max_abs_diff_col10_vs_source": 0.0,
+  "saved_first9_byte_equal": true,
+  "out_sha256": "beede2bc981e9a254768594e8d54f2b54a2007d3d626209e1bcc9dd68c83afb5",
+  "out_md5": "652635ab45d1641bb821a6de5953c5d6",
+  "out_bytes": 4227036,
+  "source_sha256": {
+    "repo_features_npz": "40d14a414d4d246e2c5aca3b74d9d6caf886522a67bb1c577260175086ee633e",
+    "genomic_hic_csv": "be297734740ab63b52189822fbef0e2c0858aa7bea565b90a0ed82f9b0de3064"
+  },
+  "all_checks_passed": true
+}

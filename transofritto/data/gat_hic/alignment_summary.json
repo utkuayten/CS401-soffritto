@@ -1,0 +1,99 @@
+{
+  "created_at": "2026-12-22T08:03:29+0300",
+  "project": "/Users/ozgun/ivmeX/Default Project/transofritto",
+  "out_dir": "/Users/ozgun/ivmeX/Default Project/transofritto/data/gat_hic",
+  "files": {
+    "/Users/ozgun/ivmeX/Default Project/transofritto/data/gat_hic/H1_features_hic.npz": {
+      "cell": "H1",
+      "add_col": "HiC",
+      "sha256": "38788dd12a5d887079774bf8e934008859c030edfa606f43e590779a61b3e967",
+      "total_rows": 52770,
+      "n_chroms": 22,
+      "max_abs_diff_first9": 0.0,
+      "add_col_mean": -0.003810750777653513,
+      "add_col_std": 0.9893514516303566
+    },
+    "/Users/ozgun/ivmeX/Default Project/transofritto/data/gat_hic/H1_features_hic_eig250.npz": {
+      "cell": "H1",
+      "add_col": "HiC_eig250",
+      "sha256": "9f0cc4d57f7b2916f6d2341285b2bb8e7915e5597f2fe3ee5e48436251f64313",
+      "total_rows": 52770,
+      "n_chroms": 22,
+      "max_abs_diff_first9": 0.0,
+      "add_col_mean": -0.005050913489630479,
+      "add_col_std": 0.9886684285128099
+    },
+    "/Users/ozgun/ivmeX/Default Project/transofritto/data/gat_hic/H1_features_hic_locoe50.npz": {
+      "cell": "H1",
+      "add_col": "HiC_locoe50",
+      "sha256": "ef7807bb7ca05588d9d6c71ab72cba04bfe5bc17bb1182f0e6978f48bf5e466b",
+      "total_rows": 52770,
+      "n_chroms": 22,
+      "max_abs_diff_first9": 0.0,
+      "add_col_mean": -0.08828354971589424,
+      "add_col_std": 0.5274734405796377
+    },
+    "/Users/ozgun/ivmeX/Default Project/transofritto/data/gat_hic/H1_features_hic_insul50.npz": {
+      "cell": "H1",
+      "add_col": "HiC_insul50",
+      "sha256": "f78cca0074616c79afd49308f8637383bea9f4d389354ee4ec6c5057814e122e",
+      "total_rows": 52770,
+      "n_chroms": 22,
+      "max_abs_diff_first9": 0.0,
+      "add_col_mean": -0.017524386873945162,
+      "add_col_std": 0.285418348254447
+    },
+    "/Users/ozgun/ivmeX/Default Project/transofritto/data/gat_hic/H9_features_hic.npz": {
+      "cell": "H9",
+      "add_col": "HiC",
+      "sha256": "beede2bc981e9a254768594e8d54f2b54a2007d3d626209e1bcc9dd68c83afb5",
+      "total_rows": 52773,
+      "n_chroms": 22,
+      "max_abs_diff_first9": 0.0,
+      "add_col_mean": 0.00926340707783498,
+      "add_col_std": 1.0028537153588428
+    },
+    "/Users/ozgun/ivmeX/Default Project/transofritto/data/gat_hic/HCT116_features_hic.npz": {
+      "cell": "HCT116",
+      "add_col": "HiC",
+      "sha256": "d26882aeab87ed298572a7ce56bab5e6426abab203cf92042d806720dcff119f",
+      "total_rows": 52591,
+      "n_chroms": 22,
+      "max_abs_diff_first9": 0.0,
+      "add_col_mean": 0.0014001062767900945,
+      "add_col_std": 1.0044635734204508
+    },
+    "/Users/ozgun/ivmeX/Default Project/transofritto/data/gat_hic/mESC_features_hic.npz": {
+      "cell": "mESC",
+      "add_col": "HiC",
+      "sha256": "1613460e2fa47df37ba621c442d2f09931bc6730e16372d3983d609d0c04a4ca",
+      "total_rows": 43121,
+      "n_chroms": 19,
+      "max_abs_diff_first9": 0.0,
+      "add_col_mean": 0.02378225003459686,
+      "add_col_std": 0.9989093915176817
+    },
+    "/Users/ozgun/ivmeX/Default Project/transofritto/data/gat_hic/mNPC_features_hic.npz": {
+      "cell": "mNPC",
+      "add_col": "HiC",
+      "sha256": "a2f1b62da403ffd6defc6e1059cb91bbb9b29149d3385705eb743a06b3dc9fae",
+      "total_rows": 43123,
+      "n_chroms": 19,
+      "max_abs_diff_first9": 0.0,
+      "add_col_mean": 0.03143517116902366,
+      "add_col_std": 0.9904404023640295
+    },
+    "/Users/ozgun/ivmeX/Default Project/transofritto/data/gat_hic/H1_features_hic_eig50.npz": {
+      "cell": "H1",
+      "add_col": "HiC_eig50",
+      "sha256": "8ff466f218857e9d3ca9be799966342c7a5bf98f8ab8b06c3f6051f332a9c20d",
+      "total_rows": 52770,
+      "n_chroms": 22,
+      "max_abs_diff_first9": 0.0,
+      "add_col_mean": -0.003984894092881064,
+      "add_col_std": 0.9891545919175168,
+      "candidate_tag": "eig50"
+    }
+  },
+  "updated_at": "2026-12-22T12:15:12+0300"
+}

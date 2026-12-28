@@ -1,0 +1,111 @@
+=== train_gat_hic run_id=gat_hic_h1_10f_eig250_seed44 ===
+cmd: /opt/anaconda3/envs/sago/bin/python /Users/ozgun/ivmeX/Default Project/transofritto/repo/GAT/hic_gat/train_gat_hic.py --cell H1 --device mps --epochs 100 --patience 20 --seed 44 --n_features 10 --features_file /Users/ozgun/ivmeX/Default Project/transofritto/data/gat_hic/H1_features_hic_eig250.npz --hic_col_name HiC_eig250 --run_id gat_hic_h1_10f_eig250_seed44 --out_dir /Users/ozgun/ivmeX/Default Project/transofritto/runs/gat_hic/gat_hic_h1_10f_eig250_seed44 --objective Paired H1 honest-protocol GATxSoffritto: condition=10f_eig250 seed=44; val chr6 selection, test chr9 held out --tags gat_hic h1 paired 10f_eig250
+[train] device=mps gat_impl=pyg:GATv2Conv in_dim=10 out_dim=16 seed=44 protocol=honest
+[train] features=/Users/ozgun/ivmeX/Default Project/transofritto/data/gat_hic/H1_features_hic_eig250.npz labels=/Users/ozgun/ivmeX/Default Project/transofritto/repo/GAT/data/H1_labels.npz
+[train] train_chroms=['1', '2', '3', '4', '5', '7', '8', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22'] val=6 test=9
+[train] selected_cols=['H3K27ac', 'H3K27me3', 'H3K36me3', 'H3K4me1', 'H3K4me3', 'H3K9me3', 'GC_content', 'gene_density', '2-stage', 'HiC_eig250']
+epoch 001 | train_KL=0.643076 | val_KL=0.598860 | best_val=0.598860@001 | 8.393s
+epoch 002 | train_KL=0.628824 | val_KL=0.585230 | best_val=0.585230@002 | 6.225s
+epoch 003 | train_KL=0.614961 | val_KL=0.571204 | best_val=0.571204@003 | 6.097s
+epoch 004 | train_KL=0.600646 | val_KL=0.556105 | best_val=0.556105@004 | 6.273s
+epoch 005 | train_KL=0.585276 | val_KL=0.539348 | best_val=0.539348@005 | 6.229s
+epoch 006 | train_KL=0.568144 | val_KL=0.520444 | best_val=0.520444@006 | 5.894s
+epoch 007 | train_KL=0.548754 | val_KL=0.499022 | best_val=0.499022@007 | 6.067s
+epoch 008 | train_KL=0.526550 | val_KL=0.474913 | best_val=0.474913@008 | 6.125s
+epoch 009 | train_KL=0.501510 | val_KL=0.448273 | best_val=0.448273@009 | 5.984s
+epoch 010 | train_KL=0.473597 | val_KL=0.419719 | best_val=0.419719@010 | 6.199s
+epoch 011 | train_KL=0.442892 | val_KL=0.390438 | best_val=0.390438@011 | 5.764s
+epoch 012 | train_KL=0.411373 | val_KL=0.362180 | best_val=0.362180@012 | 6.064s
+epoch 013 | train_KL=0.379546 | val_KL=0.337051 | best_val=0.337051@013 | 6.011s
+epoch 014 | train_KL=0.350994 | val_KL=0.317057 | best_val=0.317057@014 | 6.015s
+epoch 015 | train_KL=0.326967 | val_KL=0.303373 | best_val=0.303373@015 | 5.957s
+epoch 016 | train_KL=0.308553 | val_KL=0.295479 | best_val=0.295479@016 | 5.832s
+epoch 017 | train_KL=0.296546 | val_KL=0.291342 | best_val=0.291342@017 | 6.103s
+epoch 018 | train_KL=0.288066 | val_KL=0.288660 | best_val=0.288660@018 | 6.020s
+epoch 019 | train_KL=0.279985 | val_KL=0.285544 | best_val=0.285544@019 | 5.992s
+epoch 020 | train_KL=0.273985 | val_KL=0.280556 | best_val=0.280556@020 | 6.031s
+epoch 021 | train_KL=0.266159 | val_KL=0.272704 | best_val=0.272704@021 | 6.029s
+epoch 022 | train_KL=0.256838 | val_KL=0.261645 | best_val=0.261645@022 | 6.037s
+epoch 023 | train_KL=0.248730 | val_KL=0.247908 | best_val=0.247908@023 | 6.022s
+epoch 024 | train_KL=0.237462 | val_KL=0.232421 | best_val=0.232421@024 | 6.402s
+epoch 025 | train_KL=0.225661 | val_KL=0.216420 | best_val=0.216420@025 | 5.965s
+epoch 026 | train_KL=0.213286 | val_KL=0.201041 | best_val=0.201041@026 | 5.859s
+epoch 027 | train_KL=0.202639 | val_KL=0.187111 | best_val=0.187111@027 | 6.045s
+epoch 028 | train_KL=0.191870 | val_KL=0.175148 | best_val=0.175148@028 | 6.270s
+epoch 029 | train_KL=0.182877 | val_KL=0.165289 | best_val=0.165289@029 | 6.056s
+epoch 030 | train_KL=0.175389 | val_KL=0.157176 | best_val=0.157176@030 | 5.910s
+epoch 031 | train_KL=0.168539 | val_KL=0.150172 | best_val=0.150172@031 | 5.858s
+epoch 032 | train_KL=0.161516 | val_KL=0.143789 | best_val=0.143789@032 | 6.185s
+epoch 033 | train_KL=0.154484 | val_KL=0.138223 | best_val=0.138223@033 | 5.985s
+epoch 034 | train_KL=0.147029 | val_KL=0.133983 | best_val=0.133983@034 | 5.907s
+epoch 035 | train_KL=0.140708 | val_KL=0.131147 | best_val=0.131147@035 | 5.963s
+epoch 036 | train_KL=0.135545 | val_KL=0.128799 | best_val=0.128799@036 | 6.192s
+epoch 037 | train_KL=0.132598 | val_KL=0.125553 | best_val=0.125553@037 | 5.917s
+epoch 038 | train_KL=0.128106 | val_KL=0.121082 | best_val=0.121082@038 | 5.762s
+epoch 039 | train_KL=0.122824 | val_KL=0.116165 | best_val=0.116165@039 | 6.106s
+epoch 040 | train_KL=0.119436 | val_KL=0.113114 | best_val=0.113114@040 | 5.769s
+epoch 041 | train_KL=0.117228 | val_KL=0.111452 | best_val=0.111452@041 | 5.901s
+epoch 042 | train_KL=0.114427 | val_KL=0.109455 | best_val=0.109455@042 | 6.016s
+epoch 043 | train_KL=0.111450 | val_KL=0.107650 | best_val=0.107650@043 | 5.862s
+epoch 044 | train_KL=0.109145 | val_KL=0.107491 | best_val=0.107491@044 | 5.768s
+epoch 045 | train_KL=0.105998 | val_KL=0.106405 | best_val=0.106405@045 | 6.035s
+epoch 046 | train_KL=0.102695 | val_KL=0.103223 | best_val=0.103223@046 | 5.837s
+epoch 047 | train_KL=0.100173 | val_KL=0.099619 | best_val=0.099619@047 | 5.685s
+epoch 048 | train_KL=0.098230 | val_KL=0.097582 | best_val=0.097582@048 | 5.867s
+epoch 049 | train_KL=0.095685 | val_KL=0.096316 | best_val=0.096316@049 | 6.170s
+epoch 050 | train_KL=0.093991 | val_KL=0.096460 | best_val=0.096316@049 | 5.810s
+epoch 051 | train_KL=0.092257 | val_KL=0.096491 | best_val=0.096316@049 | 6.016s
+epoch 052 | train_KL=0.090904 | val_KL=0.094669 | best_val=0.094669@052 | 6.152s
+epoch 053 | train_KL=0.089054 | val_KL=0.091909 | best_val=0.091909@053 | 5.914s
+epoch 054 | train_KL=0.087934 | val_KL=0.090304 | best_val=0.090304@054 | 5.867s
+epoch 055 | train_KL=0.087216 | val_KL=0.090296 | best_val=0.090304@054 | 5.958s
+epoch 056 | train_KL=0.085712 | val_KL=0.090200 | best_val=0.090200@056 | 5.959s
+epoch 057 | train_KL=0.083571 | val_KL=0.088183 | best_val=0.088183@057 | 6.096s
+epoch 058 | train_KL=0.082307 | val_KL=0.086120 | best_val=0.086120@058 | 6.149s
+epoch 059 | train_KL=0.081104 | val_KL=0.084632 | best_val=0.084632@059 | 6.045s
+epoch 060 | train_KL=0.080308 | val_KL=0.084641 | best_val=0.084632@059 | 6.074s
+epoch 061 | train_KL=0.079177 | val_KL=0.083886 | best_val=0.083886@061 | 5.866s
+epoch 062 | train_KL=0.078156 | val_KL=0.081783 | best_val=0.081783@062 | 6.012s
+epoch 063 | train_KL=0.076462 | val_KL=0.079067 | best_val=0.079067@063 | 6.185s
+epoch 064 | train_KL=0.075106 | val_KL=0.078282 | best_val=0.078282@064 | 6.015s
+epoch 065 | train_KL=0.074035 | val_KL=0.079154 | best_val=0.078282@064 | 6.096s
+epoch 066 | train_KL=0.073704 | val_KL=0.077898 | best_val=0.077898@066 | 5.813s
+epoch 067 | train_KL=0.072003 | val_KL=0.076042 | best_val=0.076042@067 | 5.833s
+epoch 068 | train_KL=0.070898 | val_KL=0.075666 | best_val=0.075666@068 | 6.033s
+epoch 069 | train_KL=0.069987 | val_KL=0.076189 | best_val=0.075666@068 | 6.547s
+epoch 070 | train_KL=0.069427 | val_KL=0.074569 | best_val=0.074569@070 | 6.152s
+epoch 071 | train_KL=0.068365 | val_KL=0.073621 | best_val=0.073621@071 | 6.155s
+epoch 072 | train_KL=0.067288 | val_KL=0.073113 | best_val=0.073113@072 | 5.936s
+epoch 073 | train_KL=0.066629 | val_KL=0.071484 | best_val=0.071484@073 | 5.963s
+epoch 074 | train_KL=0.066133 | val_KL=0.070508 | best_val=0.070508@074 | 6.051s
+epoch 075 | train_KL=0.065761 | val_KL=0.070623 | best_val=0.070508@074 | 6.045s
+epoch 076 | train_KL=0.064417 | val_KL=0.070114 | best_val=0.070114@076 | 6.321s
+epoch 077 | train_KL=0.063730 | val_KL=0.069330 | best_val=0.069330@077 | 6.205s
+epoch 078 | train_KL=0.063130 | val_KL=0.068716 | best_val=0.068716@078 | 6.358s
+epoch 079 | train_KL=0.062030 | val_KL=0.067794 | best_val=0.067794@079 | 6.458s
+epoch 080 | train_KL=0.061433 | val_KL=0.068159 | best_val=0.067794@079 | 6.468s
+epoch 081 | train_KL=0.060392 | val_KL=0.068467 | best_val=0.067794@079 | 6.455s
+epoch 082 | train_KL=0.060246 | val_KL=0.066769 | best_val=0.066769@082 | 6.042s
+epoch 083 | train_KL=0.059425 | val_KL=0.065641 | best_val=0.065641@083 | 5.759s
+epoch 084 | train_KL=0.059557 | val_KL=0.065760 | best_val=0.065641@083 | 6.040s
+epoch 085 | train_KL=0.058951 | val_KL=0.066699 | best_val=0.065641@083 | 5.983s
+epoch 086 | train_KL=0.058601 | val_KL=0.066296 | best_val=0.065641@083 | 6.118s
+epoch 087 | train_KL=0.058188 | val_KL=0.064472 | best_val=0.064472@087 | 6.215s
+epoch 088 | train_KL=0.056563 | val_KL=0.063719 | best_val=0.063719@088 | 5.832s
+epoch 089 | train_KL=0.057099 | val_KL=0.064278 | best_val=0.063719@088 | 6.074s
+epoch 090 | train_KL=0.056371 | val_KL=0.064230 | best_val=0.063719@088 | 5.837s
+epoch 091 | train_KL=0.055481 | val_KL=0.062579 | best_val=0.062579@091 | 6.182s
+epoch 092 | train_KL=0.055398 | val_KL=0.062053 | best_val=0.062053@092 | 5.930s
+epoch 093 | train_KL=0.055264 | val_KL=0.063013 | best_val=0.062053@092 | 6.012s
+epoch 094 | train_KL=0.054793 | val_KL=0.062716 | best_val=0.062053@092 | 6.146s
+epoch 095 | train_KL=0.054263 | val_KL=0.061481 | best_val=0.061481@095 | 5.719s
+epoch 096 | train_KL=0.053895 | val_KL=0.060674 | best_val=0.060674@096 | 5.968s
+epoch 097 | train_KL=0.053377 | val_KL=0.061771 | best_val=0.060674@096 | 5.926s
+epoch 098 | train_KL=0.053269 | val_KL=0.061775 | best_val=0.060674@096 | 5.793s
+epoch 099 | train_KL=0.052477 | val_KL=0.060435 | best_val=0.060435@099 | 5.835s
+epoch 100 | train_KL=0.052434 | val_KL=0.059569 | best_val=0.059569@100 | 5.861s
+[reload-check] test KL reloaded=0.05505304 vs trained=0.05505304 | delta=2.00e-09
+[final] VAL  : {"KL": 0.05956888295991613, "MAE": 0.012339962359904958, "MSE": 0.00040035821804904883, "RMSE": 0.020008953447120836, "SpearmanR": 0.9194752635255596, "Wasserstein": 0.5272018510398028, "KSstat": 0.29978306403351285, "KL_batchmean_rows": 0.05956888295182834}
+[final] TEST : {"KL": 0.05505303708706693, "MAE": 0.011943429522114385, "MSE": 0.00035108843857543443, "RMSE": 0.018737354097508922, "SpearmanR": 0.9019520648231072, "Wasserstein": 0.5177992319715979, "KSstat": 0.2959392014519056, "KL_batchmean_rows": 0.05505303691568019}
+[final] best_epoch=100 epochs_run=100 duration=609.7s
+[final] [honest] best epoch 100 (100 epochs run, 609.7s on mps, pyg:GATv2Conv). VAL chr6: KL 0.05957, Sp 0.9195. TEST chr9: KL 0.05505, Sp 0.9020. Reload delta 2.00e-09.

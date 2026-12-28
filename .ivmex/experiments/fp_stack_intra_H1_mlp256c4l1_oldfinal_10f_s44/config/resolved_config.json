@@ -1,0 +1,33 @@
+{
+  "family": "stack",
+  "protocol": "intra",
+  "protocol_tag": "intra_H1",
+  "cell": "H1",
+  "fold": null,
+  "model_config": {
+    "model_type": "mlp",
+    "context": 4,
+    "hidden": 256,
+    "layers": 1,
+    "dropout": 0.1
+  },
+  "lr": 0.0006254570938720956,
+  "weight_decay": 0.002128610880058942,
+  "grad_clip": 1.0,
+  "lam": 0.006219189854745831,
+  "batch_size": null,
+  "seg_len": 256,
+  "seg_batch": 16,
+  "eval_len": 1024,
+  "epochs": 300,
+  "patience": 60,
+  "min_delta": 1e-05,
+  "ema_decays": [],
+  "ema_warmup_epochs": 1.0,
+  "swa_windows": [],
+  "early_stop_criterion": "raw-arm patience",
+  "n_features": 10,
+  "hic_col": "HiC",
+  "seed": 44,
+  "val_only": false
+}

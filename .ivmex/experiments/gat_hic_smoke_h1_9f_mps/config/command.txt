@@ -1,0 +1,1 @@
+/opt/anaconda3/envs/sago/bin/python repo/GAT/hic_gat/train_gat_hic.py --cell H1 --n_features 9 --epochs 2 --seed 42 --device mps --out_dir runs/gat_hic/_smoke/h1_9f_mps --run_id gat_hic_smoke_h1_9f_mps --objective 2-epoch smoke test (9f, MPS) of GATxSoffritto honest-protocol trainer --tags smoke

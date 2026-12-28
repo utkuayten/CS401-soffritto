@@ -1,0 +1,68 @@
+{
+  "created_at": "2026-12-28T03:51:20",
+  "arch": "xlstm",
+  "study": "xlstm_9f",
+  "n_features": 9,
+  "epochs_cap": 40,
+  "patience": 12,
+  "seed": 42,
+  "device": "cpu",
+  "cpu_threads": 1,
+  "workers": 4,
+  "trials_per_worker": 5,
+  "search_space": {
+    "d_model": [
+      64,
+      96,
+      128
+    ],
+    "num_blocks": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "num_heads": [
+      2,
+      4
+    ],
+    "ffn_factor": [
+      0.0,
+      1.3,
+      2.0
+    ],
+    "dropout": [
+      0.0,
+      0.1
+    ],
+    "chunk_len": [
+      64,
+      128,
+      256
+    ],
+    "lr": "log-uniform [2e-4, 6e-3]",
+    "weight_decay": "log-uniform [1e-4, 1e-1]",
+    "fixed": {
+      "proj_factor": 2.0,
+      "qkv_proj_blocksize": 4,
+      "conv_kernel": 4,
+      "bidirectional": false,
+      "bias": false,
+      "embed_bias": true,
+      "head_hidden": 0
+    }
+  },
+  "optimizer": "AdamW, constant lr, grad_clip 1.0",
+  "data": {
+    "train_chroms": "1..22 except 6,9",
+    "val_chroms": [
+      6
+    ],
+    "test_chroms": [],
+    "note": "val chr6 only; test chr9 split never built during HPO"
+  },
+  "objective": "best val chr6 full-chromosome KL within the trial epoch cap",
+  "pruning": "none during a trial; early stopping patience on val chr6 inside each trial",
+  "command": "/opt/anaconda3/envs/sago/bin/python /Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/archzoo_hic/tune_opt34.py --arch xlstm --study xlstm_9f --nf 9 --workers 4 --trials_per_worker 5 --epochs 40 --patience 12 --seed 42 --device cpu --cpu_threads 1",
+  "elapsed_sec": 2077.913097858429
+}

@@ -1,0 +1,1 @@
+/opt/anaconda3/envs/sago/bin/python repo/GAT/hic_gat/train_gat_hic.py --cell H1 --epochs 2 --seed 42 --out_dir runs/gat_hic/_smoke/h1_10f_mps --run_id gat_hic_smoke_h1_10f_mps --objective 2-epoch smoke test (h1_10f_mps) --tags smoke --n_features 10 --device mps --gat_impl pyg

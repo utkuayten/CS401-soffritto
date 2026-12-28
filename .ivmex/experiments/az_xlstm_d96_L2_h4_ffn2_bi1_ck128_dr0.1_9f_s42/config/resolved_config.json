@@ -1,0 +1,24 @@
+{
+  "arch": "xlstm",
+  "arch_config": {
+    "d_model": 96,
+    "num_blocks": 2,
+    "num_heads": 4,
+    "ffn_factor": 2.0,
+    "dropout": 0.1,
+    "chunk_len": 128,
+    "bidirectional": true
+  },
+  "lr": 0.00022520977086178083,
+  "weight_decay": 0.0005194624532466301,
+  "grad_clip": 1.0,
+  "lr_schedule": "constant",
+  "optimizer": "AdamW",
+  "batch_size": 8,
+  "epochs": 120,
+  "patience": 30,
+  "min_delta": 1e-05,
+  "tag": "d96_L2_h4_ffn2_bi1_ck128_dr0.1",
+  "n_features": 9,
+  "hic_col": null
+}

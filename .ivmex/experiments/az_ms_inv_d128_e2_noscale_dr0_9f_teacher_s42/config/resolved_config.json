@@ -1,0 +1,31 @@
+{
+  "arch_config": {
+    "fine_mode": "inv",
+    "d_model": 128,
+    "e_layers": 2,
+    "n_heads": 4,
+    "d_ff": 512,
+    "dropout": 0.0,
+    "scales": [],
+    "seq_len": 32,
+    "pos_enc": "abs",
+    "fusion": "concat"
+  },
+  "mode": "teacher_history",
+  "scales": [],
+  "lr": 0.0024036888356863883,
+  "weight_decay": 0.0004236814527087084,
+  "grad_clip": 1.0,
+  "lr_schedule": "constant",
+  "optimizer": "AdamW",
+  "batch_size": 128,
+  "epochs": 100,
+  "patience": 20,
+  "min_delta": 1e-05,
+  "tag": "inv_abs_concat_d128_e2_h4_pl8s4_scnoscale_dr0",
+  "n_features": 9,
+  "hic_col": null,
+  "seq_len": 32,
+  "label_len": 16,
+  "pred_len": 1
+}

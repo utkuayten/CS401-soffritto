@@ -1,0 +1,1 @@
+PYTHONPATH=repo /opt/anaconda3/envs/sago/bin/python repo/transofritto/archzoo_hic/tune_opt34.py --arch xlstm --study xlstm_9f_confirm --nf 9 --workers 4 --epochs 100 --patience 30 --seed 42 --device cpu --cpu_threads 1 --fixed_configs runs/archzoo/_opt34_hpo/xlstm_9f/confirm_configs.json

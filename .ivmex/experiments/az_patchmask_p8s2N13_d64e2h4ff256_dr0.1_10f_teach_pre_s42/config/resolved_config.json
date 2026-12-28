@@ -1,0 +1,28 @@
+{
+  "arch_config": {
+    "patch_len": 8,
+    "stride": 2,
+    "d_model": 64,
+    "n_heads": 4,
+    "n_layers": 2,
+    "d_ff": 256,
+    "dropout": 0.1,
+    "norm_first": true,
+    "mask_ratio": 0.5
+  },
+  "mode": "teacher_history",
+  "init_from": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt10b_pretrain/opt10b_pre_10f_p8s2N13_d64e2_h4ff256_mr0.5_nf1_lr1.0e-03_s42/pretrain_ep40.pt",
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "grad_clip": 1.0,
+  "lr_schedule": "constant",
+  "optimizer": "AdamW",
+  "batch_size": 256,
+  "epochs": 60,
+  "patience": 15,
+  "min_delta": 1e-05,
+  "n_features": 10,
+  "hic_col": "HiC",
+  "seq_len": 32,
+  "label_len": 16
+}

@@ -1,0 +1,24 @@
+{
+  "arch": "tsmixer",
+  "arch_config": {
+    "seg_len": 128,
+    "d_model": 256,
+    "e_layers": 4,
+    "dropout": 0.1,
+    "norm": "none"
+  },
+  "lr": 0.0009361869981390098,
+  "weight_decay": 0.0010815691816059984,
+  "grad_clip": 1.0,
+  "lr_schedule": "constant",
+  "optimizer": "AdamW",
+  "batch_size": 8,
+  "epochs": 400,
+  "patience": 50,
+  "min_delta": 1e-05,
+  "tag": "d256_e4_S128_dr0.1_nnone",
+  "n_features": 9,
+  "hic_col": null,
+  "ema_decay": 0.0,
+  "ema_warmup_epochs": 1.0
+}

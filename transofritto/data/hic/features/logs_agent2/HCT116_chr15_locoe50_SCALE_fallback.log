@@ -1,0 +1,4 @@
+chr15 SCALE finite: 1661 / 2040 first finite idx: [340 341 342 348 349]
+A finite data: 4161600 of 4161600
+locoe info: {'E_d1': 1523.4157203751472, 'E_d20': 96.98066127293852, 'n_eval': 1660} valid: 1660
+rows: 1531 valid: 1530 r_2stage: -0.21566347449990156 r_gd: -0.06377500868401727

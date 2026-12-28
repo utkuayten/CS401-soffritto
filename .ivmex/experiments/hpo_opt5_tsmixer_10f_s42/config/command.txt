@@ -1,0 +1,1 @@
+/opt/anaconda3/envs/sago/bin/python /Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/archzoo_hic/tune_opt5.py --arch tsmixer --study opt5_tsmixer_10f --nf 10 --workers 2 --trials_per_worker 8 --epochs 120 --patience 25 --device mps

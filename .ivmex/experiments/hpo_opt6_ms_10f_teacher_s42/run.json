@@ -1,0 +1,683 @@
+{
+  "run_id": "hpo_opt6_ms_10f_teacher_s42",
+  "created_at": "2026-12-28T08:11:21+03:00",
+  "owner_agent": "ml-trainer",
+  "objective": "Optuna TPE HPO (val chr6 only) for ms_window (OPT6), 10f, mode teacher_history",
+  "status": "completed",
+  "model": {
+    "name": "ms_window search",
+    "search_space": {
+      "fine_mode": [
+        "patch",
+        "inv"
+      ],
+      "pos_enc": [
+        "abs",
+        "rope",
+        "alibi"
+      ],
+      "fusion": [
+        "concat",
+        "gate"
+      ],
+      "patch_cfg": [
+        "8x4",
+        "8x8",
+        "16x8",
+        "16x16"
+      ],
+      "scales": [
+        "none",
+        "10x8",
+        "10x8,100x4",
+        "10x8,100x8",
+        "10x16,100x8",
+        "10x8,100x8,1000x4"
+      ],
+      "d_model": [
+        64,
+        128
+      ],
+      "e_layers": [
+        2,
+        3
+      ],
+      "d_ff_factor": [
+        2.0,
+        4.0
+      ],
+      "dropout": [
+        0.0,
+        0.1
+      ],
+      "lr": "log-uniform [5e-4, 5e-3]",
+      "weight_decay": "log-uniform [1e-4, 1e-1]",
+      "fixed": {
+        "n_heads": 4,
+        "alibi_scale": 10.0,
+        "rope_base": 10000.0,
+        "batch_size": 128,
+        "mode": "teacher_history",
+        "n_features": 10,
+        "seq_len": 32,
+        "label_len": 16,
+        "pred_len": 1
+      },
+      "note": "inv family ignores pos_enc/fusion/patch_cfg (variates are unordered; no time PE); every categorical value space is static (Optuna multivariate TPE requirement)"
+    }
+  },
+  "dataset": {
+    "name": "H1_genomic_hic.csv",
+    "split": "train=chr1..22\\{6,9} val=[6] test=[] (test never built)"
+  },
+  "seed": 42,
+  "code": {
+    "git_commit": "5b3d1bcf59bde23c346a5f667cf82ac6a80c4f72",
+    "branch": "hic-integration",
+    "dirty": true,
+    "entrypoint": "transofritto/archzoo_hic/tune_opt6.py"
+  },
+  "environment": {
+    "created_at": "2026-12-28T06:25:34"
+  },
+  "hyperparameters": {
+    "setup": {
+      "created_at": "2026-12-28T06:25:34",
+      "study": "opt6_ms_10f_teacher",
+      "n_features": 10,
+      "mode": "teacher_history",
+      "epochs_cap": 70,
+      "patience": 18,
+      "seed": 42,
+      "device": "mps",
+      "workers": 3,
+      "trials_per_worker": 7,
+      "search_space": {
+        "fine_mode": [
+          "patch",
+          "inv"
+        ],
+        "pos_enc": [
+          "abs",
+          "rope",
+          "alibi"
+        ],
+        "fusion": [
+          "concat",
+          "gate"
+        ],
+        "patch_cfg": [
+          "8x4",
+          "8x8",
+          "16x8",
+          "16x16"
+        ],
+        "scales": [
+          "none",
+          "10x8",
+          "10x8,100x4",
+          "10x8,100x8",
+          "10x16,100x8",
+          "10x8,100x8,1000x4"
+        ],
+        "d_model": [
+          64,
+          128
+        ],
+        "e_layers": [
+          2,
+          3
+        ],
+        "d_ff_factor": [
+          2.0,
+          4.0
+        ],
+        "dropout": [
+          0.0,
+          0.1
+        ],
+        "lr": "log-uniform [5e-4, 5e-3]",
+        "weight_decay": "log-uniform [1e-4, 1e-1]",
+        "fixed": {
+          "n_heads": 4,
+          "alibi_scale": 10.0,
+          "rope_base": 10000.0,
+          "batch_size": 128,
+          "mode": "teacher_history",
+          "n_features": 10,
+          "seq_len": 32,
+          "label_len": 16,
+          "pred_len": 1
+        },
+        "note": "inv family ignores pos_enc/fusion/patch_cfg (variates are unordered; no time PE); every categorical value space is static (Optuna multivariate TPE requirement)"
+      },
+      "optimizer": "AdamW, constant lr, grad_clip 1.0",
+      "data": {
+        "train_chroms": "1..22 except 6,9",
+        "val_chroms": [
+          6
+        ],
+        "test_chroms": [],
+        "note": "val chr6 only (3,310 windows, identical to multiarch_hic); test chr9 never built"
+      },
+      "objective": "best val chr6 KL within the trial epoch cap",
+      "pruning": "none during a trial; early stopping patience on val chr6 inside each trial",
+      "command": "/opt/anaconda3/envs/sago/bin/python /Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/archzoo_hic/tune_opt6.py --study opt6_ms_10f_teacher --nf 10 --mode teacher_history --workers 3 --trials_per_worker 7 --epochs 70 --patience 18 --seed 42 --device mps",
+      "elapsed_sec": 2985.1225838661194
+    },
+    "best": {
+      "run_id": "t03_inv_d128_e2_scnoscale_dr0",
+      "config": {
+        "arch_config": {
+          "fine_mode": "inv",
+          "d_model": 128,
+          "e_layers": 2,
+          "n_heads": 4,
+          "d_ff": 512,
+          "dropout": 0.0,
+          "scales": [],
+          "seq_len": 32,
+          "pos_enc": "abs",
+          "fusion": "concat"
+        },
+        "lr": 0.0024036888356863883,
+        "weight_decay": 0.0004236814527087084,
+        "tag_params": {
+          "pos_enc": "alibi",
+          "fusion": "gate",
+          "patch_cfg": "16x8",
+          "scales_key": "none",
+          "d_ff_factor": 4.0
+        }
+      },
+      "mode": "teacher_history",
+      "n_features": 10,
+      "seed": 42,
+      "epochs_cap": 70,
+      "patience": 18,
+      "returncode": 0,
+      "wall_sec": 299.877564907074,
+      "command": "/opt/anaconda3/envs/sago/bin/python repo/transofritto/archzoo_hic/train_ms_window.py --arch_config {\"fine_mode\": \"inv\", \"d_model\": 128, \"e_layers\": 2, \"n_heads\": 4, \"d_ff\": 512, \"dropout\": 0.0, \"scales\": [], \"seq_len\": 32, \"pos_enc\": \"abs\", \"fusion\": \"concat\"} --mode teacher_history --n_features 10 --lr 0.0024036888356863883 --weight_decay 0.0004236814527087084 --epochs 70 --patience 18 --seed 42 --val_only --no_record --device mps --batch_size 128 --run_id t03_inv_d128_e2_scnoscale_dr0 --runs_root /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ms_10f_teacher",
+      "status": "completed",
+      "best_val_kl": 0.058321153289241735,
+      "best_epoch": 9,
+      "epochs_run": 27,
+      "cap_binding": false,
+      "val_spearman": 0.9245833427292562,
+      "val_reload_delta": 0.0,
+      "epoch_sec_median": 10.692320823669434,
+      "peak_memory": "peak RSS 1016 MB; peak mps_driver_allocated 113 MB",
+      "duration_seconds": 297.4175081253052,
+      "params_total": 629600,
+      "params_trainable": 629600,
+      "val_trajectory": [
+        0.066876,
+        0.061872,
+        0.066083,
+        0.058836,
+        0.059677,
+        0.062454,
+        0.058484,
+        0.066545,
+        0.058321,
+        0.062954,
+        0.062646,
+        0.065913,
+        0.06309,
+        0.064577,
+        0.06778,
+        0.06662,
+        0.065471,
+        0.066419,
+        0.068925,
+        0.070388,
+        0.071253,
+        0.071598,
+        0.071604,
+        0.075081,
+        0.080314,
+        0.073816,
+        0.080817
+      ],
+      "number": 3,
+      "optuna_state": "COMPLETE",
+      "optuna_value": 0.058321153289241735
+    },
+    "top5": [
+      {
+        "run_id": "t03_inv_d128_e2_scnoscale_dr0",
+        "config": {
+          "arch_config": {
+            "fine_mode": "inv",
+            "d_model": 128,
+            "e_layers": 2,
+            "n_heads": 4,
+            "d_ff": 512,
+            "dropout": 0.0,
+            "scales": [],
+            "seq_len": 32,
+            "pos_enc": "abs",
+            "fusion": "concat"
+          },
+          "lr": 0.0024036888356863883,
+          "weight_decay": 0.0004236814527087084,
+          "tag_params": {
+            "pos_enc": "alibi",
+            "fusion": "gate",
+            "patch_cfg": "16x8",
+            "scales_key": "none",
+            "d_ff_factor": 4.0
+          }
+        },
+        "mode": "teacher_history",
+        "n_features": 10,
+        "seed": 42,
+        "epochs_cap": 70,
+        "patience": 18,
+        "returncode": 0,
+        "wall_sec": 299.877564907074,
+        "command": "/opt/anaconda3/envs/sago/bin/python repo/transofritto/archzoo_hic/train_ms_window.py --arch_config {\"fine_mode\": \"inv\", \"d_model\": 128, \"e_layers\": 2, \"n_heads\": 4, \"d_ff\": 512, \"dropout\": 0.0, \"scales\": [], \"seq_len\": 32, \"pos_enc\": \"abs\", \"fusion\": \"concat\"} --mode teacher_history --n_features 10 --lr 0.0024036888356863883 --weight_decay 0.0004236814527087084 --epochs 70 --patience 18 --seed 42 --val_only --no_record --device mps --batch_size 128 --run_id t03_inv_d128_e2_scnoscale_dr0 --runs_root /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ms_10f_teacher",
+        "status": "completed",
+        "best_val_kl": 0.058321153289241735,
+        "best_epoch": 9,
+        "epochs_run": 27,
+        "cap_binding": false,
+        "val_spearman": 0.9245833427292562,
+        "val_reload_delta": 0.0,
+        "epoch_sec_median": 10.692320823669434,
+        "peak_memory": "peak RSS 1016 MB; peak mps_driver_allocated 113 MB",
+        "duration_seconds": 297.4175081253052,
+        "params_total": 629600,
+        "params_trainable": 629600,
+        "val_trajectory": [
+          0.066876,
+          0.061872,
+          0.066083,
+          0.058836,
+          0.059677,
+          0.062454,
+          0.058484,
+          0.066545,
+          0.058321,
+          0.062954,
+          0.062646,
+          0.065913,
+          0.06309,
+          0.064577,
+          0.06778,
+          0.06662,
+          0.065471,
+          0.066419,
+          0.068925,
+          0.070388,
+          0.071253,
+          0.071598,
+          0.071604,
+          0.075081,
+          0.080314,
+          0.073816,
+          0.080817
+        ],
+        "number": 3,
+        "optuna_state": "COMPLETE",
+        "optuna_value": 0.058321153289241735
+      },
+      {
+        "run_id": "t11_inv_d128_e3_sc10x8_dr0",
+        "config": {
+          "arch_config": {
+            "fine_mode": "inv",
+            "d_model": 128,
+            "e_layers": 3,
+            "n_heads": 4,
+            "d_ff": 512,
+            "dropout": 0.0,
+            "scales": [
+              [
+                10,
+                8
+              ]
+            ],
+            "seq_len": 32,
+            "pos_enc": "abs",
+            "fusion": "concat"
+          },
+          "lr": 0.0011043021380605315,
+          "weight_decay": 0.0009023987706019911,
+          "tag_params": {
+            "pos_enc": "rope",
+            "fusion": "gate",
+            "patch_cfg": "16x8",
+            "scales_key": "10x8",
+            "d_ff_factor": 4.0
+          }
+        },
+        "mode": "teacher_history",
+        "n_features": 10,
+        "seed": 42,
+        "epochs_cap": 70,
+        "patience": 18,
+        "returncode": 0,
+        "wall_sec": 326.211110830307,
+        "command": "/opt/anaconda3/envs/sago/bin/python repo/transofritto/archzoo_hic/train_ms_window.py --arch_config {\"fine_mode\": \"inv\", \"d_model\": 128, \"e_layers\": 3, \"n_heads\": 4, \"d_ff\": 512, \"dropout\": 0.0, \"scales\": [[10, 8]], \"seq_len\": 32, \"pos_enc\": \"abs\", \"fusion\": \"concat\"} --mode teacher_history --n_features 10 --lr 0.0011043021380605315 --weight_decay 0.0009023987706019911 --epochs 70 --patience 18 --seed 42 --val_only --no_record --device mps --batch_size 128 --run_id t11_inv_d128_e3_sc10x8_dr0 --runs_root /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ms_10f_teacher",
+        "status": "completed",
+        "best_val_kl": 0.05863718727204015,
+        "best_epoch": 4,
+        "epochs_run": 22,
+        "cap_binding": false,
+        "val_spearman": 0.9263176923141988,
+        "val_reload_delta": 0.0,
+        "epoch_sec_median": 14.513685703277588,
+        "peak_memory": "peak RSS 1039 MB; peak mps_driver_allocated 129 MB",
+        "duration_seconds": 323.5825831890106,
+        "params_total": 829920,
+        "params_trainable": 829920,
+        "val_trajectory": [
+          0.065519,
+          0.061512,
+          0.060685,
+          0.058637,
+          0.059589,
+          0.061231,
+          0.063276,
+          0.067139,
+          0.063271,
+          0.066147,
+          0.072034,
+          0.069363,
+          0.072646,
+          0.073423,
+          0.082946,
+          0.07356,
+          0.080017,
+          0.073421,
+          0.075118,
+          0.075539,
+          0.080723,
+          0.079263
+        ],
+        "number": 11,
+        "optuna_state": "COMPLETE",
+        "optuna_value": 0.05863718727204015
+      },
+      {
+        "run_id": "t20_inv_d128_e2_scnoscale_dr0",
+        "config": {
+          "arch_config": {
+            "fine_mode": "inv",
+            "d_model": 128,
+            "e_layers": 2,
+            "n_heads": 4,
+            "d_ff": 512,
+            "dropout": 0.0,
+            "scales": [],
+            "seq_len": 32,
+            "pos_enc": "abs",
+            "fusion": "concat"
+          },
+          "lr": 0.0021688701822510244,
+          "weight_decay": 0.002200333228617735,
+          "tag_params": {
+            "pos_enc": "abs",
+            "fusion": "gate",
+            "patch_cfg": "8x8",
+            "scales_key": "none",
+            "d_ff_factor": 4.0
+          }
+        },
+        "mode": "teacher_history",
+        "n_features": 10,
+        "seed": 42,
+        "epochs_cap": 70,
+        "patience": 18,
+        "returncode": 0,
+        "wall_sec": 193.5953381061554,
+        "command": "/opt/anaconda3/envs/sago/bin/python repo/transofritto/archzoo_hic/train_ms_window.py --arch_config {\"fine_mode\": \"inv\", \"d_model\": 128, \"e_layers\": 2, \"n_heads\": 4, \"d_ff\": 512, \"dropout\": 0.0, \"scales\": [], \"seq_len\": 32, \"pos_enc\": \"abs\", \"fusion\": \"concat\"} --mode teacher_history --n_features 10 --lr 0.0021688701822510244 --weight_decay 0.002200333228617735 --epochs 70 --patience 18 --seed 42 --val_only --no_record --device mps --batch_size 128 --run_id t20_inv_d128_e2_scnoscale_dr0 --runs_root /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ms_10f_teacher",
+        "status": "completed",
+        "best_val_kl": 0.058722649456150945,
+        "best_epoch": 5,
+        "epochs_run": 23,
+        "cap_binding": false,
+        "val_spearman": 0.9238336321828378,
+        "val_reload_delta": 0.0,
+        "epoch_sec_median": 8.00658917427063,
+        "peak_memory": "peak RSS 1008 MB; peak mps_driver_allocated 113 MB",
+        "duration_seconds": 191.6814022064209,
+        "params_total": 629600,
+        "params_trainable": 629600,
+        "val_trajectory": [
+          0.071787,
+          0.061883,
+          0.067559,
+          0.059023,
+          0.058723,
+          0.060853,
+          0.060031,
+          0.06498,
+          0.060895,
+          0.064137,
+          0.063697,
+          0.063957,
+          0.063571,
+          0.067062,
+          0.069092,
+          0.066881,
+          0.069065,
+          0.068467,
+          0.067561,
+          0.070271,
+          0.072557,
+          0.073949,
+          0.077487
+        ],
+        "number": 20,
+        "optuna_state": "COMPLETE",
+        "optuna_value": 0.058722649456150945
+      },
+      {
+        "run_id": "t13_inv_d128_e2_sc10x8-100x4_dr0.1",
+        "config": {
+          "arch_config": {
+            "fine_mode": "inv",
+            "d_model": 128,
+            "e_layers": 2,
+            "n_heads": 4,
+            "d_ff": 512,
+            "dropout": 0.1,
+            "scales": [
+              [
+                10,
+                8
+              ],
+              [
+                100,
+                4
+              ]
+            ],
+            "seq_len": 32,
+            "pos_enc": "abs",
+            "fusion": "concat"
+          },
+          "lr": 0.0005200666045887825,
+          "weight_decay": 0.0012123185083226264,
+          "tag_params": {
+            "pos_enc": "abs",
+            "fusion": "gate",
+            "patch_cfg": "16x8",
+            "scales_key": "10x8,100x4",
+            "d_ff_factor": 4.0
+          }
+        },
+        "mode": "teacher_history",
+        "n_features": 10,
+        "seed": 42,
+        "epochs_cap": 70,
+        "patience": 18,
+        "returncode": 0,
+        "wall_sec": 320.8387770652771,
+        "command": "/opt/anaconda3/envs/sago/bin/python repo/transofritto/archzoo_hic/train_ms_window.py --arch_config {\"fine_mode\": \"inv\", \"d_model\": 128, \"e_layers\": 2, \"n_heads\": 4, \"d_ff\": 512, \"dropout\": 0.1, \"scales\": [[10, 8], [100, 4]], \"seq_len\": 32, \"pos_enc\": \"abs\", \"fusion\": \"concat\"} --mode teacher_history --n_features 10 --lr 0.0005200666045887825 --weight_decay 0.0012123185083226264 --epochs 70 --patience 18 --seed 42 --val_only --no_record --device mps --batch_size 128 --run_id t13_inv_d128_e2_sc10x8-100x4_dr0.1 --runs_root /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ms_10f_teacher",
+        "status": "completed",
+        "best_val_kl": 0.05904389061596459,
+        "best_epoch": 5,
+        "epochs_run": 23,
+        "cap_binding": false,
+        "val_spearman": 0.9237313174249592,
+        "val_reload_delta": 0.0,
+        "epoch_sec_median": 13.308148860931396,
+        "peak_memory": "peak RSS 1036 MB; peak mps_driver_allocated 121 MB",
+        "duration_seconds": 318.1771471500397,
+        "params_total": 632672,
+        "params_trainable": 632672,
+        "val_trajectory": [
+          0.066408,
+          0.063536,
+          0.061456,
+          0.061612,
+          0.059044,
+          0.060974,
+          0.06087,
+          0.060342,
+          0.062258,
+          0.067995,
+          0.067092,
+          0.067214,
+          0.06626,
+          0.069059,
+          0.06786,
+          0.069448,
+          0.073518,
+          0.072365,
+          0.072041,
+          0.07145,
+          0.073744,
+          0.071743,
+          0.072828
+        ],
+        "number": 13,
+        "optuna_state": "COMPLETE",
+        "optuna_value": 0.05904389061596459
+      },
+      {
+        "run_id": "t05_inv_d128_e2_sc10x8-100x4_dr0.1",
+        "config": {
+          "arch_config": {
+            "fine_mode": "inv",
+            "d_model": 128,
+            "e_layers": 2,
+            "n_heads": 4,
+            "d_ff": 512,
+            "dropout": 0.1,
+            "scales": [
+              [
+                10,
+                8
+              ],
+              [
+                100,
+                4
+              ]
+            ],
+            "seq_len": 32,
+            "pos_enc": "abs",
+            "fusion": "concat"
+          },
+          "lr": 0.0005766038549156842,
+          "weight_decay": 0.0012669234070143156,
+          "tag_params": {
+            "pos_enc": "abs",
+            "fusion": "gate",
+            "patch_cfg": "16x8",
+            "scales_key": "10x8,100x4",
+            "d_ff_factor": 4.0
+          }
+        },
+        "mode": "teacher_history",
+        "n_features": 10,
+        "seed": 42,
+        "epochs_cap": 70,
+        "patience": 18,
+        "returncode": 0,
+        "wall_sec": 272.88175225257874,
+        "command": "/opt/anaconda3/envs/sago/bin/python repo/transofritto/archzoo_hic/train_ms_window.py --arch_config {\"fine_mode\": \"inv\", \"d_model\": 128, \"e_layers\": 2, \"n_heads\": 4, \"d_ff\": 512, \"dropout\": 0.1, \"scales\": [[10, 8], [100, 4]], \"seq_len\": 32, \"pos_enc\": \"abs\", \"fusion\": \"concat\"} --mode teacher_history --n_features 10 --lr 0.0005766038549156842 --weight_decay 0.0012669234070143156 --epochs 70 --patience 18 --seed 42 --val_only --no_record --device mps --batch_size 128 --run_id t05_inv_d128_e2_sc10x8-100x4_dr0.1 --runs_root /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ms_10f_teacher",
+        "status": "completed",
+        "best_val_kl": 0.059077214474404324,
+        "best_epoch": 5,
+        "epochs_run": 23,
+        "cap_binding": false,
+        "val_spearman": 0.9239729264957538,
+        "val_reload_delta": 0.0,
+        "epoch_sec_median": 11.173327922821045,
+        "peak_memory": "peak RSS 1027 MB; peak mps_driver_allocated 121 MB",
+        "duration_seconds": 270.4623529911041,
+        "params_total": 632672,
+        "params_trainable": 632672,
+        "val_trajectory": [
+          0.066667,
+          0.063984,
+          0.061311,
+          0.06137,
+          0.059077,
+          0.062057,
+          0.059992,
+          0.059865,
+          0.061752,
+          0.070503,
+          0.067226,
+          0.065418,
+          0.068532,
+          0.069731,
+          0.068953,
+          0.069987,
+          0.077077,
+          0.074007,
+          0.072646,
+          0.074316,
+          0.073539,
+          0.070963,
+          0.074562
+        ],
+        "number": 5,
+        "optuna_state": "COMPLETE",
+        "optuna_value": 0.059077214474404324
+      }
+    ]
+  },
+  "metrics": {
+    "hpo": {
+      "n_trials": 21,
+      "states": {
+        "COMPLETE": 21,
+        "PRUNED": 0,
+        "FAIL": 0
+      },
+      "n_completed_trial_runs": 21
+    }
+  },
+  "eval_protocol": "VAL chr6 only: every trial runs the trainer with --val_only (test_chroms=[]) so the test chr9 split is never built or evaluated; objective = best val chr6 KL within the trial epoch cap; early stopping patience on val chr6 inside each trial; seed 42; test chr9 is evaluated ONCE per final run at the end with the best-val checkpoint.",
+  "artifacts": {
+    "trials_md": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ms_10f_teacher/TRIALS.md",
+    "trials_csv": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ms_10f_teacher/trials.csv",
+    "trials_json": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ms_10f_teacher/trials.json",
+    "study_db": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ms_10f_teacher/study.db",
+    "hpo_setup": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ms_10f_teacher/hpo_setup.json",
+    "best_config": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ms_10f_teacher/best_config.json",
+    "trial_run_dirs": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ms_10f_teacher"
+  },
+  "hardware": {
+    "device": "mps",
+    "workers": 3,
+    "note": "one subprocess per trial; see runs/archzoo/_bench/BENCH_OPT5.md"
+  },
+  "duration_seconds": 2985.1225838661194,
+  "cost_note": "local Apple M3 16 GB; no cloud cost",
+  "parent_run": null,
+  "tags": [
+    "H1",
+    "ms_window",
+    "hpo",
+    "val_only",
+    "10f",
+    "opt6"
+  ],
+  "conclusion": "21 Optuna trials ({'COMPLETE': 21, 'PRUNED': 0, 'FAIL': 0}); 21 completed trial runs; best val chr6 0.05832 @ep9 `{\"arch_config\": {\"fine_mode\": \"inv\", \"d_model\": 128, \"e_layers\": 2, \"n_heads\": 4, \"d_ff\": 512, \"dropout\": 0.0, \"scales\": [], \"seq_len\": 32, \"pos_enc\": \"abs\", \"fusion\": \"concat\"}, \"lr\": 0.0024036888356863883, \"weight_decay\": 0.0004236814527087084, \"tag_params\": {\"pos_enc\": \"alibi\", \"fusion\": \"gate\", \"patch_cfg\": \"16x8\", \"scales_key\": \"none\", \"d_ff_factor\": 4.0}}`"
+}

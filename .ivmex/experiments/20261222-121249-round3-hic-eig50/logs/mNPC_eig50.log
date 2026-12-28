@@ -1,0 +1,59 @@
+[mNPC] rows=43123 chroms=19 kind=mcool norm=weight res=[1000, 2000, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000, 2500000, 5000000, 10000000] norms=['KR', 'VC', 'VC_SQRT', 'weight'] bin_alignment=OK
+[mNPC] chr1: keep=3816/3910 valid_rows=3736/3753 r2stage=0.895 rGD=0.381 flip=False norm=weight eig1=825.9702769165968 (12.5s, total 12s)
+[mNPC] chr2: keep=3487/3643 valid_rows=2955/2961 r2stage=0.884 rGD=0.371 flip=False norm=weight eig1=930.8707149832393 (9.3s, total 22s)
+[mNPC] chr3: keep=3107/3201 valid_rows=2641/2645 r2stage=0.853 rGD=0.437 flip=True norm=weight eig1=596.6808912042709 (6.6s, total 28s)
+[mNPC] chr4: keep=2896/3131 valid_rows=2843/2970 r2stage=0.884 rGD=0.46 flip=False norm=weight eig1=805.7763301853514 (5.5s, total 34s)
+[mNPC] chr5: keep=2876/3037 valid_rows=2848/2936 r2stage=0.912 rGD=0.442 flip=True norm=weight eig1=848.3999120910478 (5.1s, total 39s)
+[mNPC] chr6: keep=2895/2995 valid_rows=2630/2655 r2stage=0.893 rGD=0.218 flip=False norm=weight eig1=929.3728000111557 (5.3s, total 44s)
+[mNPC] chr7: keep=2524/2909 valid_rows=2357/2484 r2stage=0.762 rGD=0.057 flip=True norm=weight eig1=984.6376277654311 (3.6s, total 48s)
+[mNPC] chr8: keep=2466/2589 valid_rows=2441/2471 r2stage=0.886 rGD=0.428 flip=False norm=weight eig1=714.2021274804471 (3.3s, total 51s)
+[mNPC] chr9: keep=2405/2492 valid_rows=2062/2070 r2stage=0.866 rGD=0.324 flip=True norm=weight eig1=727.5391299415979 (3.1s, total 54s)
+[mNPC] chr10: keep=2524/2614 valid_rows=2145/2149 r2stage=0.871 rGD=0.418 flip=True norm=weight eig1=547.0146062185399 (3.5s, total 58s)
+[mNPC] chr11: keep=2364/2442 valid_rows=2158/2163 r2stage=0.863 rGD=0.484 flip=False norm=weight eig1=804.4114206305626 (2.9s, total 61s)
+[mNPC] chr12: keep=2188/2403 valid_rows=1959/2032 r2stage=0.843 rGD=0.225 flip=True norm=weight eig1=566.5153473329111 (2.4s, total 63s)
+[mNPC] chr13: keep=2246/2409 valid_rows=2148/2204 r2stage=0.721 rGD=0.108 flip=False norm=weight eig1=410.88147242723807 (2.5s, total 66s)
+[mNPC] chr14: keep=2242/2499 valid_rows=2006/2036 r2stage=0.879 rGD=0.341 flip=True norm=weight eig1=503.75845761597054 (2.5s, total 68s)
+[mNPC] chr15: keep=2007/2081 valid_rows=1660/1664 r2stage=0.912 rGD=0.584 flip=True norm=weight eig1=554.8531600504804 (1.9s, total 70s)
+[mNPC] chr16: keep=1893/1965 valid_rows=1690/1692 r2stage=0.856 rGD=0.448 flip=False norm=weight eig1=431.0891035459543 (1.6s, total 72s)
+[mNPC] chr17: keep=1790/1900 valid_rows=1736/1759 r2stage=0.881 rGD=0.413 flip=False norm=weight eig1=560.7983999291421 (1.4s, total 73s)
+[mNPC] chr18: keep=1742/1815 valid_rows=1465/1472 r2stage=0.814 rGD=0.155 flip=False norm=weight eig1=372.58223991218665 (1.2s, total 74s)
+[mNPC] chr19: keep=1147/1229 valid_rows=999/1007 r2stage=0.827 rGD=0.298 flip=False norm=weight eig1=393.05077340473366 (0.4s, total 75s)
+[mNPC] updated /Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/mNPC_hic50kb.csv (+3 cols at end, 20 cols total)
+[mNPC] updated /Users/ozgun/ivmeX/Default Project/transofritto/data/mNPC_genomic_hic.csv (+HiC_eig50 at end, 33 cols total)
+[mNPC] wrote /Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/mNPC_qc.eig50.json
+[mNPC] summary: {
+ "n_valid_rows": 42479,
+ "frac_valid_rows": 0.98506597407416,
+ "mean": 0.03307545570213254,
+ "sd": 0.9976811495325273,
+ "min": -1.905639037341055,
+ "max": 1.7286020250358165,
+ "n_zero_valid_rows": 0,
+ "r_2stage": 0.8440982865674601,
+ "pearson_n_2stage": 42479,
+ "r_gene_density": 0.33496678884397213,
+ "pearson_n_gene_density": 42479,
+ "r_eig100": 0.9928856652945486,
+ "pearson_n_eig100": 42404,
+ "r_eig250": 0.9119215678606052
+}
+[mNPC] checks: {'valid_rows_nonzero_feature': 42479, 'valid_rows_zero_feature': 0, 'invalid_rows_nonzero_feature': 0, 'n_nan_feature': 0, 'n_inf_feature': 0}
+[mNPC] runtime 74.9 s
+       75.52 real       147.48 user         1.56 sys
+          1434402816  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              272828  page reclaims
+                 120  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               44883  voluntary context switches
+                 605  involuntary context switches
+       1906207263406  instructions retired
+        552573458779  cycles elapsed
+           875955808  peak memory footprint

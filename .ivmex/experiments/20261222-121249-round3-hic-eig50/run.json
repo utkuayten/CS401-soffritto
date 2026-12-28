@@ -1,0 +1,185 @@
+{
+ "run_id": "20261222-121249-round3-hic-eig50",
+ "created_at": "2026-12-22T12:12:49+03:00",
+ "owner_agent": "data-scientist",
+ "objective": "Round 3: compute 50 kb A/B compartment eigenvector (hic_eig50) natively for all 5 Transofritto cell lines, aligned to existing 50 kb CSV rows without altering existing columns.",
+ "status": "completed",
+ "model": {
+  "name": "compartment_eigenvector_50kb",
+  "size": "n/a",
+  "revision": "hic_features.compartment_eig recipe (ignore_diags=2, min_cov=0.10)"
+ },
+ "dataset": {
+  "name": "Transofritto Hi-C (H1, H9, HCT116, mESC, mNPC)",
+  "version_or_hash": "raw local .mcool/.hic as in Round 2; repo CSVs unchanged",
+  "split": "all chromosomes (human chr1-22, mouse chr1-19), all 50 kb rows",
+  "rows": 244378
+ },
+ "seed": null,
+ "code": {
+  "git_commit": "",
+  "dirty": null,
+  "entrypoint": "transofritto/data/hic/scripts/hic_features_eig50.py; assemble_eig50.py"
+ },
+ "environment": {
+  "os": "macOS-26.6.2-arm64-arm-64bit",
+  "python": "3.11.12 (/opt/anaconda3/envs/sago/bin/python)",
+  "key_packages": {
+   "hictkpy": "1.4.0",
+   "cooler": "0.12.1",
+   "numpy": "1.26.4",
+   "pandas": "2.2.3",
+   "matplotlib": "3.10.1"
+  },
+  "threads": "OPENBLAS_NUM_THREADS=1",
+  "hardware": "Apple M3, 16 GB RAM, 8 cores"
+ },
+ "hyperparameters": {
+  "bin_size_bp": 50000,
+  "ignore_diags": 2,
+  "min_cov": 0.1,
+  "zscore": "per chromosome over kept 50kb bins",
+  "orientation": "per-chromosome Pearson r with 2-stage (flip if r<0)",
+  "mapping": "index = date // 50000 verified vs hictkpy 50 kb bin starts",
+  "fallback_norm": "SCALE (only if primary fails and available)",
+  "memory": "one chromosome at a time, gc.collect each iteration"
+ },
+ "metrics": {
+  "per_cell": {
+   "H1": {
+    "valid_rows": 51685,
+    "rows": 52770,
+    "frac_valid": 0.9794390752321395,
+    "mean": -0.004068547187294627,
+    "sd": 0.9994829368386382,
+    "r_2stage": 0.7321800573674369,
+    "r_gene_density": 0.3614706586408044,
+    "r_eig100": 0.9595132773633808,
+    "r_eig250": 0.9527177815433637,
+    "flagged_chroms_r_lt_0.4": {},
+    "fallback_chroms": {},
+    "runtime_sec": 110.8
+   },
+   "H9": {
+    "valid_rows": 51979,
+    "rows": 52773,
+    "frac_valid": 0.9849544274534326,
+    "mean": 0.006726247181340723,
+    "sd": 0.9981881447998724,
+    "r_2stage": 0.6566470961096998,
+    "r_gene_density": 0.32133534318399404,
+    "r_eig100": 0.9255955373633473,
+    "r_eig250": 0.8892480560408134,
+    "flagged_chroms_r_lt_0.4": {
+     "chr4": 0.17743414854463677,
+     "chr9": 0.31170717553948385,
+     "chr21": 0.017755484410273373
+    },
+    "fallback_chroms": {},
+    "runtime_sec": 103.8
+   },
+   "HCT116": {
+    "valid_rows": 52444,
+    "rows": 52591,
+    "frac_valid": 0.9972048449354453,
+    "mean": 0.0009519993335546794,
+    "sd": 1.0053846623954348,
+    "r_2stage": 0.8009208835127363,
+    "r_gene_density": 0.3410190955433978,
+    "r_eig100": 0.9850230259413771,
+    "r_eig250": 0.9543602891792329,
+    "flagged_chroms_r_lt_0.4": {},
+    "fallback_chroms": {
+     "chr15": "SCALE"
+    },
+    "runtime_sec": 156.8
+   },
+   "mESC": {
+    "valid_rows": 42582,
+    "rows": 43121,
+    "frac_valid": 0.98750028988196,
+    "mean": 0.024333930668353366,
+    "sd": 1.0066097773032459,
+    "r_2stage": 0.8911584362034228,
+    "r_gene_density": 0.43711592068822863,
+    "r_eig100": 0.9903703222620927,
+    "r_eig250": 0.9437077464272411,
+    "flagged_chroms_r_lt_0.4": {},
+    "fallback_chroms": {},
+    "runtime_sec": 73.6
+   },
+   "mNPC": {
+    "valid_rows": 42479,
+    "rows": 43123,
+    "frac_valid": 0.98506597407416,
+    "mean": 0.03307545570213254,
+    "sd": 0.9976811495325273,
+    "r_2stage": 0.8440982865674601,
+    "r_gene_density": 0.33496678884397213,
+    "r_eig100": 0.9928856652945486,
+    "r_eig250": 0.9119215678606052,
+    "flagged_chroms_r_lt_0.4": {},
+    "fallback_chroms": {},
+    "runtime_sec": 74.9
+   }
+  },
+  "genome_wide_r_eig50_2stage_range": [
+   0.6566470961096998,
+   0.8911584362034228
+  ],
+  "genome_wide_r_eig50_eig100_range": [
+   0.9255955373633473,
+   0.9928856652945486
+  ]
+ },
+ "eval_protocol": "Pearson r over CSV rows where hic_eig50_valid=1 (paired feature valid/finite); per-chromosome r on valid rows; validation of feature/augmented CSVs vs repo CSV (row alignment, byte/numeric identity of existing columns).",
+ "artifacts": {
+  "checkpoints": [],
+  "figures": [
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/eig50_diagnostic_chr1.png"
+  ],
+  "reports": [
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/EIG50_SUMMARY.md",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/QC.md",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/QC.json",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/STATUS.json",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/H1_qc.eig50.json",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/H9_qc.eig50.json",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/HCT116_qc.eig50.json",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/mESC_qc.eig50.json",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/mNPC_qc.eig50.json"
+  ],
+  "scripts": [
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/scripts/hic_features_eig50.py",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/scripts/assemble_eig50.py"
+  ],
+  "outputs": [
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/H1_hic50kb.csv",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/H9_hic50kb.csv",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/HCT116_hic50kb.csv",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/mESC_hic50kb.csv",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/mNPC_hic50kb.csv",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/H1_genomic_hic.csv",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/H9_genomic_hic.csv",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/HCT116_genomic_hic.csv",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/mESC_genomic_hic.csv",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/mNPC_genomic_hic.csv"
+  ]
+ },
+ "hardware": {
+  "device": "CPU (M3), OPENBLAS_NUM_THREADS=1",
+  "gpu_count": 0,
+  "peak_memory": "~2.0 GB RSS max observed"
+ },
+ "duration_seconds": 719.9,
+ "cost_note": "local, no download; ~8.5 min compute total (including smoke test and one H1 rerun after assert fix)",
+ "parent_run": null,
+ "tags": [
+  "round3",
+  "hic",
+  "eig50",
+  "compartments",
+  "feature-engineering"
+ ],
+ "conclusion": "hic_eig50 computed for all 5 cells and appended as HiC_eig50/hic_eig50_{raw,valid}; genome-wide r(eig50,2-stage) 0.657-0.891, r(eig50,eig100) 0.926-0.993. H9 chr4 flagged unreliable at 50 kb (degenerate leading eigenvector; rank2 matches 2-stage |r|=0.781), H9 chr9 (0.312) and chr21 (0.018) weak; HCT116 chr15 uses SCALE fallback (KR all-NaN at 50 kb, r=0.868). Existing columns byte/numeric identical; HiC (=eig100) unchanged."
+}

@@ -1,0 +1,1 @@
+PYTHONPATH=repo /opt/anaconda3/envs/sago/bin/python repo/transofritto/archzoo_hic/tune_stack.py --n_features 9 --trials 45 --timeout 1500 --epochs 120 --patience 40 --seed 42

@@ -1,0 +1,26 @@
+{
+  "arch": "timemixer",
+  "arch_config": {
+    "d_model": 64,
+    "e_layers": 4,
+    "n_scales": 3,
+    "moving_avg": 7,
+    "seg_len": 512,
+    "d_ff_factor": 4.0,
+    "head_mode": "finest",
+    "residual": true,
+    "dropout": 0.1
+  },
+  "lr": 0.001799428504645618,
+  "weight_decay": 0.09390203547622014,
+  "grad_clip": 1.0,
+  "lr_schedule": "constant",
+  "optimizer": "AdamW",
+  "batch_size": 8,
+  "epochs": 600,
+  "patience": 60,
+  "min_delta": 1e-05,
+  "tag": "d64_e4_sc3_ma7_S512_ff4_res1_hdfinest_dr0.1",
+  "n_features": 9,
+  "hic_col": null
+}

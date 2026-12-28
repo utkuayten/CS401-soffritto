@@ -1,0 +1,1 @@
+python repo/GAT/hic_gat/run_gat_edge.py hpo --nf 9 --concurrency 6 --epochs 100 --patience 20

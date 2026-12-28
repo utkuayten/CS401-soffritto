@@ -1,0 +1,122 @@
+{
+  "cell": "H1",
+  "data_csv": "/Users/ozgun/ivmeX/Default Project/transofritto/data/H1_genomic_hic.csv",
+  "n_features": 9,
+  "hic_col": null,
+  "selected_cols": [
+    "H3K27ac",
+    "H3K27me3",
+    "H3K36me3",
+    "H3K4me1",
+    "H3K4me3",
+    "H3K9me3",
+    "GC_content",
+    "gene_density",
+    "2-stage"
+  ],
+  "arch": "soffritto",
+  "arch_hparams": {
+    "hidden_dim": 64,
+    "num_layers": 4
+  },
+  "batch_size": 32,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "grad_clip": 1.0,
+  "epochs": 200,
+  "patience": 30,
+  "min_delta": 1e-05,
+  "n_folds": 5,
+  "val_chroms": [
+    6
+  ],
+  "test_chroms": [
+    9
+  ],
+  "seed": 42,
+  "device": "mps",
+  "log_every": 0,
+  "max_chunks_per_epoch": null,
+  "runs_root": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo",
+  "exp_root": "/Users/ozgun/ivmeX/Default Project/.ivmex/experiments",
+  "no_record": false,
+  "notes": "5-fold chromosome CV: fold scaler fit on fold-train chroms only; early stop/select on global val chr6; test chr9 once per fold; fold ensemble by prob-avg (protocol chosen on val chr6).",
+  "tags": [
+    "h1",
+    "soffritto",
+    "cv5",
+    "option2"
+  ],
+  "prefix": "az_cv5_soffritto_9f_s42",
+  "folds": [
+    [
+      2,
+      12,
+      15,
+      22
+    ],
+    [
+      1,
+      11,
+      17,
+      21
+    ],
+    [
+      3,
+      10,
+      13,
+      19
+    ],
+    [
+      4,
+      8,
+      14,
+      20
+    ],
+    [
+      5,
+      7,
+      16,
+      18
+    ]
+  ],
+  "fold_run_ids": [
+    "az_cv5_soffritto_9f_s42_fold0",
+    "az_cv5_soffritto_9f_s42_fold1",
+    "az_cv5_soffritto_9f_s42_fold2",
+    "az_cv5_soffritto_9f_s42_fold3",
+    "az_cv5_soffritto_9f_s42_fold4"
+  ],
+  "fold_dirs": [
+    "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/az_cv5_soffritto_9f_s42_fold0",
+    "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/az_cv5_soffritto_9f_s42_fold1",
+    "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/az_cv5_soffritto_9f_s42_fold2",
+    "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/az_cv5_soffritto_9f_s42_fold3",
+    "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/az_cv5_soffritto_9f_s42_fold4"
+  ],
+  "fold": 4,
+  "held_out_chroms": [
+    5,
+    7,
+    16,
+    18
+  ],
+  "fold_train_chroms": [
+    1,
+    2,
+    3,
+    4,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    17,
+    19,
+    20,
+    21,
+    22
+  ]
+}

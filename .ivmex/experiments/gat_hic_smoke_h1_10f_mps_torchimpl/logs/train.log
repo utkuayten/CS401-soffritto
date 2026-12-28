@@ -1,0 +1,13 @@
+=== train_gat_hic run_id=gat_hic_smoke_h1_10f_mps_torchimpl ===
+cmd: /opt/anaconda3/envs/sago/bin/python repo/GAT/hic_gat/train_gat_hic.py --cell H1 --epochs 2 --seed 42 --n_features 10 --device mps --gat_impl torch --out_dir runs/gat_hic/_smoke/h1_10f_mps_torchimpl --run_id gat_hic_smoke_h1_10f_mps_torchimpl --objective 2-epoch smoke test (10f, MPS, pure-torch GATv2 fallback) --tags smoke
+[train] device=mps gat_impl=torch:TorchGATv2Conv in_dim=10 out_dim=16 seed=42 protocol=honest
+[train] features=/Users/ozgun/ivmeX/Default Project/transofritto/data/gat_hic/H1_features_hic.npz labels=/Users/ozgun/ivmeX/Default Project/transofritto/repo/GAT/data/H1_labels.npz
+[train] train_chroms=['1', '2', '3', '4', '5', '7', '8', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22'] val=6 test=9
+[train] selected_cols=['H3K27ac', 'H3K27me3', 'H3K36me3', 'H3K4me1', 'H3K4me3', 'H3K9me3', 'GC_content', 'gene_density', '2-stage', 'HiC']
+epoch 001 | train_KL=0.627468 | val_KL=0.586782 | best_val=0.586782@001 | 6.173s
+epoch 002 | train_KL=0.613785 | val_KL=0.573212 | best_val=0.573212@002 | 4.107s
+[reload-check] test KL reloaded=0.55936433 vs trained=0.55936433 | delta=1.47e-10
+[final] VAL  : {"KL": 0.5732119270092316, "MAE": 0.055065617255347796, "MSE": 0.003972210072193316, "RMSE": 0.06302547161420782, "SpearmanR": 0.33912657375193167, "Wasserstein": 3.3490157418531377, "KSstat": 0.5548885397965291, "KL_batchmean_rows": 0.5732119270177856}
+[final] TEST : {"KL": 0.5593643279906774, "MAE": 0.05411794453413409, "MSE": 0.003874561119844856, "RMSE": 0.062245972719886515, "SpearmanR": 0.3783131167688931, "Wasserstein": 3.3441110279065507, "KSstat": 0.552149500907441, "KL_batchmean_rows": 0.5593643276880603}
+[final] best_epoch=2 epochs_run=2 duration=14.4s
+[final] [honest] best epoch 2 (2 epochs run, 14.4s on mps, torch:TorchGATv2Conv). VAL chr6: KL 0.57321, Sp 0.3391. TEST chr9: KL 0.55936, Sp 0.3783. Reload delta 1.47e-10.

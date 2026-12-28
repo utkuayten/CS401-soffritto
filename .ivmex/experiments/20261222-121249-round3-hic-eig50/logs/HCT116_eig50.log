@@ -1,0 +1,62 @@
+[HCT116] rows=52591 chroms=22 kind=hic norm=KR res=[1000, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000, 2500000] norms=['KR', 'SCALE', 'VC', 'VC_SQRT'] bin_alignment=OK
+[HCT116] chr1: keep=4538/4980 valid_rows=4459/4493 r2stage=0.874 rGD=0.408 flip=False norm=KR eig1=324.58624954928933 (42.1s, total 42s)
+[HCT116] chr2: keep=4761/4844 valid_rows=4631/4631 r2stage=0.843 rGD=0.317 flip=True norm=KR eig1=343.86303494995803 (21.7s, total 64s)
+[HCT116] chr3: keep=3911/3966 valid_rows=3793/3793 r2stage=0.855 rGD=0.408 flip=False norm=KR eig1=436.7699187757394 (12.0s, total 76s)
+[HCT116] chr4: keep=3759/3805 valid_rows=3714/3714 r2stage=0.581 rGD=0.246 flip=True norm=KR eig1=204.99140525186763 (10.5s, total 86s)
+[HCT116] chr5: keep=3545/3631 valid_rows=3448/3448 r2stage=0.799 rGD=0.289 flip=True norm=KR eig1=193.01742282687707 (8.9s, total 95s)
+[HCT116] chr6: keep=3376/3417 valid_rows=3277/3282 r2stage=0.783 rGD=0.375 flip=False norm=KR eig1=289.9871103374149 (7.8s, total 103s)
+[HCT116] chr7: keep=3115/3187 valid_rows=3058/3071 r2stage=0.850 rGD=0.299 flip=False norm=KR eig1=244.74055723847056 (5.9s, total 109s)
+[HCT116] chr8: keep=2849/2903 valid_rows=2791/2797 r2stage=0.794 rGD=0.345 flip=False norm=KR eig1=356.4075558612234 (4.7s, total 114s)
+[HCT116] chr9: keep=2310/2768 valid_rows=2194/2202 r2stage=0.889 rGD=0.453 flip=False norm=KR eig1=207.63123567912842 (2.3s, total 116s)
+[HCT116] chr10: keep=2626/2676 valid_rows=2606/2615 r2stage=0.864 rGD=0.372 flip=False norm=KR eig1=329.76857558125835 (3.4s, total 119s)
+[HCT116] chr11: keep=2650/2702 valid_rows=2603/2605 r2stage=0.919 rGD=0.386 flip=True norm=KR eig1=422.12712506964033 (3.5s, total 123s)
+[HCT116] chr12: keep=2619/2666 valid_rows=2582/2582 r2stage=0.906 rGD=0.472 flip=True norm=KR eig1=247.96515831889914 (3.4s, total 126s)
+[HCT116] chr13: keep=1940/2288 valid_rows=1915/1917 r2stage=0.788 rGD=0.376 flip=True norm=KR eig1=283.6489242351792 (1.4s, total 128s)
+[HCT116] chr14: keep=1766/2141 valid_rows=1670/1671 r2stage=0.912 rGD=0.306 flip=False norm=KR eig1=329.184073463227 (1.1s, total 129s)
+[HCT116] chr15: keep=1661/2040 valid_rows=1530/1531 r2stage=0.868 rGD=0.275 flip=True norm=SCALE (fallback) eig1=148.34029924210859 (24.6s, total 153s)
+[HCT116] chr16: keep=1561/1807 valid_rows=1525/1557 r2stage=0.912 rGD=0.466 flip=False norm=KR eig1=311.2354828191726 (0.8s, total 154s)
+[HCT116] chr17: keep=1580/1666 valid_rows=1533/1542 r2stage=0.882 rGD=0.402 flip=True norm=KR eig1=285.8795018914413 (0.8s, total 155s)
+[HCT116] chr18: keep=1506/1608 valid_rows=1477/1477 r2stage=0.856 rGD=0.419 flip=True norm=KR eig1=390.39963634996883 (0.7s, total 156s)
+[HCT116] chr19: keep=1117/1173 valid_rows=1074/1074 r2stage=0.914 rGD=0.178 flip=True norm=KR eig1=344.0305899844516 (0.3s, total 156s)
+[HCT116] chr20: keep=1245/1289 valid_rows=1215/1219 r2stage=0.916 rGD=0.416 flip=True norm=KR eig1=319.8025981759083 (0.4s, total 156s)
+[HCT116] chr21: keep=717/935 valid_rows=674/687 r2stage=0.859 rGD=0.42 flip=False norm=KR eig1=174.40333395542248 (0.1s, total 156s)
+[HCT116] chr22: keep=729/1017 valid_rows=675/683 r2stage=0.852 rGD=0.321 flip=True norm=KR eig1=129.5725239647483 (0.1s, total 157s)
+[HCT116] updated /Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/HCT116_hic50kb.csv (+3 cols at end, 14 cols total)
+[HCT116] updated /Users/ozgun/ivmeX/Default Project/transofritto/data/HCT116_genomic_hic.csv (+HiC_eig50 at end, 31 cols total)
+[HCT116] wrote /Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/HCT116_qc.eig50.json
+[HCT116] summary: {
+ "n_valid_rows": 52444,
+ "frac_valid_rows": 0.9972048449354453,
+ "mean": 0.0009519993335546794,
+ "sd": 1.0053846623954348,
+ "min": -2.8438648006535474,
+ "max": 2.3131373580887873,
+ "n_zero_valid_rows": 0,
+ "r_2stage": 0.8009208835127363,
+ "pearson_n_2stage": 52444,
+ "r_gene_density": 0.3410190955433978,
+ "pearson_n_gene_density": 52444,
+ "r_eig100": 0.9850230259413771,
+ "pearson_n_eig100": 52434,
+ "r_eig250": 0.9543602891792329
+}
+[HCT116] checks: {'valid_rows_nonzero_feature': 52444, 'valid_rows_zero_feature': 0, 'invalid_rows_nonzero_feature': 0, 'n_nan_feature': 0, 'n_inf_feature': 0}
+[HCT116] runtime 156.8 s
+      157.48 real       279.41 user        34.96 sys
+          1984495616  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              627832  page reclaims
+                 120  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 218  voluntary context switches
+               14460  involuntary context switches
+       4047491383915  instructions retired
+       1168269472535  cycles elapsed
+          1538607240  peak memory footprint

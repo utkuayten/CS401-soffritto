@@ -1,0 +1,1591 @@
+{
+ "H1": {
+  "experiment_set": "4DNESX75DD7R",
+  "display_title": "4DNESX75DD7R",
+  "description": "Hi-C experiments on H1-hESC crosslinked with both FA and DSG, digested with DpnII.",
+  "number_of_experiments": 2,
+  "publications": [
+   "Cohesin-mediated loop anchors confine the locations of human replication origins.",
+   "Systematic evaluation of chromosome conformation capture assays."
+  ],
+  "experiments": [
+   "4DNEXUBKKN5P",
+   "4DNEXNQBY5YS"
+  ],
+  "files": [
+   {
+    "accession": "4DNFIHHVSC26",
+    "file_type": "contact list-combined",
+    "file_format": "gz",
+    "display_title": "4DNFIHHVSC26.pairs.gz",
+    "file_size": 61216278641,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIHHVSC26/@@download/4DNFIHHVSC26.pairs.gz",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/8b5750f3-17c3-4e67-90ba-c5e2169a06d9/4DNFIHHVSC26.pairs.gz",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFIIMZB6Y9",
+    "file_type": "contact matrix",
+    "file_format": "hic",
+    "display_title": "4DNFIIMZB6Y9.hic",
+    "file_size": 15489596647,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIIMZB6Y9/@@download/4DNFIIMZB6Y9.hic",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/a0859349-5f06-4ad3-b56f-b1166b34a9eb/4DNFIIMZB6Y9.hic",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFI82R42AD",
+    "file_type": "contact matrix",
+    "file_format": "mcool",
+    "display_title": "4DNFI82R42AD.mcool",
+    "file_size": 10869863989,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFI82R42AD/@@download/4DNFI82R42AD.mcool",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/cc44f5a1-9d53-480a-99fb-b9a8573f2f26/4DNFI82R42AD.mcool",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFIEKE967M",
+    "file_type": "boundaries",
+    "file_format": "gz",
+    "display_title": "4DNFIEKE967M.bed.gz",
+    "file_size": 182595,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIEKE967M/@@download/4DNFIEKE967M.bed.gz",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/b2a7c38f-d018-4209-a376-85bf9eab8589/4DNFIEKE967M.bed.gz",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFIUK3UVZX",
+    "file_type": "insulation score-diamond",
+    "file_format": "bw",
+    "display_title": "4DNFIUK3UVZX.bw",
+    "file_size": 8467284,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIUK3UVZX/@@download/4DNFIUK3UVZX.bw",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/a6855c0f-aac6-4caa-acdd-c3565fd91344/4DNFIUK3UVZX.bw",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFI4C2O47L",
+    "file_type": "compartments",
+    "file_format": "bw",
+    "display_title": "4DNFI4C2O47L.bw",
+    "file_size": 211759,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFI4C2O47L/@@download/4DNFI4C2O47L.bw",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/63cf6efd-afec-4950-b330-00fe0d0d042a/4DNFI4C2O47L.bw",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFILBVIVWM",
+    "file_type": "compartments",
+    "file_format": "gz",
+    "display_title": "4DNFILBVIVWM.txt.gz",
+    "file_size": 1047854,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFILBVIVWM/@@download/4DNFILBVIVWM.txt.gz",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/788e3d96-eb4d-4d56-8d04-9243b99eca6e/4DNFILBVIVWM.txt.gz",
+    "status": "released",
+    "group": "Compartment, insulation and loop calls - Dekker Lab"
+   },
+   {
+    "accession": "4DNFIRFJP5SC",
+    "file_type": "compartments",
+    "file_format": "bw",
+    "display_title": "4DNFIRFJP5SC.bw",
+    "file_size": 321811,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIRFJP5SC/@@download/4DNFIRFJP5SC.bw",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/99b7fd8c-7a4c-4ae6-85a9-5b60094a210c/4DNFIRFJP5SC.bw",
+    "status": "released",
+    "group": "Compartment, insulation and loop calls - Dekker Lab"
+   },
+   {
+    "accession": "4DNFILZ6ZCXT",
+    "file_type": "insulation score",
+    "file_format": "gz",
+    "display_title": "4DNFILZ6ZCXT.txt.gz",
+    "file_size": 4787312,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFILZ6ZCXT/@@download/4DNFILZ6ZCXT.txt.gz",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/afda53ba-b9b5-49cd-bd82-48bc8838957b/4DNFILZ6ZCXT.txt.gz",
+    "status": "released",
+    "group": "Compartment, insulation and loop calls - Dekker Lab"
+   },
+   {
+    "accession": "4DNFI4PMUZNU",
+    "file_type": "dot calls",
+    "file_format": "gz",
+    "display_title": "4DNFI4PMUZNU.bedpe.gz",
+    "file_size": 1337728,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFI4PMUZNU/@@download/4DNFI4PMUZNU.bedpe.gz",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/7ae05d95-40f9-48c0-8221-85c8ac342b8e/4DNFI4PMUZNU.bedpe.gz",
+    "status": "released",
+    "group": "Compartment, insulation and loop calls - Dekker Lab"
+   },
+   {
+    "accession": "4DNFIEEF14ST",
+    "file_type": "dot calls",
+    "file_format": "txt",
+    "display_title": "4DNFIEEF14ST.txt",
+    "file_size": 3037191,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIEEF14ST/@@download/4DNFIEEF14ST.txt",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/583efd5c-ed9c-4395-acec-6b9d7e3e96eb/4DNFIEEF14ST.txt",
+    "status": "released",
+    "group": "TADs, subTADs, Boundaries, and Dot Calls - Cremins Lab"
+   },
+   {
+    "accession": "4DNFI3GNGT17",
+    "file_type": "dot calls",
+    "file_format": "txt",
+    "display_title": "4DNFI3GNGT17.txt",
+    "file_size": 4197675,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFI3GNGT17/@@download/4DNFI3GNGT17.txt",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/dccd3867-9d02-48cc-ad38-55be7de85753/4DNFI3GNGT17.txt",
+    "status": "released",
+    "group": "TADs, subTADs, Boundaries, and Dot Calls - Cremins Lab"
+   },
+   {
+    "accession": "4DNFILKW1NH2",
+    "file_type": "dot calls",
+    "file_format": "txt",
+    "display_title": "4DNFILKW1NH2.txt",
+    "file_size": 5143533,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFILKW1NH2/@@download/4DNFILKW1NH2.txt",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/0e7dc9bc-248a-4197-b871-753aab5289bf/4DNFILKW1NH2.txt",
+    "status": "released",
+    "group": "TADs, subTADs, Boundaries, and Dot Calls - Cremins Lab"
+   },
+   {
+    "accession": "4DNFIR94OF6S",
+    "file_type": "domain calls",
+    "file_format": "txt",
+    "display_title": "4DNFIR94OF6S.txt",
+    "file_size": 570734,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIR94OF6S/@@download/4DNFIR94OF6S.txt",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/8daa935e-beaa-4a28-a616-210f40197809/4DNFIR94OF6S.txt",
+    "status": "released",
+    "group": "TADs, subTADs, Boundaries, and Dot Calls - Cremins Lab"
+   },
+   {
+    "accession": "4DNFIW5EIIO2",
+    "file_type": "domain calls",
+    "file_format": "txt",
+    "display_title": "4DNFIW5EIIO2.txt",
+    "file_size": 198369,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIW5EIIO2/@@download/4DNFIW5EIIO2.txt",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/21b4c88c-f3e3-4580-ad52-285619743f8c/4DNFIW5EIIO2.txt",
+    "status": "released",
+    "group": "TADs, subTADs, Boundaries, and Dot Calls - Cremins Lab"
+   },
+   {
+    "accession": "4DNFIU7GTTMW",
+    "file_type": "domain calls",
+    "file_format": "txt",
+    "display_title": "4DNFIU7GTTMW.txt",
+    "file_size": 372365,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIU7GTTMW/@@download/4DNFIU7GTTMW.txt",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/d973f78e-59ee-450d-8fcd-f589b02bac0d/4DNFIU7GTTMW.txt",
+    "status": "released",
+    "group": "TADs, subTADs, Boundaries, and Dot Calls - Cremins Lab"
+   },
+   {
+    "accession": "4DNFIWNJ5RR7",
+    "file_type": "boundaries",
+    "file_format": "txt",
+    "display_title": "4DNFIWNJ5RR7.txt",
+    "file_size": 287811,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIWNJ5RR7/@@download/4DNFIWNJ5RR7.txt",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/314b42af-2108-4aa5-9b3c-74cdc7635f54/4DNFIWNJ5RR7.txt",
+    "status": "released",
+    "group": "TADs, subTADs, Boundaries, and Dot Calls - Cremins Lab"
+   },
+   {
+    "accession": "4DNFIT6QE9YU",
+    "file_type": "boundaries",
+    "file_format": "txt",
+    "display_title": "4DNFIT6QE9YU.txt",
+    "file_size": 34666,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIT6QE9YU/@@download/4DNFIT6QE9YU.txt",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/d33b70fb-8d0d-4926-a9b5-a1941a2ca828/4DNFIT6QE9YU.txt",
+    "status": "released",
+    "group": "TADs, subTADs, Boundaries, and Dot Calls - Cremins Lab"
+   },
+   {
+    "accession": "4DNFISRQ91EM",
+    "file_type": "boundaries",
+    "file_format": "gz",
+    "display_title": "4DNFISRQ91EM.bed.gz",
+    "file_size": 28942,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFISRQ91EM/@@download/4DNFISRQ91EM.bed.gz",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/0359d80e-7969-4020-89cc-728a5ba8bccf/4DNFISRQ91EM.bed.gz",
+    "status": "released",
+    "group": "TADs, subTADs, Boundaries, and Dot Calls - Cremins Lab"
+   },
+   {
+    "accession": "4DNFIVVIKMN9",
+    "file_type": "boundaries",
+    "file_format": "gz",
+    "display_title": "4DNFIVVIKMN9.bed.gz",
+    "file_size": 15866,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIVVIKMN9/@@download/4DNFIVVIKMN9.bed.gz",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/d40c5c1b-2d94-46fa-b00b-71378a35e774/4DNFIVVIKMN9.bed.gz",
+    "status": "released",
+    "group": "TADs, subTADs, Boundaries, and Dot Calls - Cremins Lab"
+   },
+   {
+    "accession": "4DNFI41GD4JF",
+    "file_type": "boundaries",
+    "file_format": "gz",
+    "display_title": "4DNFI41GD4JF.bed.gz",
+    "file_size": 1096,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFI41GD4JF/@@download/4DNFI41GD4JF.bed.gz",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/348ff0ec-a5f0-4c43-a2ae-17a36e2036f3/4DNFI41GD4JF.bed.gz",
+    "status": "released",
+    "group": "TADs, subTADs, Boundaries, and Dot Calls - Cremins Lab"
+   },
+   {
+    "accession": "4DNFI7VG82HP",
+    "file_type": "boundaries",
+    "file_format": "gz",
+    "display_title": "4DNFI7VG82HP.bed.gz",
+    "file_size": 476,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFI7VG82HP/@@download/4DNFI7VG82HP.bed.gz",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/9242390c-d8fc-4f55-b368-a43be03b9959/4DNFI7VG82HP.bed.gz",
+    "status": "released",
+    "group": "TADs, subTADs, Boundaries, and Dot Calls - Cremins Lab"
+   },
+   {
+    "accession": "4DNFIIG6J2VI",
+    "file_type": "boundaries",
+    "file_format": "gz",
+    "display_title": "4DNFIIG6J2VI.bed.gz",
+    "file_size": 2452,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIIG6J2VI/@@download/4DNFIIG6J2VI.bed.gz",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/200d4fb6-a580-4ea0-b751-a5cf2a8f084c/4DNFIIG6J2VI.bed.gz",
+    "status": "released",
+    "group": "TADs, subTADs, Boundaries, and Dot Calls - Cremins Lab"
+   },
+   {
+    "accession": "4DNFI4KB3JNM",
+    "file_type": "boundaries",
+    "file_format": "gz",
+    "display_title": "4DNFI4KB3JNM.bed.gz",
+    "file_size": 2719,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFI4KB3JNM/@@download/4DNFI4KB3JNM.bed.gz",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/bd0bb69f-5493-40e8-bef0-d59092a4769b/4DNFI4KB3JNM.bed.gz",
+    "status": "released",
+    "group": "TADs, subTADs, Boundaries, and Dot Calls - Cremins Lab"
+   },
+   {
+    "accession": "4DNFIOUDCJRH",
+    "file_type": "compartments",
+    "file_format": "txt",
+    "display_title": "4DNFIOUDCJRH.txt",
+    "file_size": 4046084,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIOUDCJRH/@@download/4DNFIOUDCJRH.txt",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/695d70cb-433e-489b-9b67-4707c18be5dd/4DNFIOUDCJRH.txt",
+    "status": "released",
+    "group": "TADs, subTADs, Boundaries, and Dot Calls - Cremins Lab"
+   }
+  ],
+  "primary_mcool": {
+   "accession": "4DNFI82R42AD",
+   "file_type": "contact matrix",
+   "file_format": "mcool",
+   "display_title": "4DNFI82R42AD.mcool",
+   "file_size": 10869863989,
+   "genome_assembly": "GRCh38",
+   "href": "https://data.4dnucleome.org/files-processed/4DNFI82R42AD/@@download/4DNFI82R42AD.mcool",
+   "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/cc44f5a1-9d53-480a-99fb-b9a8573f2f26/4DNFI82R42AD.mcool",
+   "status": "released"
+  },
+  "primary_hic": {
+   "accession": "4DNFIIMZB6Y9",
+   "file_type": "contact matrix",
+   "file_format": "hic",
+   "display_title": "4DNFIIMZB6Y9.hic",
+   "file_size": 15489596647,
+   "genome_assembly": "GRCh38",
+   "href": "https://data.4dnucleome.org/files-processed/4DNFIIMZB6Y9/@@download/4DNFIIMZB6Y9.hic",
+   "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/a0859349-5f06-4ad3-b56f-b1166b34a9eb/4DNFIIMZB6Y9.hic",
+   "status": "released"
+  },
+  "head_mcool": {
+   "status": 200,
+   "content_length": 10869863989,
+   "accept_ranges": "bytes",
+   "content_type": "binary/octet-stream"
+  },
+  "head_hic": {
+   "status": 200,
+   "content_length": 15489596647,
+   "accept_ranges": "bytes",
+   "content_type": "binary/octet-stream"
+  },
+  "resolutions_bp": [
+   1000,
+   2000,
+   5000,
+   10000,
+   25000,
+   50000,
+   100000,
+   250000,
+   500000,
+   1000000,
+   2500000,
+   5000000,
+   10000000
+  ],
+  "chroms_50kb": [
+   [
+    "chr1",
+    248956422
+   ],
+   [
+    "chr2",
+    242193529
+   ],
+   [
+    "chr3",
+    198295559
+   ],
+   [
+    "chr4",
+    190214555
+   ],
+   [
+    "chr5",
+    181538259
+   ],
+   [
+    "chr6",
+    170805979
+   ],
+   [
+    "chr7",
+    159345973
+   ],
+   [
+    "chr8",
+    145138636
+   ],
+   [
+    "chr9",
+    138394717
+   ],
+   [
+    "chr10",
+    133797422
+   ],
+   [
+    "chr11",
+    135086622
+   ],
+   [
+    "chr12",
+    133275309
+   ],
+   [
+    "chr13",
+    114364328
+   ],
+   [
+    "chr14",
+    107043718
+   ],
+   [
+    "chr15",
+    101991189
+   ],
+   [
+    "chr16",
+    90338345
+   ],
+   [
+    "chr17",
+    83257441
+   ],
+   [
+    "chr18",
+    80373285
+   ],
+   [
+    "chr19",
+    58617616
+   ],
+   [
+    "chr20",
+    64444167
+   ],
+   [
+    "chr21",
+    46709983
+   ],
+   [
+    "chr22",
+    50818468
+   ],
+   [
+    "chrX",
+    156040895
+   ],
+   [
+    "chrY",
+    57227415
+   ]
+  ],
+  "bins50_columns": [
+   "chrom",
+   "start",
+   "end",
+   "KR",
+   "VC",
+   "VC_SQRT",
+   "weight"
+  ],
+  "bin_size_50kb_uniform": false,
+  "bin_checks_50kb": {
+   "chr1": {
+    "n_bed": 4509,
+    "n_present_in_mcool": 4509,
+    "all_present": true,
+    "bed_first": [
+     800000,
+     850000
+    ],
+    "bed_last": [
+     248850000,
+     248900000
+    ],
+    "n_bins_in_mcool_chrom": 4980,
+    "n_bins_with_weight": 4341
+   },
+   "chr22": {
+    "n_bed": 682,
+    "n_present_in_mcool": 682,
+    "all_present": true,
+    "bed_first": [
+     10550000,
+     10600000
+    ],
+    "bed_last": [
+     50700000,
+     50750000
+    ],
+    "n_bins_in_mcool_chrom": 1017,
+    "n_bins_with_weight": 653
+   }
+  },
+  "probe_seconds": 8.9
+ },
+ "H9": {
+  "experiment_set": "4DNES1INHSG7",
+  "display_title": "4DNES1INHSG7",
+  "description": "Replicates of Hi-C on H9 hESC cells, containing a MYL2-H2B-GFP marker for cardiocytes, at day 0 differentiation - undifferentiated.",
+  "number_of_experiments": 2,
+  "publications": [
+   "Transcriptionally active HERV-H retrotransposons demarcate topologically associating domains in human pluripotent stem cells."
+  ],
+  "experiments": [
+   "4DNEXY6Y2VBZ",
+   "4DNEXT3JPH6B"
+  ],
+  "files": [
+   {
+    "accession": "4DNFIF8815WO",
+    "file_type": "contact list-combined",
+    "file_format": "gz",
+    "display_title": "4DNFIF8815WO.pairs.gz",
+    "file_size": 44194846047,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIF8815WO/@@download/4DNFIF8815WO.pairs.gz",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/6babb083-d451-4200-9c18-69e1dddf660e/4DNFIF8815WO.pairs.gz",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFII6AN691",
+    "file_type": "contact matrix",
+    "file_format": "hic",
+    "display_title": "4DNFII6AN691.hic",
+    "file_size": 12506571046,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFII6AN691/@@download/4DNFII6AN691.hic",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/bd7f3a48-b822-41e2-bd9c-f52b3aff7b6a/4DNFII6AN691.hic",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFIT5YVTLO",
+    "file_type": "contact matrix",
+    "file_format": "mcool",
+    "display_title": "4DNFIT5YVTLO.mcool",
+    "file_size": 8800546638,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIT5YVTLO/@@download/4DNFIT5YVTLO.mcool",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/e4b8b418-f2d9-4873-8fa7-64cfc205f91b/4DNFIT5YVTLO.mcool",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFI35CENN1",
+    "file_type": "boundaries",
+    "file_format": "gz",
+    "display_title": "4DNFI35CENN1.bed.gz",
+    "file_size": 166953,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFI35CENN1/@@download/4DNFI35CENN1.bed.gz",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/0f1163c8-56ae-48f9-b810-7d752b181113/4DNFI35CENN1.bed.gz",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFINWCVR6P",
+    "file_type": "insulation score-diamond",
+    "file_format": "bw",
+    "display_title": "4DNFINWCVR6P.bw",
+    "file_size": 8405458,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFINWCVR6P/@@download/4DNFINWCVR6P.bw",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/1821c335-d264-442e-8cbc-8ec8ddb8bff3/4DNFINWCVR6P.bw",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFI514SFWI",
+    "file_type": "compartments",
+    "file_format": "bw",
+    "display_title": "4DNFI514SFWI.bw",
+    "file_size": 210771,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFI514SFWI/@@download/4DNFI514SFWI.bw",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/fd938f0b-8fe0-4592-97f7-0a4fbcd7217f/4DNFI514SFWI.bw",
+    "status": "released"
+   }
+  ],
+  "primary_mcool": {
+   "accession": "4DNFIT5YVTLO",
+   "file_type": "contact matrix",
+   "file_format": "mcool",
+   "display_title": "4DNFIT5YVTLO.mcool",
+   "file_size": 8800546638,
+   "genome_assembly": "GRCh38",
+   "href": "https://data.4dnucleome.org/files-processed/4DNFIT5YVTLO/@@download/4DNFIT5YVTLO.mcool",
+   "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/e4b8b418-f2d9-4873-8fa7-64cfc205f91b/4DNFIT5YVTLO.mcool",
+   "status": "released"
+  },
+  "primary_hic": {
+   "accession": "4DNFII6AN691",
+   "file_type": "contact matrix",
+   "file_format": "hic",
+   "display_title": "4DNFII6AN691.hic",
+   "file_size": 12506571046,
+   "genome_assembly": "GRCh38",
+   "href": "https://data.4dnucleome.org/files-processed/4DNFII6AN691/@@download/4DNFII6AN691.hic",
+   "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/bd7f3a48-b822-41e2-bd9c-f52b3aff7b6a/4DNFII6AN691.hic",
+   "status": "released"
+  },
+  "head_mcool": {
+   "status": 200,
+   "content_length": 8800546638,
+   "accept_ranges": "bytes",
+   "content_type": "binary/octet-stream"
+  },
+  "head_hic": {
+   "status": 200,
+   "content_length": 12506571046,
+   "accept_ranges": "bytes",
+   "content_type": "binary/octet-stream"
+  },
+  "resolutions_bp": [
+   1000,
+   2000,
+   5000,
+   10000,
+   25000,
+   50000,
+   100000,
+   250000,
+   500000,
+   1000000,
+   2500000,
+   5000000,
+   10000000
+  ],
+  "chroms_50kb": [
+   [
+    "chr1",
+    248956422
+   ],
+   [
+    "chr2",
+    242193529
+   ],
+   [
+    "chr3",
+    198295559
+   ],
+   [
+    "chr4",
+    190214555
+   ],
+   [
+    "chr5",
+    181538259
+   ],
+   [
+    "chr6",
+    170805979
+   ],
+   [
+    "chr7",
+    159345973
+   ],
+   [
+    "chr8",
+    145138636
+   ],
+   [
+    "chr9",
+    138394717
+   ],
+   [
+    "chr10",
+    133797422
+   ],
+   [
+    "chr11",
+    135086622
+   ],
+   [
+    "chr12",
+    133275309
+   ],
+   [
+    "chr13",
+    114364328
+   ],
+   [
+    "chr14",
+    107043718
+   ],
+   [
+    "chr15",
+    101991189
+   ],
+   [
+    "chr16",
+    90338345
+   ],
+   [
+    "chr17",
+    83257441
+   ],
+   [
+    "chr18",
+    80373285
+   ],
+   [
+    "chr19",
+    58617616
+   ],
+   [
+    "chr20",
+    64444167
+   ],
+   [
+    "chr21",
+    46709983
+   ],
+   [
+    "chr22",
+    50818468
+   ],
+   [
+    "chrX",
+    156040895
+   ],
+   [
+    "chrY",
+    57227415
+   ]
+  ],
+  "bins50_columns": [
+   "chrom",
+   "start",
+   "end",
+   "KR",
+   "VC",
+   "VC_SQRT",
+   "weight"
+  ],
+  "bin_size_50kb_uniform": false,
+  "bin_checks_50kb": {
+   "chr1": {
+    "n_bed": 4511,
+    "n_present_in_mcool": 4511,
+    "all_present": true,
+    "bed_first": [
+     800000,
+     850000
+    ],
+    "bed_last": [
+     248850000,
+     248900000
+    ],
+    "n_bins_in_mcool_chrom": 4980,
+    "n_bins_with_weight": 4279
+   },
+   "chr22": {
+    "n_bed": 683,
+    "n_present_in_mcool": 683,
+    "all_present": true,
+    "bed_first": [
+     10500000,
+     10550000
+    ],
+    "bed_last": [
+     50700000,
+     50750000
+    ],
+    "n_bins_in_mcool_chrom": 1017,
+    "n_bins_with_weight": 642
+   }
+  },
+  "probe_seconds": 7.9
+ },
+ "HCT116": {
+  "experiment_set": "4DNESOE1RAS4",
+  "display_title": "4DNESOE1RAS4",
+  "description": "Hi-C in HCT116, treated with via auxin-inducible degron system-0h",
+  "number_of_experiments": 1,
+  "publications": [
+   "Multifaceted roles of cohesin in regulating transcriptional loops."
+  ],
+  "experiments": [
+   "4DNEXVEE1XG3"
+  ],
+  "files": [
+   {
+    "accession": "4DNFILR2R52A",
+    "file_type": "contact list-combined",
+    "file_format": "gz",
+    "display_title": "4DNFILR2R52A.pairs.gz",
+    "file_size": 1803802820,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFILR2R52A/@@download/4DNFILR2R52A.pairs.gz",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/de858954-3b73-4825-bc75-bea07268c6b9/4DNFILR2R52A.pairs.gz",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFIXB4O92R",
+    "file_type": "contact matrix",
+    "file_format": "hic",
+    "display_title": "4DNFIXB4O92R.hic",
+    "file_size": 783502791,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIXB4O92R/@@download/4DNFIXB4O92R.hic",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/c51bc383-04e0-40cf-a72f-589524efd8f7/4DNFIXB4O92R.hic",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFIP8RKGDG",
+    "file_type": "contact matrix",
+    "file_format": "mcool",
+    "display_title": "4DNFIP8RKGDG.mcool",
+    "file_size": 458093667,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIP8RKGDG/@@download/4DNFIP8RKGDG.mcool",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/e2c09ba7-3f8a-439c-b4c4-d5f857467856/4DNFIP8RKGDG.mcool",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFIUDME6HK",
+    "file_type": "compartments",
+    "file_format": "bw",
+    "display_title": "4DNFIUDME6HK.bw",
+    "file_size": 212755,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIUDME6HK/@@download/4DNFIUDME6HK.bw",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/0f5c3eb3-1410-483e-a834-25291daedca9/4DNFIUDME6HK.bw",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFIZOFV7Y1",
+    "file_type": "contact matrix",
+    "file_format": "hic",
+    "display_title": "4DNFIZOFV7Y1.hic",
+    "file_size": 617940341,
+    "genome_assembly": "GRCh38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIZOFV7Y1/@@download/4DNFIZOFV7Y1.hic",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/a88551bf-f4ce-48d4-88ea-fdb27004a321/4DNFIZOFV7Y1.hic",
+    "status": "released",
+    "group": "Author supplied processed files (hic)"
+   }
+  ],
+  "primary_mcool": {
+   "accession": "4DNFIP8RKGDG",
+   "file_type": "contact matrix",
+   "file_format": "mcool",
+   "display_title": "4DNFIP8RKGDG.mcool",
+   "file_size": 458093667,
+   "genome_assembly": "GRCh38",
+   "href": "https://data.4dnucleome.org/files-processed/4DNFIP8RKGDG/@@download/4DNFIP8RKGDG.mcool",
+   "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/e2c09ba7-3f8a-439c-b4c4-d5f857467856/4DNFIP8RKGDG.mcool",
+   "status": "released"
+  },
+  "primary_hic": {
+   "accession": "4DNFIXB4O92R",
+   "file_type": "contact matrix",
+   "file_format": "hic",
+   "display_title": "4DNFIXB4O92R.hic",
+   "file_size": 783502791,
+   "genome_assembly": "GRCh38",
+   "href": "https://data.4dnucleome.org/files-processed/4DNFIXB4O92R/@@download/4DNFIXB4O92R.hic",
+   "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/c51bc383-04e0-40cf-a72f-589524efd8f7/4DNFIXB4O92R.hic",
+   "status": "released"
+  },
+  "head_mcool": {
+   "status": 200,
+   "content_length": 458093667,
+   "accept_ranges": "bytes",
+   "content_type": "binary/octet-stream"
+  },
+  "head_hic": {
+   "status": 200,
+   "content_length": 783502791,
+   "accept_ranges": "bytes",
+   "content_type": "binary/octet-stream"
+  },
+  "resolutions_bp": [
+   1000,
+   2000,
+   5000,
+   10000,
+   25000,
+   50000,
+   100000,
+   250000,
+   500000,
+   1000000,
+   2500000,
+   5000000,
+   10000000
+  ],
+  "chroms_50kb": [
+   [
+    "chr1",
+    248956422
+   ],
+   [
+    "chr2",
+    242193529
+   ],
+   [
+    "chr3",
+    198295559
+   ],
+   [
+    "chr4",
+    190214555
+   ],
+   [
+    "chr5",
+    181538259
+   ],
+   [
+    "chr6",
+    170805979
+   ],
+   [
+    "chr7",
+    159345973
+   ],
+   [
+    "chr8",
+    145138636
+   ],
+   [
+    "chr9",
+    138394717
+   ],
+   [
+    "chr10",
+    133797422
+   ],
+   [
+    "chr11",
+    135086622
+   ],
+   [
+    "chr12",
+    133275309
+   ],
+   [
+    "chr13",
+    114364328
+   ],
+   [
+    "chr14",
+    107043718
+   ],
+   [
+    "chr15",
+    101991189
+   ],
+   [
+    "chr16",
+    90338345
+   ],
+   [
+    "chr17",
+    83257441
+   ],
+   [
+    "chr18",
+    80373285
+   ],
+   [
+    "chr19",
+    58617616
+   ],
+   [
+    "chr20",
+    64444167
+   ],
+   [
+    "chr21",
+    46709983
+   ],
+   [
+    "chr22",
+    50818468
+   ],
+   [
+    "chrX",
+    156040895
+   ],
+   [
+    "chrY",
+    57227415
+   ]
+  ],
+  "bins50_columns": [
+   "chrom",
+   "start",
+   "end",
+   "KR",
+   "VC",
+   "VC_SQRT",
+   "weight"
+  ],
+  "bin_size_50kb_uniform": false,
+  "bin_checks_50kb": {
+   "chr1": {
+    "n_bed": 4493,
+    "n_present_in_mcool": 4493,
+    "all_present": true,
+    "bed_first": [
+     800000,
+     850000
+    ],
+    "bed_last": [
+     248850000,
+     248900000
+    ],
+    "n_bins_in_mcool_chrom": 4980,
+    "n_bins_with_weight": 4359
+   },
+   "chr22": {
+    "n_bed": 683,
+    "n_present_in_mcool": 683,
+    "all_present": true,
+    "bed_first": [
+     10450000,
+     10500000
+    ],
+    "bed_last": [
+     50700000,
+     50750000
+    ],
+    "n_bins_in_mcool_chrom": 1017,
+    "n_bins_with_weight": 665
+   }
+  },
+  "probe_seconds": 10.1
+ },
+ "mESC": {
+  "experiment_set": "4DNESDXUWBD9",
+  "display_title": "4DNESDXUWBD9",
+  "description": "in situ Hi-C on mouse embryonic stem cell GFP+ and G0G1 FACS sorted",
+  "number_of_experiments": 4,
+  "publications": [
+   "Multiscale 3D Genome Rewiring during Mouse Neural Development."
+  ],
+  "experiments": [
+   "4DNEXNL1VDH7",
+   "4DNEX31J4Q7Y",
+   "4DNEXQDT453K",
+   "4DNEXRQ75YRG"
+  ],
+  "files": [
+   {
+    "accession": "4DNFI9MU6OR9",
+    "file_type": "contact list-combined",
+    "file_format": "gz",
+    "display_title": "4DNFI9MU6OR9.pairs.gz",
+    "file_size": 79425775947,
+    "genome_assembly": "GRCm38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFI9MU6OR9/@@download/4DNFI9MU6OR9.pairs.gz",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/34bec364-9400-4527-87ee-a23cb26d918c/4DNFI9MU6OR9.pairs.gz",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFI4OUMWZ8",
+    "file_type": "contact matrix",
+    "file_format": "hic",
+    "display_title": "4DNFI4OUMWZ8.hic",
+    "file_size": 17183937383,
+    "genome_assembly": "GRCm38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFI4OUMWZ8/@@download/4DNFI4OUMWZ8.hic",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/4be13558-114a-4f2d-abca-7598e2ff4757/4DNFI4OUMWZ8.hic",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFIC21MG3U",
+    "file_type": "contact matrix",
+    "file_format": "mcool",
+    "display_title": "4DNFIC21MG3U.mcool",
+    "file_size": 12551353248,
+    "genome_assembly": "GRCm38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIC21MG3U/@@download/4DNFIC21MG3U.mcool",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/2b448d99-d3fb-4bb9-a126-386ccb99a6fd/4DNFIC21MG3U.mcool",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFI1S7FI1U",
+    "file_type": "boundaries",
+    "file_format": "gz",
+    "display_title": "4DNFI1S7FI1U.bed.gz",
+    "file_size": 146525,
+    "genome_assembly": "GRCm38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFI1S7FI1U/@@download/4DNFI1S7FI1U.bed.gz",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/79758a48-5db3-4169-8eaf-75a644194283/4DNFI1S7FI1U.bed.gz",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFIMVJ2YV3",
+    "file_type": "insulation score-diamond",
+    "file_format": "bw",
+    "display_title": "4DNFIMVJ2YV3.bw",
+    "file_size": 7608003,
+    "genome_assembly": "GRCm38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIMVJ2YV3/@@download/4DNFIMVJ2YV3.bw",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/3a6bc739-ac0b-44ec-a59f-b990a3fecde1/4DNFIMVJ2YV3.bw",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFI92FVZRB",
+    "file_type": "compartments",
+    "file_format": "bw",
+    "display_title": "4DNFI92FVZRB.bw",
+    "file_size": 193138,
+    "genome_assembly": "GRCm38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFI92FVZRB/@@download/4DNFI92FVZRB.bw",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/671e03fb-c1b9-4206-9ba3-e67185514484/4DNFI92FVZRB.bw",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFI92W66GK",
+    "file_type": "contact list-combined",
+    "file_format": "gz",
+    "display_title": "4DNFI92W66GK.pairs.gz",
+    "file_size": 71405385932,
+    "genome_assembly": "GRCm38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFI92W66GK/@@download/4DNFI92W66GK.pairs.gz",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/0b7144a0-d0ce-4fa7-b625-ed319512ef09/4DNFI92W66GK.pairs.gz",
+    "status": "released",
+    "group": "HiC Processing Pipeline - v0.3.0"
+   },
+   {
+    "accession": "4DNFIO6V1I4S",
+    "file_type": "contact matrix",
+    "file_format": "hic",
+    "display_title": "4DNFIO6V1I4S.hic",
+    "file_size": 15541720688,
+    "genome_assembly": "GRCm38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIO6V1I4S/@@download/4DNFIO6V1I4S.hic",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/c4d8a48c-e4d7-4d15-87d3-6a3c03333ca9/4DNFIO6V1I4S.hic",
+    "status": "released",
+    "group": "HiC Processing Pipeline - v0.3.0"
+   },
+   {
+    "accession": "4DNFIZ8PXVYE",
+    "file_type": "contact matrix",
+    "file_format": "mcool",
+    "display_title": "4DNFIZ8PXVYE.mcool",
+    "file_size": 11340242321,
+    "genome_assembly": "GRCm38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIZ8PXVYE/@@download/4DNFIZ8PXVYE.mcool",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/cba1aa07-b769-4b4a-aa73-bfca80ba6b40/4DNFIZ8PXVYE.mcool",
+    "status": "released",
+    "group": "HiC Processing Pipeline - v0.3.0"
+   }
+  ],
+  "primary_mcool": {
+   "accession": "4DNFIC21MG3U",
+   "file_type": "contact matrix",
+   "file_format": "mcool",
+   "display_title": "4DNFIC21MG3U.mcool",
+   "file_size": 12551353248,
+   "genome_assembly": "GRCm38",
+   "href": "https://data.4dnucleome.org/files-processed/4DNFIC21MG3U/@@download/4DNFIC21MG3U.mcool",
+   "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/2b448d99-d3fb-4bb9-a126-386ccb99a6fd/4DNFIC21MG3U.mcool",
+   "status": "released"
+  },
+  "primary_hic": {
+   "accession": "4DNFI4OUMWZ8",
+   "file_type": "contact matrix",
+   "file_format": "hic",
+   "display_title": "4DNFI4OUMWZ8.hic",
+   "file_size": 17183937383,
+   "genome_assembly": "GRCm38",
+   "href": "https://data.4dnucleome.org/files-processed/4DNFI4OUMWZ8/@@download/4DNFI4OUMWZ8.hic",
+   "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/4be13558-114a-4f2d-abca-7598e2ff4757/4DNFI4OUMWZ8.hic",
+   "status": "released"
+  },
+  "head_mcool": {
+   "status": 200,
+   "content_length": 12551353248,
+   "accept_ranges": "bytes",
+   "content_type": "binary/octet-stream"
+  },
+  "head_hic": {
+   "status": 200,
+   "content_length": 17183937383,
+   "accept_ranges": "bytes",
+   "content_type": "binary/octet-stream"
+  },
+  "resolutions_bp": [
+   1000,
+   2000,
+   5000,
+   10000,
+   25000,
+   50000,
+   100000,
+   250000,
+   500000,
+   1000000,
+   2500000,
+   5000000,
+   10000000
+  ],
+  "chroms_50kb": [
+   [
+    "chr1",
+    195471971
+   ],
+   [
+    "chr2",
+    182113224
+   ],
+   [
+    "chr3",
+    160039680
+   ],
+   [
+    "chr4",
+    156508116
+   ],
+   [
+    "chr5",
+    151834684
+   ],
+   [
+    "chr6",
+    149736546
+   ],
+   [
+    "chr7",
+    145441459
+   ],
+   [
+    "chr8",
+    129401213
+   ],
+   [
+    "chr9",
+    124595110
+   ],
+   [
+    "chr10",
+    130694993
+   ],
+   [
+    "chr11",
+    122082543
+   ],
+   [
+    "chr12",
+    120129022
+   ],
+   [
+    "chr13",
+    120421639
+   ],
+   [
+    "chr14",
+    124902244
+   ],
+   [
+    "chr15",
+    104043685
+   ],
+   [
+    "chr16",
+    98207768
+   ],
+   [
+    "chr17",
+    94987271
+   ],
+   [
+    "chr18",
+    90702639
+   ],
+   [
+    "chr19",
+    61431566
+   ],
+   [
+    "chrX",
+    171031299
+   ],
+   [
+    "chrY",
+    91744698
+   ]
+  ],
+  "bins50_columns": [
+   "chrom",
+   "start",
+   "end",
+   "KR",
+   "VC",
+   "VC_SQRT",
+   "weight"
+  ],
+  "bin_size_50kb_uniform": false,
+  "bin_checks_50kb": {
+   "chr1": {
+    "n_bed": 3753,
+    "n_present_in_mcool": 3753,
+    "all_present": true,
+    "bed_first": [
+     2950000,
+     3000000
+    ],
+    "bed_last": [
+     195150000,
+     195200000
+    ],
+    "n_bins_in_mcool_chrom": 3910,
+    "n_bins_with_weight": 3825
+   },
+   "chr19": {
+    "n_bed": 1007,
+    "n_present_in_mcool": 1007,
+    "all_present": true,
+    "bed_first": [
+     3250000,
+     3300000
+    ],
+    "bed_last": [
+     61100000,
+     61150000
+    ],
+    "n_bins_in_mcool_chrom": 1229,
+    "n_bins_with_weight": 1153
+   }
+  },
+  "probe_seconds": 8.8
+ },
+ "mNPC": {
+  "experiment_set": "4DNESJ9SIAV5",
+  "display_title": "4DNESJ9SIAV5",
+  "description": "in situ Hi-C on in-vitro differentiated mouse neural progenitors cells GFP+ and G0G1 FACS sorted",
+  "number_of_experiments": 4,
+  "publications": [
+   "Multiscale 3D Genome Rewiring during Mouse Neural Development."
+  ],
+  "experiments": [
+   "4DNEXOPQXJ3G",
+   "4DNEXNPE4ZEU",
+   "4DNEXVBF7QRA",
+   "4DNEXYY2LOHJ"
+  ],
+  "files": [
+   {
+    "accession": "4DNFINF11PQS",
+    "file_type": "contact list-combined",
+    "file_format": "gz",
+    "display_title": "4DNFINF11PQS.pairs.gz",
+    "file_size": 104534176049,
+    "genome_assembly": "GRCm38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFINF11PQS/@@download/4DNFINF11PQS.pairs.gz",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/af6154eb-0773-4177-ab4c-aa58b4a01f27/4DNFINF11PQS.pairs.gz",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFIHW8NTQX",
+    "file_type": "contact matrix",
+    "file_format": "hic",
+    "display_title": "4DNFIHW8NTQX.hic",
+    "file_size": 28987711651,
+    "genome_assembly": "GRCm38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIHW8NTQX/@@download/4DNFIHW8NTQX.hic",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/219497b5-3f35-473b-9d4e-e1cf21c69561/4DNFIHW8NTQX.hic",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFIKK3QG34",
+    "file_type": "contact matrix",
+    "file_format": "mcool",
+    "display_title": "4DNFIKK3QG34.mcool",
+    "file_size": 21119312962,
+    "genome_assembly": "GRCm38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIKK3QG34/@@download/4DNFIKK3QG34.mcool",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/11b262de-9ac6-49e8-ae32-28771940ba04/4DNFIKK3QG34.mcool",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFIMMHY96D",
+    "file_type": "boundaries",
+    "file_format": "gz",
+    "display_title": "4DNFIMMHY96D.bed.gz",
+    "file_size": 124332,
+    "genome_assembly": "GRCm38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIMMHY96D/@@download/4DNFIMMHY96D.bed.gz",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/ef8e92c6-1455-4399-9f13-bd9fcaab25b8/4DNFIMMHY96D.bed.gz",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFIH9WBT2J",
+    "file_type": "insulation score-diamond",
+    "file_format": "bw",
+    "display_title": "4DNFIH9WBT2J.bw",
+    "file_size": 7570464,
+    "genome_assembly": "GRCm38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIH9WBT2J/@@download/4DNFIH9WBT2J.bw",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/6ebb5dde-6209-4d9d-ac04-154d75b9b182/4DNFIH9WBT2J.bw",
+    "status": "released"
+   },
+   {
+    "accession": "4DNFIRPD9QXK",
+    "file_type": "compartments",
+    "file_format": "bw",
+    "display_title": "4DNFIRPD9QXK.bw",
+    "file_size": 192785,
+    "genome_assembly": "GRCm38",
+    "href": "https://data.4dnucleome.org/files-processed/4DNFIRPD9QXK/@@download/4DNFIRPD9QXK.bw",
+    "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/30f78c62-8867-48a6-ac54-ccccc704f198/4DNFIRPD9QXK.bw",
+    "status": "released"
+   }
+  ],
+  "primary_mcool": {
+   "accession": "4DNFIKK3QG34",
+   "file_type": "contact matrix",
+   "file_format": "mcool",
+   "display_title": "4DNFIKK3QG34.mcool",
+   "file_size": 21119312962,
+   "genome_assembly": "GRCm38",
+   "href": "https://data.4dnucleome.org/files-processed/4DNFIKK3QG34/@@download/4DNFIKK3QG34.mcool",
+   "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/11b262de-9ac6-49e8-ae32-28771940ba04/4DNFIKK3QG34.mcool",
+   "status": "released"
+  },
+  "primary_hic": {
+   "accession": "4DNFIHW8NTQX",
+   "file_type": "contact matrix",
+   "file_format": "hic",
+   "display_title": "4DNFIHW8NTQX.hic",
+   "file_size": 28987711651,
+   "genome_assembly": "GRCm38",
+   "href": "https://data.4dnucleome.org/files-processed/4DNFIHW8NTQX/@@download/4DNFIHW8NTQX.hic",
+   "open_data_url": "https://4dn-open-data-public.s3.amazonaws.com/fourfront-webprod/wfoutput/219497b5-3f35-473b-9d4e-e1cf21c69561/4DNFIHW8NTQX.hic",
+   "status": "released"
+  },
+  "head_mcool": {
+   "status": 200,
+   "content_length": 21119312962,
+   "accept_ranges": "bytes",
+   "content_type": "binary/octet-stream"
+  },
+  "head_hic": {
+   "status": 200,
+   "content_length": 28987711651,
+   "accept_ranges": "bytes",
+   "content_type": "binary/octet-stream"
+  },
+  "resolutions_bp": [
+   1000,
+   2000,
+   5000,
+   10000,
+   25000,
+   50000,
+   100000,
+   250000,
+   500000,
+   1000000,
+   2500000,
+   5000000,
+   10000000
+  ],
+  "chroms_50kb": [
+   [
+    "chr1",
+    195471971
+   ],
+   [
+    "chr2",
+    182113224
+   ],
+   [
+    "chr3",
+    160039680
+   ],
+   [
+    "chr4",
+    156508116
+   ],
+   [
+    "chr5",
+    151834684
+   ],
+   [
+    "chr6",
+    149736546
+   ],
+   [
+    "chr7",
+    145441459
+   ],
+   [
+    "chr8",
+    129401213
+   ],
+   [
+    "chr9",
+    124595110
+   ],
+   [
+    "chr10",
+    130694993
+   ],
+   [
+    "chr11",
+    122082543
+   ],
+   [
+    "chr12",
+    120129022
+   ],
+   [
+    "chr13",
+    120421639
+   ],
+   [
+    "chr14",
+    124902244
+   ],
+   [
+    "chr15",
+    104043685
+   ],
+   [
+    "chr16",
+    98207768
+   ],
+   [
+    "chr17",
+    94987271
+   ],
+   [
+    "chr18",
+    90702639
+   ],
+   [
+    "chr19",
+    61431566
+   ],
+   [
+    "chrX",
+    171031299
+   ],
+   [
+    "chrY",
+    91744698
+   ]
+  ],
+  "bins50_columns": [
+   "chrom",
+   "start",
+   "end",
+   "KR",
+   "VC",
+   "VC_SQRT",
+   "weight"
+  ],
+  "bin_size_50kb_uniform": false,
+  "bin_checks_50kb": {
+   "chr1": {
+    "n_bed": 3753,
+    "n_present_in_mcool": 3753,
+    "all_present": true,
+    "bed_first": [
+     2950000,
+     3000000
+    ],
+    "bed_last": [
+     195150000,
+     195200000
+    ],
+    "n_bins_in_mcool_chrom": 3910,
+    "n_bins_with_weight": 3816
+   },
+   "chr19": {
+    "n_bed": 1007,
+    "n_present_in_mcool": 1007,
+    "all_present": true,
+    "bed_first": [
+     3250000,
+     3300000
+    ],
+    "bed_last": [
+     61100000,
+     61150000
+    ],
+    "n_bins_in_mcool_chrom": 1229,
+    "n_bins_with_weight": 1147
+   }
+  },
+  "probe_seconds": 9.7
+ }
+}

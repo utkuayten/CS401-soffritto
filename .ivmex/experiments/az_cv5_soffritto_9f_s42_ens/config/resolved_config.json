@@ -1,0 +1,7 @@
+{
+  "protocols": [
+    "prob_avg",
+    "logp_avg"
+  ],
+  "selected_protocol_by_val": "logp_avg"
+}

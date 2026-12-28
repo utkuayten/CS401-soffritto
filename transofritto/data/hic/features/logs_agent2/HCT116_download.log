@@ -1,0 +1,23 @@
+[dl] url=https://ftp.ncbi.nlm.nih.gov/geo/series/GSE310nnn/GSE310051/suppl/GSE310051_STRS_HCT116_WT_control_0h_megaMap_inter_30.hic
+[dl] content-length=6041027832 accept-ranges='bytes' out=/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/raw/HCT116/GSE310051_STRS_HCT116_WT_control_0h_megaMap_inter_30.hic
+[dl] 10/181 chunks, 336 MB in 22s = 15.3 MB/s
+[dl] 20/181 chunks, 671 MB in 33s = 20.1 MB/s
+[dl] 30/181 chunks, 1007 MB in 44s = 22.7 MB/s
+[dl] 40/181 chunks, 1342 MB in 53s = 25.4 MB/s
+[dl] 50/181 chunks, 1678 MB in 64s = 26.1 MB/s
+[dl] 60/181 chunks, 2013 MB in 83s = 24.1 MB/s
+[dl] 70/181 chunks, 2349 MB in 94s = 25.1 MB/s
+[dl] 80/181 chunks, 2684 MB in 107s = 25.2 MB/s
+[dl] 90/181 chunks, 3020 MB in 118s = 25.5 MB/s
+[dl] 100/181 chunks, 3355 MB in 127s = 26.4 MB/s
+[dl] 110/181 chunks, 3691 MB in 144s = 25.7 MB/s
+[dl] 120/181 chunks, 4027 MB in 153s = 26.3 MB/s
+[dl] 130/181 chunks, 4362 MB in 165s = 26.4 MB/s
+[dl] 140/181 chunks, 4698 MB in 178s = 26.4 MB/s
+[dl] 150/181 chunks, 5033 MB in 189s = 26.7 MB/s
+[dl] 160/181 chunks, 5369 MB in 195s = 27.5 MB/s
+[dl] 170/181 chunks, 5704 MB in 201s = 28.3 MB/s
+[dl] 180/181 chunks, 6007 MB in 207s = 29.0 MB/s
+[dl] 181/181 chunks, 6041 MB in 207s = 29.2 MB/s
+[dl] finished 181/181 new chunks in 207s (29.2 MB/s), size=6041027832
+[dl] md5=6521e736e07d7e800741befe04651da3

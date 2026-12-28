@@ -1,0 +1,13 @@
+[dl] url=https://ftp.ncbi.nlm.nih.gov/geo/series/GSE210nnn/GSE210524/suppl/GSE210524_H9.rep2rep3_allValidPairs.shuf522269193.hic
+[dl] content-length=2131408440 accept-ranges='bytes' out=/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/raw/H9/GSE210524_H9.rep2rep3_allValidPairs.shuf522269193.hic
+[dl] 10/85 chunks, 252 MB in 5s = 51.7 MB/s
+[dl] 20/85 chunks, 503 MB in 15s = 33.3 MB/s
+[dl] 30/85 chunks, 755 MB in 23s = 33.3 MB/s
+[dl] 40/85 chunks, 1007 MB in 29s = 35.3 MB/s
+[dl] 50/85 chunks, 1258 MB in 35s = 36.3 MB/s
+[dl] 60/85 chunks, 1510 MB in 48s = 31.3 MB/s
+[dl] 70/85 chunks, 1762 MB in 60s = 29.4 MB/s
+[dl] 80/85 chunks, 2013 MB in 72s = 27.8 MB/s
+[dl] 85/85 chunks, 2131 MB in 78s = 27.5 MB/s
+[dl] finished 85/85 new chunks in 78s (27.5 MB/s), size=2131408440
+[dl] md5=429bf71d6e32098eb519c9628fa6051f

@@ -1,0 +1,1 @@
+/Users/ozgun/ivmeX/Default Project/transofritto/repo/transofritto/final_pipeline/hpo.py --model stack --protocol intra --cell H1 --n_features 10 --name h1_stack_10f_s42 --n_trials 45 --epochs 300 --patience 60 --out_dir runs/final_pipeline/_hpo/h1_stack_10f_s42 --n_startup_trials 12 --pruner median --pruner_warmup_epochs 45 --pruner_interval 10 --seed 42

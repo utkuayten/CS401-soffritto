@@ -1,0 +1,104 @@
+{
+ "run_id": "20261222-000355-h1-hic-eig100-features",
+ "created_at": "2026-12-22T00:03:55+03:00",
+ "owner_agent": "data-scientist",
+ "objective": "Download the H1 primary 4DN mcool (4DNFI82R42AD) and compute the 50 kb Hi-C features (hic_eig100 primary, hic_locoe50/hic_eig250/hic_insul50 backups) for all 22 human chromosomes; write H1_hic50kb.csv + H1_genomic_hic.csv.",
+ "status": "completed",
+ "model": {
+  "name": "none (feature extraction)",
+  "size": "",
+  "revision": ""
+ },
+ "dataset": {
+  "name": "4DN 4DNESX75DD7R H1-hESC in situ Hi-C GRCh38",
+  "version_or_hash": "md5 2ef8497e29532d31df16a787b13e9d0e",
+  "split": "n/a (features for all 52,770 CSV bins; no train/test split used)",
+  "rows": 52770
+ },
+ "seed": null,
+ "code": {
+  "git_commit": "n/a (transofritto/data/hic/scripts; repo clone untouched)",
+  "dirty": null,
+  "entrypoint": "transofritto/data/hic/scripts/extract_h1_hic_features.py"
+ },
+ "environment": {
+  "os": "Darwin 25.6.0 arm64",
+  "python": "3.11.12",
+  "gpu": "none (CPU)",
+  "key_packages": {
+   "cooler": "0.12.1",
+   "h5py": "3.14.0",
+   "scipy": "1.13.1",
+   "numpy": "1.26.4",
+   "pandas": "2.2.3",
+   "pybigtools": "0.3.0",
+   "aiohttp": "3.14.5"
+  }
+ },
+ "hyperparameters": {
+  "res_primary_bp": 100000,
+  "ignore_diags": 2,
+  "coverage_frac": 0.1,
+  "locoe_max_d": 20,
+  "locoe_floor": 0.001,
+  "sign_orientation": "corr(eig, gene_density) >= 0 per chromosome; fallback 2-stage if |r|<0.05 (not used)",
+  "zscore": "genome-wide over 26,077 valid 100 kb bins after orientation",
+  "map_50kb": "eig[(date // 100000) * 100000]; invalid -> 0.0 + hic_eig100_valid=0"
+ },
+ "metrics": {
+  "download_wall_sec": 135.1,
+  "download_MBps_avg": 80.5,
+  "md5_match": true,
+  "hic_eig100_valid_rows": 51661,
+  "hic_eig100_masked_rows": 1109,
+  "hiC_vs_2stage_pearson_valid_rows": 0.708647426695319,
+  "hiC_vs_2stage_spearman_valid_rows": 0.7174252497161111,
+  "hiC_vs_gene_density_pearson_valid_rows": 0.3465031151122913,
+  "hic_eig250_vs_2stage_pearson": 0.7380001359900015,
+  "hic_locoe50_vs_2stage_pearson": -0.34551523493863756,
+  "hic_insul50_vs_2stage_pearson": 0.154425463739767,
+  "min_per_chrom_pearson_hic_vs_2stage": 0.6481541379973392,
+  "verify_all_pass": true,
+  "verify_n_checks": 22,
+  "feature_extraction_runtime_sec_last_run": 415.0587730407715
+ },
+ "eval_protocol": "No model fit. QC = Pearson/Spearman of the feature vs the repo input columns 2-stage (RT) and gene_density over valid rows (per chromosome and genome-wide), plus independent re-verification of output CSVs (verify_h1_augmented.py, 22/22 checks).",
+ "artifacts": {
+  "checkpoints": [],
+  "figures": [],
+  "reports": [
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/QC.md",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/QC.json",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/QC_verify.json",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/eig100_per_chrom.json"
+  ],
+  "data": [
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/features/H1_hic50kb.csv",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/H1_genomic_hic.csv",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/raw/H1/4DNFI82R42AD.mcool",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/raw/H1/4DNFI4C2O47L.bw",
+   "/Users/ozgun/ivmeX/Default Project/transofritto/data/hic/raw/H1/4DNFIUK3UVZX.bw"
+  ]
+ },
+ "hardware": {
+  "device": "CPU",
+  "gpu_count": 0,
+  "peak_memory": "<1 GB RSS (dense 50 kb chr1 matrix ~200 MB)"
+ },
+ "duration_seconds": 565.9587730407715,
+ "cost_note": "local machine; ~10.9 GB downloaded",
+ "parent_run": null,
+ "tags": [
+  "hic",
+  "H1",
+  "preprocessing",
+  "4DN",
+  "4DNESX75DD7R",
+  "round2"
+ ],
+ "conclusion": "H1 Hi-C channel done: hic_eig100 oriented by gene_density has genome-wide r=0.709 with 2-stage RT (0.65-0.89 per chromosome, all positive); no chromosome failed, no fallback needed; 1,109/52,770 rows masked (filled 0.0, flag 0). Outputs verified (22/22 checks).",
+ "sha256": {
+  "H1_genomic_hic.csv": "b9c97a7763a1a0b801553cf36ceaedc9655642c5e85e3b69447f5415f1a44312",
+  "H1_hic50kb.csv": "2cb7cb79d5b1cf98b6fb79c7e75d30e0624547c31bc5e2b01e0ce5c38a5c8ced"
+ }
+}

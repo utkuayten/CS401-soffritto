@@ -1,0 +1,285 @@
+{
+  "run_id": "hpo_opt6_ablation_10f_s42",
+  "created_at": "2026-12-28T08:11:21+03:00",
+  "owner_agent": "ml-trainer",
+  "objective": "Optuna TPE HPO (val chr6 only) for ms_window (OPT6), 10f, mode teacher_history",
+  "status": "completed",
+  "model": {
+    "name": "ms_window search",
+    "search_space": "matched val-only ablation around the HPO-best patch config: pos_enc {abs,rope,alibi}, coarse scales {[[10,8]], none}, fusion concat (gate = HPO trials t04/t06/t07); one factor per run, identical lr/wd/seed"
+  },
+  "dataset": {
+    "name": "H1_genomic_hic.csv",
+    "split": "train=chr1..22\\{6,9} val=[6] test=[] (test never built)"
+  },
+  "seed": 42,
+  "code": {
+    "git_commit": "5b3d1bcf59bde23c346a5f667cf82ac6a80c4f72",
+    "branch": "hic-integration",
+    "dirty": true,
+    "entrypoint": "transofritto/archzoo_hic/tune_opt6.py"
+  },
+  "environment": {
+    "created_at": "2026-12-28T07:35:00"
+  },
+  "hyperparameters": {
+    "setup": {
+      "created_at": "2026-12-28T07:35:00",
+      "arch": "ms_window",
+      "study": "opt6_ablation_10f_s42",
+      "n_features": 10,
+      "mode": "teacher_history",
+      "epochs_cap": 70,
+      "patience": 18,
+      "seed": 42,
+      "device": "mps",
+      "workers": 3,
+      "trials_per_worker": null,
+      "search_space": "matched val-only ablation around the HPO-best patch config: pos_enc {abs,rope,alibi}, coarse scales {[[10,8]], none}, fusion concat (gate = HPO trials t04/t06/t07); one factor per run, identical lr/wd/seed",
+      "note": "ablation runs are val-only (test never built); 5/6 variants completed, the 6th (abs_gate) was killed at the shell timeout and is not reported",
+      "objective": "factor attribution on val chr6 (identical config, one factor changed)",
+      "data": {
+        "val_chroms": [
+          6
+        ],
+        "test_chroms": []
+      },
+      "workers_note": "concurrency 3 on MPS"
+    },
+    "best": {
+      "run_id": "abl_rope_concat_noscale",
+      "status": "completed",
+      "best_val_kl": 0.058543459526361655,
+      "best_epoch": 9,
+      "epochs_run": 27,
+      "cap_binding": false,
+      "params_total": 670176,
+      "epoch_sec_median": 14.916571140289307,
+      "config": {
+        "arch_config": {
+          "fine_mode": "patch",
+          "d_model": 128,
+          "e_layers": 3,
+          "n_heads": 4,
+          "d_ff": 512,
+          "patch_len": 8,
+          "patch_stride": 8,
+          "seq_len": 32,
+          "dropout": 0.1,
+          "pos_enc": "rope",
+          "fusion": "concat",
+          "scales": []
+        },
+        "lr": 0.000888761547323652,
+        "weight_decay": 0.0021188670092819975
+      },
+      "val_spearman": 0.922247726717284,
+      "duration_seconds": 414.497017621994
+    },
+    "top5": [
+      {
+        "run_id": "abl_rope_concat_noscale",
+        "status": "completed",
+        "best_val_kl": 0.058543459526361655,
+        "best_epoch": 9,
+        "epochs_run": 27,
+        "cap_binding": false,
+        "params_total": 670176,
+        "epoch_sec_median": 14.916571140289307,
+        "config": {
+          "arch_config": {
+            "fine_mode": "patch",
+            "d_model": 128,
+            "e_layers": 3,
+            "n_heads": 4,
+            "d_ff": 512,
+            "patch_len": 8,
+            "patch_stride": 8,
+            "seq_len": 32,
+            "dropout": 0.1,
+            "pos_enc": "rope",
+            "fusion": "concat",
+            "scales": []
+          },
+          "lr": 0.000888761547323652,
+          "weight_decay": 0.0021188670092819975
+        },
+        "val_spearman": 0.922247726717284,
+        "duration_seconds": 414.497017621994
+      },
+      {
+        "run_id": "abl_alibi_concat_sc10x8",
+        "status": "completed",
+        "best_val_kl": 0.05854761168315691,
+        "best_epoch": 9,
+        "epochs_run": 27,
+        "cap_binding": false,
+        "params_total": 671724,
+        "epoch_sec_median": 18.535621166229248,
+        "config": {
+          "arch_config": {
+            "fine_mode": "patch",
+            "d_model": 128,
+            "e_layers": 3,
+            "n_heads": 4,
+            "d_ff": 512,
+            "patch_len": 8,
+            "patch_stride": 8,
+            "seq_len": 32,
+            "dropout": 0.1,
+            "pos_enc": "alibi",
+            "fusion": "concat",
+            "scales": [
+              [
+                10,
+                8
+              ]
+            ]
+          },
+          "lr": 0.000888761547323652,
+          "weight_decay": 0.0021188670092819975
+        },
+        "val_spearman": 0.921851513829442,
+        "duration_seconds": 501.82058000564575
+      },
+      {
+        "run_id": "abl_abs_concat_noscale",
+        "status": "completed",
+        "best_val_kl": 0.059563874622126,
+        "best_epoch": 19,
+        "epochs_run": 37,
+        "cap_binding": false,
+        "params_total": 670688,
+        "epoch_sec_median": 13.437385082244873,
+        "config": {
+          "arch_config": {
+            "fine_mode": "patch",
+            "d_model": 128,
+            "e_layers": 3,
+            "n_heads": 4,
+            "d_ff": 512,
+            "patch_len": 8,
+            "patch_stride": 8,
+            "seq_len": 32,
+            "dropout": 0.1,
+            "pos_enc": "abs",
+            "fusion": "concat",
+            "scales": []
+          },
+          "lr": 0.000888761547323652,
+          "weight_decay": 0.0021188670092819975
+        },
+        "val_spearman": 0.9247567468936277,
+        "duration_seconds": 503.4530870914459
+      },
+      {
+        "run_id": "abl_rope_concat_sc10x8",
+        "status": "completed",
+        "best_val_kl": 0.06051119634392038,
+        "best_epoch": 9,
+        "epochs_run": 27,
+        "cap_binding": false,
+        "params_total": 671712,
+        "epoch_sec_median": 18.693737983703613,
+        "config": {
+          "arch_config": {
+            "fine_mode": "patch",
+            "d_model": 128,
+            "e_layers": 3,
+            "n_heads": 4,
+            "d_ff": 512,
+            "patch_len": 8,
+            "patch_stride": 8,
+            "seq_len": 32,
+            "dropout": 0.1,
+            "pos_enc": "rope",
+            "fusion": "concat",
+            "scales": [
+              [
+                10,
+                8
+              ]
+            ]
+          },
+          "lr": 0.000888761547323652,
+          "weight_decay": 0.0021188670092819975
+        },
+        "val_spearman": 0.920691455791469,
+        "duration_seconds": 512.3565928936005
+      },
+      {
+        "run_id": "abl_abs_concat_sc10x8",
+        "status": "completed",
+        "best_val_kl": 0.060583360173550975,
+        "best_epoch": 9,
+        "epochs_run": 27,
+        "cap_binding": false,
+        "params_total": 673248,
+        "epoch_sec_median": 18.07909917831421,
+        "config": {
+          "arch_config": {
+            "fine_mode": "patch",
+            "d_model": 128,
+            "e_layers": 3,
+            "n_heads": 4,
+            "d_ff": 512,
+            "patch_len": 8,
+            "patch_stride": 8,
+            "seq_len": 32,
+            "dropout": 0.1,
+            "pos_enc": "abs",
+            "fusion": "concat",
+            "scales": [
+              [
+                10,
+                8
+              ]
+            ]
+          },
+          "lr": 0.000888761547323652,
+          "weight_decay": 0.0021188670092819975
+        },
+        "val_spearman": 0.9209358939078034,
+        "duration_seconds": 489.20706939697266
+      }
+    ]
+  },
+  "metrics": {
+    "hpo": {
+      "n_trials": 5,
+      "states": {
+        "COMPLETE": 5,
+        "PRUNED": 0,
+        "FAIL": 0
+      },
+      "n_completed_trial_runs": 5
+    }
+  },
+  "eval_protocol": "VAL chr6 only: every trial runs the trainer with --val_only (test_chroms=[]) so the test chr9 split is never built or evaluated; objective = best val chr6 KL within the trial epoch cap; early stopping patience on val chr6 inside each trial; seed 42; test chr9 is evaluated ONCE per final run at the end with the best-val checkpoint.",
+  "artifacts": {
+    "trials_md": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ablation_10f_s42/TRIALS.md",
+    "trials_csv": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ablation_10f_s42/trials.csv",
+    "trials_json": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ablation_10f_s42/trials.json",
+    "study_db": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ablation_10f_s42/study.db",
+    "hpo_setup": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ablation_10f_s42/hpo_setup.json",
+    "best_config": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ablation_10f_s42/best_config.json",
+    "trial_run_dirs": "/Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ablation_10f_s42"
+  },
+  "hardware": {
+    "device": "mps",
+    "workers": 3,
+    "note": "one subprocess per trial; see runs/archzoo/_bench/BENCH_OPT5.md"
+  },
+  "duration_seconds": null,
+  "cost_note": "local Apple M3 16 GB; no cloud cost",
+  "parent_run": null,
+  "tags": [
+    "H1",
+    "ms_window",
+    "hpo",
+    "val_only",
+    "10f",
+    "opt6"
+  ],
+  "conclusion": "5 Optuna trials ({'COMPLETE': 5, 'PRUNED': 0, 'FAIL': 0}); 5 completed trial runs; best val chr6 0.05854 @ep9 `{\"arch_config\": {\"fine_mode\": \"patch\", \"d_model\": 128, \"e_layers\": 3, \"n_heads\": 4, \"d_ff\": 512, \"patch_len\": 8, \"patch_stride\": 8, \"seq_len\": 32, \"dropout\": 0.1, \"pos_enc\": \"rope\", \"fusion\": \"concat\", \"scales\": []}, \"lr\": 0.000888761547323652, \"weight_decay\": 0.0021188670092819975}`"
+}

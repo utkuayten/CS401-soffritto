@@ -1,0 +1,246 @@
+{
+  "study": "opt6_ms_10f_teacher",
+  "n_features": 10,
+  "mode": "teacher_history",
+  "epochs_cap": 70,
+  "patience": 18,
+  "seed": 42,
+  "best": {
+    "run_id": "t03_inv_d128_e2_scnoscale_dr0",
+    "config": {
+      "arch_config": {
+        "fine_mode": "inv",
+        "d_model": 128,
+        "e_layers": 2,
+        "n_heads": 4,
+        "d_ff": 512,
+        "dropout": 0.0,
+        "scales": [],
+        "seq_len": 32,
+        "pos_enc": "abs",
+        "fusion": "concat"
+      },
+      "lr": 0.0024036888356863883,
+      "weight_decay": 0.0004236814527087084,
+      "tag_params": {
+        "pos_enc": "alibi",
+        "fusion": "gate",
+        "patch_cfg": "16x8",
+        "scales_key": "none",
+        "d_ff_factor": 4.0
+      }
+    },
+    "mode": "teacher_history",
+    "n_features": 10,
+    "seed": 42,
+    "epochs_cap": 70,
+    "patience": 18,
+    "returncode": 0,
+    "wall_sec": 299.877564907074,
+    "command": "/opt/anaconda3/envs/sago/bin/python repo/transofritto/archzoo_hic/train_ms_window.py --arch_config {\"fine_mode\": \"inv\", \"d_model\": 128, \"e_layers\": 2, \"n_heads\": 4, \"d_ff\": 512, \"dropout\": 0.0, \"scales\": [], \"seq_len\": 32, \"pos_enc\": \"abs\", \"fusion\": \"concat\"} --mode teacher_history --n_features 10 --lr 0.0024036888356863883 --weight_decay 0.0004236814527087084 --epochs 70 --patience 18 --seed 42 --val_only --no_record --device mps --batch_size 128 --run_id t03_inv_d128_e2_scnoscale_dr0 --runs_root /Users/ozgun/ivmeX/Default Project/transofritto/runs/archzoo/_opt6_hpo/opt6_ms_10f_teacher",
+    "status": "completed",
+    "best_val_kl": 0.058321153289241735,
+    "best_epoch": 9,
+    "epochs_run": 27,
+    "cap_binding": false,
+    "val_spearman": 0.9245833427292562,
+    "val_reload_delta": 0.0,
+    "epoch_sec_median": 10.692320823669434,
+    "peak_memory": "peak RSS 1016 MB; peak mps_driver_allocated 113 MB",
+    "duration_seconds": 297.4175081253052,
+    "params_total": 629600,
+    "params_trainable": 629600,
+    "val_trajectory": [
+      0.066876,
+      0.061872,
+      0.066083,
+      0.058836,
+      0.059677,
+      0.062454,
+      0.058484,
+      0.066545,
+      0.058321,
+      0.062954,
+      0.062646,
+      0.065913,
+      0.06309,
+      0.064577,
+      0.06778,
+      0.06662,
+      0.065471,
+      0.066419,
+      0.068925,
+      0.070388,
+      0.071253,
+      0.071598,
+      0.071604,
+      0.075081,
+      0.080314,
+      0.073816,
+      0.080817
+    ],
+    "number": 3,
+    "optuna_state": "COMPLETE",
+    "optuna_value": 0.058321153289241735
+  },
+  "top5": [
+    {
+      "run_id": "t03_inv_d128_e2_scnoscale_dr0",
+      "best_val_kl": 0.058321153289241735,
+      "config": {
+        "arch_config": {
+          "fine_mode": "inv",
+          "d_model": 128,
+          "e_layers": 2,
+          "n_heads": 4,
+          "d_ff": 512,
+          "dropout": 0.0,
+          "scales": [],
+          "seq_len": 32,
+          "pos_enc": "abs",
+          "fusion": "concat"
+        },
+        "lr": 0.0024036888356863883,
+        "weight_decay": 0.0004236814527087084,
+        "tag_params": {
+          "pos_enc": "alibi",
+          "fusion": "gate",
+          "patch_cfg": "16x8",
+          "scales_key": "none",
+          "d_ff_factor": 4.0
+        }
+      }
+    },
+    {
+      "run_id": "t11_inv_d128_e3_sc10x8_dr0",
+      "best_val_kl": 0.05863718727204015,
+      "config": {
+        "arch_config": {
+          "fine_mode": "inv",
+          "d_model": 128,
+          "e_layers": 3,
+          "n_heads": 4,
+          "d_ff": 512,
+          "dropout": 0.0,
+          "scales": [
+            [
+              10,
+              8
+            ]
+          ],
+          "seq_len": 32,
+          "pos_enc": "abs",
+          "fusion": "concat"
+        },
+        "lr": 0.0011043021380605315,
+        "weight_decay": 0.0009023987706019911,
+        "tag_params": {
+          "pos_enc": "rope",
+          "fusion": "gate",
+          "patch_cfg": "16x8",
+          "scales_key": "10x8",
+          "d_ff_factor": 4.0
+        }
+      }
+    },
+    {
+      "run_id": "t20_inv_d128_e2_scnoscale_dr0",
+      "best_val_kl": 0.058722649456150945,
+      "config": {
+        "arch_config": {
+          "fine_mode": "inv",
+          "d_model": 128,
+          "e_layers": 2,
+          "n_heads": 4,
+          "d_ff": 512,
+          "dropout": 0.0,
+          "scales": [],
+          "seq_len": 32,
+          "pos_enc": "abs",
+          "fusion": "concat"
+        },
+        "lr": 0.0021688701822510244,
+        "weight_decay": 0.002200333228617735,
+        "tag_params": {
+          "pos_enc": "abs",
+          "fusion": "gate",
+          "patch_cfg": "8x8",
+          "scales_key": "none",
+          "d_ff_factor": 4.0
+        }
+      }
+    },
+    {
+      "run_id": "t13_inv_d128_e2_sc10x8-100x4_dr0.1",
+      "best_val_kl": 0.05904389061596459,
+      "config": {
+        "arch_config": {
+          "fine_mode": "inv",
+          "d_model": 128,
+          "e_layers": 2,
+          "n_heads": 4,
+          "d_ff": 512,
+          "dropout": 0.1,
+          "scales": [
+            [
+              10,
+              8
+            ],
+            [
+              100,
+              4
+            ]
+          ],
+          "seq_len": 32,
+          "pos_enc": "abs",
+          "fusion": "concat"
+        },
+        "lr": 0.0005200666045887825,
+        "weight_decay": 0.0012123185083226264,
+        "tag_params": {
+          "pos_enc": "abs",
+          "fusion": "gate",
+          "patch_cfg": "16x8",
+          "scales_key": "10x8,100x4",
+          "d_ff_factor": 4.0
+        }
+      }
+    },
+    {
+      "run_id": "t05_inv_d128_e2_sc10x8-100x4_dr0.1",
+      "best_val_kl": 0.059077214474404324,
+      "config": {
+        "arch_config": {
+          "fine_mode": "inv",
+          "d_model": 128,
+          "e_layers": 2,
+          "n_heads": 4,
+          "d_ff": 512,
+          "dropout": 0.1,
+          "scales": [
+            [
+              10,
+              8
+            ],
+            [
+              100,
+              4
+            ]
+          ],
+          "seq_len": 32,
+          "pos_enc": "abs",
+          "fusion": "concat"
+        },
+        "lr": 0.0005766038549156842,
+        "weight_decay": 0.0012669234070143156,
+        "tag_params": {
+          "pos_enc": "abs",
+          "fusion": "gate",
+          "patch_cfg": "16x8",
+          "scales_key": "10x8,100x4",
+          "d_ff_factor": 4.0
+        }
+      }
+    }
+  ]
+}
