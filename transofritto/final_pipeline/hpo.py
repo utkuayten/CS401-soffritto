@@ -147,6 +147,7 @@ def parse_args(argv=None):
                    help="trials that always run to completion before pruning starts (default max(3, n_startup_trials//2))")
     p.add_argument("--pruner_interval", type=int, default=10)
     p.add_argument("--enqueue", type=str, default=None, help="JSON list of param dicts to enqueue first")
+    p.add_argument("--n_jobs", type=int, default=1, help="parallel trial threads (shared in-process data caches)")
     p.add_argument("--resume", action="store_true", help="load existing sqlite study and add trials")
     p.add_argument("--no_record", action="store_true")
     return p.parse_args(argv)
@@ -202,7 +203,11 @@ def main(argv=None) -> int:
         tlog = Logger(os.path.join(cfg["run_dir"], "train.log"), prefix=f"[t{trial.number:03d}]")
         tlog(f"trial {trial.number} params={json.dumps(params, default=str)}")
 
+        report_every = max(1, int(a.pruner_interval)) if a.pruner != "none" else 0
+
         def cb(epoch: int, best_val: float) -> None:
+            if not report_every or (epoch % report_every != 0):
+                return
             trial.report(float(best_val), step=int(epoch))
             if trial.should_prune():
                 raise optuna.TrialPruned(f"pruned at epoch {epoch} best_val={best_val:.5f}")
@@ -238,8 +243,26 @@ def main(argv=None) -> int:
         except Exception:  # noqa: BLE001
             return []
 
+    # pre-warm in-process data / teacher caches in the main thread (thread-safe shared reads)
     try:
-        study.optimize(objective, n_trials=int(a.n_trials), timeout=a.timeout, gc_after_trial=True)
+        _argv = build_argv(a, optuna.trial.FixedTrial(
+            {"model_type": "conv", "context": 4, "hidden": 64, "layers": 1, "dropout": 0.0,
+             "lr": 1e-3, "weight_decay": 1e-2, "lam": 1e-2, "d_model": 64, "e_layers": 2, "n_scales": 2,
+             "seg_len": 256, "moving_avg": 7, "d_ff_factor": 1, "head_mode": "finest", "residual": True,
+             "hidden": 64, "layers": 2}), {"model_config": {}}, "warm")
+        from .data import build_protocol_data
+        from .teachers import resolve_teacher, load_frozen_teacher, teacher_logp_for_data
+        _d = build_protocol_data(a.protocol, cell=a.cell, fold=a.fold, n_features=a.n_features,
+                                 hic_col=a.hic_col, include_test=False)
+        if a.model == "stack":
+            _t, _ti = load_frozen_teacher(resolve_teacher(_d["meta"]), dev)
+            teacher_logp_for_data(_d, _t, _ti, dev)
+        del _argv
+    except Exception as e:  # noqa: BLE001
+        log(f"cache pre-warm skipped: {type(e).__name__}: {e}")
+    try:
+        study.optimize(objective, n_trials=int(a.n_trials), timeout=a.timeout, gc_after_trial=True,
+                       n_jobs=int(a.n_jobs))
     finally:
         elapsed = time.time() - t_study
         _write_summary(a, study, setup, elapsed, log)

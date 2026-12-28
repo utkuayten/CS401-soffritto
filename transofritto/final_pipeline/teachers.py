@@ -21,6 +21,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import threading
 from typing import Any, Dict, Optional, Tuple
 
 import numpy as np
@@ -32,6 +33,8 @@ from transofritto.multiarch_hic.models import SoffrittoBiLSTM
 
 from .cells import OFFICIAL_TEACHERS, official_teacher_path
 from .paths import LOCO_TEACHERS_DIR, TEACHER_CACHE_DIR
+
+_CACHE_LOCK = threading.Lock()
 
 
 def _scaler_t_hash(scaler_t: Dict[str, Any]) -> str:
@@ -167,11 +170,12 @@ def teacher_logp_for_data(data: Dict[str, Any], teacher: SoffrittoBiLSTM,
                     raise AssertionError(f"teacher log-prob non-determinism / cache mismatch on {sp}:{k}")
             out[sp][k] = lp
     if new_arrays and use_cache:
-        os.makedirs(os.path.dirname(cache_path), exist_ok=True)
-        # merge with any existing cache content
-        merged = dict(cached)
-        merged.update(new_arrays)
-        tmp = cache_path + ".tmp.npz"
-        np.savez_compressed(tmp, **merged)
-        os.replace(tmp, cache_path)
+        with _CACHE_LOCK:
+            os.makedirs(os.path.dirname(cache_path), exist_ok=True)
+            # merge with any existing cache content
+            merged = dict(cached)
+            merged.update(new_arrays)
+            tmp = f"{cache_path}.{os.getpid()}.tmp.npz"
+            np.savez_compressed(tmp, **merged)
+            os.replace(tmp, cache_path)
     return out
