@@ -218,6 +218,25 @@ def main() -> int:
     except Exception as _e:  # noqa: BLE001
         _o34 = None
         print(f"[opt34] skipped: {_e!r}")
+    # ---- Options 5 & 6 (full-chromosome MLP/conv baselines + multi-scale windowed transformer) ----
+    _o5 = _o6 = None
+    try:
+        from transofritto.archzoo_hic.summarize_opt5 import collect as _collect5, render_tables as _render5
+        _o5 = _collect5()
+        res["opt5"] = {"hpo": {k: v["summary"] for k, v in _o5["hpo"].items()},
+                       "finals": _o5["finals"], "groups": _o5["groups"],
+                       "tm_ema_groups": _o5["tm_ema"]["groups"]}
+    except Exception as _e:  # noqa: BLE001
+        _o5 = None
+        print(f"[opt5] skipped: {_e!r}")
+    try:
+        from transofritto.archzoo_hic.summarize_opt6 import collect as _collect6, render_tables as _render6
+        _o6 = _collect6()
+        res["opt6"] = {"hpo": {k: v["summary"] for k, v in _o6["hpo"].items()},
+                       "finals": _o6["finals"], "groups": _o6["groups"]}
+    except Exception as _e:  # noqa: BLE001
+        _o6 = None
+        print(f"[opt6] skipped: {_e!r}")
     write_json(os.path.join(str(ARCHZOO_RUNS_DIR), "RESULTS.json"), jsonable(res))
 
     L: List[str] = ["# archzoo_hic — auto-generated tables (from saved metrics JSONs)", "",
@@ -355,6 +374,10 @@ def main() -> int:
         L += ["", "---", ""] + _render78(_o78)
     if _o34 is not None and (_o34["finals"]["xlstm"] or _o34["finals"]["timemixer"] or _o34["hpo"]):
         L += ["", "---", ""] + _render34(_o34)
+    if _o5 is not None and (any(_o5["finals"].values()) or _o5["hpo"] or _o5["tm_ema"]["runs"]):
+        L += ["", "---", ""] + _render5(_o5)
+    if _o6 is not None and (_o6["finals"] or _o6["hpo"]):
+        L += ["", "---", ""] + _render6(_o6)
     with open(os.path.join(str(ARCHZOO_RUNS_DIR), "TABLES.md"), "w") as f:
         f.write("\n".join(L) + "\n")
     print(f"wrote RESULTS.json and TABLES.md ({len(L)} lines); stack runs={len(sf)}, ema finals={len(ef)}, "

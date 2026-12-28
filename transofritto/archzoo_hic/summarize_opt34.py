@@ -130,6 +130,8 @@ def collect_finals(arch: str) -> Dict[str, Dict[str, Any]]:
         if not m or "final" not in m or m.get("val_only"):
             continue
         rid = m.get("run_id") or os.path.basename(os.path.dirname(mp))
+        if arch == "timemixer" and "_ema" in rid:
+            continue                      # Option 4b TimeMixer+EMA add-on runs are reported in OPT5_BASELINES_REPORT.md
         arm = m["final"]["arms"]["raw"]
         h = m.get("history") or []
         out[rid] = {

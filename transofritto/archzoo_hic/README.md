@@ -443,6 +443,32 @@ no aggregate gain). GAT processes on MPS collide with Soffritto processes (Soffr
 10. `bench_opt34.py`: `PROJECT_DIR`/`REPO_DIR` were off by one `..` (outputs were written to `<project>/runs/`
     instead of `transofritto/runs/`) — fixed to import `paths.py`; bench files moved to the right place.
 11. `tune_opt34.py` fixed-config mode did not write `hpo_setup.json` / `best` in `trials_summary.json` → added.
+12. Option 5 `moderntcn_hic.py`: `forward_features` permuted `x.unsqueeze(2)` to `[B, 1, M, L]` instead of
+    `[B, M, 1, L]` (stem Conv1d(1, ...) then saw M channels) → fixed to `x.permute(0,2,1).unsqueeze(2)`.
+13. Option 5 `moderntcn_hic.py`: the padded-mask path zeroed logits *before* LogSoftmax (masked rows became
+    −log 16) → mask is applied after LogSoftmax (masked log-probs exactly 0; smoke M7).
+14. Option 5 `tune_opt5.py`: Optuna multivariate TPE rejected the moderntcn search because the categorical
+    `num_blocks` choices depended on `n_stages` ("CategoricalDistribution does not support dynamic value
+    space") → all categorical spaces are static (`blocks_per_stage` 1/2, `large_size` scalar, stage lists
+    derived after sampling); worker0 crash fixed and the study restarted from scratch.
+15. Option 6 `ms_data.py`: coarse-block cumsum clipped only the left edge (`a`) so blocks with
+    `b = p - k*P < 0` indexed `cs` negatively (IndexError on early windows of short chromosomes) → clip
+    both `a` and `b` to `[0, L]` (invalid tokens zero + mask 0).
+16. Option 6 `ms_data.py`: `os` was not imported after the cache helpers were added (NameError on first
+    cache load) → imported.
+17. Option 6 `bench_opt6.py`: worker passed the 32×9 teacher *input* instead of the `[B,17,16]`
+    teacher-probability history to the model (`linear(): 32x9 vs 16x64`) → fixed to a `[128,17,16]` history.
+18. TimeMixer + EMA add-on: the literal per-optimizer-step EMA 0.9999 (Soffritto value) is mis-scaled for
+    TimeMixer's tiled trainer (12 steps/epoch → 10,000-step time constant ≈ 830 epochs): literal-0.9999 9f
+    finals gave val 0.13154 and the 10f literal runs were aborted (partial dirs removed).  Step-normalised
+    to the data-horizon equivalent `0.9999^(4096/32) = 0.9873 ≈ 0.99`, chosen on a val-only sweep
+    (0.98/0.99/0.995); finals at 0.99.
+19. `run_opt34_finals.py` / `summarize_opt34.py`: needed EMA-flag pass-through, primary-arm parsing and
+    skipping `az_timemixer_ema*` runs in the OPT4 grouping (they are reported in OPT5_BASELINES_REPORT.md).
+20. `summarize_opt5.py`: in the TimeMixer+EMA grouped table the raw row used the EMA arm's paired deltas
+    (swap) → fixed; `summarize_opt6.py` `print` had mismatched quotes / wrong factor label → fixed.
+21. `record_opt56_hpo.py`: ablation study name already contained `_s42` → record id doubled the suffix;
+    fixed (`hpo_opt6_ablation_10f_s42`).
 
 ## Caveats
 
@@ -481,3 +507,180 @@ no aggregate gain). GAT processes on MPS collide with Soffritto processes (Soffr
   ~0.4 s/epoch on MPS (single process) — the long 600-epoch cap is affordable.
 * Test chr9 is a single chromosome (2,204 bins); per-seed test variance is visible (e.g. TimeMixer 9f s42
   val 0.03658 / test 0.03947).
+
+---
+
+## Option 5 — ModernTCN / TSMixer / DLinear full-chromosome baselines (+ TimeMixer+EMA add-on)
+
+Full report: `transofritto/runs/archzoo/OPT5_BASELINES_REPORT.md` (+ `OPT5_TABLES.md`,
+`OPT5_RESULTS.json`); HPO trial tables `runs/archzoo/_opt5_hpo/<study>/TRIALS.md`; bench
+`runs/archzoo/_bench/BENCH_OPT5.md`; invariants `runs/archzoo/_smoke/opt5/smoke_opt5_invariants.json`
+(23/23 PASS).  Code (all new, `hic_hybrid`/`multiarch_hic` untouched):
+
+| file | purpose |
+|---|---|
+| `moderntcn_hic.py` | Option 5a ModernTCN (`luodhhh/ModernTCN` structure): per-variate stem, stages of `Block` = `ReparamLargeKernelConv` (large+small kernel depthwise, two-branch conv+BN) → BN → conv-FFN1 (per-variate) → conv-FFN2 (cross-variate) + residual; multi-scale fusing (lat 1x1 → smooth k=3 → transposed-conv upsampling, summed). **Adaptations**: dense stem (`patch_stride=1`, same-padding, kernel `patch_size`) so output stays at bin resolution; per-bin head `Linear(nvars*align_dim -> 16)`; no RevIN (undefined for class probs); no time covariates. Fully convolutional → **whole-chromosome forward per step** (batch 1, no tiling/padding; optional `valid_mask` zero-fills padded log-probs). |
+| `tsmixer_hic.py` | Option 5b TSMixer (TSLib `ResBlock` structure): `e_layers` blocks of time-mixing MLP (L→d→L, shared over channels) + feature-mixing MLP (C→d→C, shared over time), residual; `norm` `none` (TSLib) or `layer` (pre-LayerNorm variant); per-bin head `Linear(C→16)`. Fixed tile `seg_len` (256 default; HPO chose 128). |
+| `dlinear_hic.py` | Option 5c DLinear-style: replicate-pad moving-average decomposition (exact official `moving_avg`) + `Linear(seg_len→seg_len)` seasonal/trend maps per channel (shared or `individual`) + per-bin head `Linear(C→16)`. Documented deviation: forecast DLinear maps `seq_len→pred_len`; here `L→L` filter banks, `seg_len` = context length. |
+| `train_fullchrom_seq.py` | extended trainer: arch dispatch for `moderntcn` (full-chromosome epoch: one step per chromosome, shuffled), `tsmixer`/`dlinear` (TimeMixer segment protocol: random crops of `seg_len` batched, exact non-overlapping tiled evaluation, short chromosomes zero-padded; same coverage kernel as TimeMixer); optional **EMA arm** (`--ema_decay d --ema_warmup_epochs`, `EMAAdamW` shadow; raw + EMA each select on val chr6, test chr9 once per arm at the end; early stop driven by raw). |
+| `tune_opt5.py` | Optuna TPE HPO (val chr6 only, `--val_only`, test never built), 3 studies: `opt5_moderntcn_10f` (18 trials, 70 ep/patience 20, 3 MPS workers), `opt5_tsmixer_10f` (16 trials, 120/25, 2 workers), `opt5_dlinear_10f` (16 trials, 250/50, 2 workers). |
+| `run_opt34_finals.py` | reused finals launcher (now passes `--ema_decay`, reads the primary arm from `metrics.json`). |
+| `bench_opt5.py` | throughput/memory benchmark (MPS x1/x3, CPU x1) → `_bench/BENCH_OPT5.md`. |
+| `smoke_opt5.py` | invariants (23 checks: output/norm/determinism, variable-length full-chrom, dense stem, block group structure, multi-scale/no-MS, gradient flow, padded-mask zeroing, reload Δ=0, no-target signature, TSMixer block formula parity, batch independence, full-coverage tiling, short-chrom padding, DLinear decomposition parity vs official `moving_avg`, 10f=9f+HiC, EMA shadow semantics, dispatch). |
+| `summarize_opt5.py` | builds `OPT5_BASELINES_REPORT.md`, `OPT5_TABLES.md`, `OPT5_RESULTS.json`; hooked into `summarize_archzoo.py` (`TABLES.md`/`RESULTS.json`). |
+
+**HPO best (val chr6 only, single seed; test never built):**
+- ModernTCN 18/18 trials: best **0.04894** @ep50/70 (`dims [26,52]`, `num_blocks [1,1]`, `large_size 15`, `ffn_ratio 4`, `patch_size 16`, `dropout 0`, lr 1.04e-3, wd 3.35e-2). 3-stage and large-kernel configs were worse.
+- TSMixer 16/16 trials: best **0.04509** @ep~110/120 (`seg_len 128`, `d_model 256`, `e_layers 4`, `dropout 0.1`, `norm none`, lr 9.36e-4, wd 1.08e-3). Short tile 128 > 256 > 512.
+- DLinear 16/16 trials: best **0.08054** @ep238/250 (`seg_len 128`, `moving_avg 51`, `individual false`, lr 5.64e-4, wd 4.5e-5); cap binding → finals at 800 epochs.
+
+**Finals (3 seeds 42/43/44, honest protocol, test chr9 once per run; mean ± sd):**
+
+| model | 9f val / test | 10f val / test | paired Δ 10f−9f val / test | params | epoch s (median) |
+|---|---|---|---|---|---|
+| ModernTCN | 0.05286 ± 0.00407 / 0.05136 ± 0.00339 | 0.04710 ± 0.00160 / 0.04651 ± 0.00096 | −0.00576±0.00475 (3/3) / −0.00485±0.00247 (3/3) | 348k / 389k | ~1.1–1.3 |
+| TSMixer | 0.04536 ± 0.00167 / 0.04635 ± 0.00134 | 0.04244 ± 0.00072 / 0.04440 ± 0.00097 | −0.00292±0.00173 (3/3) / −0.00195±0.00064 (3/3) | 283k / 285k | ~0.3–0.4 |
+| DLinear | 0.08027 ± 0.00015 / 0.07848 ± 0.00026 | 0.07967 ± 0.00035 / 0.07731 ± 0.00002 | −0.00060±0.00034 (3/3) / −0.00116±0.00027 (3/3) | 33k | ~0.25 |
+
+All three are far behind raw Soffritto (0.03887/0.04073 10f), EMA (0.03698/0.03536), stack (0.03575/0.03727),
+TimeMixer (0.03734/0.03829) and the frozen teacher (0.03687/0.03883); paired Δ vs raw Soffritto
+10f: ModernTCN +0.00823/+0.00577, TSMixer +0.00357/+0.00366, DLinear +0.04079/+0.03658 (all 0/3 better).
+TSMixer is the best of the three and beats the windowed PatchTST/iTransformer teacher baselines
+(0.0585/0.0643, 0.0601/0.0645); ModernTCN sits between. Hi-C as 10th feature helps all three
+(3/3 on val and test) — the one place in the zoo where 10f clearly beats 9f (weak backbones);
+it does not bring any of them near the Soffritto family.
+
+**TimeMixer + EMA add-on (Option 4b):** TimeMixer's tiled trainer takes only 12 optimizer steps per
+epoch, so a literal per-step EMA 0.9999 (= 10,000-step time constant ≈ 830 epochs) never converges —
+the literal 0.9999 control (9f, 3 seeds) gives val 0.13154 (0/3 better) and the 10f literal runs were
+aborted. The data-normalized equivalent of Soffritto EMA0.9999 is `0.9999^(4096/32) = 0.9873 ≈ 0.99`
+(same ~6.8-epoch data horizon; val-only sweep 9f s42: raw 0.03822, ema0.98 0.03774, ema0.99 0.03786,
+ema0.995 0.03808; decay 0.99 used for finals). Finals with decay 0.99 (3 seeds): **9f val 0.03727 ± 0.00074 /
+test 0.03718 ± 0.00039; 10f val 0.03649 ± 0.00097 / test 0.03665 ± 0.00067**; paired EMA−raw:
+9f val −0.00040 (3/3) / test −0.00130 (3/3), 10f val −0.00085 (3/3) / test −0.00164 (3/3).
+Raw arms reproduce OPT4 exactly (e.g. 10f s42 0.03791/0.03820). 10f TimeMixer+EMA beats the frozen
+teacher on both splits (mean), is ≈ EMA Soffritto 9f on val and 0.0013 worse on test than EMA Soffritto 10f
+(val better than EMA Soffritto 10f by 0.00049, 2/3), and beats the stack on test (0.03665 vs 0.03727)
+but not on val.
+
+Reproduce:
+```bash
+PY=/opt/anaconda3/envs/sago/bin/python; cd "/Users/ozgun/ivmeX/Default Project/transofritto"; export PYTHONPATH="$PWD/repo"
+$PY repo/transofritto/archzoo_hic/smoke_opt5.py
+$PY -u repo/transofritto/archzoo_hic/bench_opt5.py --steps 6
+# HPO (val chr6 only): moderntcn 18 trials, tsmixer 16, dlinear 16
+$PY -u repo/transofritto/archzoo_hic/tune_opt5.py --arch moderntcn --study opt5_moderntcn_10f --nf 10 --workers 3 --trials_per_worker 6 --epochs 70 --patience 20 --device mps
+$PY -u repo/transofritto/archzoo_hic/tune_opt5.py --arch tsmixer --study opt5_tsmixer_10f --nf 10 --workers 2 --trials_per_worker 8 --epochs 120 --patience 25 --device mps
+$PY -u repo/transofritto/archzoo_hic/tune_opt5.py --arch dlinear --study opt5_dlinear_10f --nf 10 --workers 2 --trials_per_worker 8 --epochs 250 --patience 50 --device mps
+# finals (job lists under runs/archzoo/_opt5_hpo/): moderntcn, tsmixer+dlinear, timemixer EMA
+$PY -u repo/transofritto/archzoo_hic/run_opt34_finals.py --jobs runs/archzoo/_opt5_hpo/finals_moderntcn_jobs.json --concurrency 2
+$PY -u repo/transofritto/archzoo_hic/run_opt34_finals.py --jobs runs/archzoo/_opt5_hpo/finals_tsmixer_dlinear_jobs.json --concurrency 3
+$PY -u repo/transofritto/archzoo_hic/run_opt34_finals.py --jobs runs/archzoo/_opt5_hpo/finals_timemixer_ema099_jobs.json --concurrency 3
+# records + reports
+$PY repo/transofritto/archzoo_hic/record_opt56_hpo.py
+$PY repo/transofritto/archzoo_hic/summarize_opt5.py && $PY repo/transofritto/archzoo_hic/summarize_archzoo.py
+```
+
+### Option 5 caveats
+* HPO val-only single seed (optimistic); ModernTCN/TSMixer HPO caps (70/120 epochs) were binding at the
+  best trial, so the finals use longer budgets (350/400 epochs; all finals early-stopped, cap 0/18 binding).
+  DLinear cap was binding in HPO (250) → finals at 800 epochs (early stop 249–503).
+* ModernTCN/TSMixer/DLinear are *adapted* for per-bin labeling (dense stem + per-bin head; L→L linear
+  maps; no RevIN) — documented deviations from the forecasting originals; the comparisons to
+  Soffritto/TimeMixer are architecture comparisons, not identity claims.
+* MPS is non-deterministic at the ~1e-4 KL level (same config+seed rerun: 0.06022 vs 0.06058).
+* ModernTCN batch-1 full-chromosome BatchNorm sees the whole chromosome statistics (no batch of
+  chromosomes); padded-batch masking is supported but not used by the trainer.
+* DLinear is very weak (linear filter over 128 bins, 33k params) — far below every other model.
+* EMA decay for TimeMixer was chosen on a single val-only seed (0.98 scored 1.2e-4 better than 0.99 on
+  val); 0.99 is the data-normalized equivalent of Soffritto EMA0.9999 and was pre-registered as the
+  rationale before finals. The literal 0.9999 9f runs are kept as a mis-scaled negative control; 10f
+  literal runs were aborted (partial dirs removed).
+* `run_opt34_finals.py` and `summarize_opt34.py` were tweaked (EMA flag + primary-arm parsing; skip
+  `_ema` runs in OPT4 grouping) so Options 3/4 reports are unchanged.
+
+---
+
+## Option 6 — multi-scale windowed transformer + RoPE/ALiBi + teacher-history
+
+Full report: `transofritto/runs/archzoo/OPT6_MULTISCALE_REPORT.md` (+ `OPT6_TABLES.md`,
+`OPT6_RESULTS.json`); HPO/ablation trial tables `runs/archzoo/_opt6_hpo/<study>/TRIALS.md`
+(study dirs `opt6_ms_10f_teacher` 21 trials, `opt6_ablation_10f_s42` 5 matched val-only
+ablation runs); bench `runs/archzoo/_bench/BENCH_OPT6.md`; invariants
+`runs/archzoo/_smoke/opt6/smoke_opt6_invariants.json` (15/15 PASS); teacher-history cache
+`runs/archzoo/_opt6_cache/thist_*.npz`.  Code (new; `multiarch_hic` imported, not modified):
+
+| file | purpose |
+|---|---|
+| `ms_data.py` | `MSWindowDataset`: same windows as `multiarch_hic` (seq_len=32, label_len=16, pred_len=1 → val chr6 3,310 / test chr9 2,172, identical target row indices, bit-identical fine/teacher/target tensors — D1). Adds **coarse context**: per target bin p and scale `(pool=P, n_tokens=N)`, N average-pooled feature blocks of the same chromosome ending at p (`X[p-(N-j)P : p-(N-j-1)P]`, train-z-scored features, cumsum-computed); a block is valid only if fully inside the chromosome, else zero token + mask 0 (no cross-chrom borrowing — D2/D3). `teacher_hist` [n,17,16]: frozen teacher prob history of the fine window (last 16 probs + zero pad), precomputed offline in batches with the frozen teacher (= `multiarch_hic.teacher.teacher_prob_history(teacher, x_teacher)` to 0.0e+00 — D4) and cached. |
+| `ms_model.py` | `MSWindowTransformer` with two families: **`patch`** (time tokens: fine patches `patch_len`×C→`d_model`, coarse tokens `Linear(C→d_model)` + token-type emb, every token has a bin-offset position; `fusion=concat` joint encoder with masked coarse keys, or `fusion=gate` gated hierarchical encoder: fine encoder + coarse encoder + single-query cross-attention from the target token + sigmoid gate); **`inv`** (multi-scale iTransformer-style: one token per variate from `[fine series ; coarse pooled values ; coarse mask]`, encoder over variate tokens, no time PE). Relative position encoding in encoder self-attention (`RelSelfAttention`/`RelEncoder`): `abs` = learned absolute PE per token index (baseline), `rope` = rotary on q/k with bin-offset positions, `alibi` = learnable-slope ALiBi bias `-softplus(slope_h)*|Δpos|/alibi_scale` (init `2^{-8h/H}`, 10 bins/unit). Teacher-history: same `multiarch_hic.cond.TeacherHistoryConditioner` on the readout with the `[B,17,16]` history; no target ever an input. |
+| `train_ms_window.py` | honest trainer (batch 128, AdamW constant lr, grad clip 1.0; loss `KLDiv(batchmean)`; select/early-stop on val chr6 KL; test chr9 once at the end with best-val checkpoint; `--val_only` never builds test). |
+| `tune_opt6.py` | Optuna TPE HPO on val chr6 only (21 trials, 3 MPS workers, 70 ep / patience 18; static categorical spaces; search: fine_mode {patch,inv}, pos_enc {abs,rope,alibi}, fusion {concat,gate}, patch_cfg, scales {none, 10x8, 10x8+100x4, 10x8+100x8, 10x16+100x8, 3-scale}, d_model {64,128}, e_layers {2,3}, d_ff_factor {2,4}, dropout {0,0.1}, lr logU[5e-4,5e-3], wd logU[1e-4,1e-1]). |
+| `run_opt6_finals.py` | finals launcher (jobs JSON; concurrency). |
+| `bench_opt6.py` | throughput/memory benchmark (7 configs, MPS x1/x3) → `_bench/BENCH_OPT6.md`. |
+| `smoke_opt6.py` | 15 invariants (see report; D1 windows, D2/D3 coarse, D4 teacher history exact, D5 target-perturb Δ=0, D6 reload Δ=0, D9/D10 RoPE/ALiBi translation invariance, D11 abs PE used, D12 gate all-masked finite, D13 token geometry, D14/D15 plain ignores / teacher+coarse used). |
+| `summarize_opt6.py` | report/tables/JSON; hooked into `summarize_archzoo.py`. |
+
+**HPO (val chr6 only, 21/21 trials, 10f teacher_history):** best **0.05832** = `inv`, d128/e2/d_ff 512,
+`scales=[]` (no coarse context), dropout 0, lr 2.40e-3, wd 4.2e-4, best epoch 9 of 27 (early stop
+patience 18).  Top-5 are all `inv`; best `patch`-family trial 0.06022 (`abs`, concat, d128/e3,
+patch 8x8, scales [[10,8]], dropout 0.1, lr 8.89e-4, wd 2.12e-3).  **Matched val-only ablation**
+(HPO-best patch config, identical seed/lr/wd, one factor changed): rope no-scales 0.05854, alibi
++scales 0.05855, abs no-scales 0.05956, rope +scales 0.06051, abs +scales 0.06058 → relative PE
+helps slightly vs learned absolute PE; **coarse multi-scale context does not help** (no-scales ≥
+with-scales for abs, rope and inv).  All models peak at epoch 5–13 and overfit afterwards (best-val
+checkpoint used; cap 100 never binding).
+
+**Finals (10f/9f, teacher_history, 3 seeds 42/43/44, 100 ep / patience 20; test chr9 once; mean ± sd):**
+
+| condition | 10f val / test | 9f val / test | paired 10f−9f val / test | params | ep s (median, 4-proc) |
+|---|---|---|---|---|---|
+| `inv` (iTransformer-style multi-scale, noscale) | 0.05892 ± 0.00087 / 0.06439 ± 0.00089 | 0.06134 ± 0.00123 / 0.06572 ± 0.00036 | −0.00242±0.00069 (3/3) / −0.00133±0.00100 (3/3) | 630k | ~14 |
+| `patch` abs + coarse [[10,8]] | 0.06071 ± 0.00074 / 0.06309 ± 0.00015 | — | — | 673k | ~19 |
+| `patch` alibi + coarse [[10,8]] | 0.06001 ± 0.00149 / 0.06378 ± 0.00135 | 0.06212 ± 0.00026 / 0.06515 ± 0.00053 | −0.00211±0.00123 (3/3) / −0.00137±0.00181 (2/3) | 672k | ~19 |
+
+Every condition stays in the windowed band: vs existing windowed baselines (multiarch):
+`inv` 10f ≈ PatchTST 10f teacher (val Δ +0.00041, test +0.00010) and slightly better than
+iTransformer 10f teacher (val −0.00113, test −0.00015); `patch` abs 10f has the best test of the
+new models (0.06309; Δ −0.00120 vs PatchTST, 3/3) but worse val (+0.00220); `patch` alibi 10f
+val ≈ iTransformer (Δ −0.00004), test −0.00076.  All are far above every full-chromosome model
+(Δ vs raw Soffritto 10f +0.021…+0.024; vs EMA +0.022…+0.030; vs stack +0.023…+0.029; vs TimeMixer
++0.022…+0.026; vs teacher +0.022/+0.025).  **Multi-scale + RoPE/ALiBi + teacher-history does not
+close the windowed ↔ full-chromosome gap.**  Hi-C (10f vs 9f) helps both `inv` and `patch` alibi
+(3/3 val).
+
+Reproduce:
+```bash
+PY=/opt/anaconda3/envs/sago/bin/python; cd "/Users/ozgun/ivmeX/Default Project/transofritto"; export PYTHONPATH="$PWD/repo"
+$PY repo/transofritto/archzoo_hic/smoke_opt6.py
+$PY -u repo/transofritto/archzoo_hic/bench_opt6.py --steps 10
+$PY -u repo/transofritto/archzoo_hic/tune_opt6.py --study opt6_ms_10f_teacher --nf 10 --mode teacher_history --workers 3 --trials_per_worker 7 --epochs 70 --patience 18 --seed 42 --device mps
+# matched val-only ablation: runs/archzoo/_opt6_hpo/opt6_ablation_10f_s42/jobs.json (6 variants, 70 ep / patience 18, --val_only)
+$PY -u repo/transofritto/archzoo_hic/run_opt6_finals.py --jobs runs/archzoo/_opt6_hpo/finals_opt6_jobs.json --concurrency 4
+$PY repo/transofritto/archzoo_hic/record_opt56_hpo.py
+$PY repo/transofritto/archzoo_hic/summarize_opt6.py && $PY repo/transofritto/archzoo_hic/summarize_archzoo.py
+```
+
+### Option 6 caveats
+* The multi-scale models are **new compact windowed transformers** (`MSWindowTransformer`), not the
+  vendored PatchTST/iTransformer cores; comparisons against those baselines are architecture
+  comparisons, and the within-model matched ablation (HPO `opt6_ablation_10f_s42`) is the clean
+  evidence on RPE vs absolute PE and coarse context vs none.
+* Coarse context is defined only from feature blocks ending at p (strictly before p, same chromosome,
+  full blocks only) — coarse blocks near the chromosome start are masked; coarse teacher-prob
+  summaries were not implemented (optional).
+* `seq_len` was fixed at 32 so that val/test windows are exactly the multiarch_hic windows
+  (3,310 / 2,172); seq_len 64 (3,278 / 2,140 windows) was not tested.
+* All models peak at epoch 5–13 and degrade afterwards under constant LR (val rises by 0.004–0.008
+  by early stop at 25–33 epochs) → short effective training, best-val checkpoint; finals cap 100
+  never bound.  A lower LR / LR decay / stronger regularisation was not explored beyond the HPO
+  ranges (lr 5e-4–5e-3, dropout ≤ 0.1, wd ≤ 0.1).
+* The teacher-probability history is precomputed offline with the frozen teacher (identical to
+  the runtime computation, D4 = 0.0e+00) to remove the frozen BiLSTM from every optimizer step;
+  it is cached by CSV sha256 + split signature (val-only caches contain train+val only; final
+  caches include test — separate files).
+* The 6th ablation variant (`abs_gate`) was killed at a shell timeout and is not reported; the
+  fusion comparison relies on HPO trials t04/t06/t07 (gate best 0.06093 vs concat 0.05838–0.06058).
+* MPS non-determinism: the same config/seed gave val 0.06022 (HPO t08) vs 0.06058 (ablation rerun).
+* The ablation matching uses patch-family configs only (RPE is undefined for the unordered
+  variate tokens of `inv`).

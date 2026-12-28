@@ -1,6 +1,6 @@
 #!/usr/bin/env python
-"""Honest full-chromosome trainer for the Option 3 (xLSTM/mLSTM) and Option 4 (TimeMixer)
-sequence-labeling backbones.
+"""Honest full-chromosome trainer for the Option 3 (xLSTM/mLSTM), Option 4 (TimeMixer) and
+Option 5 (ModernTCN / TSMixer / DLinear) sequence-labeling backbones.
 
 Protocol (identical to the Soffritto baselines / ``train_soffritto_ext.py``):
 
@@ -23,12 +23,23 @@ Architecture-specific training:
   between chunks (truncated BPTT), reset to zero at every chromosome.  Evaluation: the same
   chunkwise kernel run over the full chromosome with the state carried (full-chromosome
   forward, chunking consistent with training).
-* ``timemixer``: random crops of ``seg_len`` bins per chromosome (``round(L / seg_len)``
-  crops per chromosome per epoch), shuffled into batches of ``batch_size`` segments;
-  chromosomes shorter than ``seg_len`` are zero-padded and masked out of the loss.
-  Evaluation: deterministic full coverage — non-overlapping tiles of ``seg_len`` bins,
-  last tile right-aligned to the chromosome end, only uncovered bins kept (zero padding +
-  masking only when L < seg_len).
+* ``timemixer`` / ``tsmixer`` / ``dlinear``: random crops of ``seg_len`` bins per
+  chromosome (``round(L / seg_len)`` crops per chromosome per epoch), shuffled into batches
+  of ``batch_size`` segments; chromosomes shorter than ``seg_len`` are zero-padded and
+  masked out of the loss.  Evaluation: deterministic full coverage — non-overlapping tiles
+  of ``seg_len`` bins, last tile right-aligned to the chromosome end, only uncovered bins
+  kept (zero padding + masking only when L < seg_len).
+* ``moderntcn``: fully convolutional dense-stem ModernTCN — one forward/optimizer step per
+  chromosome (whole chromosome, batch 1, no padding, no tiling; shuffled chromosome order
+  per epoch); evaluation = one full-chromosome forward.  No cross-chromosome state.
+
+Optional EMA arm (``--ema_decay > 0``, used for the TimeMixer + EMA0.9999 add-on): the
+optimizer is an ``EMAAdamW`` shadow-weight wrapper (same semantics as
+``train_ema_soffritto.py``: shadow tracks the weights for the first ``ema_warmup_epochs``
+epochs, then ``ema <- d*ema + (1-d)*w`` after every step).  Raw and EMA each keep their own
+best-val chr6 checkpoint; early stopping is driven by the raw arm (identical trajectory to
+the baseline); at the end each arm's best-val checkpoint is evaluated on val chr6 and test
+chr9 ONCE (test never touched during training/HPO).  ``--val_only`` never builds test.
 
 Run directory ``<runs_root>/<run_id>/``: best_model.pt, metrics.json, config.json,
 run_meta.json, train.log, test_predictions.npz (+ ``.ivmex`` record in final mode).
@@ -65,11 +76,18 @@ from transofritto.multiarch_hic.run_common import (TrainingDiverged, load_model_
                                                    save_checkpoint)
 from transofritto.archzoo_hic.paths import ARCHZOO_RUNS_DIR, EXP_ROOT_DEFAULT, default_data_csv
 from transofritto.archzoo_hic.record import jsonable, write_experiment_record, write_json
+from transofritto.archzoo_hic.dlinear_hic import build_dlinear_hic
+from transofritto.archzoo_hic.moderntcn_hic import build_moderntcn_hic
 from transofritto.archzoo_hic.timemixer_hic import build_timemixer_hic
+from transofritto.archzoo_hic.train_ema_soffritto import EMAAdamW
+from transofritto.archzoo_hic.tsmixer_hic import build_tsmixer_hic
 from transofritto.archzoo_hic.xlstm_hic import build_xlstm_hic
 
 OPT34_HPO_DIR = os.path.join(str(ARCHZOO_RUNS_DIR), "_opt34_hpo")
-ARCHS = ("xlstm", "timemixer")
+OPT5_HPO_DIR = os.path.join(str(ARCHZOO_RUNS_DIR), "_opt5_hpo")
+ARCHS = ("xlstm", "timemixer", "moderntcn", "tsmixer", "dlinear")
+SEGMENT_ARCHS = ("timemixer", "tsmixer", "dlinear")   # fixed-seg_len tiled segment models
+FULLCHROM_ARCHS = ("moderntcn",)                      # fully convolutional full-chromosome models
 
 
 # ---------------------------------------------------------------------------
@@ -80,6 +98,12 @@ def build_model(arch: str, n_features: int, arch_config: Dict[str, Any]) -> torc
         return build_xlstm_hic(n_features, arch_config)
     if arch == "timemixer":
         return build_timemixer_hic(n_features, arch_config)
+    if arch == "moderntcn":
+        return build_moderntcn_hic(n_features, arch_config)
+    if arch == "tsmixer":
+        return build_tsmixer_hic(n_features, arch_config)
+    if arch == "dlinear":
+        return build_dlinear_hic(n_features, arch_config)
     raise ValueError(f"unknown arch {arch!r}")
 
 
@@ -88,6 +112,18 @@ def arch_tag(arch: str, c: Dict[str, Any]) -> str:
         return (f"d{int(c.get('d_model', 128))}_L{int(c.get('num_blocks', 4))}_h{int(c.get('num_heads', 4))}"
                 f"_ffn{float(c.get('ffn_factor', 1.3)):g}_bi{int(bool(c.get('bidirectional', False)))}"
                 f"_ck{int(c.get('chunk_len', 128))}_dr{float(c.get('dropout', 0.0)):g}")
+    if arch == "moderntcn":
+        dims = c.get("dims", [32, 64])
+        nb = c.get("num_blocks", [2, 2])
+        ls = c.get("large_size", [51, 51])
+        return (f"d{'-'.join(str(int(x)) for x in dims)}_b{'-'.join(str(int(x)) for x in nb)}"
+                f"_k{'-'.join(str(int(x)) for x in ls)}_ps{int(c.get('patch_size', 8))}_dr{float(c.get('dropout', 0.1)):g}")
+    if arch == "tsmixer":
+        return (f"d{int(c.get('d_model', 128))}_e{int(c.get('e_layers', 4))}_S{int(c.get('seg_len', 256))}"
+                f"_dr{float(c.get('dropout', 0.1)):g}_n{c.get('norm', 'none')}")
+    if arch == "dlinear":
+        return (f"S{int(c.get('seg_len', 256))}_ma{int(c.get('moving_avg', 25))}"
+                f"_ind{int(bool(c.get('individual', False)))}")
     return (f"d{int(c.get('d_model', 64))}_e{int(c.get('e_layers', 2))}_sc{int(c.get('n_scales', 3))}"
             f"_ma{int(c.get('moving_avg', 25))}_S{int(c.get('seg_len', 512))}_ff{float(c.get('d_ff_factor', 2.0)):g}"
             f"_res{int(bool(c.get('residual', False)))}_hd{c.get('head_mode', 'finest')}_dr{float(c.get('dropout', 0.0)):g}")
@@ -159,9 +195,22 @@ def predict_chrom_timemixer(model, X: torch.Tensor, device: torch.device,
     return out
 
 
+@torch.no_grad()
+def predict_chrom_fullconv(model, X: torch.Tensor, device: torch.device) -> torch.Tensor:
+    """X: [L, C] -> log-probs [L, 16] (CPU float32) in ONE full-chromosome forward."""
+    model.eval()
+    logp = model(X.unsqueeze(0).to(device))
+    out = logp[0].float().cpu()
+    if out.shape[0] != X.shape[0]:
+        raise RuntimeError(f"full-chromosome model returned {out.shape[0]} rows for {X.shape[0]} bins")
+    return out
+
+
 def predict_chrom(arch: str, model, X: torch.Tensor, device: torch.device) -> torch.Tensor:
     if arch == "xlstm":
         return predict_chrom_xlstm(model, X, device)
+    if arch in FULLCHROM_ARCHS:
+        return predict_chrom_fullconv(model, X, device)
     return predict_chrom_timemixer(model, X, device)
 
 
@@ -337,6 +386,47 @@ def train_epoch_timemixer(model, split_t: Dict[int, Dict[str, torch.Tensor]], op
             "ms_per_step": 1000.0 * sec / max(1, n_steps), "last_grad_norm": last_gn, **_mem(device)}
 
 
+def train_epoch_moderntcn(model, split_t: Dict[int, Dict[str, torch.Tensor]], opt, device: torch.device,
+                         grad_clip: float, seed: int, epoch: int,
+                         max_chunks: Optional[int] = None) -> Dict[str, Any]:
+    """One pass over the training chromosomes: ONE full-chromosome forward/step per chromosome.
+
+    ModernTCN is fully convolutional, so the whole chromosome (batch 1, no padding, no
+    tiling) is processed in a single forward/backward; chromosomes are visited in random
+    order each epoch.  No state is carried across chromosomes.
+    """
+    model.train()
+    rng = random.Random(int(seed) * 100003 + int(epoch))
+    chroms = list(split_t.keys())
+    rng.shuffle(chroms)
+    loss_sum, n_rows, n_steps = 0.0, 0, 0
+    last_gn = float("nan")
+    t_epoch = time.time()
+    for chrom in chroms:
+        if max_chunks is not None and n_steps >= int(max_chunks):
+            break
+        X = split_t[chrom]["X"]
+        Y = split_t[chrom]["Y"]
+        logp = model(X.unsqueeze(0).to(device))                    # [1, L, 16]
+        loss = F.kl_div(logp.reshape(-1, 16), Y.unsqueeze(0).to(device).reshape(-1, 16), reduction="batchmean")
+        lv = float(loss.detach().item())
+        if not math.isfinite(lv):
+            raise TrainingDiverged(f"non-finite loss ({lv}) epoch {epoch+1} chrom {chrom}")
+        opt.zero_grad(set_to_none=True)
+        loss.backward()
+        if grad_clip:
+            last_gn = float(torch.nn.utils.clip_grad_norm_(model.parameters(), float(grad_clip)))
+        opt.step()
+        t = int(X.shape[0])
+        loss_sum += lv * t
+        n_rows += t
+        n_steps += 1
+    sec = time.time() - t_epoch
+    return {"train_loss": loss_sum / max(1, n_rows), "train_kl": loss_sum / max(1, n_rows),
+            "steps": n_steps, "rows": n_rows, "epoch_sec": sec,
+            "ms_per_step": 1000.0 * sec / max(1, n_steps), "last_grad_norm": last_gn, **_mem(device)}
+
+
 # ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
@@ -354,7 +444,11 @@ def parse_args(argv=None):
     p.add_argument("--epochs", type=int, default=200)
     p.add_argument("--patience", type=int, default=30)
     p.add_argument("--min_delta", type=float, default=1e-5)
-    p.add_argument("--batch_size", type=int, default=8, help="TimeMixer: segments per batch")
+    p.add_argument("--batch_size", type=int, default=8, help="segment archs: segments per batch (ignored by moderntcn/xlstm)")
+    p.add_argument("--ema_decay", type=float, default=0.0,
+                   help="if > 0: track an EMA weight shadow with this decay (e.g. 0.9999) as a second arm")
+    p.add_argument("--ema_warmup_epochs", type=float, default=1.0,
+                   help="EMA shadow copies the weights during the first N epochs")
     p.add_argument("--train_chroms", nargs="+", type=int, default=list(DEFAULT_TRAIN_CHROMS))
     p.add_argument("--val_chroms", nargs="+", type=int, default=list(DEFAULT_VAL_CHROMS))
     p.add_argument("--test_chroms", nargs="+", type=int, default=list(DEFAULT_TEST_CHROMS))
@@ -388,7 +482,11 @@ def resolve_config(a: argparse.Namespace) -> Dict[str, Any]:
     arch_cfg = arch_config_from_args(a)
     tag = arch_tag(a.arch, arch_cfg)
     run_id = a.run_id or f"az_{a.arch}_{tag}_{nf}f_s{seed}"
-    runs_root = a.runs_root or (OPT34_HPO_DIR if a.val_only else str(ARCHZOO_RUNS_DIR))
+    if a.arch in ("moderntcn", "tsmixer", "dlinear"):
+        default_hpo_dir = OPT5_HPO_DIR
+    else:
+        default_hpo_dir = OPT34_HPO_DIR
+    runs_root = a.runs_root or (default_hpo_dir if a.val_only else str(ARCHZOO_RUNS_DIR))
     run_dir = os.path.join(runs_root, run_id)
     exp_dir = os.path.join(a.exp_root, run_id)
     return {
@@ -401,7 +499,9 @@ def resolve_config(a: argparse.Namespace) -> Dict[str, Any]:
         "val_only": bool(a.val_only),
         "arch_config": arch_cfg, "tag": tag,
         "lr": float(a.lr), "weight_decay": float(a.weight_decay), "grad_clip": float(a.grad_clip),
-        "lr_schedule": "constant", "optimizer": "AdamW",
+        "lr_schedule": "constant",
+        "optimizer": ("AdamW+EMA" if float(a.ema_decay) > 0 else "AdamW"),
+        "ema_decay": float(a.ema_decay), "ema_warmup_epochs": float(a.ema_warmup_epochs),
         "batch_size": int(a.batch_size),
         "epochs": int(a.epochs), "patience": int(a.patience), "min_delta": float(a.min_delta),
         "seed": seed, "device": a.device, "cpu_threads": int(a.cpu_threads),
@@ -448,15 +548,26 @@ def main(argv=None) -> int:
         train_t = torch_split(arrays["train"])
         model = build_model(cfg["arch"], cfg["n_features"], cfg["arch_config"]).to(device)
         params = count_params(model)
-        opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=cfg["lr"],
-                                weight_decay=cfg["weight_decay"])
+        named = [(n, p) for n, p in model.named_parameters() if p.requires_grad]
         if cfg["arch"] == "xlstm":
             steps_est = sum(max(1, int(v["X"].shape[0]) // int(model.chunk_len)) for v in arrays["train"].values())
+        elif cfg["arch"] in FULLCHROM_ARCHS:
+            steps_est = len(arrays["train"])
         else:
             steps_est = sum(max(1, int(round(v["X"].shape[0] / float(model.seg_len)))) for v in arrays["train"].values())
             steps_est = int(math.ceil(steps_est / max(1, cfg["batch_size"])))
+        eval_ema = None
+        if cfg["ema_decay"] > 0:
+            warmup_steps = int(round(cfg["ema_warmup_epochs"] * steps_est))
+            opt = EMAAdamW(named, [cfg["ema_decay"]], warmup_steps=warmup_steps, lr=cfg["lr"],
+                           weight_decay=cfg["weight_decay"])
+            eval_ema = build_model(cfg["arch"], cfg["n_features"], cfg["arch_config"]).to(device)
+            eval_ema.eval()
+        else:
+            opt = torch.optim.AdamW([p for _, p in named], lr=cfg["lr"], weight_decay=cfg["weight_decay"])
         log(f"model: {type(model).__name__} params={params['params_total']} arch_config="
-            f"{json.dumps(cfg['arch_config'])} steps/epoch~{steps_est} batch_size={cfg['batch_size']}")
+            f"{json.dumps(cfg['arch_config'])} steps/epoch~{steps_est} batch_size={cfg['batch_size']} "
+            f"ema_decay={cfg['ema_decay']}")
 
         tcfg = {"grad_clip": cfg["grad_clip"], "seed": cfg["seed"], "batch_size": cfg["batch_size"],
                 "max_chunks": cfg["max_chunks_per_epoch"]}
@@ -466,12 +577,18 @@ def main(argv=None) -> int:
         best_val = float("inf")
         best_epoch = -1
         best_state: Optional[Dict[str, torch.Tensor]] = None
+        best_ema_val = float("inf")
+        best_ema_epoch = -1
+        best_ema_state: Optional[Dict[str, torch.Tensor]] = None
         bad_epochs = 0
         epochs_run = 0
         for epoch in range(cfg["epochs"]):
             if cfg["arch"] == "xlstm":
                 tr = train_epoch_xlstm(model, train_t, opt, device, tcfg["grad_clip"], cfg["seed"], epoch,
                                        tcfg["max_chunks"])
+            elif cfg["arch"] in FULLCHROM_ARCHS:
+                tr = train_epoch_moderntcn(model, train_t, opt, device, tcfg["grad_clip"], cfg["seed"], epoch,
+                                           tcfg["max_chunks"])
             else:
                 tr = train_epoch_timemixer(model, train_t, opt, device, cfg["batch_size"], tcfg["grad_clip"],
                                            cfg["seed"], epoch, tcfg["max_chunks"])
@@ -490,6 +607,19 @@ def main(argv=None) -> int:
                                    "epoch_sec": tr["epoch_sec"], "ms_per_step": tr["ms_per_step"],
                                    "steps": tr["steps"], "rows": tr["rows"],
                                    "grad_norm": tr["last_grad_norm"], **_mem(device)}
+            if cfg["ema_decay"] > 0:
+                st_ema = opt.shadow_state(cfg["ema_decay"])
+                eval_ema.load_state_dict({k: v.to(device) for k, v in st_ema.items()}, strict=True)
+                ev_e = evaluate_split(cfg["arch"], eval_ema, val_arrays, device, compute_metrics=False)
+                ema_kl = float(ev_e["kl"])
+                if not math.isfinite(ema_kl):
+                    raise TrainingDiverged(f"non-finite EMA val KL at epoch {epoch+1}")
+                rec[f"ema{cfg['ema_decay']}_val_kl"] = ema_kl
+                rec["best_ema_val_kl"] = best_ema_val
+                rec["best_ema_epoch"] = best_ema_epoch
+                if ema_kl < best_ema_val - cfg["min_delta"]:
+                    best_ema_val, best_ema_epoch = ema_kl, epochs_run
+                    best_ema_state = st_ema
             if device.type == "mps":
                 try:
                     rec["mem_mps_driver_peak_mb"] = round(torch.mps.driver_allocated_memory() / 1024 ** 2, 1)
@@ -499,7 +629,9 @@ def main(argv=None) -> int:
             if cfg["log_every"] and (epochs_run % int(cfg["log_every"]) == 0 or epochs_run == 1):
                 log(f"epoch {epochs_run}/{cfg['epochs']} loss={tr['train_loss']:.5f} train_kl={tr['train_kl']:.5f} "
                     f"val_kl={vkl:.5f} best={best_val:.5f}@{best_epoch} ep_sec={tr['epoch_sec']:.2f} "
-                    f"rss={rec.get('mem_rss_mb')}MB")
+                    f"rss={rec.get('mem_rss_mb')}MB"
+                    + (f" ema{cfg['ema_decay']}_val_kl={rec.get('ema' + str(cfg['ema_decay']) + '_val_kl', float('nan')):.5f}"
+                       f" best_ema={best_ema_val:.5f}@{best_ema_epoch}" if cfg["ema_decay"] > 0 else ""))
             if bad_epochs >= cfg["patience"]:
                 log(f"early stop at epoch {epochs_run} (val no improvement for {cfg['patience']} epochs)")
                 break
@@ -507,33 +639,47 @@ def main(argv=None) -> int:
             raise TrainingDiverged("no finite val KL reached")
         tr_med = sorted(h["epoch_sec"] for h in history)[len(history) // 2]
 
-        # ---- persist best checkpoint + reload-verified eval ----
+        # ---- persist best checkpoints per arm + reload-verified eval ----
         best_path = os.path.join(run_dir, "best_model.pt")
-        model.load_state_dict({k: v.to(device) for k, v in best_state.items()}, strict=True)
-        save_checkpoint(best_path, model, jsonable(cfg), {"arm": "raw", "epoch": best_epoch, "val_kl": best_val})
-        payload = load_model_state(best_path)
-        state = payload["model_state_dict"]
+        arms_best = [("raw", best_val, best_epoch, best_state, best_path)]
+        if cfg["ema_decay"] > 0 and best_ema_state is not None:
+            ema_name = f"ema{cfg['ema_decay']}"
+            arms_best.append((ema_name, best_ema_val, best_ema_epoch, best_ema_state,
+                              os.path.join(run_dir, f"ema_{cfg['ema_decay']}_best_model.pt")))
+        primary_arm = f"ema{cfg['ema_decay']}" if cfg["ema_decay"] > 0 else "raw"
         eval_model = build_model(cfg["arch"], cfg["n_features"], cfg["arch_config"]).to(device)
-        eval_model.load_state_dict({k: v.to(device) for k, v in state.items()}, strict=True)
-        eval_model.eval()
-        ve = evaluate_split(cfg["arch"], eval_model, arrays["val"], device, compute_metrics=True)
-        rd = abs(float(ve["metrics"]["KL_batchmean_rows"]) - float(best_val))
         final: Dict[str, Any] = {"best_epoch": best_epoch, "epochs_run": epochs_run, "epochs_cap": cfg["epochs"],
-                                 "cap_binding": bool(epochs_run >= cfg["epochs"]), "arms": {}}
-        arm: Dict[str, Any] = {"best_val_kl": best_val, "best_epoch": best_epoch, "val": ve["metrics"],
-                               "val_per_chrom": ve["per_chrom"], "val_reload_check_abs_delta": rd}
-        preds: Dict[str, Any] = {"val_logp": ve["logp"], "val_y": ve["y"].astype(np.float32),
-                                 "val_row_indices": ve["row_idx"]}
-        log(f"VAL @ep{best_epoch}: KL={ve['metrics']['KL']:.5f} Sp={ve['metrics']['SpearmanR']:.4f} "
-            f"(reload delta {rd:.2e})")
-        if not cfg["val_only"] and arrays.get("test"):
-            te = evaluate_split(cfg["arch"], eval_model, arrays["test"], device, compute_metrics=True)
-            arm["test"] = te["metrics"]
-            arm["test_per_chrom"] = te["per_chrom"]
-            preds.update({"test_logp": te["logp"], "test_y": te["y"].astype(np.float32),
-                          "test_row_indices": te["row_idx"]})
-            log(f"TEST (once) @ep{best_epoch}: KL={te['metrics']['KL']:.5f} Sp={te['metrics']['SpearmanR']:.4f}")
-        final["arms"]["raw"] = arm
+                                 "cap_binding": bool(epochs_run >= cfg["epochs"]), "arms": {},
+                                 "primary_arm": primary_arm}
+        preds: Dict[str, Any] = {}
+        arm: Dict[str, Any] = {}
+        for arm_name, bval, bepoch, bstate, ckpt_path in arms_best:
+            eval_model.load_state_dict({k: v.to(device) for k, v in bstate.items()}, strict=True)
+            save_checkpoint(ckpt_path, eval_model, jsonable(cfg), {"arm": arm_name, "epoch": bepoch, "val_kl": bval})
+            payload = load_model_state(ckpt_path)
+            state = payload["model_state_dict"]
+            eval_model.load_state_dict({k: v.to(device) for k, v in state.items()}, strict=True)
+            eval_model.eval()
+            ve = evaluate_split(cfg["arch"], eval_model, arrays["val"], device, compute_metrics=True)
+            rd = abs(float(ve["metrics"]["KL_batchmean_rows"]) - float(bval))
+            a: Dict[str, Any] = {"best_val_kl": bval, "best_epoch": bepoch, "val": ve["metrics"],
+                                 "val_per_chrom": ve["per_chrom"], "val_reload_check_abs_delta": rd}
+            log(f"VAL [{arm_name}] @ep{bepoch}: KL={ve['metrics']['KL']:.5f} Sp={ve['metrics']['SpearmanR']:.4f} "
+                f"(reload delta {rd:.2e})")
+            arm_preds: Dict[str, Any] = {"val_logp": ve["logp"], "val_y": ve["y"].astype(np.float32),
+                                         "val_row_indices": ve["row_idx"]}
+            if not cfg["val_only"] and arrays.get("test"):
+                te = evaluate_split(cfg["arch"], eval_model, arrays["test"], device, compute_metrics=True)
+                a["test"] = te["metrics"]
+                a["test_per_chrom"] = te["per_chrom"]
+                arm_preds.update({"test_logp": te["logp"], "test_y": te["y"].astype(np.float32),
+                                  "test_row_indices": te["row_idx"]})
+                log(f"TEST (once) [{arm_name}] @ep{bepoch}: KL={te['metrics']['KL']:.5f} "
+                    f"Sp={te['metrics']['SpearmanR']:.4f}")
+            final["arms"][arm_name] = a
+            if arm_name == primary_arm:
+                arm = a
+                preds = arm_preds
         np.savez_compressed(os.path.join(run_dir, "test_predictions.npz"),
                             **{k: v for k, v in preds.items() if k.startswith(("val_", "test_"))})
         duration = time.time() - t_start
@@ -546,7 +692,9 @@ def main(argv=None) -> int:
                     "steps_per_epoch": (history[0]["steps"] if history else None),
                     "process_concurrency_note": "one model per process; see OPT3/OPT4 reports for measured concurrency"}
         model_info = {"name": f"{type(model).__name__}(enc_in={cfg['n_features']})", **params,
-                      "arch": cfg["arch"], "arch_hparams": cfg["arch_config"]}
+                      "arch": cfg["arch"], "arch_hparams": cfg["arch_config"],
+                      "averaging": ({"ema_decay": cfg["ema_decay"], "ema_warmup_epochs": cfg["ema_warmup_epochs"]}
+                                    if cfg["ema_decay"] > 0 else None)}
         metrics_json = {"final": final, "history": history, "duration_seconds": duration,
                         "hardware": hardware, "model": model_info, "run_id": cfg["run_id"], "arch": cfg["arch"],
                         "n_features": cfg["n_features"], "hic_col": cfg["hic_col"], "seed": cfg["seed"],
@@ -566,10 +714,15 @@ def main(argv=None) -> int:
                 "status": "completed", "duration_seconds": duration}
         write_json(os.path.join(run_dir, "run_meta.json"), jsonable(meta))
 
-        concl = (f"{cfg['arch']}[{cfg['tag']}] {cfg['n_features']}f seed {cfg['seed']}: best val {best_val:.5f}"
-                 f"@ep{best_epoch} (run {epochs_run}/{cfg['epochs']} epochs, cap_binding={final['cap_binding']})")
+        concl = (f"{cfg['arch']}[{cfg['tag']}] {cfg['n_features']}f seed {cfg['seed']}: "
+                 f"{primary_arm} best val {arm.get('best_val_kl', float('nan')):.5f}"
+                 f"@ep{arm.get('best_epoch', -1)} (run {epochs_run}/{cfg['epochs']} epochs, cap_binding={final['cap_binding']})")
         if "test" in arm:
-            concl += f"; test {arm['test']['KL']:.5f}@{best_epoch}"
+            concl += f"; test {arm['test']['KL']:.5f}@{arm.get('best_epoch', -1)}"
+        if cfg["ema_decay"] > 0 and "raw" in final["arms"]:
+            ra = final["arms"]["raw"]
+            concl += (f"; raw best val {ra['best_val_kl']:.5f}@ep{ra['best_epoch']}"
+                      + (f" test {ra['test']['KL']:.5f}" if "test" in ra else ""))
         if cfg["write_record"]:
             write_experiment_record(
                 exp_dir, run_dir, run_id=cfg["run_id"], created_at=env["created_at"],
@@ -585,7 +738,8 @@ def main(argv=None) -> int:
                 environment=env,
                 hyperparameters={k: cfg[k] for k in ("arch", "arch_config", "lr", "weight_decay", "grad_clip",
                                                      "lr_schedule", "optimizer", "batch_size", "epochs", "patience",
-                                                     "min_delta", "tag", "n_features", "hic_col")},
+                                                     "min_delta", "tag", "n_features", "hic_col", "ema_decay",
+                                                     "ema_warmup_epochs")},
                 metrics={"best_val_kl": best_val, "best_epoch": best_epoch, "final": final},
                 eval_protocol=cfg["protocol"],
                 artifacts={"run_dir": run_dir, "best_model": best_path, "metrics_json": os.path.join(run_dir, "metrics.json"),

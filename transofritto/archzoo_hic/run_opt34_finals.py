@@ -45,6 +45,8 @@ def job_cmd(j: Dict[str, Any]) -> List[str]:
            "--notes", j.get("notes", "")]
     if j.get("batch_size") is not None:
         cmd += ["--batch_size", str(j["batch_size"])]
+    if j.get("ema_decay") is not None:
+        cmd += ["--ema_decay", str(j["ema_decay"]), "--ema_warmup_epochs", str(j.get("ema_warmup_epochs", 1.0))]
     cmd += ["--tags"] + list(j.get("tags", []))          # --tags (nargs=*) must be last
     return cmd
 
@@ -63,7 +65,8 @@ def run_job(j: Dict[str, Any]) -> Dict[str, Any]:
     mp = os.path.join(run_dir, "metrics.json")
     if p.returncode == 0 and os.path.exists(mp):
         m = json.load(open(mp))
-        arm = m["final"]["arms"]["raw"]
+        prim = m["final"].get("primary_arm", "raw")
+        arm = m["final"]["arms"][prim]
         out.update({"status": "completed", "val_kl": arm["best_val_kl"], "best_epoch": arm["best_epoch"],
                     "test_kl": (arm.get("test") or {}).get("KL"),
                     "val_spearman": arm["val"].get("SpearmanR"),
@@ -73,7 +76,7 @@ def run_job(j: Dict[str, Any]) -> Dict[str, Any]:
                     "duration_seconds": m["duration_seconds"],
                     "params_total": m["model"]["params_total"],
                     "epoch_sec_median": m["hardware"]["epoch_sec_median"],
-                    "peak_memory": m["hardware"]["peak_memory"]})
+                    "peak_memory": m["hardware"]["peak_memory"], "primary_arm": prim})
     else:
         tail = ""
         try:
