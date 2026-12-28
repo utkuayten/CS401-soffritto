@@ -143,6 +143,8 @@ def parse_args(argv=None):
     p.add_argument("--n_startup_trials", type=int, default=10)
     p.add_argument("--pruner", type=str, default="median", choices=["median", "none"])
     p.add_argument("--pruner_warmup_epochs", type=int, default=45)
+    p.add_argument("--pruner_startup_trials", type=int, default=None,
+                   help="trials that always run to completion before pruning starts (default max(3, n_startup_trials//2))")
     p.add_argument("--pruner_interval", type=int, default=10)
     p.add_argument("--enqueue", type=str, default=None, help="JSON list of param dicts to enqueue first")
     p.add_argument("--resume", action="store_true", help="load existing sqlite study and add trials")
@@ -161,7 +163,9 @@ def main(argv=None) -> int:
     storage = f"sqlite:///{os.path.join(a.out_dir, 'study.db')}"
     sampler = optuna.samplers.TPESampler(seed=int(a.seed), n_startup_trials=int(a.n_startup_trials),
                                          multivariate=True, group=True)
-    pruner = (optuna.pruners.MedianPruner(n_startup_trials=max(3, a.n_startup_trials // 2),
+    pst = (int(a.pruner_startup_trials) if a.pruner_startup_trials is not None
+           else max(3, int(a.n_startup_trials) // 2))
+    pruner = (optuna.pruners.MedianPruner(n_startup_trials=pst,
                                           n_warmup_steps=int(a.pruner_warmup_epochs),
                                           interval_steps=int(a.pruner_interval))
               if a.pruner == "median" else optuna.pruners.NopPruner())
@@ -175,7 +179,7 @@ def main(argv=None) -> int:
              "n_features": a.n_features, "hic_col": a.hic_col, "search_space": SEARCH_SPACES[a.model],
              "trial_epoch_cap": a.epochs, "trial_patience": a.patience, "min_delta": a.min_delta,
              "pruner": a.pruner, "pruner_warmup_epochs": a.pruner_warmup_epochs,
-             "pruner_interval": a.pruner_interval, "sampler": "TPE(multivariate, group, seed=%d, n_startup=%d)" % (a.seed, a.n_startup_trials),
+             "pruner_interval": a.pruner_interval, "pruner_startup_trials": pst, "sampler": "TPE(multivariate, group, seed=%d, n_startup=%d)" % (a.seed, a.n_startup_trials),
              "seed": a.seed, "device": str(dev), "objective": "best val KL (test split never built)",
              "test_split_built": False, "created_at": now_iso(), "git": git_info(),
              "command": " ".join(sys.argv)}
